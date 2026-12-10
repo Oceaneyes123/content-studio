@@ -1,0 +1,7 @@
+/node_modules/
+
+# Remotion caches, bundles, and exports.
+/.remotion/
+/.remotion-tmp/
+/build/
+/out/

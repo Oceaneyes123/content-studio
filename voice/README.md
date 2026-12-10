@@ -1,0 +1,71 @@
+# Voice-cloning guide
+
+Use the same process for every Content Studio channel. For Tagalog narration, check phrasing and syllable stress before committing to a full take.
+
+## Prepare the reference
+
+1. Use your own voice or a recording the speaker has authorized for cloning. Check that the permission covers Google Colab when using the cloud workflow.
+2. Pick a clean, single-speaker WAV or MP3 in the target language. Choose a passage with the conversational energy and phrasing you want in the episode. Avoid background music, heavy effects, and overlapping voices. Jesse’s existing Tagalog reference is about 14 seconds.
+3. Listen against the reference transcript. Match the words actually spoken, including code-switches, repetitions, and omissions. If you trim the recording, trim the transcript to match. Keep the approved episode script separate.
+4. Save the recording and its JSON profile together in `voice/voice-profiles/<channel>/`. Use the [Jesse profile](voice-profiles/bakit-nga-ba/jesse.json) as an example. A profile points to a reference recording and its transcript. It requires no model training.
+
+## Choose the delivery mode
+
+| Mode | When to use it | Runner settings |
+| --- | --- | --- |
+| Transcript continuation | Start here for natural Tagalog rhythm when you have a reference that already sounds right. | Supply `ref_text` in the profile or via `--ref-text`. Leave `instruct` empty. The dry run should report `continuation=on`. |
+| Style-guided cloning | Audition it when you want a different delivery, such as a curious opening or a deliberate pause before a reveal. | Supply a short `--instruct` or set `instruct` in the profile. A style instruction switches off transcript continuation in this runner. |
+
+For an A/B check, use the same excerpt, reference, seed, sampling settings, and batch boundaries. Change one treatment at a time. Compare natural phrasing, dialect, voice likeness, and pace by ear. A pitch reading or a transcript match can help diagnose a problem. Neither evaluates how natural the delivery sounds.
+
+## Prepare pronunciation
+
+- Keep `SCRIPT.md` as the approved wording and subtitle spelling. Use an episode-local `tts-input.txt` when the synthesis text needs pronunciation hints.
+- Add tuldik selectively. Use **bútas** for a hole and **butás** for having a hole. Use **mantikà** for cooking oil. Avoid middle-syllable acute marks on common *malumay* words that VoxCPM2 already pronounces cleanly (such as `kalaban` or `nagutom`), since internal accents can shift stress to the last syllable; if a marked word sounds over- or mis-stressed, test removing the mark first. Keep stress marks and phonetic spellings in the TTS copy. [Butas](https://diksiyonaryo.ph/search/butas) · [Mantika](https://diksiyonaryo.ph/search/mantika) · [Tagalog scripting guide](../skills/scriptwriting/educational/tagalog-guide.md#tuldik-for-tts)
+- Read the full sentence aloud before testing. Check names, final glottal stops, and shifts between Tagalog and English in context. If a word still comes out wrong, change one pronunciation cue and audition that sentence again.
+
+## Preview and render on Colab
+
+Run from the Content Studio root with Python 3.12+ and an authenticated Colab CLI. The Windows runner can use the CLI through WSL. The example below is for Bakit Nga Ba. Use the [Google Colab skill](../.agents/skills/google-colab/SKILL.md) for each channel's delivery reference and settings. Replace the example episode path and use a fresh output folder for each take.
+
+```powershell
+$episode = 'productions/bakit-nga-ba/my-episode'
+$take = Join-Path $episode 'jesse-take'
+$script = Join-Path $episode 'tts-input.txt' # Use SCRIPT.md if no TTS edits are needed.
+$profile = 'voice/voice-profiles/bakit-nga-ba/jesse.json'
+$session = 'bnb-my-episode-jesse'
+$renderArgs = @(
+  $script, '--profile', $profile, '--session', $session,
+  '--seed', '4217', '--num-step', '24', '--guidance-scale', '1.75',
+  '--wpm', '152', '--min-seconds', '25', '--target-seconds', '32',
+  '--max-seconds', '36', '--max-chars', '560',
+  '--output', (Join-Path $take 'narration.wav'),
+  '--batches-dir', (Join-Path $take 'narration_batches')
+)
+
+python -X utf8 -m voice.colab.render_narration_colab @renderArgs --dry-run
+python -X utf8 -m voice.colab.render_narration_colab @renderArgs --preview
+```
+
+Play `narration_batches/batch_001.wav` and compare it with the reference. Choose a preview batch with a question, a full explanatory sentence, and a pronunciation challenge when possible. If it passes review, run the full job.
+
+```powershell
+python -X utf8 -m voice.colab.render_narration_colab @renderArgs
+python -X utf8 -m voice.colab.render_narration_colab --status
+```
+
+The batch settings above aim for roughly 30 seconds at sentence boundaries. The duration in the dry run is an estimate. Measure the batch WAVs and stitched take before deciding whether to adjust pace or split a troublesome section.
+
+The runner stops the session by default. To reuse a preview VM, pass `--preview --keep` on the preview and `--reuse` on the full run with the same session name and render arguments. If you abandon the audition or the session stays active after a failure, stop that specific session with `--stop-session $session` and check `--status` again.
+
+## Review and hand off the selected take
+
+- Listen through the full WAV at normal playback speed. Check missing or repeated words, stressed syllables, the joins between batches, clipped consonants, level jumps, and the ending. If a problem stays within one sentence or batch, audition that portion before regenerating the rest. Review any replacement in context.
+- Record the profile, model, delivery mode, batch settings, measured duration, and listening notes. Calculate actual WPM as spoken words × 60 ÷ WAV duration in seconds. State whether that duration includes pauses.
+- Align the exact chosen WAV against the approved script. Review automated mismatches and caption breaks against the audio. Word timestamps locate speech for edits and animation. They measure timing only. Check syllable stress by listening. Regenerate timing if the master WAV changes.
+
+```powershell
+python -X utf8 -m alignment.align_narration --script "$episode/SCRIPT.md" --audio "$take/narration.wav" --language tl
+```
+
+Hand off the approved script, the selected narration WAV, and reviewed timing. The [timing guide](../alignment/README.md) explains the draft subtitle file and how to replay corrected alignment data.

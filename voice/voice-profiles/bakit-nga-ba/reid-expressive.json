@@ -1,0 +1,8 @@
+{
+  "id": "5a14e5ad",
+  "name": "Reid (expressive Tagalog)",
+  "language": "Tagalog",
+  "kind": "clone",
+  "ref_audio": "reid.mp3",
+  "instruct": "Conversational Tagalog storyteller. Open with genuine curiosity. Vary pitch and pace naturally. Briefly pause before the reveal, emphasize the key word, then settle into a clear explanation. Keep the delivery warm and understated."
+}

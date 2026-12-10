@@ -1,0 +1,243 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+enum Priority {
+  LOW
+  NORMAL
+  HIGH
+  URGENT
+}
+
+enum ResearchStatus {
+  UNREVIEWED
+  IN_PROGRESS
+  VERIFIED
+  NOT_REQUIRED
+}
+
+enum StageState {
+  NOT_STARTED
+  QUEUED
+  RUNNING
+  AWAITING_APPROVAL
+  REVISION_REQUESTED
+  COMPLETED
+  FAILED
+  BLOCKED
+  SKIPPED
+  OUTDATED
+  CANCELLED
+}
+
+model Channel {
+  id                String            @id @default(cuid())
+  name              String            @unique
+  color             String
+  logoUrl           String            @default("")
+  url               String            @default("")
+  description       String            @default("")
+  mission           String            @default("")
+  niche             String            @default("")
+  audience          String            @default("")
+  countries         String            @default("")
+  language          String            @default("")
+  tone              String            @default("")
+  writingGuidelines String            @default("")
+  pillars           String            @default("")
+  avoidTopics       String            @default("")
+  references        String            @default("")
+  frequency         String            @default("")
+  durationSeconds   Int?
+  targetWpm         Int?
+  writingSkills     String            @default("")
+  reviewSkills      String            @default("")
+  voiceProfiles     String            @default("")
+  accounts          PlatformAccount[]
+  defaultFormats    ContentFormat[]    @relation("ChannelFormats")
+  engines           AnimationEngine[] @relation("CompatibleEngines")
+  defaultEngineId   String?
+  defaultEngine     AnimationEngine?  @relation("DefaultEngine", fields: [defaultEngineId], references: [id], onDelete: SetNull)
+  workflowId        String?
+  workflow          Workflow?         @relation(fields: [workflowId], references: [id], onDelete: SetNull)
+  ideas             Idea[]
+  productions       Production[]
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+}
+
+model PlatformAccount {
+  id        String  @id @default(cuid())
+  platform  String
+  channelId String
+  channel   Channel @relation(fields: [channelId], references: [id], onDelete: Cascade)
+
+  @@unique([channelId, platform])
+}
+
+model ContentFormat {
+  id          String       @id
+  name        String       @unique
+  channels    Channel[]    @relation("ChannelFormats")
+  ideas       Idea[]
+  productions Production[]
+}
+
+model Idea {
+  id             String         @id @default(cuid())
+  title          String
+  description    String         @default("")
+  sourceUrl      String         @default("")
+  notes          String         @default("")
+  channelId      String?
+  channel        Channel?       @relation(fields: [channelId], references: [id], onDelete: SetNull)
+  platform       String         @default("")
+  formatId       String?
+  format         ContentFormat? @relation(fields: [formatId], references: [id], onDelete: SetNull)
+  category       String         @default("")
+  tags           String         @default("")
+  priority       Priority       @default(NORMAL)
+  audience       String         @default("")
+  researchStatus ResearchStatus @default(UNREVIEWED)
+  archivedAt     DateTime?
+  production     Production?
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+
+  @@index([archivedAt, updatedAt])
+}
+
+model AnimationEngine {
+  id             String       @id @default(cuid())
+  name           String       @unique
+  description    String       @default("")
+  repositoryPath String
+  gitUrl         String       @default("")
+  platforms      String       @default("")
+  aspectRatios   String       @default("")
+  resolutions    String       @default("")
+  styles         String       @default("")
+  schemaVersions String       @default("")
+  storyboardSkill String     @default("")
+  agentConfig    String       @default("")
+  workingDirectory String     @default("")
+  inputDirectory String       @default("")
+  outputDirectory String      @default("")
+  commands       String       @default("")
+  environment    String       @default("")
+  capabilities   String       @default("")
+  channels       Channel[]    @relation("CompatibleEngines")
+  defaults       Channel[]    @relation("DefaultEngine")
+  productions    Production[]
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+}
+
+model Workflow {
+  id       String          @id
+  name     String
+  stages   WorkflowStage[]
+  channels Channel[]
+}
+
+model WorkflowStage {
+  id         String   @id @default(cuid())
+  key        String
+  position   Int
+  workflowId String
+  workflow   Workflow @relation(fields: [workflowId], references: [id], onDelete: Cascade)
+
+  @@unique([workflowId, position])
+  @@unique([workflowId, key])
+}
+
+model Production {
+  id           String           @id @default(cuid())
+  title        String
+  channelId    String
+  channel      Channel          @relation(fields: [channelId], references: [id], onDelete: Restrict)
+  platform     String
+  formatId     String
+  format       ContentFormat    @relation(fields: [formatId], references: [id], onDelete: Restrict)
+  engineId     String?
+  engine       AnimationEngine? @relation(fields: [engineId], references: [id], onDelete: Restrict)
+  ideaId       String?          @unique
+  idea         Idea?            @relation(fields: [ideaId], references: [id], onDelete: Restrict)
+  priority     Priority         @default(NORMAL)
+  nextAction   String           @default("")
+  blockers     String           @default("")
+  publishAt    DateTime?
+  publishedAt  DateTime?
+  brief        ProductionBrief?
+  sources      ResearchSource[]
+  stages       StageRun[]
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+
+  @@index([channelId, updatedAt])
+  @@index([publishAt])
+}
+
+model ProductionBrief {
+  productionId String     @id
+  production   Production @relation(fields: [productionId], references: [id], onDelete: Cascade)
+  topic        String     @default("")
+  angle        String     @default("")
+  audience     String     @default("")
+  payoff       String     @default("")
+  mainMessage  String     @default("")
+  durationSeconds Int?
+  constraints  String     @default("")
+  references   String     @default("")
+  skills       String     @default("")
+  researchNotes String    @default("")
+}
+
+model ResearchSource {
+  id           String         @id @default(cuid())
+  productionId String
+  production   Production     @relation(fields: [productionId], references: [id], onDelete: Cascade)
+  title        String
+  url          String         @default("")
+  evidence     String         @default("")
+  claim        String         @default("")
+  status       ResearchStatus @default(UNREVIEWED)
+  createdAt    DateTime       @default(now())
+
+  @@index([productionId])
+}
+
+model StageRun {
+  id           String     @id @default(cuid())
+  productionId String
+  production   Production @relation(fields: [productionId], references: [id], onDelete: Cascade)
+  key          String
+  position     Int
+  state        StageState @default(NOT_STARTED)
+  updatedAt    DateTime   @updatedAt
+
+  @@unique([productionId, key])
+  @@unique([productionId, position])
+}
+
+model ActivityLog {
+  id         String   @id @default(cuid())
+  entity     String
+  entityId   String
+  message    String
+  createdAt  DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([entity, entityId, createdAt])
+}
+
+model Settings {
+  id            String @id
+  workspacePath String @default("")
+  timeZone      String @default("Asia/Manila")
+}

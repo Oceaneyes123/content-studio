@@ -1,0 +1,3247 @@
+{
+  "slug": "ligo",
+  "fps": 30,
+  "durationSec": 114.7,
+  "shots": [
+    {
+      "id": 1,
+      "name": "towel-at-the-threshold",
+      "setId": "home",
+      "startSec": 0,
+      "endSec": 3.1,
+      "archetype": "twoShot",
+      "transitionIn": "cut",
+      "lightPreset": "bright_day",
+      "visualNewInfo": "A sweaty player holds a towel but stops short of an inviting tiled bathroom.",
+      "narrativePurpose": "hook_mystery",
+      "camPos": [
+        -1.75,
+        1.85,
+        3.55
+      ],
+      "target": [
+        -0.1,
+        1.05,
+        -0.1
+      ],
+      "camPosEnd": [
+        -1.37,
+        1.9200000000000002,
+        3.42
+      ],
+      "targetEnd": [
+        -0.039200000000000006,
+        1.075,
+        -0.1
+      ],
+      "fov": 49,
+      "holdStyle": "authored",
+      "pushRate": 0.045,
+      "dofBlur": 4,
+      "subtitleTopPercent": 81,
+      "keys": [
+        {
+          "sec": 0,
+          "camPos": [
+            -1.75,
+            1.85,
+            3.55
+          ],
+          "target": [
+            -0.1,
+            1.05,
+            -0.1
+          ],
+          "fov": 49,
+          "roll": 0
+        },
+        {
+          "sec": 1.054,
+          "durSec": 0.8,
+          "camPos": [
+            -1.37,
+            1.9200000000000002,
+            3.42
+          ],
+          "target": [
+            -0.039200000000000006,
+            1.075,
+            -0.1
+          ],
+          "fov": 48,
+          "roll": 0.012
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "one-more-game",
+      "setId": "court",
+      "startSec": 3.1,
+      "endSec": 6.9,
+      "archetype": "establishingWide",
+      "transitionIn": "whipZoomOut",
+      "lightPreset": "bright_day",
+      "visualNewInfo": "A neighborhood court has worn paint, low houses and a shaded sideline.",
+      "narrativePurpose": "setup",
+      "camPos": [
+        2.3,
+        3.9,
+        7.3
+      ],
+      "target": [
+        0,
+        1,
+        -1
+      ],
+      "camPosEnd": [
+        1.9599999999999997,
+        3.9699999999999998,
+        7.17
+      ],
+      "targetEnd": [
+        -0.054400000000000004,
+        1.025,
+        -1
+      ],
+      "fov": 51,
+      "holdStyle": "authored",
+      "pushRate": -0.018,
+      "dofBlur": 0,
+      "subtitleTopPercent": 81,
+      "keys": [
+        {
+          "sec": 3.1,
+          "camPos": [
+            2.3,
+            3.9,
+            7.3
+          ],
+          "target": [
+            0,
+            1,
+            -1
+          ],
+          "fov": 51,
+          "roll": 0.035
+        },
+        {
+          "sec": 4.392,
+          "durSec": 0.8,
+          "camPos": [
+            1.9599999999999997,
+            3.9699999999999998,
+            7.17
+          ],
+          "target": [
+            -0.054400000000000004,
+            1.025,
+            -1
+          ],
+          "fov": 50,
+          "roll": -0.012
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "last-shot-promise",
+      "setId": "court",
+      "startSec": 6.9,
+      "endSec": 8.333333333333334,
+      "archetype": "lowAngleHero",
+      "transitionIn": "cut",
+      "lightPreset": "bright_day",
+      "visualNewInfo": "The shooter raises both hands; a friend asks for one more round.",
+      "narrativePurpose": "setup",
+      "camPos": [
+        -1.6,
+        1.15,
+        4.3
+      ],
+      "target": [
+        0,
+        1.35,
+        -0.55
+      ],
+      "camPosEnd": [
+        -1.2200000000000002,
+        1.22,
+        4.17
+      ],
+      "targetEnd": [
+        0.0608,
+        1.375,
+        -0.55
+      ],
+      "fov": 49,
+      "holdStyle": "authored",
+      "pushRate": 0.045,
+      "dofBlur": 4,
+      "subtitleTopPercent": 81,
+      "keys": [
+        {
+          "sec": 6.9,
+          "camPos": [
+            -1.6,
+            1.15,
+            4.3
+          ],
+          "target": [
+            0,
+            1.35,
+            -0.55
+          ],
+          "fov": 49,
+          "roll": -0.035
+        },
+        {
+          "sec": 7.387333333333334,
+          "durSec": 0.8,
+          "camPos": [
+            -1.2200000000000002,
+            1.22,
+            4.17
+          ],
+          "target": [
+            0.0608,
+            1.375,
+            -0.55
+          ],
+          "fov": 48,
+          "roll": 0.012
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "still-playing",
+      "setId": "court",
+      "startSec": 8.333333333333334,
+      "endSec": 11.233333333333333,
+      "archetype": "mediumGroup",
+      "transitionIn": "cut",
+      "lightPreset": "bright_day",
+      "visualNewInfo": "Three staggered ball arcs and a delayed cheer make the supposedly last game repeat.",
+      "narrativePurpose": "setup",
+      "camPos": [
+        2.3,
+        2.25,
+        4.9
+      ],
+      "target": [
+        0,
+        1,
+        -0.25
+      ],
+      "camPosEnd": [
+        1.9599999999999997,
+        2.32,
+        4.7700000000000005
+      ],
+      "targetEnd": [
+        -0.054400000000000004,
+        1.025,
+        -0.25
+      ],
+      "fov": 50,
+      "holdStyle": "authored",
+      "pushRate": 0.045,
+      "dofBlur": 4,
+      "subtitleTopPercent": 81,
+      "keys": [
+        {
+          "sec": 8.333333333333334,
+          "camPos": [
+            2.3,
+            2.25,
+            4.9
+          ],
+          "target": [
+            0,
+            1,
+            -0.25
+          ],
+          "fov": 50,
+          "roll": 0.035
+        },
+        {
+          "sec": 9.319333333333333,
+          "durSec": 0.8,
+          "camPos": [
+            1.9599999999999997,
+            2.32,
+            4.7700000000000005
+          ],
+          "target": [
+            -0.054400000000000004,
+            1.025,
+            -0.25
+          ],
+          "fov": 49,
+          "roll": -0.012
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "jersey-stuck-to-the-back",
+      "setId": "home",
+      "startSec": 11.233333333333333,
+      "endSec": 15.933333333333334,
+      "archetype": "mediumClose",
+      "transitionIn": "whipPanRight",
+      "lightPreset": "bright_day",
+      "visualNewInfo": "The player tugs a damp jersey and carries a towel along the clear bathroom aisle.",
+      "narrativePurpose": "setup",
+      "camPos": [
+        -2.25,
+        1.8,
+        2.75
+      ],
+      "target": [
+        -0.45,
+        1.1,
+        -0.05
+      ],
+      "camPosEnd": [
+        -1.87,
+        1.87,
+        2.62
+      ],
+      "targetEnd": [
+        -0.3892,
+        1.125,
+        -0.05
+      ],
+      "fov": 47,
+      "holdStyle": "authored",
+      "pushRate": 0.045,
+      "dofBlur": 4,
+      "subtitleTopPercent": 81,
+      "keys": [
+        {
+          "sec": 11.233333333333333,
+          "camPos": [
+            -2.25,
+            1.8,
+            2.75
+          ],
+          "target": [
+            -0.45,
+            1.1,
+            -0.05
+          ],
+          "fov": 47,
+          "roll": -0.035
+        },
+        {
+          "sec": 12.831333333333333,
+          "durSec": 0.8,
+          "camPos": [
+            -1.87,
+            1.87,
+            2.62
+          ],
+          "target": [
+            -0.3892,
+            1.125,
+            -0.05
+          ],
+          "fov": 46,
+          "roll": 0.012
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "tap-before-the-warning",
+      "setId": "home",
+      "startSec": 15.933333333333334,
+      "endSec": 19.033333333333335,
+      "archetype": "macroInsert",
+      "transitionIn": "cut",
+      "lightPreset": "bright_day",
+      "visualNewInfo": "The tap turns over the bucket before the warning interrupts.",
+      "narrativePurpose": "insert_proof",
+      "camPos": [
+        -1.35,
+        1.65,
+        -0.1
+      ],
+      "target": [
+        0.12,
+        1.12,
+        -1.15
+      ],
+      "camPosEnd": [
+        -1.52,
+        1.72,
+        -0.23
+      ],
+      "targetEnd": [
+        0.0928,
+        1.145,
+        -1.15
+      ],
+      "fov": 47,
+      "holdStyle": "authored",
+      "pushRate": 0.045,
+      "dofBlur": 8,
+      "subtitleTopPercent": 81,
+      "keys": [
+        {
+          "sec": 15.933333333333334,
+          "camPos": [
+            -1.35,
+            1.65,
+            -0.1
+          ],
+          "target": [
+            0.12,
+            1.12,
+            -1.15
+          ],
+          "fov": 47,
+          "roll": 0.035
+        },
+        {
+          "sec": 16.987333333333336,
+          "durSec": 0.8,
+          "camPos": [
+            -1.52,
+            1.72,
+            -0.23
+          ],
+          "target": [
+            0.0928,
+            1.145,
+            -1.15
+          ],
+          "fov": 46,
+          "roll": -0.012
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "lolas-warning",
+      "setId": "home",
+      "startSec": 19.033333333333335,
+      "endSec": 22.6,
+      "archetype": "reactionMCU",
+      "transitionIn": "cut",
+      "lightPreset": "bright_day",
+      "visualNewInfo": "Lola raises a hand while the player pauses, not a frozen-body transformation.",
+      "narrativePurpose": "setup",
+      "camPos": [
+        -0.55,
+        1.8,
+        2.45
+      ],
+      "target": [
+        0.75,
+        1.08,
+        -0.15
+      ],
+      "camPosEnd": [
+        -0.17000000000000004,
+        1.87,
+        2.3200000000000003
+      ],
+      "targetEnd": [
+        0.8108,
+        1.105,
+        -0.15
+      ],
+      "fov": 47,
+      "holdStyle": "authored",
+      "pushRate": 0.045,
+      "dofBlur": 4,
+      "subtitleTopPercent": 81,
+      "keys": [
+        {
+          "sec": 19.033333333333335,
+          "camPos": [
+            -0.55,
+            1.8,
+            2.45
+          ],
+          "target": [
+            0.75,
+            1.08,
+            -0.15
+          ],
+          "fov": 47,
+          "roll": -0.035
+        },
+        {
+          "sec": 20.246000000000002,
+          "durSec": 0.8,
+          "camPos": [
+            -0.17000000000000004,
+            1.87,
+            2.3200000000000003
+          ],
+          "target": [
+            0.8108,
+            1.105,
+            -0.15
+          ],
+          "fov": 46,
+          "roll": 0.012
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "a-familiar-household-rule",
+      "setId": "home",
+      "startSec": 22.6,
+      "endSec": 27.2,
+      "archetype": "twoShot",
+      "transitionIn": "whipZoomOut",
+      "lightPreset": "bright_day",
+      "visualNewInfo": "Lola points toward the wet threshold; the player considers the warning.",
+      "narrativePurpose": "setup",
+      "camPos": [
+        1.7,
+        2.05,
+        4.25
+      ],
+      "target": [
+        0,
+        1,
+        -0.15
+      ],
+      "camPosEnd": [
+        1.3599999999999999,
+        2.1199999999999997,
+        4.12
+      ],
+      "targetEnd": [
+        -0.054400000000000004,
+        1.025,
+        -0.15
+      ],
+      "fov": 50,
+      "holdStyle": "authored",
+      "pushRate": 0.045,
+      "dofBlur": 4,
+      "subtitleTopPercent": 81,
+      "keys": [
+        {
+          "sec": 22.6,
+          "camPos": [
+            1.7,
+            2.05,
+            4.25
+          ],
+          "target": [
+            0,
+            1,
+            -0.15
+          ],
+          "fov": 50,
+          "roll": 0.035
+        },
+        {
+          "sec": 24.164,
+          "durSec": 0.8,
+          "camPos": [
+            1.3599999999999999,
+            2.1199999999999997,
+            4.12
+          ],
+          "target": [
+            -0.054400000000000004,
+            1.025,
+            -0.15
+          ],
+          "fov": 49,
+          "roll": -0.012
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "water-not-magic",
+      "setId": "home",
+      "startSec": 27.2,
+      "endSec": 30.1,
+      "archetype": "macroInsert",
+      "transitionIn": "cut",
+      "lightPreset": "bright_day",
+      "visualNewInfo": "Ordinary clear water fills a pail. No hot-cold damage icons or body effects.",
+      "narrativePurpose": "insert_proof",
+      "camPos": [
+        -1.05,
+        1.6,
+        0.05
+      ],
+      "target": [
+        0.12,
+        0.77,
+        -1.2
+      ],
+      "camPosEnd": [
+        -0.8600000000000001,
+        1.6700000000000002,
+        -0.08
+      ],
+      "targetEnd": [
+        0.1504,
+        0.795,
+        -1.2
+      ],
+      "fov": 46,
+      "holdStyle": "authored",
+      "pushRate": 0.045,
+      "dofBlur": 8,
+      "subtitleTopPercent": 81,
+      "keys": [
+        {
+          "sec": 27.2,
+          "camPos": [
+            -1.05,
+            1.6,
+            0.05
+          ],
+          "target": [
+            0.12,
+            0.77,
+            -1.2
+          ],
+          "fov": 46,
+          "roll": -0.035
+        },
+        {
+          "sec": 28.186,
+          "durSec": 0.8,
+          "camPos": [
+            -0.8600000000000001,
+            1.6700000000000002,
+            -0.08
+          ],
+          "target": [
+            0.1504,
+            0.795,
+            -1.2
+          ],
+          "fov": 45,
+          "roll": 0.012
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "name": "first-cool-rinse",
+      "setId": "home",
+      "startSec": 30.1,
+      "endSec": 31.5,
+      "archetype": "mediumGroup",
+      "transitionIn": "cut",
+      "lightPreset": "bright_day",
+      "visualNewInfo": "An opaque screen hides the bathing area; only the clothed upper silhouette and falling water read.",
+      "narrativePurpose": "setup",
+      "camPos": [
+        -1.45,
+        2.15,
+        4.25
+      ],
+      "target": [
+        -0.1,
+        1.2,
+        -1.75
+      ],
+      "camPosEnd": [
+        -1.79,
+        2.2199999999999998,
+        4.12
+      ],
+      "targetEnd": [
+        -0.1544,
+        1.2249999999999999,
+        -1.75
+      ],
+      "fov": 49,
+      "holdStyle": "authored",
+      "pushRate": 0.045,
+      "dofBlur": 4,
+      "subtitleTopPercent": 81,
+      "keys": [
+        {
+          "sec": 30.1,
+          "camPos": [
+            -1.45,
+            2.15,
+            4.25
+          ],
+          "target": [
+            -0.1,
+            1.2,
+            -1.75
+          ],
+          "fov": 49,
+          "roll": 0.035
+        },
+        {
+          "sec": 30.576,
+          "durSec": 0.8,
+          "camPos": [
+            -1.79,
+            2.2199999999999998,
+            4.12
+          ],
+          "target": [
+            -0.1544,
+            1.2249999999999999,
+            -1.75
+          ],
+          "fov": 48,
+          "roll": -0.012
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "name": "the-small-startle",
+      "setId": "home",
+      "startSec": 31.5,
+      "endSec": 32.7,
+      "archetype": "reactionMCU",
+      "transitionIn": "cut",
+      "lightPreset": "bright_day",
+      "visualNewInfo": "The fully dressed player reacts once to the first cool water.",
+      "narrativePurpose": "setup",
+      "camPos": [
+        -1.6,
+        1.9,
+        1.4
+      ],
+      "target": [
+        -0.15,
+        1.55,
+        -2
+      ],
+      "camPosEnd": [
+        -1.2200000000000002,
+        1.97,
+        1.27
+      ],
+      "targetEnd": [
+        -0.0892,
+        1.575,
+        -2
+      ],
+      "fov": 47,
+      "holdStyle": "authored",
+      "pushRate": 0.045,
+      "dofBlur": 4,
+      "subtitleTopPercent": 81,
+      "keys": [
+        {
+          "sec": 31.5,
+          "camPos": [
+            -1.6,
+            1.9,
+            1.4
+          ],
+          "target": [
+            -0.15,
+            1.55,
+            -2
+          ],
+          "fov": 47,
+          "roll": -0.035
+        },
+        {
+          "sec": 31.85,
+          "durSec": 0.8,
+          "camPos": [
+            -1.2200000000000002,
+            1.97,
+            1.27
+          ],
+          "target": [
+            -0.0892,
+            1.575,
+            -2
+          ],
+          "fov": 46,
+          "roll": 0.012
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "name": "lola-notices",
+      "setId": "home",
+      "startSec": 32.7,
+      "endSec": 37.53333333333333,
+      "archetype": "reactionMCU",
+      "transitionIn": "cut",
+      "lightPreset": "bright_day",
+      "visualNewInfo": "Lola raises one eyebrow at the surprised sound; no injury appears.",
+      "narrativePurpose": "setup",
+      "camPos": [
+        -1,
+        1.85,
+        2.75
+      ],
+      "target": [
+        0.75,
+        1.1,
+        -0.15
+      ],
+      "camPosEnd": [
+        -1.34,
+        1.9200000000000002,
+        2.62
+      ],
+      "targetEnd": [
+        0.6956,
+        1.125,
+        -0.15
+      ],
+      "fov": 46,
+      "holdStyle": "authored",
+      "pushRate": 0.045,
+      "dofBlur": 4,
+      "subtitleTopPercent": 81,
+      "keys": [
+        {
+          "sec": 32.7,
+          "camPos": [
+            -1,
+            1.85,
+            2.75
+          ],
+          "target": [
+            0.75,
+            1.1,
+            -0.15
+          ],
+          "fov": 46,
+          "roll": 0.035
+        },
+        {
+          "sec": 34.343333333333334,
+          "durSec": 0.8,
+          "camPos": [
+            -1.34,
+            1.9200000000000002,
+            2.62
+          ],
+          "target": [
+            0.6956,
+            1.125,
+            -0.15
+          ],
+          "fov": 45,
+          "roll": -0.012
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "name": "surprise-settles",
+      "setId": "home",
+      "startSec": 37.53333333333333,
+      "endSec": 43.06666666666667,
+      "archetype": "twoShot",
+      "transitionIn": "cut",
+      "lightPreset": "bright_day",
+      "visualNewInfo": "The player is back at the dry threshold, relaxed and still able to answer.",
+      "narrativePurpose": "setup",
+      "camPos": [
+        1.75,
+        2.1,
+        4.45
+      ],
+      "target": [
+        0,
+        1,
+        -0.15
+      ],
+      "camPosEnd": [
+        2.13,
+        2.17,
+        4.32
+      ],
+      "targetEnd": [
+        0.0608,
+        1.025,
+        -0.15
+      ],
+      "fov": 49,
+      "holdStyle": "authored",
+      "pushRate": 0.045,
+      "dofBlur": 4,
+      "subtitleTopPercent": 81,
+      "keys": [
+        {
+          "sec": 37.53333333333333,
+          "camPos": [
+            1.75,
+            2.1,
+            4.45
+          ],
+          "target": [
+            0,
+            1,
+            -0.15
+          ],
+          "fov": 49,
+          "roll": -0.035
+        },
+        {
+          "sec": 39.41466666666667,
+          "durSec": 0.8,
+          "camPos": [
+            2.13,
+            2.17,
+            4.32
+          ],
+          "target": [
+            0.0608,
+            1.025,
+            -0.15
+          ],
+          "fov": 48,
+          "roll": 0.012
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "name": "ordinary-tiredness",
+      "setId": "home",
+      "startSec": 43.06666666666667,
+      "endSec": 47.733333333333334,
+      "archetype": "mediumClose",
+      "transitionIn": "whipPanLeft",
+      "lightPreset": "bright_day",
+      "visualNewInfo": "A calm nod and an easy breath replace the startled face.",
+      "narrativePurpose": "setup",
+      "camPos": [
+        -2.2,
+        1.85,
+        3
+      ],
+      "target": [
+        -0.45,
+        1.15,
+        -0.05
+      ],
+      "camPosEnd": [
+        -2.54,
+        1.9200000000000002,
+        2.87
+      ],
+      "targetEnd": [
+        -0.5044,
+        1.1749999999999998,
+        -0.05
+      ],
+      "fov": 47,
+      "holdStyle": "authored",
+      "pushRate": 0.045,
+      "dofBlur": 4,
+      "subtitleTopPercent": 81,
+      "keys": [
+        {
+          "sec": 43.06666666666667,
+          "camPos": [
+            -2.2,
+            1.85,
+            3
+          ],
+          "target": [
+            -0.45,
+            1.15,
+            -0.05
+          ],
+          "fov": 47,
+          "roll": 0.035
+        },
+        {
+          "sec": 44.653333333333336,
+          "durSec": 0.8,
+          "camPos": [
+            -2.54,
+            1.9200000000000002,
+            2.87
+          ],
+          "target": [
+            -0.5044,
+            1.1749999999999998,
+            -0.05
+          ],
+          "fov": 46,
+          "roll": -0.012
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "name": "choose-comfort",
+      "setId": "home",
+      "startSec": 47.733333333333334,
+      "endSec": 53.13333333333333,
+      "archetype": "macroInsert",
+      "transitionIn": "cut",
+      "lightPreset": "bright_day",
+      "visualNewInfo": "The tap adjusts gently; the same safe water keeps flowing.",
+      "narrativePurpose": "insert_proof",
+      "camPos": [
+        -1.35,
+        1.75,
+        0.15
+      ],
+      "target": [
+        0.12,
+        1.12,
+        -1.15
+      ],
+      "camPosEnd": [
+        -1.1600000000000001,
+        1.82,
+        0.01999999999999999
+      ],
+      "targetEnd": [
+        0.1504,
+        1.145,
+        -1.15
+      ],
+      "fov": 46,
+      "holdStyle": "authored",
+      "pushRate": 0.045,
+      "dofBlur": 8,
+      "subtitleTopPercent": 81,
+      "keys": [
+        {
+          "sec": 47.733333333333334,
+          "camPos": [
+            -1.35,
+            1.75,
+            0.15
+          ],
+          "target": [
+            0.12,
+            1.12,
+            -1.15
+          ],
+          "fov": 46,
+          "roll": -0.035
+        },
+        {
+          "sec": 49.56933333333333,
+          "durSec": 0.8,
+          "camPos": [
+            -1.1600000000000001,
+            1.82,
+            0.01999999999999999
+          ],
+          "target": [
+            0.1504,
+            1.145,
+            -1.15
+          ],
+          "fov": 45,
+          "roll": 0.012
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "name": "take-the-seat",
+      "setId": "home",
+      "startSec": 53.13333333333333,
+      "endSec": 58.13333333333333,
+      "archetype": "twoShot",
+      "transitionIn": "cut",
+      "lightPreset": "bright_day",
+      "visualNewInfo": "The player rests on the low bench, with clear feet and Lola beside rather than in front.",
+      "narrativePurpose": "setup",
+      "camPos": [
+        -2,
+        1.85,
+        4.8
+      ],
+      "target": [
+        -0.35,
+        0.8,
+        0.65
+      ],
+      "camPosEnd": [
+        -2.34,
+        1.9200000000000002,
+        4.67
+      ],
+      "targetEnd": [
+        -0.4044,
+        0.8250000000000001,
+        0.65
+      ],
+      "fov": 49,
+      "holdStyle": "authored",
+      "pushRate": 0.045,
+      "dofBlur": 4,
+      "subtitleTopPercent": 81,
+      "keys": [
+        {
+          "sec": 53.13333333333333,
+          "camPos": [
+            -2,
+            1.85,
+            4.8
+          ],
+          "target": [
+            -0.35,
+            0.8,
+            0.65
+          ],
+          "fov": 49,
+          "roll": 0.035
+        },
+        {
+          "sec": 54.833333333333336,
+          "durSec": 0.8,
+          "camPos": [
+            -2.34,
+            1.9200000000000002,
+            4.67
+          ],
+          "target": [
+            -0.4044,
+            0.8250000000000001,
+            0.65
+          ],
+          "fov": 48,
+          "roll": -0.012
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "name": "rest-and-drink",
+      "setId": "home",
+      "startSec": 58.13333333333333,
+      "endSec": 62.1,
+      "archetype": "mediumClose",
+      "transitionIn": "cut",
+      "lightPreset": "bright_day",
+      "visualNewInfo": "The alert seated player drinks from a cup. This is separate from the later emergency.",
+      "narrativePurpose": "setup",
+      "camPos": [
+        -2.7,
+        1.7,
+        3.6
+      ],
+      "target": [
+        -0.58,
+        0.95,
+        1
+      ],
+      "camPosEnd": [
+        -2.3200000000000003,
+        1.77,
+        3.47
+      ],
+      "targetEnd": [
+        -0.5192,
+        0.975,
+        1
+      ],
+      "fov": 46,
+      "holdStyle": "authored",
+      "pushRate": 0.045,
+      "dofBlur": 4,
+      "subtitleTopPercent": 81,
+      "keys": [
+        {
+          "sec": 58.13333333333333,
+          "camPos": [
+            -2.7,
+            1.7,
+            3.6
+          ],
+          "target": [
+            -0.58,
+            0.95,
+            1
+          ],
+          "fov": 46,
+          "roll": -0.035
+        },
+        {
+          "sec": 59.482,
+          "durSec": 0.8,
+          "camPos": [
+            -2.3200000000000003,
+            1.77,
+            3.47
+          ],
+          "target": [
+            -0.5192,
+            0.975,
+            1
+          ],
+          "fov": 45,
+          "roll": 0.012
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "name": "cool-water-at-home",
+      "setId": "home",
+      "startSec": 62.1,
+      "endSec": 65.26666666666667,
+      "archetype": "mediumGroup",
+      "transitionIn": "cut",
+      "lightPreset": "bright_day",
+      "visualNewInfo": "Water falls behind the opaque bathroom screen while a spare dry shirt waits on a shelf.",
+      "narrativePurpose": "setup",
+      "camPos": [
+        -1.3,
+        2.2,
+        4.3
+      ],
+      "target": [
+        0,
+        1.15,
+        -1.65
+      ],
+      "camPosEnd": [
+        -1.6400000000000001,
+        2.27,
+        4.17
+      ],
+      "targetEnd": [
+        -0.054400000000000004,
+        1.1749999999999998,
+        -1.65
+      ],
+      "fov": 50,
+      "holdStyle": "authored",
+      "pushRate": 0.045,
+      "dofBlur": 4,
+      "subtitleTopPercent": 81,
+      "keys": [
+        {
+          "sec": 62.1,
+          "camPos": [
+            -1.3,
+            2.2,
+            4.3
+          ],
+          "target": [
+            0,
+            1.15,
+            -1.65
+          ],
+          "fov": 50,
+          "roll": 0.035
+        },
+        {
+          "sec": 63.17666666666667,
+          "durSec": 0.8,
+          "camPos": [
+            -1.6400000000000001,
+            2.27,
+            4.17
+          ],
+          "target": [
+            -0.054400000000000004,
+            1.1749999999999998,
+            -1.65
+          ],
+          "fov": 49,
+          "roll": -0.012
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "name": "no-countdown-needed",
+      "setId": "home",
+      "startSec": 65.26666666666667,
+      "endSec": 69.96666666666667,
+      "archetype": "twoShot",
+      "transitionIn": "cut",
+      "lightPreset": "bright_day",
+      "visualNewInfo": "Lola moves away from the door and lets the player decide, without a timer graphic.",
+      "narrativePurpose": "setup",
+      "camPos": [
+        1.8,
+        2.1,
+        4.3
+      ],
+      "target": [
+        0,
+        1,
+        -0.1
+      ],
+      "camPosEnd": [
+        2.18,
+        2.17,
+        4.17
+      ],
+      "targetEnd": [
+        0.0608,
+        1.025,
+        -0.1
+      ],
+      "fov": 49,
+      "holdStyle": "authored",
+      "pushRate": 0.045,
+      "dofBlur": 4,
+      "subtitleTopPercent": 81,
+      "keys": [
+        {
+          "sec": 65.26666666666667,
+          "camPos": [
+            1.8,
+            2.1,
+            4.3
+          ],
+          "target": [
+            0,
+            1,
+            -0.1
+          ],
+          "fov": 49,
+          "roll": -0.035
+        },
+        {
+          "sec": 66.86466666666666,
+          "durSec": 0.8,
+          "camPos": [
+            2.18,
+            2.17,
+            4.17
+          ],
+          "target": [
+            0.0608,
+            1.025,
+            -0.1
+          ],
+          "fov": 48,
+          "roll": 0.012
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "name": "another-court-story",
+      "setId": "court",
+      "startSec": 69.96666666666667,
+      "endSec": 75.46666666666667,
+      "archetype": "establishingWide",
+      "transitionIn": "whipPanRight",
+      "lightPreset": "bright_day",
+      "visualNewInfo": "The same court returns with a slow, unsteady player instead of an ordinary post-game pause.",
+      "narrativePurpose": "setup",
+      "camPos": [
+        2.2,
+        3.3,
+        7.1
+      ],
+      "target": [
+        0.4,
+        1,
+        -0.3
+      ],
+      "camPosEnd": [
+        1.86,
+        3.3699999999999997,
+        6.97
+      ],
+      "targetEnd": [
+        0.3456,
+        1.025,
+        -0.3
+      ],
+      "fov": 51,
+      "holdStyle": "authored",
+      "pushRate": -0.018,
+      "dofBlur": 0,
+      "subtitleTopPercent": 81,
+      "keys": [
+        {
+          "sec": 69.96666666666667,
+          "camPos": [
+            2.2,
+            3.3,
+            7.1
+          ],
+          "target": [
+            0.4,
+            1,
+            -0.3
+          ],
+          "fov": 51,
+          "roll": 0.035
+        },
+        {
+          "sec": 71.83666666666667,
+          "durSec": 0.8,
+          "camPos": [
+            1.86,
+            3.3699999999999997,
+            6.97
+          ],
+          "target": [
+            0.3456,
+            1.025,
+            -0.3
+          ],
+          "fov": 50,
+          "roll": -0.012
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "name": "notice-the-player",
+      "setId": "court",
+      "startSec": 75.46666666666667,
+      "endSec": 78.13333333333334,
+      "archetype": "reactionMCU",
+      "transitionIn": "cut",
+      "lightPreset": "bright_day",
+      "visualNewInfo": "The friend frowns and sways slightly; the ball stops being the center of attention.",
+      "narrativePurpose": "setup",
+      "camPos": [
+        -1.7,
+        1.9,
+        3.5
+      ],
+      "target": [
+        0.35,
+        1.1,
+        -0.15
+      ],
+      "camPosEnd": [
+        -1.3199999999999998,
+        1.97,
+        3.37
+      ],
+      "targetEnd": [
+        0.4108,
+        1.125,
+        -0.15
+      ],
+      "fov": 47,
+      "holdStyle": "authored",
+      "pushRate": 0.045,
+      "dofBlur": 4,
+      "subtitleTopPercent": 81,
+      "keys": [
+        {
+          "sec": 75.46666666666667,
+          "camPos": [
+            -1.7,
+            1.9,
+            3.5
+          ],
+          "target": [
+            0.35,
+            1.1,
+            -0.15
+          ],
+          "fov": 47,
+          "roll": -0.035
+        },
+        {
+          "sec": 76.37333333333333,
+          "durSec": 0.8,
+          "camPos": [
+            -1.3199999999999998,
+            1.97,
+            3.37
+          ],
+          "target": [
+            0.4108,
+            1.125,
+            -0.15
+          ],
+          "fov": 46,
+          "roll": 0.012
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "name": "stop-the-game",
+      "setId": "court",
+      "startSec": 78.13333333333334,
+      "endSec": 79.53333333333333,
+      "archetype": "twoShot",
+      "transitionIn": "cut",
+      "lightPreset": "bright_day",
+      "visualNewInfo": "A teammate signals stop while the ball rolls away, clear of their feet.",
+      "narrativePurpose": "setup",
+      "camPos": [
+        1.4,
+        2.15,
+        4.65
+      ],
+      "target": [
+        0.4,
+        1,
+        -0.25
+      ],
+      "camPosEnd": [
+        1.0599999999999998,
+        2.2199999999999998,
+        4.5200000000000005
+      ],
+      "targetEnd": [
+        0.3456,
+        1.025,
+        -0.25
+      ],
+      "fov": 49,
+      "holdStyle": "authored",
+      "pushRate": 0.045,
+      "dofBlur": 4,
+      "subtitleTopPercent": 81,
+      "keys": [
+        {
+          "sec": 78.13333333333334,
+          "camPos": [
+            1.4,
+            2.15,
+            4.65
+          ],
+          "target": [
+            0.4,
+            1,
+            -0.25
+          ],
+          "fov": 49,
+          "roll": 0.035
+        },
+        {
+          "sec": 78.60933333333334,
+          "durSec": 0.8,
+          "camPos": [
+            1.0599999999999998,
+            2.2199999999999998,
+            4.5200000000000005
+          ],
+          "target": [
+            0.3456,
+            1.025,
+            -0.25
+          ],
+          "fov": 48,
+          "roll": -0.012
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "name": "a-short-clear-route-to-shade",
+      "setId": "court",
+      "startSec": 79.53333333333333,
+      "endSec": 81.46666666666667,
+      "archetype": "establishingWide",
+      "transitionIn": "cut",
+      "lightPreset": "bright_day",
+      "visualNewInfo": "The pair follow an unobstructed sideline toward a roofed aid bench.",
+      "narrativePurpose": "setup",
+      "camPos": [
+        5.2,
+        2.8,
+        5.6
+      ],
+      "target": [
+        3.3,
+        0.9,
+        -0.15
+      ],
+      "camPosEnd": [
+        5.58,
+        2.8699999999999997,
+        5.47
+      ],
+      "targetEnd": [
+        3.3608,
+        0.925,
+        -0.15
+      ],
+      "fov": 51,
+      "holdStyle": "authored",
+      "pushRate": -0.018,
+      "dofBlur": 0,
+      "subtitleTopPercent": 81,
+      "keys": [
+        {
+          "sec": 79.53333333333333,
+          "camPos": [
+            5.2,
+            2.8,
+            5.6
+          ],
+          "target": [
+            3.3,
+            0.9,
+            -0.15
+          ],
+          "fov": 51,
+          "roll": -0.035
+        },
+        {
+          "sec": 80.19066666666667,
+          "durSec": 0.8,
+          "camPos": [
+            5.58,
+            2.8699999999999997,
+            5.47
+          ],
+          "target": [
+            3.3608,
+            0.925,
+            -0.15
+          ],
+          "fov": 50,
+          "roll": 0.012
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "name": "cool-at-the-bench",
+      "setId": "court",
+      "startSec": 81.46666666666667,
+      "endSec": 83.06666666666666,
+      "archetype": "mediumGroup",
+      "transitionIn": "cut",
+      "lightPreset": "bright_day",
+      "visualNewInfo": "The player sits in shade while a teammate fans and a cool cloth is ready.",
+      "narrativePurpose": "setup",
+      "camPos": [
+        3.3,
+        2.1,
+        5.5
+      ],
+      "target": [
+        4.25,
+        0.85,
+        -0.35
+      ],
+      "camPosEnd": [
+        2.96,
+        2.17,
+        5.37
+      ],
+      "targetEnd": [
+        4.1956,
+        0.875,
+        -0.35
+      ],
+      "fov": 51,
+      "holdStyle": "authored",
+      "pushRate": 0.045,
+      "dofBlur": 4,
+      "subtitleTopPercent": 81,
+      "keys": [
+        {
+          "sec": 81.46666666666667,
+          "camPos": [
+            3.3,
+            2.1,
+            5.5
+          ],
+          "target": [
+            4.25,
+            0.85,
+            -0.35
+          ],
+          "fov": 51,
+          "roll": 0.035
+        },
+        {
+          "sec": 82.01066666666667,
+          "durSec": 0.8,
+          "camPos": [
+            2.96,
+            2.17,
+            5.37
+          ],
+          "target": [
+            4.1956,
+            0.875,
+            -0.35
+          ],
+          "fov": 50,
+          "roll": -0.012
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "name": "confusion-changes-the-response",
+      "setId": "court",
+      "startSec": 83.06666666666666,
+      "endSec": 85.13333333333334,
+      "archetype": "reactionMCU",
+      "transitionIn": "cut",
+      "lightPreset": "bright_day",
+      "visualNewInfo": "The seated player looks unfocused. There is no cup near their face.",
+      "narrativePurpose": "setup",
+      "camPos": [
+        2.7,
+        1.65,
+        2.65
+      ],
+      "target": [
+        4.1,
+        0.9,
+        -0.3
+      ],
+      "camPosEnd": [
+        3.08,
+        1.72,
+        2.52
+      ],
+      "targetEnd": [
+        4.1608,
+        0.925,
+        -0.3
+      ],
+      "fov": 46,
+      "holdStyle": "authored",
+      "pushRate": 0.045,
+      "dofBlur": 4,
+      "subtitleTopPercent": 81,
+      "keys": [
+        {
+          "sec": 83.06666666666666,
+          "camPos": [
+            2.7,
+            1.65,
+            2.65
+          ],
+          "target": [
+            4.1,
+            0.9,
+            -0.3
+          ],
+          "fov": 46,
+          "roll": -0.035
+        },
+        {
+          "sec": 83.76933333333334,
+          "durSec": 0.8,
+          "camPos": [
+            3.08,
+            1.72,
+            2.52
+          ],
+          "target": [
+            4.1608,
+            0.925,
+            -0.3
+          ],
+          "fov": 45,
+          "roll": 0.012
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "name": "call-and-keep-cooling",
+      "setId": "court",
+      "startSec": 85.13333333333334,
+      "endSec": 90.26666666666667,
+      "archetype": "twoShot",
+      "transitionIn": "cut",
+      "lightPreset": "bright_day",
+      "visualNewInfo": "One helper calls on a phone while another continues fanning the seated player.",
+      "narrativePurpose": "setup",
+      "camPos": [
+        5.4,
+        2.1,
+        6.2
+      ],
+      "target": [
+        4.25,
+        1,
+        -0.25
+      ],
+      "camPosEnd": [
+        5.0600000000000005,
+        2.17,
+        6.07
+      ],
+      "targetEnd": [
+        4.1956,
+        1.025,
+        -0.25
+      ],
+      "fov": 51,
+      "holdStyle": "authored",
+      "pushRate": 0.045,
+      "dofBlur": 4,
+      "subtitleTopPercent": 81,
+      "keys": [
+        {
+          "sec": 85.13333333333334,
+          "camPos": [
+            5.4,
+            2.1,
+            6.2
+          ],
+          "target": [
+            4.25,
+            1,
+            -0.25
+          ],
+          "fov": 51,
+          "roll": 0.035
+        },
+        {
+          "sec": 86.87866666666667,
+          "durSec": 0.8,
+          "camPos": [
+            5.0600000000000005,
+            2.17,
+            6.07
+          ],
+          "target": [
+            4.1956,
+            1.025,
+            -0.25
+          ],
+          "fov": 50,
+          "roll": -0.012
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "name": "help-now-not-after-a-wait",
+      "setId": "court",
+      "startSec": 90.26666666666667,
+      "endSec": 94.33333333333333,
+      "archetype": "mediumGroup",
+      "transitionIn": "cut",
+      "lightPreset": "bright_day",
+      "visualNewInfo": "Both helpers stay with the player in the shaded aid area. Water bottles remain unopened and distant.",
+      "narrativePurpose": "setup",
+      "camPos": [
+        2.15,
+        2.4,
+        5.4
+      ],
+      "target": [
+        4.1,
+        0.9,
+        -0.35
+      ],
+      "camPosEnd": [
+        2.53,
+        2.4699999999999998,
+        5.2700000000000005
+      ],
+      "targetEnd": [
+        4.1608,
+        0.925,
+        -0.35
+      ],
+      "fov": 50,
+      "holdStyle": "authored",
+      "pushRate": 0.045,
+      "dofBlur": 4,
+      "subtitleTopPercent": 81,
+      "keys": [
+        {
+          "sec": 90.26666666666667,
+          "camPos": [
+            2.15,
+            2.4,
+            5.4
+          ],
+          "target": [
+            4.1,
+            0.9,
+            -0.35
+          ],
+          "fov": 50,
+          "roll": -0.035
+        },
+        {
+          "sec": 91.64933333333333,
+          "durSec": 0.8,
+          "camPos": [
+            2.53,
+            2.4699999999999998,
+            5.2700000000000005
+          ],
+          "target": [
+            4.1608,
+            0.925,
+            -0.35
+          ],
+          "fov": 49,
+          "roll": 0.012
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "name": "a-better-question",
+      "setId": "home",
+      "startSec": 94.33333333333333,
+      "endSec": 98.93333333333334,
+      "archetype": "twoShot",
+      "transitionIn": "whipPanLeft",
+      "lightPreset": "bright_day",
+      "visualNewInfo": "Lola asks gently instead of blocking the bathroom door.",
+      "narrativePurpose": "payoff_reveal",
+      "camPos": [
+        1.8,
+        2,
+        4.3
+      ],
+      "target": [
+        0,
+        1,
+        -0.1
+      ],
+      "camPosEnd": [
+        1.46,
+        2.07,
+        4.17
+      ],
+      "targetEnd": [
+        -0.054400000000000004,
+        1.025,
+        -0.1
+      ],
+      "fov": 49,
+      "holdStyle": "authored",
+      "pushRate": 0.045,
+      "dofBlur": 4,
+      "subtitleTopPercent": 81,
+      "keys": [
+        {
+          "sec": 94.33333333333333,
+          "camPos": [
+            1.8,
+            2,
+            4.3
+          ],
+          "target": [
+            0,
+            1,
+            -0.1
+          ],
+          "fov": 49,
+          "roll": 0.035
+        },
+        {
+          "sec": 95.89733333333334,
+          "durSec": 0.8,
+          "camPos": [
+            1.46,
+            2.07,
+            4.17
+          ],
+          "target": [
+            -0.054400000000000004,
+            1.025,
+            -0.1
+          ],
+          "fov": 48,
+          "roll": -0.012
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "name": "answer-not-the-sweat",
+      "setId": "home",
+      "startSec": 98.93333333333334,
+      "endSec": 102.06666666666666,
+      "archetype": "reactionMCU",
+      "transitionIn": "cut",
+      "lightPreset": "bright_day",
+      "visualNewInfo": "The player answers with a smile while Lola listens rather than inspecting the jersey.",
+      "narrativePurpose": "payoff_reveal",
+      "camPos": [
+        -2.15,
+        1.85,
+        2.95
+      ],
+      "target": [
+        -0.45,
+        1.15,
+        -0.05
+      ],
+      "camPosEnd": [
+        -1.77,
+        1.9200000000000002,
+        2.8200000000000003
+      ],
+      "targetEnd": [
+        -0.3892,
+        1.1749999999999998,
+        -0.05
+      ],
+      "fov": 47,
+      "holdStyle": "authored",
+      "pushRate": 0.045,
+      "dofBlur": 4,
+      "subtitleTopPercent": 81,
+      "keys": [
+        {
+          "sec": 98.93333333333334,
+          "camPos": [
+            -2.15,
+            1.85,
+            2.95
+          ],
+          "target": [
+            -0.45,
+            1.15,
+            -0.05
+          ],
+          "fov": 47,
+          "roll": -0.035
+        },
+        {
+          "sec": 99.99866666666667,
+          "durSec": 0.8,
+          "camPos": [
+            -1.77,
+            1.9200000000000002,
+            2.8200000000000003
+          ],
+          "target": [
+            -0.3892,
+            1.1749999999999998,
+            -0.05
+          ],
+          "fov": 46,
+          "roll": 0.012
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "name": "fresh-shirt-old-jersey",
+      "setId": "home",
+      "startSec": 102.06666666666666,
+      "endSec": 107.76666666666667,
+      "archetype": "mediumGroup",
+      "transitionIn": "cut",
+      "lightPreset": "bright_day",
+      "visualNewInfo": "The player now wears a clean blue top; the orange jersey waits in the laundry tray.",
+      "narrativePurpose": "payoff_reveal",
+      "camPos": [
+        -1.9,
+        2.1,
+        4.3
+      ],
+      "target": [
+        0,
+        1,
+        -0.1
+      ],
+      "camPosEnd": [
+        -2.2399999999999998,
+        2.17,
+        4.17
+      ],
+      "targetEnd": [
+        -0.054400000000000004,
+        1.025,
+        -0.1
+      ],
+      "fov": 49,
+      "holdStyle": "authored",
+      "pushRate": 0.045,
+      "dofBlur": 4,
+      "subtitleTopPercent": 81,
+      "keys": [
+        {
+          "sec": 102.06666666666666,
+          "camPos": [
+            -1.9,
+            2.1,
+            4.3
+          ],
+          "target": [
+            0,
+            1,
+            -0.1
+          ],
+          "fov": 49,
+          "roll": 0.035
+        },
+        {
+          "sec": 104.00466666666667,
+          "durSec": 0.8,
+          "camPos": [
+            -2.2399999999999998,
+            2.17,
+            4.17
+          ],
+          "target": [
+            -0.054400000000000004,
+            1.025,
+            -0.1
+          ],
+          "fov": 48,
+          "roll": -0.012
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "name": "three-games-of-laundry",
+      "setId": "home",
+      "startSec": 107.76666666666667,
+      "endSec": 112.63333333333334,
+      "archetype": "macroInsert",
+      "transitionIn": "cut",
+      "lightPreset": "bright_day",
+      "visualNewInfo": "An unmistakable orange sleeveless jersey slides from a tray into the woven laundry basket.",
+      "narrativePurpose": "payoff_reveal",
+      "camPos": [
+        1.35,
+        2.15,
+        1.45
+      ],
+      "target": [
+        1.5,
+        0.68,
+        -0.25
+      ],
+      "camPosEnd": [
+        1.54,
+        2.2199999999999998,
+        1.3199999999999998
+      ],
+      "targetEnd": [
+        1.5304,
+        0.7050000000000001,
+        -0.25
+      ],
+      "fov": 48,
+      "holdStyle": "authored",
+      "pushRate": 0.045,
+      "dofBlur": 8,
+      "subtitleTopPercent": 81,
+      "keys": [
+        {
+          "sec": 107.76666666666667,
+          "camPos": [
+            1.35,
+            2.15,
+            1.45
+          ],
+          "target": [
+            1.5,
+            0.68,
+            -0.25
+          ],
+          "fov": 48,
+          "roll": -0.035
+        },
+        {
+          "sec": 109.42133333333334,
+          "durSec": 0.8,
+          "camPos": [
+            1.54,
+            2.2199999999999998,
+            1.3199999999999998
+          ],
+          "target": [
+            1.5304,
+            0.7050000000000001,
+            -0.25
+          ],
+          "fov": 47,
+          "roll": 0.012
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "name": "back-to-the-question",
+      "setId": "home",
+      "startSec": 112.63333333333334,
+      "endSec": 114.7,
+      "archetype": "twoShot",
+      "transitionIn": "whipZoomIn",
+      "lightPreset": "bright_day",
+      "visualNewInfo": "The original towel and doorway composition return as the next question begins.",
+      "narrativePurpose": "loop_bridge",
+      "camPos": [
+        -1.25,
+        1.95,
+        3.8
+      ],
+      "target": [
+        -0.1,
+        1.05,
+        -0.1
+      ],
+      "camPosEnd": [
+        -1.75,
+        1.85,
+        3.55
+      ],
+      "targetEnd": [
+        -0.1,
+        1.05,
+        -0.1
+      ],
+      "fov": 49,
+      "holdStyle": "authored",
+      "pushRate": 0,
+      "dofBlur": 4,
+      "subtitleTopPercent": 81,
+      "keys": [
+        {
+          "sec": 112.63333333333334,
+          "camPos": [
+            -1.25,
+            1.95,
+            3.8
+          ],
+          "target": [
+            -0.1,
+            1.05,
+            -0.1
+          ],
+          "fov": 49,
+          "roll": 0.035
+        },
+        {
+          "sec": 112.92266666666667,
+          "durSec": 0.65,
+          "camPos": [
+            -1.75,
+            1.85,
+            3.55
+          ],
+          "target": [
+            -0.1,
+            1.05,
+            -0.1
+          ],
+          "fov": 49,
+          "roll": 0
+        }
+      ]
+    }
+  ],
+  "actors": [
+    {
+      "character": {
+        "id": "toni",
+        "build": "lean",
+        "heightM": 1.82,
+        "hair": "spiky",
+        "hairColor": "#342736",
+        "skin": "#bc8058",
+        "top": "vest",
+        "topColor": "#e78a47",
+        "accentColor": "#ffe3a0",
+        "pantsColor": "#3e607e"
+      },
+      "setId": "home",
+      "initialPos": [
+        -0.45,
+        0,
+        -0.05
+      ],
+      "initialYaw": 0.15,
+      "waypoints": [
+        {
+          "sec": 30.066666666666666,
+          "pos": [
+            -0.45,
+            0,
+            -0.05
+          ]
+        },
+        {
+          "sec": 30.1,
+          "pos": [
+            -0.15,
+            0,
+            -2
+          ]
+        },
+        {
+          "sec": 32.66666666666667,
+          "pos": [
+            -0.15,
+            0,
+            -2
+          ]
+        },
+        {
+          "sec": 32.7,
+          "pos": [
+            -0.45,
+            0,
+            -0.05
+          ]
+        },
+        {
+          "sec": 53.1,
+          "pos": [
+            -0.45,
+            0,
+            -0.05
+          ]
+        },
+        {
+          "sec": 53.13333333333333,
+          "pos": [
+            -20,
+            0,
+            0
+          ]
+        },
+        {
+          "sec": 62.06666666666667,
+          "pos": [
+            -20,
+            0,
+            0
+          ]
+        },
+        {
+          "sec": 62.1,
+          "pos": [
+            -0.15,
+            0,
+            -2
+          ]
+        },
+        {
+          "sec": 65.23333333333333,
+          "pos": [
+            -0.15,
+            0,
+            -2
+          ]
+        },
+        {
+          "sec": 65.26666666666667,
+          "pos": [
+            -0.45,
+            0,
+            -0.05
+          ]
+        },
+        {
+          "sec": 102.03333333333333,
+          "pos": [
+            -0.45,
+            0,
+            -0.05
+          ]
+        },
+        {
+          "sec": 102.06666666666666,
+          "pos": [
+            -20,
+            0,
+            0
+          ]
+        },
+        {
+          "sec": 112.60000000000001,
+          "pos": [
+            -20,
+            0,
+            0
+          ]
+        },
+        {
+          "sec": 112.63333333333334,
+          "pos": [
+            -0.45,
+            0,
+            -0.05
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "startSec": 0,
+          "endSec": 3.1,
+          "gesture": "idle",
+          "lookAt": [
+            0.75,
+            1,
+            -0.15
+          ],
+          "sweatDrop": true,
+          "brow": "raised",
+          "mouth": "aweO",
+          "rightArmTarget": {
+            "wristX": 58,
+            "wristY": 35,
+            "bendDir": 1,
+            "handPose": "grip",
+            "heldProp": "ligo-towel"
+          }
+        },
+        {
+          "startSec": 11.233333333333333,
+          "endSec": 15.933333333333334,
+          "gesture": "tugSleeve",
+          "lookAt": [
+            0.12,
+            1.1,
+            -1.15
+          ],
+          "sweatDrop": true,
+          "brow": "raised",
+          "mouth": "aweO",
+          "rightArmTarget": {
+            "wristX": 58,
+            "wristY": 35,
+            "bendDir": 1,
+            "handPose": "grip",
+            "heldProp": "ligo-towel"
+          }
+        },
+        {
+          "startSec": 15.933333333333334,
+          "endSec": 19.033333333333335,
+          "gesture": "idle",
+          "lookAt": [
+            0.12,
+            1.1,
+            -1.15
+          ],
+          "rightArmTarget": {
+            "wristX": 58,
+            "wristY": 35,
+            "bendDir": 1,
+            "handPose": "grip",
+            "heldProp": "ligo-towel"
+          }
+        },
+        {
+          "startSec": 19.033333333333335,
+          "endSec": 22.6,
+          "gesture": "idle",
+          "lookAt": [
+            0.75,
+            1,
+            -0.15
+          ],
+          "sweatDrop": true,
+          "brow": "raised",
+          "mouth": "aweO",
+          "rightArmTarget": {
+            "wristX": 58,
+            "wristY": 35,
+            "bendDir": 1,
+            "handPose": "grip",
+            "heldProp": "ligo-towel"
+          }
+        },
+        {
+          "startSec": 22.6,
+          "endSec": 30.1,
+          "gesture": "idle",
+          "lookAt": [
+            0.75,
+            1,
+            -0.15
+          ],
+          "brow": "skeptical",
+          "rightArmTarget": {
+            "wristX": 58,
+            "wristY": 35,
+            "bendDir": 1,
+            "handPose": "grip",
+            "heldProp": "ligo-towel"
+          }
+        },
+        {
+          "startSec": 30.1,
+          "endSec": 31.5,
+          "gesture": "idle",
+          "lookAt": [
+            -1.3,
+            1.5,
+            2
+          ],
+          "mouth": "smile"
+        },
+        {
+          "startSec": 31.5,
+          "endSec": 32.7,
+          "gesture": "excitedHop",
+          "lookAt": [
+            -1.3,
+            1.5,
+            2
+          ],
+          "eye": "wide",
+          "mouth": "aweO"
+        },
+        {
+          "startSec": 37.53333333333333,
+          "endSec": 43.06666666666667,
+          "gesture": "shakeHead",
+          "lookAt": [
+            0.75,
+            1,
+            -0.15
+          ],
+          "mouth": "smile"
+        },
+        {
+          "startSec": 43.06666666666667,
+          "endSec": 47.733333333333334,
+          "gesture": "nod",
+          "lookAt": [
+            0.75,
+            1,
+            -0.15
+          ],
+          "mouth": "smile"
+        },
+        {
+          "startSec": 47.733333333333334,
+          "endSec": 53.13333333333333,
+          "gesture": "idle",
+          "lookAt": [
+            0.12,
+            1.1,
+            -1.15
+          ],
+          "mouth": "smile"
+        },
+        {
+          "startSec": 62.1,
+          "endSec": 65.26666666666667,
+          "gesture": "idle",
+          "lookAt": [
+            -1,
+            1.5,
+            2
+          ],
+          "mouth": "smile"
+        },
+        {
+          "startSec": 65.26666666666667,
+          "endSec": 69.96666666666667,
+          "gesture": "nod",
+          "lookAt": [
+            0.75,
+            1,
+            -0.15
+          ],
+          "mouth": "smile"
+        },
+        {
+          "startSec": 94.33333333333333,
+          "endSec": 98.93333333333334,
+          "gesture": "idle",
+          "lookAt": [
+            0.75,
+            1,
+            -0.15
+          ],
+          "mouth": "smile"
+        },
+        {
+          "startSec": 98.93333333333334,
+          "endSec": 102.06666666666666,
+          "gesture": "nod",
+          "lookAt": [
+            0.75,
+            1,
+            -0.15
+          ],
+          "mouth": "talkOpen"
+        },
+        {
+          "startSec": 112.63333333333334,
+          "endSec": 114.7,
+          "gesture": "idle",
+          "lookAt": [
+            0.75,
+            1,
+            -0.15
+          ],
+          "sweatDrop": true,
+          "brow": "raised",
+          "mouth": "aweO",
+          "rightArmTarget": {
+            "wristX": 58,
+            "wristY": 35,
+            "bendDir": 1,
+            "handPose": "grip",
+            "heldProp": "ligo-towel"
+          }
+        }
+      ]
+    },
+    {
+      "character": {
+        "id": "toni-clean",
+        "build": "lean",
+        "heightM": 1.82,
+        "hair": "spiky",
+        "hairColor": "#342736",
+        "skin": "#bc8058",
+        "top": "vest",
+        "topColor": "#609bc0",
+        "accentColor": "#e8f1ca",
+        "pantsColor": "#3e607e"
+      },
+      "setId": "home",
+      "initialPos": [
+        -20,
+        0,
+        0
+      ],
+      "initialYaw": 0.15,
+      "waypoints": [
+        {
+          "sec": 102.03333333333333,
+          "pos": [
+            -20,
+            0,
+            0
+          ]
+        },
+        {
+          "sec": 102.06666666666666,
+          "pos": [
+            -0.45,
+            0,
+            -0.05
+          ]
+        },
+        {
+          "sec": 112.60000000000001,
+          "pos": [
+            -0.45,
+            0,
+            -0.05
+          ]
+        },
+        {
+          "sec": 112.63333333333334,
+          "pos": [
+            -20,
+            0,
+            0
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "startSec": 102.06666666666666,
+          "endSec": 107.76666666666667,
+          "gesture": "nod",
+          "lookAt": [
+            0.75,
+            1,
+            -0.15
+          ],
+          "mouth": "smile"
+        },
+        {
+          "startSec": 107.76666666666667,
+          "endSec": 112.63333333333334,
+          "gesture": "pointForward",
+          "lookAt": [
+            1.5,
+            0.6,
+            -0.25
+          ],
+          "mouth": "grinTeeth"
+        }
+      ]
+    },
+    {
+      "character": {
+        "id": "lola",
+        "build": "elderStooped",
+        "heightM": 1.78,
+        "hair": "grandmaBun",
+        "hairColor": "#93818d",
+        "skin": "#b77c59",
+        "top": "apron",
+        "topColor": "#b783b5",
+        "accentColor": "#f2cf79",
+        "pantsColor": "#586a7b",
+        "accessory": "eyeglasses"
+      },
+      "setId": "home",
+      "initialPos": [
+        0.75,
+        0,
+        -0.15
+      ],
+      "initialYaw": -0.15,
+      "beats": [
+        {
+          "startSec": 0,
+          "endSec": 3.1,
+          "gesture": "idle",
+          "lookAt": [
+            -0.45,
+            1,
+            -0.05
+          ],
+          "brow": "raised"
+        },
+        {
+          "startSec": 19.033333333333335,
+          "endSec": 22.6,
+          "gesture": "pointForward",
+          "lookAt": [
+            -0.45,
+            1,
+            -0.05
+          ],
+          "brow": "furrowed",
+          "mouth": "talkOpen"
+        },
+        {
+          "startSec": 22.6,
+          "endSec": 30.1,
+          "gesture": "shakeHead",
+          "lookAt": [
+            -0.45,
+            1,
+            -0.05
+          ],
+          "brow": "raised"
+        },
+        {
+          "startSec": 32.7,
+          "endSec": 37.53333333333333,
+          "gesture": "nod",
+          "lookAt": [
+            -0.15,
+            0,
+            -2
+          ],
+          "brow": "skeptical"
+        },
+        {
+          "startSec": 43.06666666666667,
+          "endSec": 53.13333333333333,
+          "gesture": "idle",
+          "lookAt": [
+            -0.45,
+            1,
+            -0.05
+          ],
+          "mouth": "smile"
+        },
+        {
+          "startSec": 53.13333333333333,
+          "endSec": 62.1,
+          "gesture": "nod",
+          "lookAt": [
+            -0.58,
+            0.9,
+            1
+          ],
+          "mouth": "smile"
+        },
+        {
+          "startSec": 65.26666666666667,
+          "endSec": 69.96666666666667,
+          "gesture": "beckonWave",
+          "lookAt": [
+            -0.45,
+            0,
+            -0.05
+          ],
+          "mouth": "smile"
+        },
+        {
+          "startSec": 94.33333333333333,
+          "endSec": 98.93333333333334,
+          "gesture": "idle",
+          "lookAt": [
+            -0.45,
+            0,
+            -0.05
+          ],
+          "brow": "raised",
+          "mouth": "talkOpen"
+        },
+        {
+          "startSec": 98.93333333333334,
+          "endSec": 102.06666666666666,
+          "gesture": "nod",
+          "lookAt": [
+            -0.45,
+            0,
+            -0.05
+          ],
+          "mouth": "smile"
+        },
+        {
+          "startSec": 102.06666666666666,
+          "endSec": 107.76666666666667,
+          "gesture": "idle",
+          "lookAt": [
+            -0.45,
+            0,
+            -0.05
+          ],
+          "mouth": "smile"
+        },
+        {
+          "startSec": 107.76666666666667,
+          "endSec": 112.63333333333334,
+          "gesture": "pointForward",
+          "lookAt": [
+            1.5,
+            0.6,
+            -0.25
+          ],
+          "mouth": "grinTeeth"
+        },
+        {
+          "startSec": 112.63333333333334,
+          "endSec": 114.7,
+          "gesture": "idle",
+          "lookAt": [
+            -0.45,
+            0,
+            -0.05
+          ],
+          "brow": "raised"
+        }
+      ]
+    },
+    {
+      "character": {
+        "id": "toni",
+        "build": "lean",
+        "heightM": 1.82,
+        "hair": "spiky",
+        "hairColor": "#342736",
+        "skin": "#bc8058",
+        "top": "vest",
+        "topColor": "#e78a47",
+        "accentColor": "#ffe3a0",
+        "pantsColor": "#3e607e"
+      },
+      "setId": "court",
+      "initialPos": [
+        -0.55,
+        0,
+        0.1
+      ],
+      "initialYaw": 0.1,
+      "waypoints": [
+        {
+          "sec": 6.9,
+          "pos": [
+            -0.55,
+            0,
+            0.1
+          ]
+        },
+        {
+          "sec": 7.9,
+          "pos": [
+            -0.2,
+            0,
+            -0.3
+          ]
+        },
+        {
+          "sec": 8.333333333333334,
+          "pos": [
+            -0.2,
+            0,
+            -0.3
+          ]
+        },
+        {
+          "sec": 9.733333333333333,
+          "pos": [
+            -0.65,
+            0,
+            0.2
+          ]
+        },
+        {
+          "sec": 78.13333333333334,
+          "pos": [
+            -0.65,
+            0,
+            0.2
+          ]
+        },
+        {
+          "sec": 79.53333333333333,
+          "pos": [
+            1.8,
+            0,
+            0.1
+          ]
+        },
+        {
+          "sec": 81.46666666666667,
+          "pos": [
+            3.3,
+            0,
+            0.25
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "startSec": 6.9,
+          "endSec": 8.1,
+          "gesture": "cheerHandsUp",
+          "lookAt": [
+            0,
+            2.8,
+            -3.4
+          ],
+          "mouth": "smile"
+        },
+        {
+          "startSec": 8.333333333333334,
+          "endSec": 11.233333333333333,
+          "gesture": "cheerHandsUp",
+          "lookAt": [
+            0,
+            2.8,
+            -3.4
+          ],
+          "mouth": "smile"
+        },
+        {
+          "startSec": 69.96666666666667,
+          "endSec": 75.46666666666667,
+          "gesture": "idle",
+          "lookAt": [
+            0.35,
+            1,
+            -0.15
+          ],
+          "brow": "raised"
+        },
+        {
+          "startSec": 75.46666666666667,
+          "endSec": 78.13333333333334,
+          "gesture": "idle",
+          "lookAt": [
+            0.35,
+            1,
+            -0.15
+          ],
+          "brow": "furrowed"
+        },
+        {
+          "startSec": 78.13333333333334,
+          "endSec": 79.53333333333333,
+          "gesture": "pointUp",
+          "lookAt": [
+            0.35,
+            1,
+            -0.15
+          ],
+          "eye": "wide"
+        },
+        {
+          "startSec": 79.53333333333333,
+          "endSec": 81.46666666666667,
+          "gesture": "beckonWave",
+          "lookAt": [
+            4.1,
+            0.8,
+            -0.3
+          ],
+          "brow": "furrowed"
+        },
+        {
+          "startSec": 81.46666666666667,
+          "endSec": 85.13333333333334,
+          "gesture": "beckonWave",
+          "lookAt": [
+            4.1,
+            0.8,
+            -0.3
+          ],
+          "rightArmTarget": {
+            "wristX": 70,
+            "wristY": -5,
+            "bendDir": 1,
+            "handPose": "grip",
+            "heldProp": "ligo-fan"
+          },
+          "brow": "furrowed",
+          "actionSec": 2.2
+        },
+        {
+          "startSec": 85.13333333333334,
+          "endSec": 94.33333333333333,
+          "gesture": "idle",
+          "lookAt": [
+            4.1,
+            0.8,
+            -0.3
+          ],
+          "rightArmTarget": {
+            "wristX": 18,
+            "wristY": -65,
+            "bendDir": 1,
+            "handPose": "grip",
+            "heldProp": "ligo-phone"
+          },
+          "brow": "furrowed",
+          "mouth": "talkOpen"
+        }
+      ]
+    },
+    {
+      "character": {
+        "id": "bea",
+        "build": "broad",
+        "heightM": 1.77,
+        "hair": "sidePart",
+        "hairColor": "#493143",
+        "skin": "#dfa072",
+        "top": "striped",
+        "topColor": "#55a5a1",
+        "accentColor": "#fff0c2",
+        "pantsColor": "#62628d"
+      },
+      "setId": "court",
+      "initialPos": [
+        0.7,
+        0,
+        -0.45
+      ],
+      "initialYaw": -0.1,
+      "waypoints": [
+        {
+          "sec": 69.96666666666667,
+          "pos": [
+            0.7,
+            0,
+            -0.45
+          ]
+        },
+        {
+          "sec": 75.46666666666667,
+          "pos": [
+            0.35,
+            0,
+            -0.15
+          ]
+        },
+        {
+          "sec": 78.13333333333334,
+          "pos": [
+            0.35,
+            0,
+            -0.15
+          ]
+        },
+        {
+          "sec": 79.53333333333333,
+          "pos": [
+            2.5,
+            0,
+            -0.3
+          ]
+        },
+        {
+          "sec": 81.43333333333334,
+          "pos": [
+            2.5,
+            0,
+            -0.3
+          ]
+        },
+        {
+          "sec": 81.46666666666667,
+          "pos": [
+            -20,
+            0,
+            0
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "startSec": 7.5,
+          "endSec": 8.333333333333334,
+          "gesture": "pointUp",
+          "lookAt": [
+            -0.55,
+            1,
+            0.1
+          ],
+          "mouth": "smile"
+        },
+        {
+          "startSec": 8.933333333333334,
+          "endSec": 11.233333333333333,
+          "gesture": "cheerHandsUp",
+          "lookAt": [
+            0,
+            2.8,
+            -3.4
+          ],
+          "mouth": "smile"
+        },
+        {
+          "startSec": 69.96666666666667,
+          "endSec": 75.46666666666667,
+          "gesture": "idle",
+          "lookAt": [
+            -0.65,
+            1,
+            0.2
+          ],
+          "sweatDrop": true,
+          "brow": "raised",
+          "mouth": "aweO"
+        },
+        {
+          "startSec": 75.46666666666667,
+          "endSec": 78.13333333333334,
+          "gesture": "idle",
+          "lookAt": [
+            -0.65,
+            1,
+            0.2
+          ],
+          "eye": "squint",
+          "mouth": "concentrate",
+          "brow": "furrowed",
+          "sweatDrop": true
+        },
+        {
+          "startSec": 78.13333333333334,
+          "endSec": 81.46666666666667,
+          "gesture": "idle",
+          "lookAt": [
+            4.1,
+            1,
+            -0.3
+          ],
+          "eye": "squint",
+          "sweatDrop": true
+        }
+      ]
+    },
+    {
+      "character": {
+        "id": "helper",
+        "build": "average",
+        "heightM": 1.78,
+        "hair": "braids",
+        "hairColor": "#34283d",
+        "skin": "#a76e4c",
+        "top": "buttoned",
+        "topColor": "#d5ae54",
+        "accentColor": "#fff0cf",
+        "pantsColor": "#566f8b"
+      },
+      "setId": "court",
+      "initialPos": [
+        5.3,
+        0,
+        -0.3
+      ],
+      "initialYaw": -0.4,
+      "beats": [
+        {
+          "startSec": 79.53333333333333,
+          "endSec": 81.46666666666667,
+          "gesture": "beckonWave",
+          "lookAt": [
+            2.5,
+            1,
+            -0.3
+          ],
+          "brow": "raised"
+        },
+        {
+          "startSec": 81.46666666666667,
+          "endSec": 83.06666666666666,
+          "gesture": "idle",
+          "lookAt": [
+            4.1,
+            0.8,
+            -0.3
+          ],
+          "rightArmTarget": {
+            "wristX": 70,
+            "wristY": -5,
+            "bendDir": 1,
+            "handPose": "grip",
+            "heldProp": "ligo-fan"
+          },
+          "brow": "furrowed"
+        },
+        {
+          "startSec": 83.06666666666666,
+          "endSec": 85.13333333333334,
+          "gesture": "pointForward",
+          "lookAt": [
+            3.3,
+            1,
+            0.25
+          ],
+          "brow": "furrowed"
+        },
+        {
+          "startSec": 85.13333333333334,
+          "endSec": 94.33333333333333,
+          "gesture": "beckonWave",
+          "lookAt": [
+            4.1,
+            0.8,
+            -0.3
+          ],
+          "rightArmTarget": {
+            "wristX": 70,
+            "wristY": -5,
+            "bendDir": 1,
+            "handPose": "grip",
+            "heldProp": "ligo-fan"
+          },
+          "brow": "furrowed",
+          "actionSec": 2.2
+        }
+      ]
+    }
+  ],
+  "kicks": [
+    {
+      "sec": 31.5,
+      "amp": 0.018,
+      "decaySec": 0.18,
+      "reason": "Small first-water startle"
+    }
+  ]
+}

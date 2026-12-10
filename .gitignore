@@ -1,0 +1,22 @@
+# Local environment files. Keep templates available for setup.
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+
+# Dependencies and local caches.
+.venv/
+__pycache__/
+node_modules/
+.pytest_cache/
+.codegraph/
+
+# Video exports.
+*.mp4
+*.mov
+*.webm
+
+# Local episode files and renderer mixes.
+/productions/
+/channels/**/public/**/mix*.wav

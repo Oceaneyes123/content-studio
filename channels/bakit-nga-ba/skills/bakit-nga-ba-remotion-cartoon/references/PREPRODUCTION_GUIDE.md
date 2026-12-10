@@ -1,0 +1,20 @@
+# Pre-Production Guide: Cast Sheets, Stage Sets & Beat Boards
+
+Every short must be planned in `PLAN.ts` before writing 3D geometry in `sets.ts`.
+
+## 1. Cast Sheet Diversity Rules
+Never reuse identical round bean clones across a cast:
+- Vary **`build`**: `child` (`1.24 m`), `lean` (`1.74 m`), `average` (`1.68 m`), `broad` (`1.72 m`), `elderStooped` (`1.60 m`).
+- Vary **`hair` & `hat`**: `pompadour`, `spiky`, `braids`, `grandmaBun`, `balding`, `sidePart`, `salakot`, `baseballCap`, `fedora`.
+- Pair key characters with **`accessory`** (`eyeglasses`, `mustache`, `glassesMustache`) and distinct wardrobe (`barong`, `apron`, `striped`, `vest`, `buttoned`).
+- **Custom Modular Wardrobe/Hair (`registry.ts`):** When an episode needs unique historical hats, hair, outfits, or held 2D props, call `registerHair()`, `registerHat()`, `registerOutfit()`, `registerProp2D()`, or `defineCharacterArchetype()` inside the episode's `PLAN.ts`—never fork `src/engine/character/rig.ts`.
+
+## 2. Scoped `StageSet` Environment Planning
+Instead of placing 6 barren squares on one giant lawn:
+- Design **2 to 3 dense `StageSet` locations** toggled automatically by `WorldStage`.
+- Include at least **1 enclosed `buildInteriorRoom` stage-box** whenever a scene involves a workshop, store, parlor, office, museum, or home.
+- Include **diegetic typography (`makeSignboardMesh`, `AnimatedDiagramBoard`)** so names, mechanics, and labels communicate visually.
+
+## 3. Beat Board Pacing & `visualNewInfo`
+- Target **`mean 3.0–5.0 s/shot`** (mix crisp `1.5–3.0 s` inserts/reactions with `4.0–5.5 s` choreographed wide/two-shots).
+- Every shot must state **`visualNewInfo`**: what the audience *learns or feels visually* beyond repeating the spoken noun.

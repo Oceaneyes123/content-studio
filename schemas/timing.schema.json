@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Content Studio narration timing",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "audio_sha256", "script_sha256", "language", "duration_seconds", "words", "segments", "mismatches", "word_timing_issues"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "audio_sha256": {"$ref": "#/$defs/sha256"},
+    "script_sha256": {"$ref": "#/$defs/sha256"},
+    "language": {"type": "string", "minLength": 1},
+    "duration_seconds": {"type": "number", "exclusiveMinimum": 0},
+    "words": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["word", "start", "end"],
+        "properties": {
+          "word": {"type": "string", "minLength": 1},
+          "start": {"$ref": "#/$defs/seconds"},
+          "end": {"$ref": "#/$defs/seconds"}
+        }
+      }
+    },
+    "segments": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["text", "start", "end", "word_start", "word_end"],
+        "properties": {
+          "text": {"type": "string", "minLength": 1},
+          "start": {"$ref": "#/$defs/seconds"},
+          "end": {"$ref": "#/$defs/seconds"},
+          "word_start": {"$ref": "#/$defs/index"},
+          "word_end": {"$ref": "#/$defs/index"}
+        }
+      }
+    },
+    "mismatches": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["asr_range", "script_range", "asr", "script"],
+        "properties": {
+          "asr_range": {"$ref": "#/$defs/range"},
+          "script_range": {"$ref": "#/$defs/range"},
+          "asr": {"type": "array", "items": {"type": "string"}},
+          "script": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "word_timing_issues": {"type": "array", "items": {"$ref": "#/$defs/index"}}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "seconds": {"type": "number", "minimum": 0},
+    "index": {"type": "integer", "minimum": 0},
+    "range": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {"$ref": "#/$defs/index"}
+    }
+  }
+}
