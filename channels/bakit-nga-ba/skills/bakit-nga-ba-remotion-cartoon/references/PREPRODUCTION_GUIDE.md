@@ -16,5 +16,7 @@ Instead of placing 6 barren squares on one giant lawn:
 - Include **diegetic typography (`makeSignboardMesh`, `AnimatedDiagramBoard`)** so names, mechanics, and labels communicate visually.
 
 ## 3. Beat Board Pacing & `visualNewInfo`
-- Target **`mean 3.0–5.0 s/shot`** (mix crisp `1.5–3.0 s` inserts/reactions with `4.0–5.5 s` choreographed wide/two-shots).
+- Plan [camera choreography](CAMERA_CHOREOGRAPHY.md) in board notes alongside `PLAN.ts`. Each move needs a starting frame, purpose, timed trigger, subject, path, destination, arrival time, acting cue and exit direction. Use existing shot fields and comments.
+- Sketch the travel corridor, foreground clearance and actor marks before decorating. Check sight lines at both ends and midway through turns.
+- Let a shot contain multiple related beats. Use 3-5 seconds as a rough pacing reference and cut when the viewer needs a new viewpoint.
 - Every shot must state **`visualNewInfo`**: what the audience *learns or feels visually* beyond repeating the spoken noun.

@@ -9,16 +9,17 @@ Alternate shot scales (`>=30%` distance or `>=30°` angle change on same-subject
 - `reactionMCU` (`holdStyle: "authored"`, `dist: 2.1–2.6 m`) — Push into the reaction with a motivated lens/roll accent, not a locked portrait.
 
 ### Camera authoring
-- Preserve the energetic style of the earlier shorts. Do not use tripod holds in new plans or add handheld breathing as a substitute for directed motion.
+- Follow the [sequence plan](CAMERA_CHOREOGRAPHY.md). Base direction, timing and roll on blocking. Never alternate them by shot index or add handheld breathing.
 - Author `keys` in absolute episode seconds. Each intra-shot reframe has its own `durSec` of about `0.6–1.0 s` (`18–30` frames at 30 fps), independent of the shot duration.
-- Keep a continuous exponential `pushRate` between reframes, usually `0.045–0.075` per second. Negative values provide a motivated pullback. Avoid combining an aggressive endpoint dolly with another full push that crops the subject.
+- For a creeping approach, start with exponential `pushRate` around `0.045` per second. Use zero when the action needs stable framing. Negative values provide a motivated pullback. Avoid combining an aggressive endpoint dolly with another full push that crops the subject.
 - Change target, position, lens, and modest roll to follow a physical action, reveal evidence, or land a reaction. Reuse the archived `story.ts` camera beats as authoring references, not an automatic random-motion generator.
 - Set `holdStyle: "authored"` to preserve the authored trajectory without procedural wobble. Verify focus after the push, portrait framing throughout each glide, and loop framing at the final visible frame.
 
 ## 2. Transition Rules
 - **BANNED:** Opacity crossfades (`XFADE`) between two scenes (creates ghosting & doubles GPU cost).
-- **DEFAULT (`70%`):** `transitionIn: "cut"` on character motion or gaze shift.
-- **ENERGETIC (`20–30%`):** `whipPanRight`, `whipPanLeft`, `whipZoomIn`, `whipZoomOut` (automatically drives `WhipBlurEffect` + `whipPan` whoosh cue).
+- Keep related action in one keyed shot when the path is clear. Use `transitionIn: "cut"` on gaze or action for a spatial jump, time change or unreadable travel.
+- For `matchFollow`, manually match projected position, apparent size, direction and speed across the boundary. The flag alone suppresses whip motion and does not align subjects.
+- Reserve whip pans or zooms for sudden changes of attention. Check directional blur and the timed whoosh in playback. No transition quotas.
 
 ## 3. Acting & `PropSocket` Hand Targets
 - Check that the actor or prop is visible during its action, especially in the moving portrait crop. Project the head and silhouette, then inspect a rendered wide and a short motion sequence. Prefer a safe aisle position or an on-screen reaction time before changing an approved camera. Off-screen beats do not restore visible ensemble action.

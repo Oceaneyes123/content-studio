@@ -1,6 +1,6 @@
 ---
 name: bakit-nga-ba-remotion-cartoon
-description: Make a vertical cartoon story short in the "2D characters in a colourful 3D world" style (flat bean-head cartoon cards with ink outlines, painted 3D town/world with black ink lines, saturated sky, depth-of-field backgrounds, gliding cameras, voice narration, synthesized SFX + march-style music), rendered with three.js inside Remotion. Proven on "The Bridge That Fell for a Song" (2026-10-31). Use when the user asks for another video "like the bridge video", "like the soldiers/bridge short", "in that cartoon 3D style", a history/science story short with cartoon characters in 3D, or says "use the cartoon short skill".
+description: Make a vertical cartoon story short in the "2D characters in a colourful 3D world" style (flat bean-head cartoon cards with ink outlines, painted 3D town/world with black ink lines, saturated sky, depth-of-field backgrounds, gliding cameras, voice narration, event-synced Foley and story-driven music), rendered with three.js inside Remotion. Proven on "The Bridge That Fell for a Song" (2026-10-31). Use when the user asks for another video "like the bridge video", "like the soldiers/bridge short", "in that cartoon 3D style", a history/science story short with cartoon characters in 3D, or says "use the cartoon short skill".
 ---
 
 # Bakit Nga Ba Remotion Cartoon
@@ -23,7 +23,7 @@ User rules that apply:
 - Language: English or Tagalog. Read the [Tagalog scripting guide](references/script/tagalog_guide.md) before pitching, writing, or revising Filipino Shorts. It covers runtime, narration structure, loop endings, and TTS stress.
 - Voice: one steady tone.
 - Jokes are researched real facts.
-- Standard mix: music +3 dB, SFX -6 dB, voice unchanged.
+- Preserve the narration master. Set music and effects by ear against dialogue using [audio direction](references/AUDIO_DIRECTION.md).
 - Final export 2K vertical: 1440x2560, `--scale 1.3333`.
 - Opus max verifies every check.
 - Save after every step.
@@ -49,7 +49,7 @@ User rules that apply:
    - If a batch still mis-stresses a word, tweak the stress/respelling or re-roll that batch with `--no-ref-text` / a different `--seed` (or splice a short re-rendered phrase).
    - Hand-fix ASR spelling errors, stripped accents, phonetic respellings (restore standard spelling for display), and word timings in `words.json`. Everything is timed to `words.json`.
    - If using subtitles, generate `src/videos/<name>/captions.ts` from `words.json` (1–2 words per cue; see **Subtitles** below).
-4. **Shot plan.** Reuse `StudioSceneComposer` and episode-local `PLAN.ts` / `sets.ts` when the shared engine exists. Follow [camera authoring](references/CINEMATOGRAPHY_AND_ACTING.md): short intra-shot keys, continuous stronger pushes, motivated lens/roll changes, and no tripod holds. Register the composition without removing existing entries. Only copy `templates/bridge/` into projects that still use the legacy implementation; the names below describe that implementation.
+4. **Shot plan.** Reuse `StudioSceneComposer` and episode-local `PLAN.ts` / `sets.ts` when the shared engine exists. Before building sets, complete the [sequence board](references/PREPRODUCTION_GUIDE.md) and [camera choreography](references/CAMERA_CHOREOGRAPHY.md) for every sequence. Coordinate camera arrivals with acting and physical evidence using the [camera and acting guide](references/CINEMATOGRAPHY_AND_ACTING.md). Review motion against the [QA gates](references/QA_GATES.md). Register the composition without removing existing entries. Only copy `templates/bridge/` into projects that still use the legacy implementation; the names below describe that implementation.
    - Set the episode’s total from the shot plan and target runtime. Multiply the duration in seconds by the frame rate and round to a whole frame. Use the same frame count in Remotion and the episode’s audio timeline.
    - `SHOTS`: id, a/b frames, light day/golden, crowd mode, `tau` story time.
    - `XFADE`: crossfades at place/time changes.
@@ -73,10 +73,7 @@ User rules that apply:
    - Composer order: ink → lens pre → lens main → bloom → NEUTRAL tone map → grade (MSAA 4).
    - Every pixel parameter scales with output height / 1920.
    - Render the 1–2 word subtitle overlay inside an `<AbsoluteFill>` layer above `<ShotView>` and `flash` in the `1080x1920` composition root.
-8. **Sound** (`~/bridge-short/audio/`: timeline.py, sfx_gen.py, sfx.py, music.py, instruments.py, dsp.py, mix.py).
-   - Event table → synthesized SFX plus an original score ducked under the voice.
-   - Output: mix.wav (48 kHz, exact length), stems and cues.md.
-   - Lock the picture's time constants before the sound is made. Any later timing change means re-running the sound.
+8. **Sound**. Follow [audio direction](references/AUDIO_DIRECTION.md). Plan score sections, contact cues and ambience from the verified timeline. Compare isolated stems and matched mixes before adopting a soundtrack. Keep the approved master unchanged.
 9. **Look checks.** Run `node scripts/bridge-stills.mjs out/<name>/x_ 100,400 0.5`.
    - Set `BRIDGE_ENTRY=src/sandboxes/<n>/index.tsx` to render a sandbox copy.
    - Make side-by-sides against reference frames with `python scripts/sbs_sheet.py out.jpg --ours ... --ref ...`.
@@ -110,8 +107,7 @@ lighting 5-6, ink 6, textures 5-6, characters 7, depth 6-7, composition 6-7 (fro
 - **Characters** (`toon.ts`/`cast.ts`/`cardshade.ts`): bean heads h/w .94, plum ink #241726, eyes .26 W apart, no blush,
   14 expressions; adults 3.5 head-heights; walk bob 5 %, lean 1-7°, planted 0.8 m stride; blinks 0.5-2.3 s; tight
   contact shadow ~.5 under the feet + sun-direction tail by day; golden rim inner only (never an offset outer copy).
-- **Camera** (`story.ts`): cuts on big jumps, smootherstep glides 18-40 f, every hold creeps (no static hold ≥4 f),
-  flip kicks decaying over 7 f on impacts, 4-4.6° rolls, foreground props (`FOREGROUND`) in ~1/3 of shots.
+- **Camera** (legacy bridge example): smootherstep glides, impact kicks and foreground passes. Use the sequence board for new work.
 
 ## Look targets (measured from the reference; see references/reports/)
 - **Ink:**
@@ -125,10 +121,7 @@ lighting 5-6, ink 6, textures 5-6, characters 7, depth 6-7, composition 6-7 (fro
   - Fog = horizon colour, 25→420 m day, 20→360 m golden.
   - Bloom only on HDR emissives: threshold 1.0.
 - **Camera:**
-  - Hard cuts on big jumps. Everything else is a smootherstep glide of 18-40 f, peak ≤ 25 px/f at 720p.
-  - Every hold pushes in 0.15-0.35 %/f, with 0.6 %/f on punch words.
-  - Rolls of 4-5°.
-  - No hand-held float. Impact shakes flip sign every frame and decay over 7 f.
+  - Follow the action with smooth reframes. Let movement settle for contact or reactions. Reserve roll and impact accents for visible causes. Avoid handheld float.
 - **Characters:**
   - About 3.5 head-heights tall, legs 1.4 HH.
   - Stick limbs about 0.055 of head width, ink-dot hands.
@@ -173,7 +166,7 @@ lighting 5-6, ink 6, textures 5-6, characters 7, depth 6-7, composition 6-7 (fro
 - Painted signs lit by a side sun go grey-blue and unreadable: give the sign face an unlit material.
 - Golden rim light done as an offset outer copy turns every hat into a picture frame: inner rim only, head/torso only.
 - Balcony/railing rails at chest height through characters: put the lens ~2.5 m up so rails cross legs, not torsos.
-- Flat holds read as freezes in QA (frozen span ≥12 f): every hold needs a creeping push-in.
+- Inspect apparent freezes of 12 frames or more. Keep the camera settled when visible acting carries the beat. Fix dead animation at its source.
 
 ## Subtitles (1–2 word overlay, proven on `PinatuboShort`)
 When including burned-in subtitles:

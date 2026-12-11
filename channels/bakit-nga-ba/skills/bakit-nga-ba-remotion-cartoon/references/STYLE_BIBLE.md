@@ -31,13 +31,8 @@ Private study only. Videos: vids/ (720p, original EN audio), transcripts: tx/, p
   saturation 0.38-0.65 (very saturated). Lighting changes with story beats (noon -> sunset -> night-blue for the explanation).
 - Every sentence is illustrated literally; props carry the joke (beers, frogs, milk cart).
 
-## Camera / editing (measured)
-- **Hard cuts almost never**: 0-1 per video in 12/20 videos; most "cuts" detected are 4-frame flash effects.
-- Camera holds ~80% of frames (moves < 0.5 px/frame); moves are **ease-out bursts**: peak speed at the first frame of the move,
-  decaying over ~8-10 frames (720p px/frame e.g. 6, 26, 12, 14, 6, 5, 2, 1).
-- Transitions = continuous camera moves: follow an object (bullet, oil stream, ball) from one subject to the next,
-  whip pans with motion blur, fly-through (window/porthole), or a 6-8 frame crossfade dissolve when changing place.
-- Slow push-ins during holds; low camera heights; frequent dutch tilts for drama/falls.
+## Camera / editing
+Use the [revised motion study](reports/motion.md) and [camera choreography guide](CAMERA_CHOREOGRAPHY.md). The earlier measurement missed slow motion. Typical reframes accelerate and decelerate smoothly over about 23 frames total at 30 fps. Follow objects between subjects, vary height to reveal scale and let actors carry quieter beats. Use clean cuts for large jumps and rare whips for sudden redirects.
 
 ## Effects
 - Muzzle fire, glow/aura bursts, sparkles on impact, splash sprites, speed lines, dust puffs, music notes, stars,

@@ -1,0 +1,43 @@
+{
+  "duration": 37.15,
+  "sections": [
+    [0, 2.75, 108, [60, 64, 67], [72, null, 76, 79, null, null, 74, null], 0.8],
+    [2.75, 4.36, 108, [65, 69, 72], [81, 79, null, 76], 0.6],
+    [4.36, 7.75, 98, [62, 65, 69], [74, null, null, 72, 69, null, null, null], 0.58],
+    [8.05, 10.5, 112, [67, 71, 74], [71, 74, 79, null, null, null, null, null], 0.85],
+    [10.5, 12.55, 112, [60, 64, 67], [76, null, 72, null, null, 67], 0.7],
+    [12.55, 16.02, 108, [65, 69, 72], [69, null, 72, 76, null, 74, null, null], 0.75],
+    [16.02, 17.8, 94, [67, 71, 74], [74, null, 71, null, null], 0.45],
+    [18.13, 21, 118, [60, 64, 67], [72, null, 76, 79, null, 76, 74, null], 0.92],
+    [21, 23.43, 118, [69, 72, 76], [81, null, 79, 76, null, 72, null, null], 0.82],
+    [23.43, 26.02, 118, [65, 69, 72], [77, null, null, 76, 72, null, null, null], 0.62],
+    [26.02, 29.23, 122, [67, 71, 74], [71, 74, null, 79, null, null, null, null], 0.85],
+    [29.23, 32.34, 110, [60, 64, 67], [84, null, 79, null, 76, 74, 72, null], 0.95],
+    [32.34, 34.65, 94, [62, 65, 69], [69, null, 72, null, null, 74], 0.55],
+    [34.65, 37.15, 94, [67, 71, 74], [71, null, null, 74, null, null, null, null], 0.5]
+  ],
+  "events": [
+    {"sec": 1.91, "type": "tapeSmooth", "pan": 0.29, "dur": 0.23},
+    {"sec": 3.21, "type": "popBadge", "pan": 0.05, "layers": [{"type": "popBadge", "bus": "accents", "speed": 1.03}, {"type": "Claves", "gain": 0.21}]},
+    {"sec": 4.87, "type": "metalTap", "pan": 0.31, "layers": [{"type": "Woodblock", "gain": 0.4, "dur": 0.32}, {"type": "metalTap", "gain": 0.65, "offset": 0.016, "speed": 1.21}]},
+    {"sec": 9.07, "type": "metalTap", "pan": -0.21, "layers": [{"type": "Cajon", "gain": 0.4, "dur": 0.32}, {"type": "metalTap", "gain": 0.65, "offset": 0.016, "speed": 0.6900000000000001}]},
+    {"sec": 9.25, "type": "metalTap", "pan": 0, "layers": [{"type": "Cajon", "gain": 0.4, "dur": 0.32}, {"type": "metalTap", "gain": 0.65, "offset": 0.016, "speed": 0.9}]},
+    {"sec": 9.43, "type": "metalTap", "pan": 0.18, "layers": [{"type": "Cajon", "gain": 0.4, "dur": 0.32}, {"type": "metalTap", "gain": 0.65, "offset": 0.016, "speed": 1.08}]},
+    {"sec": 18.18, "type": "whipPan", "pan": 0.15, "bus": "transitions"},
+    {"sec": 23.76, "type": "tapeSmooth", "pan": 0.12, "dur": 0.44, "layers": [{"type": "Cabasa"}, {"type": "tapeSmooth", "offset": 0.05}]},
+    {"sec": 24.49, "type": "metalTap", "pan": 0.22, "layers": [{"type": "Cajon", "gain": 0.4, "dur": 0.32}, {"type": "metalTap", "gain": 0.65, "offset": 0.016, "speed": 1.12}]},
+    {"sec": 26.61, "type": "popBadge", "pan": -0.32, "layers": [{"type": "popBadge", "bus": "accents", "speed": 0.808}, {"type": "Claves", "gain": 0.21}]},
+    {"sec": 27.1, "type": "popBadge", "pan": 0.05, "layers": [{"type": "popBadge", "bus": "accents", "speed": 1.03}, {"type": "Claves", "gain": 0.21}]},
+    {"sec": 27.59, "type": "popBadge", "pan": 0.38, "layers": [{"type": "popBadge", "bus": "accents", "speed": 1.228}, {"type": "Claves", "gain": 0.21}]},
+    {"sec": 28.08, "type": "popBadge", "pan": 0.52, "layers": [{"type": "popBadge", "bus": "accents", "speed": 1.312}, {"type": "Claves", "gain": 0.21}]},
+    {"sec": 33.41, "type": "metalTap", "pan": 0.29, "layers": [{"type": "Woodblock", "gain": 0.4, "dur": 0.32}, {"type": "metalTap", "gain": 0.65, "offset": 0.016, "speed": 1.19}]},
+    {"sec": 29.23, "type": "Hand Chimes", "bus": "accents", "gain": 0.18}
+  ],
+  "ambience": [
+    [0, 3, "street", 0.008],
+    [2.6, 18.45, "room", 0.006],
+    [18.13, 26.3, "grill", 0.005],
+    [26, 37.15, "room", 0.007]
+  ],
+  "mix": {"lead": [3, 5], "bass": [-4, 3], "harmony": [1, 5], "rhythm": [8, 3], "foley": [3, 2], "accents": [1, 3], "ambience": [0, 1], "transitions": [5, 3]}
+}
