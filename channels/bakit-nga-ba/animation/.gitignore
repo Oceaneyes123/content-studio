@@ -5,3 +5,7 @@
 /.remotion-tmp/
 /build/
 /out/
+
+# Local episode audio used by Remotion.
+/public/**/narration.wav
+/public/**/*foley.ogg
