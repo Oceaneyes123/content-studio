@@ -31,6 +31,39 @@ const cylinder = new THREE.CylinderGeometry(1, 1, 1, 24);
 const ease = THREE.MathUtils.smootherstep;
 const lerp = THREE.MathUtils.lerp;
 type Vec = [number, number, number];
+export type StoreLogos = { bee: HTMLImageElement; jollibee: HTMLImageElement; inasal: HTMLImageElement };
+type Signs = { jollibee: THREE.MeshBasicMaterial; inasal: THREE.MeshBasicMaterial };
+
+function fasciaMaterial(images: HTMLImageElement[], color: string) {
+  const canvas = document.createElement("canvas");
+  canvas.width = 768;
+  canvas.height = 224;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw new Error("Unable to draw a storefront sign");
+  ctx.fillStyle = color;
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  const ratios = images.map((image) => image.naturalWidth / image.naturalHeight);
+  const gap = 18;
+  const aspect = ratios.reduce((a, b) => a + b);
+  const gaps = gap * (images.length - 1);
+  const height = Math.min(208, (canvas.width - 145 - gaps) / aspect);
+  let x = (canvas.width - aspect * height - gaps) / 2;
+  for (const [i, image] of images.entries()) {
+    const width = ratios[i] * height;
+    ctx.drawImage(image, x, (canvas.height - height) / 2, width, height);
+    x += width + gap;
+  }
+  const map = new THREE.CanvasTexture(canvas);
+  map.colorSpace = THREE.SRGBColorSpace;
+  map.anisotropy = 8;
+  return new THREE.MeshBasicMaterial({ map, toneMapped: false });
+}
+
+function fascia(parent: THREE.Group, material: THREE.MeshBasicMaterial, width: number, height: number, pos: Vec) {
+  const sign = new THREE.Mesh(new THREE.PlaneGeometry(width, height), material);
+  sign.position.set(...pos);
+  parent.add(sign);
+}
 
 function group(parent?: THREE.Group, pos: Vec = [0, 0, 0]) {
   const result = new THREE.Group();
@@ -162,8 +195,7 @@ function dining() {
   set.sockets.plateRim = group(plate, [-.20, .039, .08]);
   set.onTick = (t) => {
     const shot = shotAt(t);
-    const loop = shot === 24;
-    const serving = shot === 23 ? ease(t, 74.96, 76.62) : shot <= 2 ? ease(t, .33, 2.48) : 0;
+    const serving = shot === 23 ? ease(t, 74.96, 76.62) : shot === 2 ? 1 : 0;
     const retract = shot === 23 ? ease(t, 77.0, 78.5) : 0;
     const wobble = shot === 2 ? Math.sin((t - 2.75) * 15) * .085 * (1 - ease(t, 3.12, 4.35)) : 0;
     plate.position.z = shot === 22 ? lerp(.74, .60, ease(t, 71.52, 73.78)) : .60;
@@ -173,7 +205,7 @@ function dining() {
     second.visible = shot === 2 || (shot === 23 && serving > .83);
     second.rotation.z = wobble;
     for (const [i, puff] of steam.entries()) {
-      const phase = ((loop ? 0 : t) * .79 + i * .22) % 1;
+      const phase = (t * .79 + i * .22) % 1;
       puff.position.set(.07 + Math.sin(phase * 6 + i) * .049, 1.15 + phase * .29, .65);
       puff.scale.setScalar(.018 * Math.sin(Math.PI * phase));
       puff.visible = shot === 2 || shot === 23;
@@ -208,7 +240,7 @@ function rumor() {
   return set;
 }
 
-function stall() {
+function stall(signs: Signs) {
   const set = stage("iloilo");
   const g = set.group;
   box(g, tile, [11, .12, 8], [0, -.07, 0]);
@@ -221,6 +253,8 @@ function stall() {
     box(g, i % 2 ? cream : green, [.239, .065, 1.64], [x, 2.36, -.21]).rotation.x = .12;
     box(g, i % 2 ? cream : green, [.239, .15, .051], [x, 2.20, .62]);
   }
+  box(g, green, [1.38, .337, .083], [0, 2.43, .592]);
+  fascia(g, signs.inasal, 1.37, .33, [0, 2.43, .635]);
   for (const [x, color] of [[-2.1, gold], [2.4, sea]] as const) {
     box(g, color, [1.23, 1.74, .52], [x, .86, -1.17]);
     box(g, timber, [1.33, .13, .65], [x, 1.77, -1.13]);
@@ -255,7 +289,7 @@ function stall() {
   return set;
 }
 
-function storefront(g: THREE.Group, pos: Vec, isGreen: boolean, size = 1) {
+function storefront(g: THREE.Group, signs: Signs, pos: Vec, isGreen: boolean, size = 1) {
   const shop = group(g, pos);
   shop.scale.setScalar(size);
   const brand = isGreen ? green : red;
@@ -270,6 +304,7 @@ function storefront(g: THREE.Group, pos: Vec, isGreen: boolean, size = 1) {
     [(i - 2.5) * .135, .495, .391]).rotation.x = -.23;
   box(shop, timber, [.37, .037, .13], [0, .062, .383]);
   batchStatic(shop);
+  fascia(shop, isGreen ? signs.inasal : signs.jollibee, .887, .197, [0, .635, .37]);
   return shop;
 }
 
@@ -286,7 +321,7 @@ function patron(g: THREE.Group, top: THREE.Material) {
   return person;
 }
 
-function market() {
+function market(signs: Signs) {
   const set = stage("market");
   const g = set.group;
   box(g, moss, [8, .16, 8], [0, -.105, 0]);
@@ -306,10 +341,8 @@ function market() {
     ball(g, moss, [.28, .27, .29], [x, .72, -.39]);
     ball(g, green, [.21, .22, .22], [x - .12, .69, -.37]);
   }
-  const left = storefront(g, [-.55, .054, -.24], false);
-  const right = storefront(g, [.55, .054, -.24], true);
-  const branches = [[-.77, .026, -1.08], [.15, .026, -1.26], [.92, .026, -1.03], [1.34, .026, -.88]]
-    .map((p) => storefront(g, p as Vec, true, .72));
+  storefront(g, signs, [-.55, .054, -.24], false);
+  storefront(g, signs, [.55, .054, -.24], true);
   const people = Array.from({ length: 7 }, (_, i) => patron(g, [sea, gold, red, cream, moss][i % 5]));
   const route = group(g);
   box(route, maroon, [.48, .057, .27], [-.63, .059, .87]);
@@ -320,14 +353,6 @@ function market() {
   batchStatic(g);
   set.onTick = (t) => {
     const id = shotAt(t);
-    const growth = id === 9;
-    left.visible = !growth;
-    right.position.x = growth ? .03 : .55;
-    for (const [i, shop] of branches.entries()) {
-      const a = ease(t, 26.21 + .49 * i, 26.63 + .49 * i);
-      shop.visible = growth && a > 0;
-      shop.scale.setScalar(.72 * Math.max(.001, a));
-    }
     for (const [i, person] of people.entries()) {
       const a = id >= 12 ? ease(t, 40.45 + i * .68, 42.30 + i * .68) : 0;
       const overflow = i >= 4;
@@ -359,7 +384,7 @@ function coinStack(g: THREE.Group, pos: Vec, count: number, radius = .105) {
   return stack;
 }
 
-function boardroom() {
+function boardroom(signs: Signs) {
   const set = stage("deal");
   const g = set.group;
   room(g, tile, sea);
@@ -374,8 +399,8 @@ function boardroom() {
     box(tileGroup, red, [.124, .031, .137], [0, -.018, 0]);
     return tileGroup;
   });
-  const miniLeft = storefront(g, [-.67, 1.014, .46], false, .49);
-  const miniRight = storefront(g, [.68, 1.014, .46], true, .49);
+  const miniLeft = storefront(g, signs, [-.67, 1.014, .46], false, .49);
+  const miniRight = storefront(g, signs, [.68, 1.014, .46], true, .49);
   const stacks = [-.27, 0, .27].map((x, index) => coinStack(g, [x, 1.015, .59], 7 + index * 2));
   const price = [-.40, .40].map((x, i) => {
     const marker = group(g, [x, 1.224, .34]);
@@ -415,6 +440,10 @@ function boardroom() {
   return set;
 }
 
-export function buildSets() {
-  return [dining(), rumor(), stall(), market(), boardroom()];
+export function buildSets(logos: StoreLogos) {
+  const signs = {
+    jollibee: fasciaMaterial([logos.bee, logos.jollibee], "#fff7e2"),
+    inasal: fasciaMaterial([logos.inasal], "#056737"),
+  };
+  return [dining(), rumor(), stall(signs), market(signs), boardroom(signs)];
 }
