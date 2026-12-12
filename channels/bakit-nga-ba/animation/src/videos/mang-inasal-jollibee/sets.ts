@@ -1,13 +1,16 @@
 import * as THREE from "three";
-import { Batch, makeToonMaterial, type StageSetHandle } from "../../engine";
+import { batchScenery as batchStatic, paintedFinish, contactShade, steamWisps, Batch, makeToonMaterial, type StageSetHandle } from "../../engine";
 import { shotAt } from "./PLAN";
 
 const toon = (color: string) => makeToonMaterial({ color, blotch: .025 });
+const ceramic = paintedFinish("tile", 1.32);
+const plaster = paintedFinish("plaster", 2);
+const mintWall = paintedFinish("mint", 2);
 const ink = toon("#2f313a");
 const cream = toon("#f9e8c3");
 const paper = toon("#fff4db");
-const oak = toon("#bc845b");
-const timber = toon("#765245");
+const oak = paintedFinish("oak", 1.6);
+const timber = paintedFinish("timber", 1.8);
 const tile = toon("#c1d6cc");
 const sea = toon("#538dae");
 const green = toon("#368151");
@@ -18,8 +21,8 @@ const gold = toon("#f1b74d");
 const glaze = toon("#b85b35");
 const char = toon("#59352e");
 const bone = toon("#f4ddb0");
-const asphalt = toon("#626d81");
-const metal = toon("#798590");
+const asphalt = paintedFinish("asphalt", 0.86);
+const metal = paintedFinish("steel", 0.6);
 const riceWhite = toon("#f7edcf");
 const riceShade = toon("#e5d6ac");
 const distant = toon("#a0b5bc");
@@ -90,24 +93,20 @@ const ball = (g: THREE.Group, m: THREE.Material, size: Vec, pos: Vec) => mesh(g,
 const disc = (g: THREE.Group, m: THREE.Material, r: number, h: number, pos: Vec) =>
   mesh(g, cylinder, m, [r, h, r], pos);
 
-function batchStatic(parent: THREE.Group) {
-  const batch = new Batch();
-  for (const child of [...parent.children]) {
-    if (!(child instanceof THREE.Mesh) || Array.isArray(child.material)) continue;
-    child.updateMatrix();
-    batch.add(child.geometry, child.material, (geo) => geo.applyMatrix4(child.matrix));
-    parent.remove(child);
-  }
-  batch.flush(parent);
-}
-
 function room(parent: THREE.Group, color: THREE.Material, band: THREE.Material) {
-  box(parent, oak, [9, .14, 8], [0, -.09, 0]);
+  box(parent, ceramic, [9, .14, 8], [0, -.09, 0]);
   box(parent, color, [9, 4.2, .16], [0, 2, -1.67]);
   box(parent, band, [9, .76, .08], [0, .39, -1.55]);
+  box(parent, oak, [9, .065, .14], [0, .79, -1.52]);
+  box(parent, timber, [9, .1, .14], [0, .05, -1.52]);
   for (const x of [-2.18, -.27, 1.63]) {
     box(parent, timber, [1.51, 1.22, .10], [x, 1.91, -1.53]);
     box(parent, sea, [1.40, 1.11, .08], [x, 1.91, -1.46]);
+    box(parent, oak, [1.64, .075, .29], [x, 1.29, -1.38]);
+    for (const dx of [-.43, .34]) {
+      box(parent, distant, [.078, .43, .009], [x + dx, 2.19, -1.409]).rotation.z = -.39;
+      ball(parent, moss, [.21, .14, .024], [x + dx, 1.64, -1.42]);
+    }
     box(parent, tile, [1.35, .28, .02], [x, 1.48, -1.407]);
     box(parent, cream, [.051, 1.10, .06], [x, 1.91, -1.405]);
     box(parent, cream, [1.42, .05, .06], [x, 1.79, -1.405]);
@@ -115,11 +114,14 @@ function room(parent: THREE.Group, color: THREE.Material, band: THREE.Material) 
   for (const x of [-1.55, 1.35]) {
     box(parent, timber, [.64, .49, .20], [x, .86, -.83]);
     box(parent, band, [.62, .42, .10], [x, .87, -.71]);
+    for (const dx of [-.27, .27]) {
+      for (const z of [-.8, -.46]) box(parent, timber, [.06, .53, .06], [x + dx, .26, z]);
+    }
     box(parent, timber, [.69, .065, .44], [x, .56, -.63]);
   }
 }
 
-function table(parent: THREE.Group, surface = oak) {
+function table(parent: THREE.Group, surface: THREE.Material = oak) {
   box(parent, surface, [2.53, .085, .88], [0, .965, .54]);
   box(parent, timber, [2.47, .084, .07], [0, .906, .966]);
   for (const x of [-1.04, 1.04]) box(parent, timber, [.09, .91, .10], [x, .45, .81]);
@@ -155,6 +157,7 @@ function chicken(parent: THREE.Group, pos: Vec, scale = 1) {
     ball(piece, char, [.011, .010, .063 - Math.abs(i - 1.5) * .010],
       [-.049 + i * .055, .107 - Math.abs(i - 1.5) * .011, -.011]).rotation.y = .46;
   }
+  ball(piece, gold, [.041, .006, .014], [.027, .118, .011]).rotation.y = -.4;
   batchStatic(piece);
   return piece;
 }
@@ -179,18 +182,23 @@ function paddle(parent: THREE.Group) {
 function dining() {
   const set = stage("dining");
   const g = set.group;
-  room(g, tile, green);
+  room(g, mintWall, green);
   table(g);
   disc(g, red, .045, .14, [-.45, 1.08, .51]);
   disc(g, gold, .039, .125, [-.56, 1.07, .55]);
   const glass = disc(g, sea, .044, .151, [.51, 1.086, .35]);
   glass.rotation.z = -.025;
+  for (const x of [-.45, -.56]) {
+    disc(g, cream, .025, .033, [x, x === -.45 ? 1.166 : 1.148, x === -.45 ? .51 : .55]);
+  }
   batchStatic(g);
+  contactShade(g, .13, 1.008, .6, .94, .72);
+  contactShade(g, -.5, 1.008, .53, .4, .23);
 
   const plate = meal(g, [.13, 1.01, .60]);
   const scoop = paddle(g);
   const second = rice(plate, [.077, .145, -.056], .78);
-  const steam = Array.from({ length: 4 }, () => ball(g, cream, [.025, .052, .022], [0, 0, 0]));
+  const steam = steamWisps(g, 4);
   set.sockets.meal = group(plate, [0, .17, 0]);
   set.sockets.plateRim = group(plate, [-.20, .039, .08]);
   set.onTick = (t) => {
@@ -207,7 +215,7 @@ function dining() {
     for (const [i, puff] of steam.entries()) {
       const phase = (t * .79 + i * .22) % 1;
       puff.position.set(.07 + Math.sin(phase * 6 + i) * .049, 1.15 + phase * .29, .65);
-      puff.scale.setScalar(.018 * Math.sin(Math.PI * phase));
+      puff.scale.set(.073, .15, 1).multiplyScalar(Math.sin(Math.PI * phase));
       puff.visible = shot === 2 || shot === 23;
     }
   };
@@ -217,8 +225,8 @@ function dining() {
 function rumor() {
   const set = stage("rumor");
   const g = set.group;
-  room(g, cream, moss);
-  table(g, tile);
+  room(g, plaster, moss);
+  table(g, ceramic);
   box(g, metal, [.54, .187, .40], [.22, 1.12, .44]);
   box(g, ink, [.34, .135, .20], [.22, 1.25, .43]).rotation.x = -.19;
   box(g, moss, [.22, .072, .018], [.22, 1.26, .54]);
@@ -243,13 +251,24 @@ function rumor() {
 function stall(signs: Signs) {
   const set = stage("iloilo");
   const g = set.group;
-  box(g, tile, [11, .12, 8], [0, -.07, 0]);
-  box(g, cream, [2.68, 2.5, .16], [0, 1.23, -.97]);
+  box(g, ceramic, [11, .12, 8], [0, -.07, 0]);
+  box(g, plaster, [2.68, 2.5, .16], [0, 1.23, -.97]);
   box(g, timber, [2.03, 1.09, .056], [0, 1.45, -.859]);
-  box(g, ink, [1.88, .95, .055], [0, 1.47, -.823]);
+  // Keep the cook's silhouette clear against a quiet blue-green backsplash.
+  box(g, toon("#658381"), [1.88, .95, .055], [0, 1.47, -.823]);
+  for (const x of [-.92, .92]) box(g, timber, [.055, .95, .19], [x, 1.47, -.746]);
+  box(g, oak, [1.88, .052, .22], [0, 1.018, -.701]);
+  box(g, timber, [.82, .046, .21], [.48, 1.58, -.704]);
+  for (const x of [.17, .77]) box(g, metal, [.039, .14, .094], [x, 1.49, -.747]);
+  for (let i = 0; i < 4; i++) disc(g, cream, .117, .024, [.255, 1.615 + i * .025, -.693]);
+  for (const [x, sauce] of [[.53, maroon], [.675, gold]] as const) {
+    disc(g, sauce, .048, .17, [x, 1.688, -.69]);
+    disc(g, cream, .032, .044, [x, 1.795, -.69]);
+  }
   for (const x of [-1.26, 1.26]) box(g, timber, [.076, 2.38, .08], [x, 1.18, .28]);
   for (let i = 0; i < 11; i++) {
     const x = (i - 5) * .241;
+    ball(g, i % 2 ? cream : green, [.121, .092, .031], [x, 2.132, .63]);
     box(g, i % 2 ? cream : green, [.239, .065, 1.64], [x, 2.36, -.21]).rotation.x = .12;
     box(g, i % 2 ? cream : green, [.239, .15, .051], [x, 2.20, .62]);
   }
@@ -275,15 +294,25 @@ function stall(signs: Signs) {
     return skewer;
   });
   meal(g, [-.61, .901, .59]).scale.setScalar(.81);
-  const vapors = Array.from({ length: 5 }, () => ball(g, riceWhite, [.04, .06, .04], [0, 1.2, 0]));
-  set.sockets.grill = group(g, [.22, 1.18, .48]);
+  box(g, metal, [2.16, .04, .05], [0, .875, .883]);
+  for (const x of [-.94, .94]) {
+    box(g, timber, [.056, .56, .06], [x, 2.04, .28]).rotation.z = Math.sign(x) * .84;
+    disc(g, metal, .071, .23, [x, 1.016, .39]);
+    for (let i = -1; i <= 1; i++) {
+      box(g, bone, [.012, .25, .012], [x + i * .032, 1.17, .39]).rotation.z = -i * .17;
+    }
+  }
+  box(g, timber, [2.06, .14, .69], [0, .06, .49]);
   batchStatic(g);
+  contactShade(g, 0, -.01, .49, 3.6, 1.46);
+  const vapors = steamWisps(g, 5);
+  set.sockets.grill = group(g, [.22, 1.18, .48]);
   set.onTick = (t) => {
     for (const [i, skewer] of skewers.entries()) skewer.rotation.z = Math.PI * ease(t, 23.65 + i * .23, 24.42 + i * .23);
     for (const [i, puff] of vapors.entries()) {
       const a = (t * .80 + i * .195) % 1;
       puff.position.set(.03 + i * .089 + .10 * a, 1.20 + a * .45, .44);
-      puff.scale.setScalar(.036 * Math.sin(Math.PI * a));
+      puff.scale.set(.14, .25, 1).multiplyScalar(Math.sin(Math.PI * a));
     }
   };
   return set;
@@ -303,6 +332,9 @@ function storefront(g: THREE.Group, signs: Signs, pos: Vec, isGreen: boolean, si
   for (let i = 0; i < 6; i++) box(shop, i % 2 ? cream : brand, [.135, .036, .173],
     [(i - 2.5) * .135, .495, .391]).rotation.x = -.23;
   box(shop, timber, [.37, .037, .13], [0, .062, .383]);
+  box(shop, metal, [.013, .096, .018], [.153, .25, .378]);
+  box(shop, brand, [.26, .028, .086], [-.22, .214, .375]);
+  box(shop, distant, [.026, .15, .009], [-.267, .33, .36]).rotation.z = -.36;
   batchStatic(shop);
   fascia(shop, isGreen ? signs.inasal : signs.jollibee, .887, .197, [0, .635, .37]);
   return shop;
@@ -326,7 +358,7 @@ function market(signs: Signs) {
   const g = set.group;
   box(g, moss, [8, .16, 8], [0, -.105, 0]);
   box(g, asphalt, [5, .03, 1.02], [0, .001, .78]);
-  box(g, cream, [5, .04, .32], [0, .027, .267]);
+  box(g, ceramic, [5, .04, .32], [0, .027, .267]);
   for (let i = 0; i < 11; i++) box(g, gold, [.144, .005, .018], [(i - 5) * .365, .020, 1.13]);
   for (let i = 0; i < 9; i++) {
     const x = (i - 4) * .72;
@@ -334,7 +366,25 @@ function market(signs: Signs) {
     const z = -2.7 - (i % 3) * .23;
     box(g, distant, [.65, height, .48], [x, height / 2, z]);
     box(g, distantRoof, [.69, .08, .53], [x, height, z]);
-    box(g, sea, [.29, .14, .028], [x, height - .22, z + .25]);
+    for (const dx of [-.16, .16]) {
+      box(g, distantRoof, [.21, .25, .04], [x + dx, height - .25, z + .25]);
+      box(g, sea, [.17, .19, .02], [x + dx, height - .25, z + .27]);
+      box(g, distant, [.24, .032, .088], [x + dx, height - .38, z + .27]);
+    }
+    if (i % 2) box(g, distant, [.32, .13, .29], [x + .09, height + .1, z]);
+    else disc(g, distantRoof, .11, .2, [x - .12, height + .12, z]);
+  }
+  // Layer a line of trees between the shops and distant apartment roofs.
+  const foliage = toon("#609481");
+  for (let i = -5; i <= 5; i++) {
+    const x = i * .39;
+    const y = .37 + .16 * Math.cos(i * 2.4);
+    disc(g, timber, .036, y, [x, y / 2, -1.65]);
+    ball(g, foliage, [.31, .28, .26], [x, y, -1.65]);
+    ball(g, moss, [.23, .19, .22], [x - .12, y + .13, -1.63]);
+  }
+  for (const x of [-.55, .55]) {
+    box(g, distant, [1.06, .074, .87], [x, .021, -.299]);
   }
   for (const x of [-1.43, 1.43]) {
     disc(g, timber, .042, .62, [x, .27, -.39]);
@@ -343,6 +393,13 @@ function market(signs: Signs) {
   }
   storefront(g, signs, [-.55, .054, -.24], false);
   storefront(g, signs, [.55, .054, -.24], true);
+  for (const side of [-1, 1]) {
+    for (let i = 0; i < 5; i++) {
+      ball(g, i % 2 ? green : moss, [.127, .087, .106], [side * (1.18 + .105 * i), .115, .054]);
+    }
+    box(g, metal, [.21, .009, .075], [side * 1.04, .025, .32]);
+    for (let i = -2; i <= 2; i++) box(g, ink, [.017, .008, .06], [side * 1.04 + i * .035, .031, .32]);
+  }
   const people = Array.from({ length: 7 }, (_, i) => patron(g, [sea, gold, red, cream, moss][i % 5]));
   const route = group(g);
   box(route, maroon, [.48, .057, .27], [-.63, .059, .87]);
@@ -387,7 +444,7 @@ function coinStack(g: THREE.Group, pos: Vec, count: number, radius = .105) {
 function boardroom(signs: Signs) {
   const set = stage("deal");
   const g = set.group;
-  room(g, tile, sea);
+  room(g, mintWall, sea);
   table(g, oak);
   const contract = group(g, [0, 1.014, .58]);
   box(contract, timber, [1.10, .028, .584], [0, -.008, 0]);

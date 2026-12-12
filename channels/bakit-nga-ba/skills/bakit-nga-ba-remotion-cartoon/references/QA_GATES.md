@@ -11,3 +11,6 @@
 6. **Gate 6 - Audio**. Follow [listening checks](AUDIO_DIRECTION.md). Aim for -15 +/- 0.5 LUFS and true peak <= -1 dBTP. Investigate LRA below 3.5 LU. Confirm contact sync, dialogue clarity, music and key effects by ear. Record any checks that remain pending.
 7. **Gate 7 — `short_qa.py` Telemetry:** Zero black/unplanned-white/dead-freeze spans, review motion contrast in playback. Distinguish a settled camera with active subjects from a frozen frame.
 8. **Gate 8 — Final Director Playback Sign-Off:** End-to-end watch of master `.mp4` + contact sheets.
+
+## Environment review
+Compare matching before/after frames at 1080×1920 and phone scale. Check a wide, a close-up and the full camera move for texture crawl, stretched grain, floating feet, clipping, exposed set edges and foreground obstructions. Confirm neutral whites, legible silhouettes and culturally appropriate props. Seek to the same frame twice to check repeatability. Record draw calls (target below 80 per set), peak memory and render time against baseline. Flag unmeasured items.

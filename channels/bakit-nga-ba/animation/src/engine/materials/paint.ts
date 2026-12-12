@@ -312,3 +312,25 @@ export function texGround(base = "#72a84f", accent = "#5c913b", rx = 6, ry = 6, 
   }
   return toTex(c, rx, ry);
 }
+
+// Broad tar repairs and aggregate. Keep the outer edges clear of hard seams.
+export function texAsphalt(base = "#626d81", seed = 809) {
+  const [canvas, ctx] = makeCanvas(512, 512);
+  const random = rng(seed);
+  ctx.fillStyle = base;
+  ctx.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 550; i++) {
+    ctx.fillStyle = i % 2 ? "rgba(246,235,208,.11)" : "rgba(29,26,45,.13)";
+    const size = 2 + random() * 5;
+    ctx.fillRect(random() * 512, random() * 512, size, size * .65);
+  }
+  ctx.strokeStyle = "rgba(23,22,41,.21)";
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.moveTo(63, 112);
+  ctx.lineTo(142, 134);
+  ctx.lineTo(160, 127);
+  ctx.lineTo(202, 146);
+  ctx.stroke();
+  return toTex(canvas);
+}

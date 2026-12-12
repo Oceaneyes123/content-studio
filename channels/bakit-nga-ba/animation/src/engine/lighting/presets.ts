@@ -32,6 +32,7 @@ export interface LightPreset {
 
 export type LightPresetName =
   | "bright_day"
+  | "window_day"
   | "golden_hour"
   | "overcast_tension"
   | "warm_workshop"
@@ -40,35 +41,51 @@ export type LightPresetName =
   | "moonlit_night"
   | "spotlight_reveal";
 
+const daylight: LightPreset = {
+  name: "bright_day",
+  skyTop: "#3a92e6",
+  skyHorizon: "#9ed6ff",
+  skyBottom: "#dff2ff",
+  fogColor: "#b8e1ff",
+  fogNear: 38,
+  fogFar: 135,
+  sunColor: "#fff4dc",
+  sunIntensity: 2.35,
+  sunDir: [0.55, 0.72, 0.42],
+  hemiSky: "#9bd2ff",
+  hemiGround: "#c99f72",
+  hemiIntensity: 0.85,
+  ambientColor: "#fff8ee",
+  ambientIntensity: 0.35,
+  cardAmbient: "#eae2d8",
+  cardSun: "#ffffff",
+  cardRim: "#fff5d6",
+  rimStrength: 0.16,
+  bloomIntensity: 0.22,
+  bloomThreshold: 0.88,
+  gradeLift: [0.008, 0.006, 0.014],
+  gradeGamma: [1.0, 1.0, 1.0],
+  gradeGain: [1.03, 1.01, 0.99],
+  saturation: 1.24,
+  vignette: 0.14,
+  castSunShadow: true,
+};
+
 export const LIGHT_PRESETS: Record<LightPresetName, LightPreset> = {
-  bright_day: {
-    name: "bright_day",
-    skyTop: "#3a92e6",
-    skyHorizon: "#9ed6ff",
-    skyBottom: "#dff2ff",
-    fogColor: "#b8e1ff",
-    fogNear: 38,
-    fogFar: 135,
-    sunColor: "#fff4dc",
-    sunIntensity: 2.35,
-    sunDir: [0.55, 0.72, 0.42],
-    hemiSky: "#9bd2ff",
-    hemiGround: "#c99f72",
-    hemiIntensity: 0.85,
-    ambientColor: "#fff8ee",
-    ambientIntensity: 0.35,
-    cardAmbient: "#eae2d8",
-    cardSun: "#ffffff",
-    cardRim: "#fff5d6",
-    rimStrength: 0.16,
-    bloomIntensity: 0.22,
-    bloomThreshold: 0.88,
-    gradeLift: [0.008, 0.006, 0.014],
-    gradeGamma: [1.0, 1.0, 1.0],
-    gradeGain: [1.03, 1.01, 0.99],
-    saturation: 1.24,
-    vignette: 0.14,
-    castSunShadow: true,
+  bright_day: daylight,
+  window_day: {
+    ...daylight,
+    name: "window_day",
+    sunColor: "#fffefa",
+    sunIntensity: 1.84,
+    sunDir: [-.76, .53, .38],
+    hemiSky: "#dbeaff",
+    hemiGround: "#c8beb2",
+    ambientColor: "#ffffff",
+    ambientIntensity: .46,
+    cardAmbient: "#e7e8ec",
+    cardRim: "#fafcff",
+    bloomIntensity: .12,
   },
   golden_hour: {
     name: "golden_hour",

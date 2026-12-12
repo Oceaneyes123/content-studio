@@ -52,7 +52,7 @@ export const shots: ShotSpec[] = setups.map(([at, setId, name, archetype, camPos
   ];
   return {
     id: index + 1, name, visualNewInfo: name, setId, startSec, endSec, archetype,
-    camPos, camPosEnd, target, fov, transitionIn: "cut", lightPreset: "bright_day", holdStyle: "authored",
+    camPos, camPosEnd, target, fov, transitionIn: "cut", lightPreset: setId === "market" || setId === "iloilo" ? "bright_day" : "window_day", holdStyle: "authored",
     narrativePurpose: opening ? "hook_mystery" : loop ? "loop_bridge" : index === 11 ? "payoff_reveal" : "insert_proof",
     dofBlur: archetype === "macroInsert" ? 3 : 2, pushRate: loop ? 0 : opening ? .018 : .033,
     keys: [{ sec: startSec, camPos, target, fov },
@@ -109,4 +109,4 @@ const actors: ActorTrackSpec[] = [
   },
 ];
 
-export const PLAN: EpisodePlanData = { slug: "mang-inasal-jollibee", fps: FPS, durationSec, shots, actors };
+export const PLAN: EpisodePlanData = { ink: { distNear: 2, distFar: 9, widthFar: 2.8, farOpacity: .65 }, slug: "mang-inasal-jollibee", fps: FPS, durationSec, shots, actors };

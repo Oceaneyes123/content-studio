@@ -18,6 +18,7 @@ The style reference is a channel studied privately (`references/`: STYLE_BIBLE.m
 - Never say the channel's name in a voice-over or description.
 
 User rules that apply:
+- Before blocking a location, follow the painted environment workflow in [Environment and lighting](references/ENVIRONMENT_AND_LIGHTING.md). Review against [QA gates](references/QA_GATES.md) before delivery.
 - Keep scene lighting neutral by default. Treat warmth as a shot-level exception; see [lighting rules](references/ENVIRONMENT_AND_LIGHTING.md#3-practical-light-pools--cardmaterial).
 - Subtitles (optional / when requested): 1–2 word lower-third cartoon-outlined captions timed to `words.json` (still no 3D in-world text labels on props/signs).
 - Language: English or Tagalog. Read the [Tagalog scripting guide](references/script/tagalog_guide.md) before pitching, writing, or revising Filipino Shorts. It covers runtime, narration structure, loop endings, and TTS stress.

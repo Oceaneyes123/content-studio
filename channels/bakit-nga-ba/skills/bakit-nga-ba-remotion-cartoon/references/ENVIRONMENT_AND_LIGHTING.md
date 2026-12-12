@@ -13,7 +13,7 @@
 ## 3. Practical Light Pools & `CardMaterial`
 - Pass each set's `practicals: PracticalLightSample[]` into `StageSetHandle`.
 - `CardMaterial` automatically preserves `#161219` black outlines while blending screen-space key/rim lighting and warm proximity glow from nearby practical lamps onto 2D character cards.
-- **8 `LightPresetName` Moods:** `bright_day`, `golden_hour`, `overcast_tension`, `warm_workshop`, `moody_interior`, `festival_dusk`, `moonlit_night`, `spotlight_reveal`. Use `lightPresetEnd` on a shot to smoothly interpolate lighting across a story turn.
+- **9 `LightPresetName` Moods:** `bright_day`, `window_day`, `golden_hour`, `overcast_tension`, `warm_workshop`, `moody_interior`, `festival_dusk`, `moonlit_night`, `spotlight_reveal`. Use `lightPresetEnd` on a shot to smoothly interpolate lighting across a story turn.
 - **Default to neutral key and fill, indoors and out.** Start ordinary scenes with `bright_day`, but check rendered whites and grays: its cream key and tan ground bounce can still read amber. Neutralize the offending light before changing the grade.
 - **Use warm lighting only when the shot needs it** to show a story-relevant source or time of day, such as a visible fire or an explicit sunset. Record the reason in the shot plan. Keep amber local to that source when possible; a kitchen, library, or workshop alone is not a reason to use `warm_workshop`.
 
@@ -23,3 +23,16 @@
 - `makeHandwritingReveal` — Progressive text + underline reveal with live `penSocket` for `PropSocket` IK.
 - `AnimatedDiagramBoard` — Configurable chalkboard (`label`, `drawSchematic`) with live `penSocket`.
 - `makeFlipCounter` & `makeCutawayDiagram` — Mechanical flip-scoreboards and animated dashed trajectory diagrams.
+
+## Painted environment workflow
+1. Board one vertical wide, one action frame and one close-up per location. Identify era, region, dominant color, accent, light source and a clear silhouette behind the actor.
+2. Give each location a recognizable structure. For an Iloilo stall use a shaded service opening, stitched canopy, supports and tiled apron. For a dining room use deep window reveals, pane reflections, joinery and a view beyond. Verify period details before dressing historical scenes.
+3. Use shared engine materials for grain along timber, staggered seams in pavement, grout on floors and brushed highlights on steel. Keep marks broad enough for phone viewing. Match repeats to dimensions and avoid baking directional shadows into moving props.
+4. Ground props with contact shade. Keep distant roofs cooler, quieter and thinner in ink. Use one restrained movement tied to absolute scene time. Batch static objects separately from moving parts.
+5. Compare against the Mang Inasal pilot with the same lens and grade. Keep strong contrast for faces, food and the story action.
+
+### Shared engine tools
+- Use `paintedFinish(name, repeatMeters)` for oak, timber, plaster, mint, tile, asphalt and steel. Start with 1.32 m for four tiles. For miniatures, scale the repeat to match the model.
+- Call `batchScenery(group)` once after building static meshes. It projects textures in group space. Put moving parts in subgroups or add them afterwards. Add `contactShade` after batching at the receiving surface height.
+- Use `steamWisps` for food and grills. Animate scale and position from absolute time in the set tick. Keep opacity low over actors.
+- Try `window_day` for neutral interior side lighting. For a tabletop world, tune `EpisodePlanData.ink` near and far distances to the actual camera range. Check faces, signs and distant windows at phone size.

@@ -22,3 +22,4 @@ export * from "./kits/diegeticGraphics";
 export * from "./fx/fxKit";
 export * from "./compose/Subtitles";
 export * from "./compose/SceneComposer";
+export * from "./world/paintedSet";

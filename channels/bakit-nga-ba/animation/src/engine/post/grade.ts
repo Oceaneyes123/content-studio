@@ -31,6 +31,7 @@ export const GRADE_NIGHT: GradeParams = {
 
 export const PRESET_GRADES: Record<LightPresetName, GradeParams> = {
   bright_day: GRADE_DAY2,
+  window_day: GRADE_DAY2,
   golden_hour: GRADE_GOLDEN2,
   overcast_tension: {
     ky: [0, 0.095, 0.26, 0.56, 0.81, 0.94, 1],

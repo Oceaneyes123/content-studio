@@ -19,7 +19,7 @@ import { auditEpisodeScene } from "../camera/linter";
 import { ChoreographyStage, ActorTrackSpec } from "../choreo/timeline";
 import { TurnaroundSheet } from "../character/TurnaroundSheet";
 import { WIND } from "../lighting/shade";
-import { HERO_INK, InkPass, NOINK, noInkFallback } from "../post/ink";
+import { HERO_INK, InkPass, NOINK, type InkOptions, noInkFallback } from "../post/ink";
 import { LensBlur } from "../post/lensblur";
 import { WhipBlurEffect } from "../post/whipblur";
 import { GradeEffect, PRESET_GRADES } from "../post/grade";
@@ -27,6 +27,7 @@ import { StudioSubtitles, CaptionCard } from "./Subtitles";
 import { FxStage, FxCueSpec } from "../fx/fxKit";
 
 export interface EpisodePlanData {
+  ink?: InkOptions;
   slug: string;
   durationSec: number;
   fps: number;
@@ -93,7 +94,7 @@ const InnerRigDriver: React.FC<{
     perspCam.layers.enable(NOINK);
     perspCam.layers.enable(HERO_INK);
 
-    const ink = new InkPass(scene, perspCam);
+    const ink = new InkPass(scene, perspCam, plan.ink);
     const dof = new LensBlur({ maxCoC: 24, nearScale: 1.25 });
     const whip = new WhipBlurEffect();
     const bloom = makeNormalizedBloom();
@@ -113,7 +114,7 @@ const InnerRigDriver: React.FC<{
     composer.setSize(size.width, size.height);
 
     return { composer, ink, dof, whip, bloom, grade };
-  }, [gl, scene, perspCam, size.width, size.height]);
+  }, [gl, scene, perspCam, size.width, size.height, plan.ink]);
 
   useEffect(() => {
     if (auditMode && frame === 0) {
