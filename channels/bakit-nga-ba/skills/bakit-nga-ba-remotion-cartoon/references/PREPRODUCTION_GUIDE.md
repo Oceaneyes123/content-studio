@@ -1,25 +1,29 @@
-# Pre-Production Guide: Cast Sheets, Stage Sets & Beat Boards
+# Board one sequence before drawing it
 
-Every short must be planned in `PLAN.ts` before writing 3D geometry in `sets.ts`.
+Use the approved narration and reviewed word times. Keep creative notes outside the spoken script. Use seconds. Save the board with the episode. In the independent workflow edit the plan in episode.tsx. For existing episodes follow their imports.
 
-## 1. Cast Sheet Diversity Rules
-Never reuse identical round bean clones across a cast:
-- Vary **`build`**: `child` (`1.24 m`), `lean` (`1.74 m`), `average` (`1.68 m`), `broad` (`1.72 m`), `elderStooped` (`1.60 m`).
-- Vary **`hair` & `hat`**: `pompadour`, `spiky`, `braids`, `grandmaBun`, `balding`, `sidePart`, `salakot`, `baseballCap`, `fedora`.
-- Pair key characters with **`accessory`** (`eyeglasses`, `mustache`, `glassesMustache`) and distinct wardrobe (`barong`, `apron`, `striped`, `vest`, `buttoned`).
-- **Custom Modular Wardrobe/Hair (`registry.ts`):** When an episode needs unique historical hats, hair, outfits, or held 2D props, call `registerHair()`, `registerHat()`, `registerOutfit()`, `registerProp2D()`, or `defineCharacterArchetype()` inside the episode's `PLAN.ts`—never fork `src/engine/character/rig.ts`.
+## Copy this row for each shot
 
-## 2. Scoped `StageSet` Environment Planning
-Instead of placing 6 barren squares on one giant lawn:
-- Design **2 to 3 dense `StageSet` locations** toggled automatically by `WorldStage`.
-- Include at least **1 enclosed `buildInteriorRoom` stage-box** whenever a scene involves a workshop, store, parlor, office, museum, or home.
-- Include **diegetic typography (`makeSignboardMesh`, `AnimatedDiagramBoard`)** so names, mechanics, and labels communicate visually.
+| Time | Spoken cue | What the viewer learns | Action | Camera and focus | Exit |
+|---|---|---|---|---|---|
+| Start to end | Exact words | One new fact | Who does what to which object | Start, destination and arrival time | What leads into the next shot |
 
-## 3. Beat Board Pacing & `visualNewInfo`
-- Plan [camera choreography](CAMERA_CHOREOGRAPHY.md) in board notes alongside `PLAN.ts`. Each move needs a starting frame, purpose, timed trigger, subject, path, destination, arrival time, acting cue and exit direction. Use existing shot fields and comments.
-- Sketch the travel corridor, foreground clearance and actor marks before decorating. Check sight lines at both ends and midway through turns.
-- Let a shot contain multiple related beats. Use 3-5 seconds as a rough pacing reference and cut when the viewer needs a new viewpoint.
-- Every shot must state **`visualNewInfo`**: what the audience *learns or feels visually* beyond repeating the spoken noun.
+## Example only
 
-## Camera board review
-For each directed shot, mark the gaze change, contact frame, focus destination, protected landmarks and arrival hold. Inspect a muted animatic and the closing-to-opening cut together. Run npm run test:camera from animation for the pilot regression suite.
+A cook offers an extra serving. These times illustrate staging. Replace them with real alignment.
+
+| Time | Cue | New information | Action | Camera and focus | Exit |
+|---|---|---|---|---|---|
+| 0.00–1.20 | The offer | The plate is empty | Diner looks down | Medium shot. Keep eyes and plate visible. | Follow the gaze |
+| 1.20–2.60 | The serving | Rice lands on the plate | Cook lowers the spoon at 1.80 | Close-up. Reach the plate by 1.70. Hold through contact. | Cut on spoon lift |
+| 2.60–3.80 | The reaction | Diner is surprised | Eyes widen before the head moves | Hold the face with space for eyebrows. | Return to the plate |
+
+## Before adding detail
+
+- Give every shot a unique id, setId, startSec, endSec and visualNewInfo. Check for gaps and overlaps. End on the narration duration rounded up to a frame.
+- Choose distinct cast silhouettes. Check [supported drawings](CAPABILITIES.md). Mark feet, wrists and the prop contact point.
+- Build only the locations the story needs. Keep the subject clear at the start, middle and end of each camera move.
+- Show physical cause and effect. Avoid explanatory sign text. If a number matters, verify it before using a diagram.
+- Preview the sequence with simple shapes. If the action is unclear without sound, fix the framing before adding textures.
+
+For details use [storytelling](VISUAL_STORYTELLING.md), [acting](CINEMATOGRAPHY_AND_ACTING.md) and [cinematography](CAMERA_CHOREOGRAPHY.md).

@@ -1,18 +1,33 @@
-# Mandatory 8-Gate Quality Assurance Protocol
+# Review the requested output
 
-1. **Gate 1 — Script Visualizability:** Concrete actions/objects, curiosity hook in `0–3 s`, `125–145` words.
-2. **Gate 2 — Plan Linter (`node scripts/validate_plan.mjs`):** `>=4` shot archetypes, `>=1` `macroInsert`, `0` crossfades, mean shot `<=5.8 s`, `<=4` motivated kicks/min.
-3. **Gate 3 — Character Turnaround Sheet & Close-Up Crispness (`scene_audit.mjs`):** Run `node scripts/scene_audit.mjs <CompId> out/<slug>/audit` and inspect `turnaround_sheet.jpg` via `read_file`: distinct cast silhouettes, rear-facing spectators facing focal target, `tier=3` (`1800x3000`) sharp ink in close-ups.
-4. **Gate 4 — Environment, Draw Calls & Lighting (`scene_audit.mjs` + stills):** `<= 80` meshes per `StageSet`, 3-plane depth (`FG/MG/BG`), swaying `WIND` props, practical `PointLight` pools warming nearby cards, zero `#000000` shadow blobs.
-5. **Gate 5 — Blocking, Occlusion, PropSocket & Motion Review (`scene_audit.mjs` + animatic):** `0` raycast face occlusions, `<= 4 px` `PropSocket` hand-to-prop lock, `30°/30%` cut continuity, and review playback for clean relocations and authored footwork where needed.
-   - Watch each [sequence](CAMERA_CHOREOGRAPHY.md) at normal speed at phone size, first muted and then with narration. Verify the trigger, contact, consequence and reaction remain legible in order. Check arrival against the approved cue.
-   - Scrub turns and transitions for blocked faces, exposed card edges, focus slips, clipping, reversed travel and jumps in subject scale or speed. Check caption clearance and the last visible frame against the opening for loops.
-   - Flag repeated automatic drift, unmotivated roll or whips, and pushes that crop evidence. Record the timestamp and correction for each failure.
-6. **Gate 6 - Audio**. Follow [listening checks](AUDIO_DIRECTION.md). Aim for -15 +/- 0.5 LUFS and true peak <= -1 dBTP. Investigate LRA below 3.5 LU. Confirm contact sync, dialogue clarity, music and key effects by ear. Record any checks that remain pending.
-7. **Gate 7 — `short_qa.py` Telemetry:** Zero black/unplanned-white/dead-freeze spans, review motion contrast in playback. Distinguish a settled camera with active subjects from a frozen frame.
-8. **Gate 8 — Final Director Playback Sign-Off:** End-to-end watch of master `.mp4` + contact sheets.
+For each applicable check record pass, fail or unverified plus evidence. A command exit code only verifies that command. Fix failures and repeat the affected checks. Leave unperformed checks visible in the handoff.
 
-## Environment review
-Compare matching before/after frames at 1080×1920 and phone scale. Check a wide, a close-up and the full camera move for texture crawl, stretched grain, floating feet, clipping, exposed set edges and foreground obstructions. Confirm neutral whites, legible silhouettes and culturally appropriate props. Seek to the same frame twice to check repeatability. Record draw calls (target below 80 per set), peak memory and render time against baseline. Flag unmeasured items.
+| Step | Inspect | Pass condition |
+|---|---|---|
+| 1. Story | Opening three seconds and final answer | The viewer sees the question and a supported payoff. Follow the brief for runtime. |
+| 2. Timing | Script, WAV, word alignment and board | Same narration version. Every shot adds information. No unintended gaps or overlapping scenes. |
+| 3. Cast | audit/turnaround_sheet.jpg and a close-up | Characters are distinct, facial features visible and ink sharp. |
+| 4. Sets | Wide, contact and close-up frames | Neutral whites, grounded props, clear silhouettes and stable textures. Check camera edges. |
+| 5. Motion | audit/scene_audit.json and playback | Read warnings. Check gaze, hands, feet and camera clearance. Watch muted at phone size. Compare the last and first frames for loops. |
+| 6. Sound | Listen to the complete mix | Clear narration, contacts in sync. Aim for −15 ± 0.5 LUFS and true peak at or below −1 dBTP. Investigate LRA below 3.5 LU. See [audio](AUDIO_DIRECTION.md). |
+| 7. Export | Final file and report.md | Expected dimensions, duration, frame rate and audio track. Inspect unexpected black, white, frozen or popping frames. |
+| 8. Playback | Entire exported MP4 with sound | No clipping, missing artwork, distracting jumps or sync drift. Record what remains for human review. |
 
-Check camera continuity on the last visible frame and frame zero. Inspect the audit for projected subject margins, geometry collisions and repeated moves. Seek backward to verify frame determinism.
+## Two easy mistakes
+
+- The hand audit uses a fixed error estimate. Check actual grip alignment at approach, contact and release. Aim for four pixels or less at authoring size. Do not report a measured distance without measuring it.
+- Scene audit mesh counts are estimates. The target is below 80 per set. Use renderer telemetry for actual draw calls. [Benchmark](CAPABILITIES.md) counts include post-processing.
+
+## Final file check
+
+Run from the animation project. Replace sample-story with the real output folder. Requires Python, NumPy, Pillow, FFmpeg and ffprobe.
+
+```sh
+python scripts/short_qa.py out/sample-story/video.mp4 out/sample-story/qa
+```
+
+Open out/sample-story/qa/report.md and the sheets. Record any flagged frame and its time. Cuts may need manual review. If the check fails, follow [recovery](RECOVERY.md).
+
+## Example handoff
+
+“Preview rendered to out/sample-story/preview.mp4. The grip slips at 1.80 s. Camera tests passed. Listening and final export are pending.”

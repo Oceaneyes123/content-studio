@@ -1,5 +1,7 @@
 # Audio direction
 
+Run audio_lib commands from the skill folder. Other animation commands run from channels/bakit-nga-ba/animation.
+
 ## Compose from the picture
 
 Lock narration, frame count and the visual event timeline first. Copy the [episode 48 cue sheet](../templates/audio-starter/pilot48.json) to the production directory and replace its timings. Preserve exact seconds from the episode plan. Rebuild after any timing change.
