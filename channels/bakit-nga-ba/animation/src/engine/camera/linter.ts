@@ -1,3 +1,4 @@
+import {SAFE} from "./framing";
 import * as THREE from "three";
 import { CameraDirector, ShotSpec } from "./CameraDirector";
 import { WorldStage } from "../world/WorldStage";
@@ -73,6 +74,10 @@ export function lintShotContinuity(shots: ShotSpec[]): ContinuityLintResult {
   for (let i = 0; i < director.shots.length - 1; i++) {
     const a = director.shots[i];
     const b = director.shots[i + 1];
+    if (i > 0 && a.direction && a.direction.move === b.direction?.move &&
+        director.shots[i-1].direction?.move === a.direction.move) {
+      warnings.push("Three consecutive " + a.direction.move + " moves through shot " + b.id);
+    }
     if (a.setId !== b.setId || b.transitionIn !== "cut") continue;
 
     const endA = director.evaluate(Math.max(a.startSec, a.endSec - 0.04));
@@ -87,11 +92,13 @@ export function lintShotContinuity(shots: ShotSpec[]): ContinuityLintResult {
     const yawA = Math.atan2(vA.x, vA.z);
     const yawB = Math.atan2(vB.x, vB.z);
     const yawDeltaDeg = Math.abs(normalizeAngleRad(yawB - yawA)) * (180 / Math.PI);
+    // View separation includes elevation. The line of action still uses horizontal yaw.
+    const angleDeg = THREE.MathUtils.radToDeg(vA.angleTo(vB));
     const distRatio = Math.abs(dB - dA) / Math.max(dA, 0.1);
 
-    if (targetDelta < 1.8 && yawDeltaDeg < 26 && distRatio < 0.25) {
+    if (targetDelta < 1.8 && angleDeg < 26 && distRatio < 0.25) {
       warnings.push(
-        `30-degree/30%-scale jump-cut risk between Shot ${a.id} (${a.name}) -> Shot ${b.id} (${b.name}): Δyaw=${yawDeltaDeg.toFixed(1)}°, Δdist=${(distRatio * 100).toFixed(0)}%.`
+        `30-degree/30%-scale jump-cut risk between Shot ${a.id} (${a.name}) -> Shot ${b.id} (${b.name}): Δview=${angleDeg.toFixed(1)}°, Δdist=${(distRatio * 100).toFixed(0)}%.`
       );
     }
 
@@ -142,9 +149,9 @@ export function auditEpisodeScene(
     });
     drawCallsBySet[id] = meshCount;
     if (meshCount > 140) {
-      errors.push(`StageSet '${id}' has ${meshCount} draw calls (> 140 max). Batch static boxes with Batch.`);
+      errors.push(`StageSet '${id}' has ${meshCount} meshes (> 140 max). Batch static boxes with Batch.`);
     } else if (meshCount > 80) {
-      warnings.push(`StageSet '${id}' has ${meshCount} draw calls (> 80 target). Consider batching props.`);
+      warnings.push(`StageSet '${id}' has ${meshCount} meshes (> 80 target). Consider batching props.`);
     }
   }
 
@@ -166,7 +173,17 @@ export function auditEpisodeScene(
       shot.endSec - Math.min(0.12, dur * 0.15),
     ];
 
-    for (const sec of sampleTimes) {
+    if (shot.direction) {
+      const span = Math.max(0, shot.endSec - shot.startSec - 1/fps);
+      const [start,end] = shot.direction.travel ?? [0,1];
+      for (const f of [0, (start+end)/2, end, 1]) sampleTimes.push(shot.startSec + span*f);
+    }
+    const poseSamples = new Set(sampleTimes);
+    if (shot.direction) {
+      for (let f=Math.ceil(shot.startSec*fps); f/fps<shot.endSec; f++) sampleTimes.push(f/fps);
+    }
+    let unsafe = false;
+    for (const sec of new Set(sampleTimes.sort((a,b) => a-b))) {
       const frame = Math.round(sec * fps);
       const camState = camDirector.evaluate(sec, fps);
       const preset = world.applyPreset(
@@ -191,7 +208,7 @@ export function auditEpisodeScene(
         frame
       );
 
-      choreo.updateFrame(
+      if (poseSamples.has(sec)) choreo.updateFrame(
         camState.shot.setId,
         camState.shot.portalSetId,
         sec,
@@ -211,15 +228,47 @@ export function auditEpisodeScene(
       // Collect opaque meshes in active set(s) for occlusion raycasts
       const setMeshes: THREE.Object3D[] = [];
       const activeSet = world.sets.get(camState.shot.setId);
-      activeSet?.group.traverse((o) => {
+      activeSet?.group.traverseVisible((o) => {
         if (isOpaqueGeometry(o)) setMeshes.push(o);
       });
       if (camState.shot.portalSetId) {
-        world.sets.get(camState.shot.portalSetId)?.group.traverse((o) => {
+        world.sets.get(camState.shot.portalSetId)?.group.traverseVisible((o) => {
           if (isOpaqueGeometry(o)) setMeshes.push(o);
         });
       }
 
+      if (shot.direction) {
+        const framing = shot.direction.framing;
+        if (framing && !unsafe) {
+          const [l,r,t,b] = SAFE[framing.platform];
+          unsafe = framing.points(sec).some(point=>{
+            const p = new THREE.Vector3(...point).project(probeCam);
+            return p.x<2*l-1 || p.x>1-2*r || p.y<2*b-1 || p.y>1-2*t || Math.abs(p.z)>1;
+          });
+          if (unsafe) warnings.push(`Shot ${shot.id} exceeds ${framing.platform} framing at ${sec.toFixed(2)}s`);
+        }
+        const points = shot.direction.landmarks ?? [];
+        if (points.some(point => {
+          const v = new THREE.Vector3(...point).project(probeCam);
+          return Math.abs(v.x) > .85 || Math.abs(v.y) > .78 || Math.abs(v.z) > 1;
+        })) warnings.push(`Shot ${shot.id} at ${sec.toFixed(2)}s places evidence near or beyond the frame edge`);
+
+        // Probe the near plane and the path to the next frame, excluding cuts.
+        const next = camDirector.evaluate(Math.min(sec + 1/fps, shot.endSec - 1/fps), fps);
+        const step = next.pos.clone().sub(probeCam.position);
+        for (const delta of [step, probeCam.getWorldDirection(new THREE.Vector3()).multiplyScalar(probeCam.near)]) {
+          if (delta.lengthSq() < 1e-10) continue;
+          raycaster.near = 0;
+          raycaster.far = delta.length();
+          raycaster.set(probeCam.position, delta.normalize());
+          if (raycaster.intersectObjects(setMeshes, false).length) {
+            errors.push(`Shot ${shot.id} camera clips scenery at ${sec.toFixed(2)}s`);
+            break;
+          }
+        }
+      }
+
+      if (!poseSamples.has(sec)) continue;
       for (const inst of choreo.actors) {
         if (!inst.root.visible) continue;
         const actorId = inst.spec.character.id;

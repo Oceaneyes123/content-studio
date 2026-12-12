@@ -30,3 +30,5 @@ Alternate shot scales (`>=30%` distance or `>=30°` angle change on same-subject
 - Bind prop motion to its cause. A controller button responds to an attempted input; a CRT reacts to a tap; current crosses contacts after seating. Do not add decorative motion merely to keep pixels changing.
 - `patSurface` lifts the socket-bound hand and returns to contact at `startSec + 0.42 * actionSec`, using the default duration when omitted. Match that contact time to the prop response and existing audio cue. Inspect both hands and reverse seeks.
 - Whenever a character turns a crank, applies tape, writes on a board, or holds a 3D mechanism, attach a `THREE.Object3D` socket in `sets.ts` and bind `rightHandSocket: "<socketName>"` in `ActionBeat` so `ChoreographyStage` can use the socket as a wrist target. Check the hand position in playback.
+
+Review directed shots at start, midpoint, arrival and contact. Check the focus pull after the gaze shift. Keep card angles shallow and cut to a reaction after the action settles.

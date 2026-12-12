@@ -14,3 +14,5 @@
 
 ## Environment review
 Compare matching before/after frames at 1080×1920 and phone scale. Check a wide, a close-up and the full camera move for texture crawl, stretched grain, floating feet, clipping, exposed set edges and foreground obstructions. Confirm neutral whites, legible silhouettes and culturally appropriate props. Seek to the same frame twice to check repeatability. Record draw calls (target below 80 per set), peak memory and render time against baseline. Flag unmeasured items.
+
+Check camera continuity on the last visible frame and frame zero. Inspect the audit for projected subject margins, geometry collisions and repeated moves. Seek backward to verify frame determinism.

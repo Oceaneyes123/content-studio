@@ -20,3 +20,6 @@ Instead of placing 6 barren squares on one giant lawn:
 - Sketch the travel corridor, foreground clearance and actor marks before decorating. Check sight lines at both ends and midway through turns.
 - Let a shot contain multiple related beats. Use 3-5 seconds as a rough pacing reference and cut when the viewer needs a new viewpoint.
 - Every shot must state **`visualNewInfo`**: what the audience *learns or feels visually* beyond repeating the spoken noun.
+
+## Camera board review
+For each directed shot, mark the gaze change, contact frame, focus destination, protected landmarks and arrival hold. Inspect a muted animatic and the closing-to-opening cut together. Run npm run test:camera from animation for the pilot regression suite.

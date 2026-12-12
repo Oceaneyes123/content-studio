@@ -37,3 +37,5 @@ Use the [revised motion study](reports/motion.md) and [camera choreography guide
 ## Effects
 - Muzzle fire, glow/aura bursts, sparkles on impact, splash sprites, speed lines, dust puffs, music notes, stars,
   light shafts; all flat 2D cartoon sprites composited into the 3D scene.
+
+Keep the highest contrast near the story action. In a vertical frame, review the outer edges of key logos and diagrams against platform overlays. Favor an unbroken silhouette over extra background detail.

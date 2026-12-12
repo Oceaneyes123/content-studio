@@ -62,6 +62,7 @@ export interface CharacterIdentity {
   heightM: number;
   skin: string;
   hair: HairStyle;
+  clearBrows?: boolean;
   hairColor: string;
   hat?: HatStyle;
   hatColor?: string;
@@ -84,6 +85,10 @@ export interface ArmTarget2D {
 
 export interface EvaluatedActorPose {
   turn: TurnAngle;
+  stride?: number;
+  quarter?: number;
+  browBlend?: {from:BrowPose;to:BrowPose;mix:number};
+  mouthScale?: number;
   /** Volume-preserving vertical stretch (sx = 1 / sqrt(sy)) */
   stretchY: number;
   /** Torso lean in radians */

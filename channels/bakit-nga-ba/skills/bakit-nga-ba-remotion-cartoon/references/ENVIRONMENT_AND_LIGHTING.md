@@ -36,3 +36,7 @@
 - Call `batchScenery(group)` once after building static meshes. It projects textures in group space. Put moving parts in subgroups or add them afterwards. Add `contactShade` after batching at the receiving surface height.
 - Use `steamWisps` for food and grills. Animate scale and position from absolute time in the set tick. Keep opacity low over actors.
 - Try `window_day` for neutral interior side lighting. For a tabletop world, tune `EpisodePlanData.ink` near and far distances to the actual camera range. Check faces, signs and distant windows at phone size.
+
+For arcs and cranes, check the nearest foreground object and the far set boundary at mid-travel. Keep shadows and reflected highlights stable across the path.
+
+Use direction.lighting key and fill as end multipliers and rim for card separation. Set locationGrades by set ID. Add windowLight, atmosphere or ripple to a set once and call the returned functions from onTick (seconds for light and dust, normalized progress for a ripple). Keep additional shadow lights within the render budget.

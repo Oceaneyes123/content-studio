@@ -9,12 +9,12 @@ import path from "node:path";
 
 const windowsChrome = "C:/Program Files/Google/Chrome/Application/chrome.exe";
 const browserExecutable = process.env.REMOTION_BROWSER_EXECUTABLE || (fs.existsSync(windowsChrome) ? windowsChrome : undefined);
-const chromiumOptions = { gl: "angle" };
+const chromiumOptions = { gl: process.env.REMOTION_GL || "angle" };
 const scale = 4 / 3;
 console.log("Target dims:", 1080 * scale, 1920 * scale);
 
 const serveUrl = await bundle({
-  entryPoint: path.resolve("src/index.ts"),
+  entryPoint: path.resolve(process.env.EPISODE_ENTRY || "src/index.ts"),
   publicDir: path.resolve("public"),
   onProgress: (p) => { if (p % 25 === 0) console.log("Bundle", p + "%"); },
 });

@@ -19,6 +19,7 @@ The style reference is a channel studied privately (`references/`: STYLE_BIBLE.m
 
 User rules that apply:
 - Before blocking a location, follow the painted environment workflow in [Environment and lighting](references/ENVIRONMENT_AND_LIGHTING.md). Review against [QA gates](references/QA_GATES.md) before delivery.
+- Direct each beat with [visual storytelling](references/VISUAL_STORYTELLING.md), [transitions](references/SHOT_TRANSITIONS.md) and [educational graphics](references/EDUCATIONAL_GRAPHICS.md). Check the opening and loop together.
 - Keep scene lighting neutral by default. Treat warmth as a shot-level exception; see [lighting rules](references/ENVIRONMENT_AND_LIGHTING.md#3-practical-light-pools--cardmaterial).
 - Subtitles (optional / when requested): 1–2 word lower-third cartoon-outlined captions timed to `words.json` (still no 3D in-world text labels on props/signs).
 - Language: English or Tagalog. Read the [Tagalog scripting guide](references/script/tagalog_guide.md) before pitching, writing, or revising Filipino Shorts. It covers runtime, narration structure, loop endings, and TTS stress.
@@ -51,7 +52,7 @@ User rules that apply:
    - Hand-fix ASR spelling errors, stripped accents, phonetic respellings (restore standard spelling for display), and word timings in `words.json`. Everything is timed to `words.json`.
    - If using subtitles, generate `src/videos/<name>/captions.ts` from `words.json` (1–2 words per cue; see **Subtitles** below).
 4. **Shot plan.** Reuse `StudioSceneComposer` and episode-local `PLAN.ts` / `sets.ts` when the shared engine exists. Before building sets, complete the [sequence board](references/PREPRODUCTION_GUIDE.md) and [camera choreography](references/CAMERA_CHOREOGRAPHY.md) for every sequence. Coordinate camera arrivals with acting and physical evidence using the [camera and acting guide](references/CINEMATOGRAPHY_AND_ACTING.md). Review motion against the [QA gates](references/QA_GATES.md). Register the composition without removing existing entries. Only copy `templates/bridge/` into projects that still use the legacy implementation; the names below describe that implementation.
-   - Set the episode’s total from the shot plan and target runtime. Multiply the duration in seconds by the frame rate and round to a whole frame. Use the same frame count in Remotion and the episode’s audio timeline.
+   - For current episodes use Math.ceil(timing.duration_seconds * fps) from the approved narration. Use the same frame count in Remotion and the episode’s audio timeline.
    - `SHOTS`: id, a/b frames, light day/golden, crowd mode, `tau` story time.
    - `XFADE`: crossfades at place/time changes.
    - `FLASH_AT`: a white flash after the hook.
@@ -75,13 +76,13 @@ User rules that apply:
    - Every pixel parameter scales with output height / 1920.
    - Render the 1–2 word subtitle overlay inside an `<AbsoluteFill>` layer above `<ShotView>` and `flash` in the `1080x1920` composition root.
 8. **Sound**. Follow [audio direction](references/AUDIO_DIRECTION.md). Plan score sections, contact cues and ambience from the verified timeline. Compare isolated stems and matched mixes before adopting a soundtrack. Keep the approved master unchanged.
-9. **Look checks.** Run `node scripts/bridge-stills.mjs out/<name>/x_ 100,400 0.5`.
+9. **Legacy bridge look checks.** Run `node scripts/bridge-stills.mjs out/<name>/x_ 100,400 0.5`.
    - Set `BRIDGE_ENTRY=src/sandboxes/<n>/index.tsx` to render a sandbox copy.
    - Make side-by-sides against reference frames with `python scripts/sbs_sheet.py out.jpg --ours ... --ref ...`.
    - Send them to an Opus max verifier: 1-3 images, a ≤200-word verdict.
 10. **Final render.**
     - `npx remotion render src/index.ts <Comp> out/<name>/video.mp4 --codec h264 --crf 16 --scale 1.3333`
-    - Mux with `-map 0:v:0 -map 1:a:0` (Remotion writes a silent audio track).
+    - Only for verified silent exports, mux with `-map 0:v:0 -map 1:a:0`. Preserve existing audio in StudioSceneComposer exports.
     - QA: `python scripts/short_qa.py final.mp4 out/<name>/qa shots.json` checks every frame for black, white, frozen and pop frames, plus loudness and sheets.
     - Confirm the final muxed MP4 matches the episode’s target runtime using the duration in the QA report.
     - Fix anything it finds, then run a deep Opus audit.
@@ -181,3 +182,9 @@ When including burned-in subtitles:
    - Cartoon ink typography: `fontFamily: "'Arial Black', 'Trebuchet MS', sans-serif"`, `fontWeight: 900`, `fontSize: 82`, `lineHeight: 1.12`, `color: "#fffdf5"`, `WebkitTextStroke: "15px #241726"`, **`paintOrder: "stroke fill"`** (critical so the thick plum `#241726` stroke sits behind the fill instead of eating into letter strokes), `textShadow: "0 8px 18px rgba(24, 15, 28, 0.48)"`, `letterSpacing: "-0.5px"`.
    - Micro pop-in: scale from `0.92` to `1.0` over `0.08 s` (`Math.min(1, Math.max(0.92, 0.92 + ((t - cap.start) / 0.08) * 0.08))`).
 4. **Preview before rendering:** check active caption frames at `0.5` scale via `node scripts/stills.mjs` (or live in Remotion Studio) before launching the 2K render.
+
+## Acting and coverage
+For an emotional beat, choose a [reaction and release](references/CHARACTER_EXPRESSIONS.md). Tie the gaze shift and [camera travel](references/CAMERA_CHOREOGRAPHY.md) to the same visible cue. Check the expression sheet before reviewing the shot in motion.
+
+## Version 2 independent episodes
+Use the animation README's episode:new, episode:check and episode:render workflow for new independent entries. Keep existing registrations intact. Use src/benchmarks/episode.tsx as the executable lighting, acting and camera example. The samples in benchmarks/candidate require creative review. Legacy bridge-only commands and timing conventions do not apply to this workflow.

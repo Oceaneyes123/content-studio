@@ -1,3 +1,5 @@
+import {COVERAGE} from "./Cinematography";
+import {direct, focusDepth, type Direction} from "./CameraPaths";
 import * as THREE from "three";
 import { LightPresetName } from "../lighting/presets";
 
@@ -35,6 +37,7 @@ export interface CameraKey {
 }
 
 export interface ShotSpec {
+  direction?: Direction;
   id: number;
   name: string;
   setId: string;
@@ -180,7 +183,11 @@ export class CameraDirector {
     let roll = 0;
     let focusDist: number;
 
-    if (shot.keys && shot.keys.length > 0) {
+    const framePhase = THREE.MathUtils.clamp((tSec - shot.startSec) / Math.max(1 / fps, dur - 1 / fps), 0, 1);
+    if (shot.direction) {
+      ({pos, target, fov} = direct(shot, shot.direction, framePhase, def.fov, tSec));
+      focusDist = pos.distanceTo(target);
+    } else if (shot.keys && shot.keys.length > 0) {
       // Multi-keyframe energetic camera swoops matching ParolShort's dynamic feel!
       const k0 = shot.keys[0];
       pos = new THREE.Vector3(...k0.camPos);
@@ -336,6 +343,7 @@ export class CameraDirector {
     const explicitFocus = shot.focusDist !== undefined || shot.focusDistEnd !== undefined ||
       shot.keys?.some(k => k.focusDist !== undefined);
     if (!explicitFocus) focusDist = pos.distanceTo(target);
+    if (shot.direction?.focus) focusDist = focusDepth(shot.direction.focus, framePhase, pos, target);
 
     return {
       shot,
@@ -345,7 +353,7 @@ export class CameraDirector {
       fov,
       roll,
       focusDist: Math.max(0.6, focusDist),
-      dofBlur: shot.dofBlur ?? def.dofBlur,
+      dofBlur: shot.dofBlur ?? (shot.direction?.coverage ? COVERAGE[shot.direction.coverage].blur : def.dofBlur),
       whipBlurVec: [whipX, whipY],
       subtitleTopPercent: shot.subtitleTopPercent ?? 76,
     };

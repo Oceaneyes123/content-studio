@@ -9,6 +9,11 @@
     "render": "node scripts/render.mjs",
     "preview": "node scripts/render_preview.mjs",
     "stills": "node scripts/stills.mjs",
+    "episode:new": "node scripts/episode.mjs new",
+    "episode:check": "node scripts/episode.mjs check",
+    "episode:render": "node scripts/episode.mjs render",
+    "benchmark": "node scripts/benchmark.mjs",
+    "test:camera": "node scripts/check-camera.mjs",
     "audit:scene": "node scripts/scene_audit.mjs"
   },
   "keywords": [],

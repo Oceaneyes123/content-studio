@@ -20,10 +20,14 @@ const branches = [
 
 export function ExpansionMap({ frame }: { frame: number }) {
   if (frame < Math.round(expansionStart * FPS) || frame >= Math.round(expansionEnd * FPS)) return null;
+  // Reveal the map from the green storefront, then let the origin marker land.
+  const ageFrames = frame - Math.round(expansionStart * FPS);
+  const radius = interpolate(ageFrames, [0, 11], [0, 95], {extrapolateRight:"clamp"});
   const zoom = interpolate(frame / FPS, [expansionStart, expansionEnd], [.96, 1.035],
     { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
     <AbsoluteFill style={{
+      clipPath: `circle(${radius}% at 64% 50%)`,
       backgroundColor: "#b8e0e5",
       backgroundImage: "radial-gradient(ellipse at 54% 49%, #d6eef0 12%, #91c6d8 100%)",
       overflow: "hidden",
@@ -40,6 +44,12 @@ export function ExpansionMap({ frame }: { frame: number }) {
         </svg>
         <Img src={outlineSrc} alt="" style={{ width: "100%", height: "100%", position: "absolute",
           filter: "drop-shadow(0 7px 0 #35697545)" }} />
+        {ageFrames >= 17 && ageFrames < 38 && (
+          <svg viewBox="0 0 1080 1920" style={{ position:"absolute", inset:0 }}>
+            <circle cx="547.48" cy="1104.4" r={16 + (ageFrames-17)*4}
+              fill="none" stroke="#056737" strokeWidth="7" opacity={(38-ageFrames)/21}/>
+          </svg>
+        )}
         {branches.map(({ lon, lat, at, origin }) => {
           const age = frame - Math.round(at * FPS);
           if (age < 0) return null;

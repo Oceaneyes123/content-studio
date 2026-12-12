@@ -1,3 +1,5 @@
+import {StoryLayer, type StoryCue} from "../fx/StoryLayer";
+import {ExpressionSheet} from "../character/ExpressionSheet";
 import React, { useEffect, useMemo } from "react";
 import * as THREE from "three";
 import { AbsoluteFill, Audio, getInputProps, staticFile, useCurrentFrame, useRemotionEnvironment, useVideoConfig } from "remotion";
@@ -27,6 +29,9 @@ import { StudioSubtitles, CaptionCard } from "./Subtitles";
 import { FxStage, FxCueSpec } from "../fx/fxKit";
 
 export interface EpisodePlanData {
+  story?: StoryCue[];
+  locationGrades?: Record<string, import("../post/grade").GradeParams>;
+  benchmark?: boolean;
   ink?: InkOptions;
   slug: string;
   durationSec: number;
@@ -155,6 +160,13 @@ const InnerRigDriver: React.FC<{
     camState.shotProgress
   );
 
+  const direction = camState.shot.direction;
+  const light = direction?.lighting;
+  if (light) {
+    const mix = THREE.MathUtils.smootherstep(camState.shotProgress,0,1);
+    engine.world.sun.intensity *= THREE.MathUtils.lerp(1,light.key,mix);
+    engine.world.hemi.intensity *= THREE.MathUtils.lerp(1,light.fill,mix);
+  }
   perspCam.position.copy(camState.pos);
   perspCam.fov = camState.fov;
   perspCam.up.set(Math.sin(camState.roll), Math.cos(camState.roll), 0);
@@ -181,7 +193,7 @@ const InnerRigDriver: React.FC<{
     preset.cardAmbient,
     preset.cardSun,
     preset.cardRim,
-    preset.rimStrength,
+    preset.rimStrength * (light?.rim ?? 1),
     practicals,
     engine.allSockets
   );
@@ -200,18 +212,36 @@ const InnerRigDriver: React.FC<{
   // Project focus distance cleanly along view axis
   perspCam.getWorldDirection(_fwd);
   fx.dof.focus = Math.max(0.4, camState.focusDist);
-  fx.dof.cInf = camState.dofBlur;
+  const follow = direction?.focusOn;
+  if (follow) {
+    const subject = "actor" in follow
+      ? engine.choreo.actors.find(a=>a.spec.character.id===follow.actor && a.root.visible)?.headWorldPos
+      : engine.world.sets.get(camState.shot.setId)?.sockets[follow.socket]?.getWorldPosition(new THREE.Vector3());
+    if (!subject) throw Error("Missing focus subject in shot " + camState.shot.id);
+    fx.dof.focus = Math.max(.4,subject.clone().sub(perspCam.position).dot(_fwd));
+  }
+  const aperture = direction?.optics?.aperture;
+  fx.dof.cInf = aperture ? THREE.MathUtils.clamp(camState.dofBlur*2.8/aperture,0,24) : camState.dofBlur;
   fx.whip.dir = camState.whipBlurVec;
   fx.bloom.intensity = preset.bloomIntensity;
   fx.grade.set(
-    PRESET_GRADES[camState.shot.lightPreset],
+    plan.locationGrades?.[camState.shot.setId] ?? PRESET_GRADES[camState.shot.lightPreset],
     camState.shot.lightPresetEnd ? PRESET_GRADES[camState.shot.lightPresetEnd] : undefined,
     camState.shotProgress
   );
 
   useFrame((_, delta) => {
     fx.composer.setSize(size.width, size.height);
-    fx.composer.render(delta);
+    if (!plan.benchmark) return fx.composer.render(delta);
+    const reset = gl.info.autoReset;
+    gl.info.autoReset = false;
+    gl.info.reset();
+    try {
+      fx.composer.render(delta);
+      console.log("FRAME_STATS:"+JSON.stringify({...gl.info.render,...gl.info.memory,frame}));
+    } finally {
+      gl.info.autoReset = reset;
+    }
   }, 1);
 
   return <primitive object={engine.world.root} dispose={null} />;
@@ -232,13 +262,19 @@ export const StudioSceneComposer: React.FC<StudioSceneComposerProps> = ({
   const frame = useCurrentFrame();
   const { width, height, fps } = useVideoConfig();
   const { isPlayer } = useRemotionEnvironment();
-  const inputProps: { auditMode?: "audit" | "turnaround" } | undefined =
+  const inputProps: { auditMode?: "audit" | "turnaround" | "expressions"; actorId?: string } | undefined =
     isPlayer ? undefined : getInputProps();
 
   const camDirector = useMemo(
     () => new CameraDirector(plan.shots, plan.kicks ?? []),
     [plan.shots, plan.kicks]
   );
+
+  if (inputProps?.auditMode === "expressions") {
+    const actor = inputProps.actorId ? plan.actors.find(a => a.character.id === inputProps.actorId) : plan.actors[0];
+    if (!actor) throw Error("Select a valid actorId for the expression sheet");
+    return <ExpressionSheet actor={actor.character}/>;
+  }
 
   if (inputProps?.auditMode === "turnaround") {
     return <TurnaroundSheet actors={plan.actors} title={`${plan.slug.toUpperCase()} — TURNAROUND SHEET`} />;
@@ -268,6 +304,7 @@ export const StudioSceneComposer: React.FC<StudioSceneComposerProps> = ({
           auditMode={inputProps?.auditMode === "audit"}
         />
       </ThreeCanvas>
+      {plan.story && <StoryLayer cues={plan.story} frame={frame} fps={fps}/>}
       <StudioSubtitles cards={captions} topPercent={subtitleTop} />
       {audioSrc ? <Audio src={staticFile(audioSrc)} /> : null}
     </AbsoluteFill>

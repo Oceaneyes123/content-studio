@@ -1,3 +1,4 @@
+import {crossing} from "./crossing";
 import * as THREE from "three";
 import { batchScenery as batchStatic, paintedFinish, contactShade, steamWisps, Batch, makeToonMaterial, type StageSetHandle } from "../../engine";
 import { shotAt } from "./PLAN";
@@ -411,16 +412,10 @@ function market(signs: Signs) {
   set.onTick = (t) => {
     const id = shotAt(t);
     for (const [i, person] of people.entries()) {
-      const a = id >= 12 ? ease(t, 40.45 + i * .68, 42.30 + i * .68) : 0;
+      const {x,y,z,yaw} = crossing(t,i);
       const overflow = i >= 4;
-      const x0 = -.66 + i * .073;
-      const x1 = .68 - i * .068;
-      const z0 = .28 + i * .108;
-      const z1 = .245 + i * .108;
-      const detour = Math.sin(a * Math.PI) * .34;
-      person.position.set(lerp(x0, x1, a), .051 + .018 * Math.abs(Math.sin(t * 14 + i)) * Math.sin(a * Math.PI),
-        lerp(z0, z1, a) + detour);
-      person.rotation.y = Math.PI + Math.sin(a * Math.PI) * 1.32;
+      person.position.set(x,y,z);
+      person.rotation.y = yaw;
       person.visible = id >= 12 && (!overflow || t >= 43.8) && id <= 21;
     }
     route.visible = id === 20 || id === 21;

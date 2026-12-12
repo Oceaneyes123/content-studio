@@ -411,7 +411,7 @@ function drawHairAndHat(
       p.poly(sp, null, ow);
     } else {
       // Benchmark `toon.ts` scalloped hairline cap (`shortCap`, `sidePart`, `braids`, `grandmaBun`, `balding`)
-      const cut = crown + 0.42 * HH;
+      const cut = crown + (char.clearBrows ? .245 : .42) * HH;
       const keep = (x: number, y: number) => y < cut || (isProfile && x < cx - 6 * u && y < hc + 0.42 * H.b);
       const n = hp.length;
       const startIdx = Math.max(
@@ -482,7 +482,7 @@ function drawFrontFace(
   W: number
 ) {
   const u = W / 100;
-  const ex = 12.5 * u;
+  const ex = (12.5 - Math.abs(pose.quarter ?? 0)*2) * u;
   const ey = hc;
   const look = pose.gazeX * 3 * u;
   const lw = 3.8 * u;
@@ -508,19 +508,17 @@ function drawFrontFace(
     }
 
     // Tapered cartoon eyebrows
-    const by = ey - 18.5 * u;
-    let dI = 0;
-    let dO = -1;
-    if (pose.brow === "raised") {
-      dI = -5;
-      dO = -4;
-    } else if (pose.brow === "furrowed") {
-      dI = 3.5;
-      dO = -2;
-    } else if (pose.brow === "sad") {
-      dI = -3;
-      dO = 2;
-    }
+    const by = ey - (char.clearBrows ? 15 : 18.5) * u;
+    const offsets = (brow: EvaluatedActorPose["brow"]) => {
+      if (brow === "raised") return [-5,-4];
+      if (brow === "furrowed") return [3.5,-2];
+      if (brow === "skeptical") return side<0 ? [-6,-2] : [3,-1];
+      return brow === "sad" ? [-3,2] : [0,-1];
+    };
+    const {from,to,mix} = pose.browBlend ?? {from:pose.brow,to:pose.brow,mix:0};
+    const a = offsets(from), b = offsets(to);
+    const dI = a[0]+(b[0]-a[0])*mix;
+    const dO = a[1]+(b[1]-a[1])*mix;
     taper(p, [x - side * 8.5 * u, by + dI * u], [x + side * 8.5 * u, by + dO * u], 4.6 * u, 2.5 * u);
   });
 
@@ -541,7 +539,13 @@ function drawFrontFace(
     }
   }
 
-  drawMouth(p, pose.mouth, mx, my, u);
+  if (pose.sweatDrop) drawSweat(p, cx + 38*u, hc - 5*u, u);
+  drawMouth(p, pose.mouth, mx, my, u*(pose.mouthScale ?? 1));
+}
+
+function drawSweat(p: Pen, x: number, y: number, u: number) {
+  p.poly([[x,y-10*u],[x+5*u,y],[x+4*u,y+5*u],[x,y+7*u],[x-4*u,y+5*u],[x-5*u,y]], "#89d9f5", 2*u);
+  p.ell(x-1.5*u,y+u,1.2*u,2*u,WHITE,0);
 }
 
 function drawMouth(p: Pen, mouth: EvaluatedActorPose["mouth"], mx: number, my: number, u: number, k = 1) {
@@ -595,10 +599,11 @@ function drawProfileFace(p: Pen, char: CharacterIdentity, pose: EvaluatedActorPo
   } else {
     p.ell(ex + pose.gazeX * 3 * u, ey + pose.gazeY * 2.5 * u, 4.2 * u, 6.4 * u, INK_COL, 0);
   }
-  const [inner, outer] = pose.brow === "raised" ? [-5, -4] : pose.brow === "furrowed" ? [3.5, -2] : pose.brow === "sad" ? [-3, 2] : [0, -1];
+  const [inner, outer] = pose.brow === "raised" ? [-5, -4] : pose.brow === "furrowed" ? [3.5, -2] : pose.brow === "skeptical" ? [-6, 1] : pose.brow === "sad" ? [-3, 2] : [0, -1];
   taper(p, [ex + 8 * u, ey - 20 * u + inner * u], [ex - 7 * u, ey - 21 * u + outer * u], 4.6 * u, 2.5 * u);
   p.stroke([[hx + 44 * u, hy + 4 * u], [hx + 47.5 * u, hy + 9 * u], [hx + 43 * u, hy + 10 * u]], 3 * u);
-  drawMouth(p, pose.mouth, hx + 33 * u, hy + 21 * u, u, 0.62);
+  if (pose.sweatDrop) drawSweat(p, hx + 6*u, hy - 8*u, u);
+  drawMouth(p, pose.mouth, hx + 33 * u, hy + 21 * u, u*(pose.mouthScale ?? 1), 0.62);
   if (char.accessory === "eyeglasses" || char.accessory === "glassesMustache") {
     p.ell(ex, ey, 11 * u, 9.5 * u, null, 2.8 * u);
     p.stroke([[ex - 11 * u, ey - u], [hx - 10 * u, ey + u]], 2.4 * u);
@@ -619,7 +624,9 @@ function drawProfile(p: Pen, char: CharacterIdentity, pose: EvaluatedActorPose) 
   const torsoBot = hipY + 0.12 * HH, chin = torsoBot - SILHOUETTES[char.build].torso * HH, hc = chin - H.b;
   const light = -120 * Math.PI / 180, thick = thickAngle(light), ow = 5 * u;
   for (const isNear of [false, true]) {
-    const ax = 300 + (isNear ? ankleOffset : -ankleOffset), ay = ankY;
+    const swing = (isNear ? 1 : -1)*(pose.stride ?? 0);
+    const ax = 300 + (isNear ? ankleOffset : -ankleOffset)+swing*34*u;
+    const ay = ankY - Math.max(0,swing)*12*u;
     const dx = ax - 300, dy = ay - hipY, half = legLen / 2;
     const d = Math.max(1, Math.min(legLen - 0.01, Math.hypot(dx, dy)));
     const angle = Math.atan2(dy, dx) - Math.acos(Math.max(-1, Math.min(1, d / (2 * half))));
@@ -724,8 +731,8 @@ export function drawCharacterRig(
   for (const side of [-1, 1]) {
     const hx = 300 + side * legSpread;
     const fx = hx + side * 5 * M.u;
-    const fy = M.sole - 4 * M.u;
-    const kx = (hx + fx) * 0.5;
+    const fy = M.sole - (4+Math.max(0,side*(pose.stride ?? 0))*12)*M.u;
+    const kx = (hx + fx) * 0.5 + (pose.stride ?? 0)*M.u*6;
     const ky = (hipY + fy) * 0.5;
     g.lineCap = "round";
     g.strokeStyle = legCol;
@@ -830,7 +837,7 @@ export function drawCharacterRig(
   p.inkRing(hp, ow, thick);
 
   if (!isRear) {
-    drawFrontFace(p, char, pose, 300, hc, M.W);
+    drawFrontFace(p, char, pose, 300 + (pose.quarter ?? 0)*M.u*13, hc, M.W);
   }
   drawHairAndHat(p, g, char, hp, 300, hc, H, M.u, light, ow, 0, false, isRear, pose.secondaryLag);
 

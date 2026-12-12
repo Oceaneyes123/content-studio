@@ -29,11 +29,11 @@ fs.mkdirSync(outDir, { recursive: true });
 
 const windowsChrome = "C:/Program Files/Google/Chrome/Application/chrome.exe";
 const browserExecutable = process.env.REMOTION_BROWSER_EXECUTABLE || (fs.existsSync(windowsChrome) ? windowsChrome : undefined);
-const chromiumOptions = { gl: "angle" };
+const chromiumOptions = { gl: process.env.REMOTION_GL || "angle" };
 const publicDir = path.resolve(process.env.PUBLIC_DIR || "public");
 
 const serveUrl = await bundle({
-  entryPoint: path.resolve("src/index.ts"),
+  entryPoint: path.resolve(process.env.EPISODE_ENTRY || "src/index.ts"),
   publicDir,
 });
 
@@ -107,7 +107,7 @@ const reportPath = path.join(outDir, "scene_audit.json");
 fs.writeFileSync(reportPath, JSON.stringify(capturedReport, null, 2));
 
 console.log(`=== SCENE AUDIT: ${compId} (${capturedReport.slug}) ===`);
-console.log("Draw calls by set:", JSON.stringify(capturedReport.drawCallsBySet));
+console.log("Batched mesh estimates by set:", JSON.stringify(capturedReport.drawCallsBySet));
 console.log(
   `Cast (${capturedReport.castSummary.length}):`,
   capturedReport.castSummary.map((c) => `${c.id}[${c.build}/${c.hair}/${c.top}]`).join(", ")

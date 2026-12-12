@@ -9,3 +9,4 @@
 # Local episode audio used by Remotion.
 /public/**/narration.wav
 /public/**/*foley.ogg
+/src/videos/*/approved-timing.json

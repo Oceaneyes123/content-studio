@@ -31,3 +31,5 @@ A combines original tracks. B uses the new score and physical effects. C adds ac
 ## Listening checks
 
 Listen to dry narration, each musical part, Foley, accents, transitions and ambience. Then compare A/B/C at fixed volume with the picture. Check contacts within one frame, distinct repeated hits, intelligible Tagalog, musical continuity, room changes and pumping. Test headphones and a mono phone speaker. Check the loop on a complete episode. Record timestamps and playback devices. FFmpeg metrics alone cannot approve a mix.
+
+Review movement and contact cues together. Place a sound on the visible impact, leave space for the reaction, and check the narration through the loop seam.

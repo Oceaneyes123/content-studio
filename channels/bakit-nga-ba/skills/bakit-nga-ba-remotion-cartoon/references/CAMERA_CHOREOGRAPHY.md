@@ -43,3 +43,14 @@ Illustrative seconds only. Replace with episode cues. Keep the first three beats
 | 4.20-5.80 | Explain the flicker | Push toward the casing by 4.95. Cut on aligned detail to a conceptual interior view | Follow the connection shifting into place. Finish on the visible result. |
 
 Review using [motion QA](QA_GATES.md). If an essential action disappears, adjust blocking, travel or framing while preserving approved dialogue and timing.
+
+## Directed shots
+Use ShotSpec.direction for normalized travel and focus windows. Supply camPos, target and optional endpoints. A bend is the offset in metres at mid-travel. Use an arc to separate overlapping objects, track for a moving subject, and lock the camera during dense diagrams. Keep legacy keys separate. Lens presets specify vertical FOV. Review the full path in 9:16.
+
+## Coverage and rails
+Set direction.coverage to discovery, reaction, demonstration, pursuit or comparison. These supply lens, travel, easing and depth defaults. Override fovEnd or dofBlur for tight framing. An orbit rail uses degrees around the initial target and optional rise in metres. A cubic rail uses two absolute control points and camPosEnd. Choose a rail or bend. Set follow.at to the same pure episode-time position function used by the subject, with weight in [0,1] and optional lagSec. Keep the gaze and camera independent of previous renders. Check the start, arrival and any occlusion between them.
+
+## Vertical framing
+Use a spline rail with via points and linear easing for roughly constant travel speed. Set optics.mm and sensorHeight in millimetres (36 mm portrait default). Aperture scales the illustrated blur and breathing adds a small FOV change over a rack. Use focusOn.actor for head tracking or focusOn.socket for animated set props. Actor focus uses the head anchor as an eye-line estimate.
+
+Supply framing.points(seconds) with crown, wrist and prop edges in set coordinates. Pick shorts, reels, tiktok or clean guides. Fit adjusts FOV up to maxFov. Author framing.obstacles as minimum and maximum world box coordinates for walls along the line of sight. The camera can move forward abruptly around an obstruction. Inspect the full move and revise the rail for a smooth path.

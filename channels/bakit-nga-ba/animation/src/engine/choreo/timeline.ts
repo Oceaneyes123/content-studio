@@ -1,3 +1,5 @@
+import {posture,type BodyLanguage} from "../character/performance";
+import {expressionAt, type Reaction} from "../character/expressions";
 import * as THREE from "three";
 import {
   CharacterIdentity,
@@ -39,6 +41,8 @@ export type GestureType =
   | "highFive";
 
 export interface ActionBeat {
+  reaction?: Reaction;
+  body?: BodyLanguage;
   startSec: number;
   endSec: number;
   gesture: GestureType;
@@ -68,6 +72,7 @@ export interface ActorTrackSpec {
   initialPos: [number, number, number];
   initialYaw?: number;
   waypoints?: Waypoint[];
+  performance?: boolean;
   beats: ActionBeat[];
 }
 
@@ -116,7 +121,7 @@ function evaluateBlocking(
   initialYaw: number,
   waypoints: Waypoint[] | undefined,
   tSec: number
-): { pos: THREE.Vector3; moveYaw: number | null; speed: number } {
+): { pos: THREE.Vector3; moveYaw: number | null; speed: number; traveled?: number } {
   if (!waypoints || waypoints.length === 0) {
     return {
       pos: new THREE.Vector3(...initialPos),
@@ -127,6 +132,7 @@ function evaluateBlocking(
 
   const pts: Waypoint[] = [{ sec: 0, pos: initialPos }, ...waypoints];
 
+  let traveled = 0;
   for (let i = 0; i < pts.length - 1; i++) {
     const a = pts[i];
     const b = pts[i + 1];
@@ -137,6 +143,7 @@ function evaluateBlocking(
     const dt = Math.max(0.001, b.sec - a.sec);
 
     if (tSec >= b.sec) {
+      traveled += segLen;
       if (i === pts.length - 2) {
         return {
           pos: new THREE.Vector3(...b.pos),
@@ -163,7 +170,7 @@ function evaluateBlocking(
     return {
       pos: new THREE.Vector3(a.pos[0] + segDx * u, a.pos[1] + segDy * u, a.pos[2] + segDz * u),
       moveYaw: segLen > 0.04 ? Math.atan2(segDx, segDz) : null,
-      speed: instSpeed,
+      speed: instSpeed, traveled: traveled + u*segLen,
     };
   }
 
@@ -565,23 +572,49 @@ export class ChoreographyStage {
       const distToCam = camera.position.distanceTo(inst.worldPos);
       const tier = resolutionTierForDist(distToCam);
 
+      const reaction = beat?.reaction && expressionAt(beat.reaction, tSec-beat.startSec, beatDur);
+      headTilt += reaction?.tilt ?? 0;
+      if (!beat?.rightHandSocket && !beat?.leftHandSocket) torsoLean += reaction?.lean ?? 0;
       const eyeFinal: EyePose =
-        isNaturalBlink || isTransitionBlink ? "blink" : (beat?.eye ?? "open");
+        isNaturalBlink || isTransitionBlink || reaction?.blink ? "blink" : (beat?.eye ?? reaction?.eye ?? "open");
       const secondaryLag = Math.sin(beatU * Math.PI * 2 - 0.65) * Math.abs(torsoLean) * 2.2 * Math.max(0, env.main);
 
+      const handsBusy = beat?.rightHandSocket || beat?.leftHandSocket;
+      const relative = worldYaw - inst.cardMesh.rotation.y;
+      const stride = spec.performance && !handsBusy ? Math.min(1,loco.speed*2) *
+        Math.sin((loco.traveled ?? 0)*2*Math.PI/(spec.character.heightM*.71)) : 0;
+      const quarter = spec.performance && turn === "S" ? Math.sin(relative) : 0;
+      if (spec.performance) {
+        gazeX = Math.max(-1,Math.min(1,gazeX+Math.sin(relative)*.85));
+        if (!handsBusy) {
+          torsoLean += stride*.048;
+          stretchY -= .027*Math.abs(stride);
+          leftArm ??= {wristX:stride*61,wristY:200};
+          rightArm ??= {wristX:-stride*61,wristY:200};
+        }
+      }
+      if (beat?.body && !handsBusy) {
+        const motion = posture(beat.body,beatU);
+        headTilt += motion.tilt;
+        torsoLean += motion.lean;
+        stretchY += motion.stretch;
+      }
       const pose: EvaluatedActorPose = {
+        stride, quarter,
+        browBlend: beat?.brow ? undefined : reaction?.browBlend,
+        mouthScale: beat?.mouth ? undefined : reaction?.mouthScale,
         turn,
         stretchY,
         torsoLean,
         headTilt,
         gazeX,
         gazeY,
-        brow: beat?.brow ?? "neutral",
+        brow: beat?.brow ?? reaction?.brow ?? "neutral",
         eye: eyeFinal,
-        mouth: beat?.mouth ?? "smile",
-        sweatDrop: beat?.sweatDrop ?? false,
+        mouth: beat?.mouth ?? reaction?.mouth ?? "smile",
+        sweatDrop: beat?.sweatDrop ?? reaction?.sweatDrop ?? false,
         hopY,
-        secondaryLag,
+        secondaryLag: secondaryLag+stride*.35,
         leftArm,
         rightArm,
       };
@@ -593,13 +626,14 @@ export class ChoreographyStage {
       const cacheKey = [
         spec.character.id,
         tier,
-        pose.turn,
+        pose.turn, q(stride,.04), q(quarter,.03),
         q(pose.stretchY, 0.015),
         q(pose.torsoLean, 0.015),
         q(pose.headTilt, 0.02),
         q(pose.gazeX, 0.08),
         q(pose.gazeY, 0.08),
-        pose.brow,
+        pose.brow, pose.browBlend?.from, pose.browBlend?.to,
+        q(pose.browBlend?.mix ?? 0,.03), q(pose.mouthScale ?? 1,.025),
         pose.eye,
         pose.mouth,
         pose.sweatDrop ? 1 : 0,
