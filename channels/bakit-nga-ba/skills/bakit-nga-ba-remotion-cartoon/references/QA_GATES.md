@@ -13,6 +13,12 @@ For each applicable check record pass, fail or unverified plus evidence. A comma
 | 7. Export | Final file and report.md | Expected dimensions, duration, frame rate and audio track. Inspect unexpected black, white, frozen or popping frames. |
 | 8. Playback | Entire exported MP4 with sound | No clipping, missing artwork, distracting jumps or sync drift. Record what remains for human review. |
 
+## Required production review
+
+Compare the muted preview at phone size with two successful productions. For every board row record timestamped approach, contact and result evidence or the equivalent reveal. Flag missing actions, lookalike sets, persistent presenter panels, repeated framing and unexplained holds. Resolve failures before approval. Empty prop or gaze checks mean no evidence. Camera regression tests exercise a reference plan. The scene audit samples the selected episode. At 12 seconds or longer it rejects a single near-identical view or absent camera movement. Review flagged shots in context. Matching mesh bounds and transforms are a clue to reused sets, not proof.
+
+Run episode:review after preflight for independent entries. The motion report flags over 10% low-motion frames and stops delivery above 25% with shot metadata. These are screening thresholds. Inspect intentional holds and any spikes individually. Preserve meaningful stillness. Never approve based on movement alone.
+
 ## Two easy mistakes
 
 - The hand audit uses a fixed error estimate. Check actual grip alignment at approach, contact and release. Aim for four pixels or less at authoring size. Do not report a measured distance without measuring it.
@@ -23,7 +29,7 @@ For each applicable check record pass, fail or unverified plus evidence. A comma
 Run from the animation project. Replace sample-story with the real output folder. Requires Python, NumPy, Pillow, FFmpeg and ffprobe.
 
 ```sh
-python scripts/short_qa.py out/sample-story/video.mp4 out/sample-story/qa
+python scripts/short_qa.py out/sample-story/video.mp4 out/sample-story/qa out/sample-story/audit/shots.json
 ```
 
 Open out/sample-story/qa/report.md and the sheets. Record any flagged frame and its time. Cuts may need manual review. If the check fails, follow [recovery](RECOVERY.md).

@@ -1,0 +1,1617 @@
+{
+  "schema_version": 1,
+  "audio_sha256": "198b84019083c4aa39950cfef52b6d0cea542696924700ea1c0c4c7a015414f7",
+  "script_sha256": "a82d71aa1026c8165f6b81c18c2f6a9551fbea007fd4feecd3d2a59fd44eee85",
+  "language": "tl",
+  "duration_seconds": 83.29847916666667,
+  "words": [
+    {
+      "word": "Akala",
+      "start": 0.0,
+      "end": 0.38
+    },
+    {
+      "word": "mo",
+      "start": 0.38,
+      "end": 0.52
+    },
+    {
+      "word": "ba",
+      "start": 0.52,
+      "end": 0.7
+    },
+    {
+      "word": "simpleng",
+      "start": 0.7,
+      "end": 1.24
+    },
+    {
+      "word": "pang",
+      "start": 1.24,
+      "end": 1.46
+    },
+    {
+      "word": "-scam",
+      "start": 1.46,
+      "end": 1.74
+    },
+    {
+      "word": "o",
+      "start": 1.74,
+      "end": 1.92
+    },
+    {
+      "word": "low",
+      "start": 1.92,
+      "end": 2.16
+    },
+    {
+      "word": "quality",
+      "start": 2.16,
+      "end": 2.54
+    },
+    {
+      "word": "lang",
+      "start": 2.54,
+      "end": 2.78
+    },
+    {
+      "word": "ang",
+      "start": 2.78,
+      "end": 2.92
+    },
+    {
+      "word": "mga",
+      "start": 2.92,
+      "end": 3.1
+    },
+    {
+      "word": "paninda",
+      "start": 3.1,
+      "end": 3.5
+    },
+    {
+      "word": "sa",
+      "start": 3.5,
+      "end": 3.6559999999999997
+    },
+    {
+      "word": "Pinduoduo",
+      "start": 3.6559999999999997,
+      "end": 4.194
+    },
+    {
+      "word": "kaya",
+      "start": 4.532000000000001,
+      "end": 4.772
+    },
+    {
+      "word": "sobrang",
+      "start": 4.772,
+      "end": 5.272
+    },
+    {
+      "word": "mura",
+      "start": 5.272,
+      "end": 5.492
+    },
+    {
+      "word": "nito",
+      "start": 5.492,
+      "end": 5.812
+    },
+    {
+      "word": "kumpara",
+      "start": 5.812,
+      "end": 6.252
+    },
+    {
+      "word": "sa",
+      "start": 6.252,
+      "end": 6.372
+    },
+    {
+      "word": "nakasanayan",
+      "start": 6.372,
+      "end": 7.032
+    },
+    {
+      "word": "mong",
+      "start": 7.032,
+      "end": 7.172
+    },
+    {
+      "word": "shopping",
+      "start": 7.172,
+      "end": 7.572
+    },
+    {
+      "word": "app?",
+      "start": 7.572,
+      "end": 7.832
+    },
+    {
+      "word": "Kasi",
+      "start": 8.211999999999998,
+      "end": 8.432
+    },
+    {
+      "word": "kung",
+      "start": 8.432,
+      "end": 8.592
+    },
+    {
+      "word": "totoong",
+      "start": 8.592,
+      "end": 8.952
+    },
+    {
+      "word": "basura",
+      "start": 8.952,
+      "end": 9.412
+    },
+    {
+      "word": "lang",
+      "start": 9.412,
+      "end": 9.512
+    },
+    {
+      "word": "ang",
+      "start": 9.512,
+      "end": 9.711999999999998
+    },
+    {
+      "word": "binibenta",
+      "start": 9.711999999999998,
+      "end": 10.152
+    },
+    {
+      "word": "dyan,",
+      "start": 10.152,
+      "end": 10.672
+    },
+    {
+      "word": "hindi",
+      "start": 10.992,
+      "end": 11.112
+    },
+    {
+      "word": "magtichegang",
+      "start": 11.112,
+      "end": 11.772
+    },
+    {
+      "word": "mag",
+      "start": 11.772,
+      "end": 11.952
+    },
+    {
+      "word": "-translate",
+      "start": 11.952,
+      "end": 12.392
+    },
+    {
+      "word": "ng",
+      "start": 12.392,
+      "end": 12.552
+    },
+    {
+      "word": "Chinese",
+      "start": 12.552,
+      "end": 12.912
+    },
+    {
+      "word": "characters",
+      "start": 12.912,
+      "end": 13.452
+    },
+    {
+      "word": "ang",
+      "start": 13.452,
+      "end": 13.692
+    },
+    {
+      "word": "libulibong",
+      "start": 13.692,
+      "end": 14.272
+    },
+    {
+      "word": "Pinoy",
+      "start": 14.272,
+      "end": 14.552
+    },
+    {
+      "word": "makapag",
+      "start": 14.552,
+      "end": 15.012
+    },
+    {
+      "word": "-checkout",
+      "start": 15.012,
+      "end": 15.352
+    },
+    {
+      "word": "lang.",
+      "start": 15.352,
+      "end": 15.652
+    },
+    {
+      "word": "Alamin",
+      "start": 16.032,
+      "end": 16.331999999999997
+    },
+    {
+      "word": "natin",
+      "start": 16.331999999999997,
+      "end": 16.612
+    },
+    {
+      "word": "kung",
+      "start": 16.612,
+      "end": 16.792
+    },
+    {
+      "word": "bakit",
+      "start": 16.792,
+      "end": 17.072
+    },
+    {
+      "word": "nga",
+      "start": 17.072,
+      "end": 17.232
+    },
+    {
+      "word": "ba",
+      "start": 17.232,
+      "end": 17.352000000000004
+    },
+    {
+      "word": "nahuhumaling",
+      "start": 17.352000000000004,
+      "end": 17.991999999999997
+    },
+    {
+      "word": "ngayon",
+      "start": 17.991999999999997,
+      "end": 18.232
+    },
+    {
+      "word": "ng",
+      "start": 18.232,
+      "end": 18.372
+    },
+    {
+      "word": "mga",
+      "start": 18.372,
+      "end": 18.552
+    },
+    {
+      "word": "Pinoy",
+      "start": 18.552,
+      "end": 18.831999999999997
+    },
+    {
+      "word": "sa",
+      "start": 18.831999999999997,
+      "end": 18.955000000000002
+    },
+    {
+      "word": "Pinduoduo.",
+      "start": 18.955000000000002,
+      "end": 19.493000000000002
+    },
+    {
+      "word": "Unahin",
+      "start": 19.844,
+      "end": 20.243999999999996
+    },
+    {
+      "word": "natin",
+      "start": 20.243999999999996,
+      "end": 20.544
+    },
+    {
+      "word": "ang",
+      "start": 20.544,
+      "end": 20.664
+    },
+    {
+      "word": "nakikita",
+      "start": 20.664,
+      "end": 21.164
+    },
+    {
+      "word": "ng",
+      "start": 21.164,
+      "end": 21.284
+    },
+    {
+      "word": "marami.",
+      "start": 21.284,
+      "end": 21.884
+    },
+    {
+      "word": "Kahit",
+      "start": 22.064,
+      "end": 22.364
+    },
+    {
+      "word": "walang",
+      "start": 22.364,
+      "end": 22.584
+    },
+    {
+      "word": "official",
+      "start": 22.584,
+      "end": 23.044
+    },
+    {
+      "word": "English",
+      "start": 23.044,
+      "end": 23.444
+    },
+    {
+      "word": "version",
+      "start": 23.444,
+      "end": 23.844
+    },
+    {
+      "word": "ng",
+      "start": 23.844,
+      "end": 23.924
+    },
+    {
+      "word": "app",
+      "start": 23.924,
+      "end": 24.224
+    },
+    {
+      "word": "na",
+      "start": 24.224,
+      "end": 24.444
+    },
+    {
+      "word": "ito,",
+      "start": 24.444,
+      "end": 24.824
+    },
+    {
+      "word": "maraming",
+      "start": 25.004,
+      "end": 25.324
+    },
+    {
+      "word": "Pinoy",
+      "start": 25.324,
+      "end": 25.704
+    },
+    {
+      "word": "buyers",
+      "start": 25.704,
+      "end": 26.064
+    },
+    {
+      "word": "at",
+      "start": 26.064,
+      "end": 26.344
+    },
+    {
+      "word": "resellers",
+      "start": 26.344,
+      "end": 26.844
+    },
+    {
+      "word": "ang",
+      "start": 26.844,
+      "end": 27.044
+    },
+    {
+      "word": "gumagamit",
+      "start": 27.044,
+      "end": 27.544
+    },
+    {
+      "word": "ng",
+      "start": 27.544,
+      "end": 27.684
+    },
+    {
+      "word": "screen",
+      "start": 27.684,
+      "end": 28.004
+    },
+    {
+      "word": "translator",
+      "start": 28.004,
+      "end": 28.524
+    },
+    {
+      "word": "at",
+      "start": 28.524,
+      "end": 28.764
+    },
+    {
+      "word": "freight",
+      "start": 28.764,
+      "end": 29.064
+    },
+    {
+      "word": "forwarders",
+      "start": 29.064,
+      "end": 29.684
+    },
+    {
+      "word": "para",
+      "start": 29.684,
+      "end": 30.284
+    },
+    {
+      "word": "lang",
+      "start": 30.284,
+      "end": 30.384
+    },
+    {
+      "word": "maka",
+      "start": 30.384,
+      "end": 30.744
+    },
+    {
+      "word": "-order",
+      "start": 30.744,
+      "end": 30.904
+    },
+    {
+      "word": "ng",
+      "start": 30.904,
+      "end": 31.164
+    },
+    {
+      "word": "direkta",
+      "start": 31.164,
+      "end": 31.484
+    },
+    {
+      "word": "mula",
+      "start": 31.484,
+      "end": 31.724
+    },
+    {
+      "word": "sa",
+      "start": 31.724,
+      "end": 31.904
+    },
+    {
+      "word": "China.",
+      "start": 31.904,
+      "end": 32.264
+    },
+    {
+      "word": "Ang",
+      "start": 32.624,
+      "end": 32.744
+    },
+    {
+      "word": "akala",
+      "start": 32.744,
+      "end": 33.124
+    },
+    {
+      "word": "tuloy",
+      "start": 33.124,
+      "end": 33.364000000000004
+    },
+    {
+      "word": "ng",
+      "start": 33.364000000000004,
+      "end": 33.484
+    },
+    {
+      "word": "iba,",
+      "start": 33.484,
+      "end": 33.824
+    },
+    {
+      "word": "nagpapakahirap",
+      "start": 34.104,
+      "end": 35.004000000000005
+    },
+    {
+      "word": "lang",
+      "start": 35.004000000000005,
+      "end": 35.124
+    },
+    {
+      "word": "sila",
+      "start": 35.124,
+      "end": 35.404
+    },
+    {
+      "word": "para",
+      "start": 35.404,
+      "end": 35.644
+    },
+    {
+      "word": "makabili",
+      "start": 35.644,
+      "end": 36.084
+    },
+    {
+      "word": "ng",
+      "start": 36.084,
+      "end": 36.224
+    },
+    {
+      "word": "mga",
+      "start": 36.224,
+      "end": 36.424
+    },
+    {
+      "word": "mumurahing",
+      "start": 36.424,
+      "end": 36.924
+    },
+    {
+      "word": "imitasyon.",
+      "start": 36.924,
+      "end": 37.624
+    },
+    {
+      "word": "Pero",
+      "start": 37.744,
+      "end": 37.964
+    },
+    {
+      "word": "ang",
+      "start": 37.964,
+      "end": 38.204
+    },
+    {
+      "word": "totoo,",
+      "start": 38.204,
+      "end": 38.664
+    },
+    {
+      "word": "dalawang",
+      "start": 38.984,
+      "end": 39.324
+    },
+    {
+      "word": "malakas",
+      "start": 39.324,
+      "end": 39.664
+    },
+    {
+      "word": "na",
+      "start": 39.664,
+      "end": 39.78399999999999
+    },
+    {
+      "word": "strategy",
+      "start": 39.78399999999999,
+      "end": 40.204
+    },
+    {
+      "word": "ang",
+      "start": 40.204,
+      "end": 40.404
+    },
+    {
+      "word": "gamit",
+      "start": 40.404,
+      "end": 40.704
+    },
+    {
+      "word": "ng",
+      "start": 40.704,
+      "end": 40.824
+    },
+    {
+      "word": "Pinduoduo,",
+      "start": 40.844,
+      "end": 41.382000000000005
+    },
+    {
+      "word": "ang",
+      "start": 41.661,
+      "end": 41.801
+    },
+    {
+      "word": "direct",
+      "start": 41.801,
+      "end": 42.101000000000006
+    },
+    {
+      "word": "factory",
+      "start": 42.101000000000006,
+      "end": 42.541
+    },
+    {
+      "word": "model",
+      "start": 42.541,
+      "end": 42.861
+    },
+    {
+      "word": "at",
+      "start": 42.861,
+      "end": 43.081
+    },
+    {
+      "word": "gamified",
+      "start": 43.081,
+      "end": 43.581
+    },
+    {
+      "word": "shopping.",
+      "start": 43.581,
+      "end": 44.021
+    },
+    {
+      "word": "Sa",
+      "start": 44.421,
+      "end": 44.561
+    },
+    {
+      "word": "business",
+      "start": 44.561,
+      "end": 45.021
+    },
+    {
+      "word": "model",
+      "start": 45.021,
+      "end": 45.341
+    },
+    {
+      "word": "na",
+      "start": 45.341,
+      "end": 45.521
+    },
+    {
+      "word": "tinatawag",
+      "start": 45.521,
+      "end": 45.981
+    },
+    {
+      "word": "na",
+      "start": 45.981,
+      "end": 46.121
+    },
+    {
+      "word": "Consumer",
+      "start": 46.121,
+      "end": 46.581
+    },
+    {
+      "word": "to",
+      "start": 46.581,
+      "end": 46.821
+    },
+    {
+      "word": "Manufacturer,",
+      "start": 46.821,
+      "end": 47.481
+    },
+    {
+      "word": "direkta",
+      "start": 47.941,
+      "end": 48.241
+    },
+    {
+      "word": "ng",
+      "start": 48.241,
+      "end": 48.341
+    },
+    {
+      "word": "kumukonekta",
+      "start": 48.341,
+      "end": 49.061
+    },
+    {
+      "word": "ang",
+      "start": 49.061,
+      "end": 49.141
+    },
+    {
+      "word": "mga",
+      "start": 49.141,
+      "end": 49.341
+    },
+    {
+      "word": "factory",
+      "start": 49.341,
+      "end": 49.761
+    },
+    {
+      "word": "sa",
+      "start": 49.761,
+      "end": 49.961
+    },
+    {
+      "word": "mamimili.",
+      "start": 49.961,
+      "end": 50.441
+    },
+    {
+      "word": "Dahil",
+      "start": 50.801,
+      "end": 51.121
+    },
+    {
+      "word": "dito,",
+      "start": 51.121,
+      "end": 51.561
+    },
+    {
+      "word": "natatanggal",
+      "start": 51.681,
+      "end": 52.241
+    },
+    {
+      "word": "ang",
+      "start": 52.241,
+      "end": 52.381
+    },
+    {
+      "word": "patong",
+      "start": 52.381,
+      "end": 52.721
+    },
+    {
+      "word": "ng",
+      "start": 52.721,
+      "end": 52.841
+    },
+    {
+      "word": "mga",
+      "start": 52.841,
+      "end": 53.101
+    },
+    {
+      "word": "middleman",
+      "start": 53.101,
+      "end": 53.681
+    },
+    {
+      "word": "at",
+      "start": 53.681,
+      "end": 53.861
+    },
+    {
+      "word": "local",
+      "start": 53.861,
+      "end": 54.201
+    },
+    {
+      "word": "resellers",
+      "start": 54.201,
+      "end": 54.781
+    },
+    {
+      "word": "na",
+      "start": 54.781,
+      "end": 54.961
+    },
+    {
+      "word": "madalas",
+      "start": 54.961,
+      "end": 55.321
+    },
+    {
+      "word": "mong",
+      "start": 55.321,
+      "end": 55.441
+    },
+    {
+      "word": "nakikita",
+      "start": 55.441,
+      "end": 55.941
+    },
+    {
+      "word": "sa",
+      "start": 55.941,
+      "end": 56.101
+    },
+    {
+      "word": "ibang",
+      "start": 56.101,
+      "end": 56.321
+    },
+    {
+      "word": "shopping",
+      "start": 56.321,
+      "end": 56.641
+    },
+    {
+      "word": "apps,",
+      "start": 56.641,
+      "end": 57.021
+    },
+    {
+      "word": "kaya",
+      "start": 57.241,
+      "end": 57.461
+    },
+    {
+      "word": "halos",
+      "start": 57.461,
+      "end": 57.841
+    },
+    {
+      "word": "presyong",
+      "start": 57.841,
+      "end": 58.181
+    },
+    {
+      "word": "puhunan",
+      "start": 58.181,
+      "end": 58.641
+    },
+    {
+      "word": "mo",
+      "start": 58.641,
+      "end": 58.781
+    },
+    {
+      "word": "na",
+      "start": 58.781,
+      "end": 58.901
+    },
+    {
+      "word": "itong",
+      "start": 58.901,
+      "end": 59.041
+    },
+    {
+      "word": "makukuha.",
+      "start": 59.041,
+      "end": 59.721
+    },
+    {
+      "word": "Bukod",
+      "start": 59.721,
+      "end": 60.421
+    },
+    {
+      "word": "doon,",
+      "start": 60.421,
+      "end": 60.881
+    },
+    {
+      "word": "ginawa",
+      "start": 61.081,
+      "end": 61.361
+    },
+    {
+      "word": "nilang",
+      "start": 61.361,
+      "end": 61.601
+    },
+    {
+      "word": "parang",
+      "start": 61.601,
+      "end": 61.981
+    },
+    {
+      "word": "laro",
+      "start": 61.981,
+      "end": 62.241
+    },
+    {
+      "word": "ang",
+      "start": 62.241,
+      "end": 62.361
+    },
+    {
+      "word": "pamimili.",
+      "start": 62.361,
+      "end": 62.921
+    },
+    {
+      "word": "Sa",
+      "start": 63.341,
+      "end": 63.461
+    },
+    {
+      "word": "pamamagitan",
+      "start": 63.461,
+      "end": 64.021
+    },
+    {
+      "word": "ng",
+      "start": 64.021,
+      "end": 64.161
+    },
+    {
+      "word": "group",
+      "start": 64.161,
+      "end": 64.501
+    },
+    {
+      "word": "buying",
+      "start": 64.501,
+      "end": 64.861
+    },
+    {
+      "word": "discounts,",
+      "start": 64.861,
+      "end": 65.421
+    },
+    {
+      "word": "spin",
+      "start": 65.82099999999998,
+      "end": 65.861
+    },
+    {
+      "word": "the",
+      "start": 65.861,
+      "end": 66.081
+    },
+    {
+      "word": "wheel,",
+      "start": 66.081,
+      "end": 66.241
+    },
+    {
+      "word": "at",
+      "start": 66.241,
+      "end": 66.40100000000001
+    },
+    {
+      "word": "mga",
+      "start": 66.40100000000001,
+      "end": 66.641
+    },
+    {
+      "word": "interactive",
+      "start": 66.641,
+      "end": 67.26100000000001
+    },
+    {
+      "word": "mini",
+      "start": 67.26100000000001,
+      "end": 67.601
+    },
+    {
+      "word": "games,",
+      "start": 67.601,
+      "end": 67.941
+    },
+    {
+      "word": "naglalabas",
+      "start": 68.181,
+      "end": 68.62100000000001
+    },
+    {
+      "word": "ng",
+      "start": 68.62100000000001,
+      "end": 68.781
+    },
+    {
+      "word": "dopamine",
+      "start": 68.781,
+      "end": 69.221
+    },
+    {
+      "word": "ang",
+      "start": 69.221,
+      "end": 69.441
+    },
+    {
+      "word": "utak",
+      "start": 69.441,
+      "end": 69.861
+    },
+    {
+      "word": "natin",
+      "start": 69.861,
+      "end": 70.141
+    },
+    {
+      "word": "sa",
+      "start": 70.141,
+      "end": 70.32099999999998
+    },
+    {
+      "word": "bawat",
+      "start": 70.32099999999998,
+      "end": 70.62100000000001
+    },
+    {
+      "word": "voucher",
+      "start": 70.62100000000001,
+      "end": 71.041
+    },
+    {
+      "word": "na",
+      "start": 71.041,
+      "end": 71.141
+    },
+    {
+      "word": "nakukuha,",
+      "start": 71.141,
+      "end": 71.801
+    },
+    {
+      "word": "kaya",
+      "start": 71.941,
+      "end": 72.061
+    },
+    {
+      "word": "mas",
+      "start": 72.061,
+      "end": 72.281
+    },
+    {
+      "word": "nakaka",
+      "start": 72.281,
+      "end": 72.701
+    },
+    {
+      "word": "-addict",
+      "start": 72.701,
+      "end": 73.021
+    },
+    {
+      "word": "itong",
+      "start": 73.021,
+      "end": 73.181
+    },
+    {
+      "word": "i",
+      "start": 73.181,
+      "end": 73.421
+    },
+    {
+      "word": "-browse",
+      "start": 73.421,
+      "end": 73.781
+    },
+    {
+      "word": "kaysa",
+      "start": 73.781,
+      "end": 74.021
+    },
+    {
+      "word": "sa",
+      "start": 74.021,
+      "end": 74.141
+    },
+    {
+      "word": "ordinaryong",
+      "start": 74.141,
+      "end": 74.801
+    },
+    {
+      "word": "online",
+      "start": 74.801,
+      "end": 75.221
+    },
+    {
+      "word": "store.",
+      "start": 75.221,
+      "end": 75.581
+    },
+    {
+      "word": "Kaya",
+      "start": 75.90100000000001,
+      "end": 76.141
+    },
+    {
+      "word": "pinagsamang",
+      "start": 76.141,
+      "end": 76.861
+    },
+    {
+      "word": "tipid",
+      "start": 76.861,
+      "end": 77.161
+    },
+    {
+      "word": "sa",
+      "start": 77.161,
+      "end": 77.341
+    },
+    {
+      "word": "presyo",
+      "start": 77.341,
+      "end": 77.721
+    },
+    {
+      "word": "at",
+      "start": 77.721,
+      "end": 77.921
+    },
+    {
+      "word": "saya",
+      "start": 77.921,
+      "end": 78.221
+    },
+    {
+      "word": "sa",
+      "start": 78.221,
+      "end": 78.361
+    },
+    {
+      "word": "paglalaro",
+      "start": 78.361,
+      "end": 78.861
+    },
+    {
+      "word": "ang",
+      "start": 78.861,
+      "end": 79.041
+    },
+    {
+      "word": "dahilan",
+      "start": 79.041,
+      "end": 79.341
+    },
+    {
+      "word": "kung",
+      "start": 79.341,
+      "end": 79.62100000000001
+    },
+    {
+      "word": "bakit",
+      "start": 79.62100000000001,
+      "end": 79.96099999999998
+    },
+    {
+      "word": "patok",
+      "start": 79.96099999999998,
+      "end": 80.301
+    },
+    {
+      "word": "ito",
+      "start": 80.301,
+      "end": 80.561
+    },
+    {
+      "word": "sa",
+      "start": 80.561,
+      "end": 80.681
+    },
+    {
+      "word": "mga",
+      "start": 80.681,
+      "end": 80.90100000000001
+    },
+    {
+      "word": "wais",
+      "start": 80.90100000000001,
+      "end": 81.221
+    },
+    {
+      "word": "na",
+      "start": 81.221,
+      "end": 81.441
+    },
+    {
+      "word": "mamimili.",
+      "start": 81.441,
+      "end": 81.90100000000001
+    },
+    {
+      "word": "Pero",
+      "start": 82.32099999999998,
+      "end": 82.561
+    },
+    {
+      "word": "aminin",
+      "start": 82.561,
+      "end": 83.001
+    },
+    {
+      "word": "mo,",
+      "start": 83.001,
+      "end": 83.201
+    }
+  ],
+  "segments": [
+    {
+      "text": "Akala mo ba simpleng pang -scam o low quality lang ang mga paninda sa Pinduoduo",
+      "start": 0.0,
+      "end": 4.194,
+      "word_start": 0,
+      "word_end": 15
+    },
+    {
+      "text": "kaya sobrang mura nito kumpara sa nakasanayan mong shopping app?",
+      "start": 4.532000000000001,
+      "end": 7.832,
+      "word_start": 15,
+      "word_end": 25
+    },
+    {
+      "text": "Kasi kung totoong basura lang ang binibenta dyan,",
+      "start": 8.211999999999998,
+      "end": 10.672,
+      "word_start": 25,
+      "word_end": 33
+    },
+    {
+      "text": "hindi magtichegang mag -translate ng Chinese characters ang libulibong Pinoy makapag",
+      "start": 10.992,
+      "end": 15.012,
+      "word_start": 33,
+      "word_end": 44
+    },
+    {
+      "text": "-checkout lang.",
+      "start": 15.012,
+      "end": 15.652,
+      "word_start": 44,
+      "word_end": 46
+    },
+    {
+      "text": "Alamin natin kung bakit nga ba nahuhumaling ngayon ng mga Pinoy sa Pinduoduo.",
+      "start": 16.032,
+      "end": 19.493000000000002,
+      "word_start": 46,
+      "word_end": 59
+    },
+    {
+      "text": "Unahin natin ang nakikita ng marami.",
+      "start": 19.844,
+      "end": 21.884,
+      "word_start": 59,
+      "word_end": 65
+    },
+    {
+      "text": "Kahit walang official English version ng app na ito,",
+      "start": 22.064,
+      "end": 24.824,
+      "word_start": 65,
+      "word_end": 74
+    },
+    {
+      "text": "maraming Pinoy buyers at resellers ang gumagamit ng screen translator at freight",
+      "start": 25.004,
+      "end": 29.064,
+      "word_start": 74,
+      "word_end": 86
+    },
+    {
+      "text": "forwarders",
+      "start": 29.064,
+      "end": 29.684,
+      "word_start": 86,
+      "word_end": 87
+    },
+    {
+      "text": "para lang maka -order ng direkta mula sa China.",
+      "start": 29.684,
+      "end": 32.264,
+      "word_start": 87,
+      "word_end": 96
+    },
+    {
+      "text": "Ang akala tuloy ng iba, nagpapakahirap lang sila para makabili ng mga mumurahing",
+      "start": 32.624,
+      "end": 36.924,
+      "word_start": 96,
+      "word_end": 109
+    },
+    {
+      "text": "imitasyon.",
+      "start": 36.924,
+      "end": 37.624,
+      "word_start": 109,
+      "word_end": 110
+    },
+    {
+      "text": "Pero ang totoo, dalawang malakas na strategy ang gamit ng Pinduoduo,",
+      "start": 37.744,
+      "end": 41.382000000000005,
+      "word_start": 110,
+      "word_end": 121
+    },
+    {
+      "text": "ang direct factory model at gamified shopping.",
+      "start": 41.661,
+      "end": 44.021,
+      "word_start": 121,
+      "word_end": 128
+    },
+    {
+      "text": "Sa business model na tinatawag na Consumer to Manufacturer,",
+      "start": 44.421,
+      "end": 47.481,
+      "word_start": 128,
+      "word_end": 137
+    },
+    {
+      "text": "direkta ng kumukonekta ang mga factory sa mamimili.",
+      "start": 47.941,
+      "end": 50.441,
+      "word_start": 137,
+      "word_end": 145
+    },
+    {
+      "text": "Dahil dito, natatanggal ang patong ng mga middleman at local resellers",
+      "start": 50.801,
+      "end": 54.781,
+      "word_start": 145,
+      "word_end": 156
+    },
+    {
+      "text": "na madalas mong nakikita sa ibang shopping apps,",
+      "start": 54.781,
+      "end": 57.021,
+      "word_start": 156,
+      "word_end": 164
+    },
+    {
+      "text": "kaya halos presyong puhunan mo na itong makukuha.",
+      "start": 57.241,
+      "end": 59.721,
+      "word_start": 164,
+      "word_end": 172
+    },
+    {
+      "text": "Bukod doon, ginawa nilang parang laro ang pamimili.",
+      "start": 59.721,
+      "end": 62.921,
+      "word_start": 172,
+      "word_end": 180
+    },
+    {
+      "text": "Sa pamamagitan ng group buying discounts, spin the wheel, at mga interactive mini",
+      "start": 63.341,
+      "end": 67.601,
+      "word_start": 180,
+      "word_end": 193
+    },
+    {
+      "text": "games,",
+      "start": 67.601,
+      "end": 67.941,
+      "word_start": 193,
+      "word_end": 194
+    },
+    {
+      "text": "naglalabas ng dopamine ang utak natin sa bawat voucher na nakukuha,",
+      "start": 68.181,
+      "end": 71.801,
+      "word_start": 194,
+      "word_end": 205
+    },
+    {
+      "text": "kaya mas nakaka -addict itong i -browse kaysa sa ordinaryong online store.",
+      "start": 71.941,
+      "end": 75.581,
+      "word_start": 205,
+      "word_end": 217
+    },
+    {
+      "text": "Kaya pinagsamang tipid sa presyo at saya sa paglalaro ang dahilan kung bakit patok",
+      "start": 75.90100000000001,
+      "end": 80.301,
+      "word_start": 217,
+      "word_end": 231
+    },
+    {
+      "text": "ito sa mga wais na mamimili.",
+      "start": 80.301,
+      "end": 81.90100000000001,
+      "word_start": 231,
+      "word_end": 237
+    },
+    {
+      "text": "Pero aminin mo,",
+      "start": 82.32099999999998,
+      "end": 83.201,
+      "word_start": 237,
+      "word_end": 240
+    }
+  ],
+  "mismatches": [
+    {
+      "asr_range": [
+        4,
+        6
+      ],
+      "script_range": [
+        4,
+        5
+      ],
+      "asr": [
+        "pang",
+        "-scam"
+      ],
+      "script": [
+        "pang-scam"
+      ]
+    },
+    {
+      "asr_range": [
+        31,
+        33
+      ],
+      "script_range": [
+        30,
+        32
+      ],
+      "asr": [
+        "binibenta",
+        "dyan,"
+      ],
+      "script": [
+        "binebenta",
+        "diyan,"
+      ]
+    },
+    {
+      "asr_range": [
+        34,
+        37
+      ],
+      "script_range": [
+        33,
+        35
+      ],
+      "asr": [
+        "magtichegang",
+        "mag",
+        "-translate"
+      ],
+      "script": [
+        "magtitiyagang",
+        "mag-translate"
+      ]
+    },
+    {
+      "asr_range": [
+        41,
+        42
+      ],
+      "script_range": [
+        39,
+        40
+      ],
+      "asr": [
+        "libulibong"
+      ],
+      "script": [
+        "libo-libong"
+      ]
+    },
+    {
+      "asr_range": [
+        43,
+        45
+      ],
+      "script_range": [
+        41,
+        42
+      ],
+      "asr": [
+        "makapag",
+        "-checkout"
+      ],
+      "script": [
+        "makapag-checkout"
+      ]
+    },
+    {
+      "asr_range": [
+        54,
+        55
+      ],
+      "script_range": [
+        51,
+        52
+      ],
+      "asr": [
+        "ng"
+      ],
+      "script": [
+        "ang"
+      ]
+    },
+    {
+      "asr_range": [
+        70,
+        71
+      ],
+      "script_range": [
+        67,
+        68
+      ],
+      "asr": [
+        "ng"
+      ],
+      "script": [
+        "ang"
+      ]
+    },
+    {
+      "asr_range": [
+        89,
+        92
+      ],
+      "script_range": [
+        86,
+        88
+      ],
+      "asr": [
+        "maka",
+        "-order",
+        "ng"
+      ],
+      "script": [
+        "maka-order",
+        "nang"
+      ]
+    },
+    {
+      "asr_range": [
+        138,
+        140
+      ],
+      "script_range": [
+        134,
+        136
+      ],
+      "asr": [
+        "ng",
+        "kumukonekta"
+      ],
+      "script": [
+        "nang",
+        "kumokonekta"
+      ]
+    },
+    {
+      "asr_range": [
+        192,
+        194
+      ],
+      "script_range": [
+        188,
+        189
+      ],
+      "asr": [
+        "mini",
+        "games,"
+      ],
+      "script": [
+        "mini-games,"
+      ]
+    },
+    {
+      "asr_range": [
+        207,
+        209
+      ],
+      "script_range": [
+        202,
+        203
+      ],
+      "asr": [
+        "nakaka",
+        "-addict"
+      ],
+      "script": [
+        "nakaka-adik"
+      ]
+    },
+    {
+      "asr_range": [
+        210,
+        212
+      ],
+      "script_range": [
+        204,
+        205
+      ],
+      "asr": [
+        "i",
+        "-browse"
+      ],
+      "script": [
+        "i-browse"
+      ]
+    }
+  ],
+  "word_timing_issues": []
+}

@@ -16,9 +16,9 @@ Use Node and npm. If dependencies are absent, run `npm ci`. Check FFmpeg, ffprob
 npm run episode:new -- sample-story room discovery
 ```
 
-Use room or shop. Choose discovery, reaction, demonstration, pursuit or comparison. The generator creates episode.tsx and episode.json in src/videos/sample-story. The sample host and single shot are placeholders.
+Use room or shop. Choose discovery, reaction, demonstration, pursuit or comparison. The generator records the brief in episode.json and creates an independent episode.tsx with empty PLAN.ts and sets.ts. Empty plans are intentionally incomplete.
 
-3. Replace the sample in episode.tsx with the [board](PREPRODUCTION_GUIDE.md), cast, sets and timed shots. Keep the independent registration. Set the real title and audio references. Do not add this entry to Root.tsx.
+3. Follow the production requirements in SKILL.md. Save the [board](PREPRODUCTION_GUIDE.md), implement timed shots and cast in PLAN.ts, then build each location in sets.ts. Keep the independent registration. Set the real title and audio references. Do not add this entry to Root.tsx.
 
 4. Verify both paths from the animation directory.
 
@@ -31,17 +31,17 @@ Use room or shop. Choose discovery, reaction, demonstration, pursuit or comparis
 npm run episode:check -- sample-story
 ```
 
-Success means exit code zero and fresh out/sample-story/audit/turnaround_sheet.jpg and scene_audit.json. The command generates approved-timing.json. Never edit it by hand. A printed digest alone does not mean preflight passed.
+Success means exit code zero and fresh out/sample-story/audit/turnaround_sheet.jpg and fresh audit/scene_audit.json and audit/shots.json. The command generates approved-timing.json. Never edit it by hand. A printed digest alone does not mean preflight passed.
 
 6. Render a review copy directly from the independent entry.
 
 ```sh
-npx remotion render src/videos/sample-story/episode.tsx sample-story out/sample-story/preview.mp4 --scale=0.5
+npm run episode:review -- sample-story
 ```
 
-Review [QA gates](QA_GATES.md). For a preview request, deliver the preview here.
+This repeats preflight and replaces out/sample-story/preview.mp4. Preserve earlier versions when needed. Inspect preview-qa/report.md. A review digest records technical checks only. Review [QA gates](QA_GATES.md). For a preview request, deliver the preview here.
 
-7. For final export, check episode.json for approved set to true and inputDigest matching the reviewed check. Only record actual authorization. If approval is absent, send the preview and identify what needs review. The digest covers episode.tsx, timing and WAV. Recheck changes to imported art, sound and engine files separately.
+7. For final export, check episode.json for approved set to true and inputDigest matching the reviewed check. Only record actual authorization. If approval is absent, send the preview and identify what needs review. The digest covers episode-local TS, JS and JSON source files except the manifest and generated duration, timing and narration WAV. Recheck changes to imported art, sound and engine files separately.
 
 ```sh
 npm run episode:render -- sample-story

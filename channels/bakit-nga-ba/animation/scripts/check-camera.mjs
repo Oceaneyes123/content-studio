@@ -59,7 +59,7 @@ assert.equal(path.evaluate(0).focusDist,2); // axial focus, independent of later
 assert.equal(path.evaluate(1).focusDist,6);
 assert.equal(path.evaluate(1).fov,36);
 assert.throws(()=>new CameraDirector([{...probe,keys:legacy.keys}]).evaluate(0),/without keys/);
-const {lintShotContinuity} = load(new URL("../src/engine/camera/linter.ts", import.meta.url));
+const {lintShotContinuity,auditCoverage} = load(new URL("../src/engine/camera/linter.ts", import.meta.url));
 const cut = {...probe,id:2,startSec:31/30,endSec:2,camPos:[2,5,0],target:[2,0,0],
   direction:{move:"hold"},transitionIn:"cut"};
 assert.equal(lintShotContinuity([probe,cut]).warnings.length,0);
@@ -103,3 +103,18 @@ assert.deepEqual(railPosition([0,0,0],[2,2,0],[0,0,0],spline,1).toArray(),[2,2,0
 const {posture,responseChain} = load(new URL("../src/engine/character/performance.ts",import.meta.url));
 assert.equal(responseChain(1,["panic","curiosity"],"lamp")[1].startSec,1.21);
 assert.ok(posture("celebrate",.5).stretch>0);
+
+const flat = Array.from({length:4},(_,i)=>({
+  id:i+1,startSec:i*4,endSec:i*4+4,setId:String(i),transitionIn:"matchFollow",
+  archetype:"mediumGroup",camPos:[0,1,4],target:[0,1,0],fov:42,
+}));
+const inspect = plan => auditCoverage(plan,new CameraDirector(plan),30,16);
+assert.match(inspect(flat).errors.join(),/No substantial/);
+assert.match(inspect(flat).warnings.join(),/Similar framing/);
+const drift = flat.map(s=>({...s,camPosEnd:[.04,1,4]}));
+assert.match(inspect(drift).errors.join(),/One framing/);
+const travel = flat.map((s,i)=>({...s,camPosEnd:[1+i,1,4]}));
+assert.deepEqual(inspect(travel).errors,[]);
+assert.equal(inspect(travel).ranges.at(-1).b,480);
+assert.ok(inspect(travel.slice(1)).errors.length);
+assert.deepEqual(auditCoverage(shots,director,FPS,FRAMES/FPS).errors,[]);

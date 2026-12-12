@@ -1,0 +1,1244 @@
+{
+  "duration": 82.29408333333333,
+  "sections": [
+    [
+      0,
+      4.24,
+      108,
+      [
+        57,
+        60,
+        64
+      ],
+      [
+        69,
+        null,
+        72,
+        76,
+        null,
+        71,
+        null,
+        null
+      ],
+      0.72
+    ],
+    [
+      4.24,
+      8.65,
+      108,
+      [
+        53,
+        57,
+        60
+      ],
+      [
+        65,
+        69,
+        null,
+        72,
+        74,
+        null,
+        76,
+        null
+      ],
+      0.63
+    ],
+    [
+      9.12,
+      14.5,
+      112,
+      [
+        55,
+        59,
+        62
+      ],
+      [
+        67,
+        null,
+        71,
+        74,
+        null,
+        77,
+        74,
+        null
+      ],
+      0.78
+    ],
+    [
+      14.56,
+      18.85,
+      112,
+      [
+        60,
+        64,
+        67
+      ],
+      [
+        65,
+        69,
+        null,
+        72,
+        74,
+        null,
+        76,
+        null
+      ],
+      0.8
+    ],
+    [
+      19.16,
+      24.12,
+      80,
+      [
+        57,
+        60,
+        64
+      ],
+      [
+        69,
+        null,
+        null,
+        64,
+        null,
+        null,
+        71,
+        null
+      ],
+      0.47
+    ],
+    [
+      24.12,
+      28.9,
+      100,
+      [
+        53,
+        57,
+        60
+      ],
+      [
+        69,
+        null,
+        72,
+        76,
+        null,
+        71,
+        null,
+        null
+      ],
+      0.61
+    ],
+    [
+      29,
+      31.75,
+      112,
+      [
+        55,
+        59,
+        62
+      ],
+      [
+        76,
+        null,
+        72,
+        null,
+        69,
+        67,
+        null,
+        null
+      ],
+      0.58
+    ],
+    [
+      31.8,
+      36.82,
+      114,
+      [
+        60,
+        64,
+        67
+      ],
+      [
+        65,
+        69,
+        null,
+        72,
+        74,
+        null,
+        76,
+        null
+      ],
+      0.77
+    ],
+    [
+      37.78,
+      40.8,
+      94,
+      [
+        57,
+        60,
+        64
+      ],
+      [
+        69,
+        72,
+        null,
+        76,
+        79,
+        null,
+        81,
+        null
+      ],
+      0.66
+    ],
+    [
+      40.8,
+      46.1,
+      90,
+      [
+        53,
+        57,
+        60
+      ],
+      [
+        76,
+        null,
+        72,
+        null,
+        69,
+        67,
+        null,
+        null
+      ],
+      0.57
+    ],
+    [
+      46.1,
+      50.3,
+      90,
+      [
+        60,
+        64,
+        67
+      ],
+      [
+        72,
+        null,
+        67,
+        64,
+        null,
+        67,
+        null,
+        null
+      ],
+      0.64
+    ],
+    [
+      50.3,
+      53.1,
+      96,
+      [
+        55,
+        59,
+        62
+      ],
+      [
+        67,
+        null,
+        71,
+        null,
+        74,
+        null,
+        null,
+        null
+      ],
+      0.55
+    ],
+    [
+      53.25,
+      57.4,
+      112,
+      [
+        60,
+        64,
+        67
+      ],
+      [
+        69,
+        72,
+        null,
+        76,
+        79,
+        null,
+        81,
+        null
+      ],
+      0.86
+    ],
+    [
+      57.45,
+      60.9,
+      86,
+      [
+        57,
+        60,
+        64
+      ],
+      [
+        76,
+        null,
+        72,
+        null,
+        69,
+        67,
+        null,
+        null
+      ],
+      0.52
+    ],
+    [
+      60.9,
+      64,
+      118,
+      [
+        53,
+        57,
+        60
+      ],
+      [
+        65,
+        69,
+        null,
+        72,
+        74,
+        null,
+        76,
+        null
+      ],
+      0.75
+    ],
+    [
+      64,
+      67.7,
+      118,
+      [
+        55,
+        59,
+        62
+      ],
+      [
+        71,
+        null,
+        74,
+        77,
+        76,
+        null,
+        74,
+        null
+      ],
+      0.77
+    ],
+    [
+      67.7,
+      71.6,
+      120,
+      [
+        60,
+        64,
+        67
+      ],
+      [
+        69,
+        72,
+        null,
+        76,
+        79,
+        null,
+        81,
+        null
+      ],
+      0.84
+    ],
+    [
+      71.6,
+      74.95,
+      110,
+      [
+        53,
+        57,
+        60
+      ],
+      [
+        65,
+        69,
+        null,
+        72,
+        74,
+        null,
+        76,
+        null
+      ],
+      0.72
+    ],
+    [
+      74.95,
+      77.55,
+      92,
+      [
+        57,
+        60,
+        64
+      ],
+      [
+        76,
+        null,
+        72,
+        null,
+        69,
+        67,
+        null,
+        null
+      ],
+      0.56
+    ],
+    [
+      77.55,
+      80.58,
+      108,
+      [
+        60,
+        64,
+        67
+      ],
+      [
+        69,
+        72,
+        null,
+        76,
+        79,
+        null,
+        81,
+        null
+      ],
+      0.74
+    ],
+    [
+      80.65,
+      82.1,
+      108,
+      [
+        57,
+        60,
+        64
+      ],
+      [
+        69,
+        null,
+        72,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      0.48
+    ]
+  ],
+  "events": [
+    {
+      "sec": 0.0,
+      "cue": "Ball rebounds",
+      "pan": -0.2,
+      "layers": [
+        {
+          "type": "Woodblock",
+          "gain": 0.26,
+          "speed": 1.2,
+          "dur": 0.23
+        },
+        {
+          "type": "Bongos",
+          "gain": 0.1456,
+          "speed": 1.128,
+          "dur": 0.23,
+          "offset": 0.012
+        }
+      ]
+    },
+    {
+      "sec": 0.6283,
+      "cue": "Ball rebounds",
+      "pan": -0.2,
+      "layers": [
+        {
+          "type": "Woodblock",
+          "gain": 0.16640000000000002,
+          "speed": 1.26,
+          "dur": 0.23
+        },
+        {
+          "type": "Bongos",
+          "gain": 0.09318400000000002,
+          "speed": 1.1844,
+          "dur": 0.23,
+          "offset": 0.012
+        }
+      ]
+    },
+    {
+      "sec": 1.2566,
+      "cue": "Ball rebounds",
+      "pan": -0.2,
+      "layers": [
+        {
+          "type": "Woodblock",
+          "gain": 0.10649600000000001,
+          "speed": 1.3199999999999998,
+          "dur": 0.23
+        },
+        {
+          "type": "Bongos",
+          "gain": 0.05963776000000001,
+          "speed": 1.2407999999999997,
+          "dur": 0.23,
+          "offset": 0.012
+        }
+      ]
+    },
+    {
+      "sec": 0.29,
+      "cue": "Ball rebounds",
+      "pan": 0.2,
+      "layers": [
+        {
+          "type": "Woodblock",
+          "gain": 0.26,
+          "speed": 0.8799999999999999,
+          "dur": 0.23
+        },
+        {
+          "type": "Bongos",
+          "gain": 0.1456,
+          "speed": 0.8271999999999998,
+          "dur": 0.23,
+          "offset": 0.012
+        }
+      ]
+    },
+    {
+      "sec": 0.9183,
+      "cue": "Ball rebounds",
+      "pan": 0.2,
+      "layers": [
+        {
+          "type": "Woodblock",
+          "gain": 0.16640000000000002,
+          "speed": 0.94,
+          "dur": 0.23
+        },
+        {
+          "type": "Bongos",
+          "gain": 0.09318400000000002,
+          "speed": 0.8835999999999999,
+          "dur": 0.23,
+          "offset": 0.012
+        }
+      ]
+    },
+    {
+      "sec": 1.5466,
+      "cue": "Ball rebounds",
+      "pan": 0.2,
+      "layers": [
+        {
+          "type": "Woodblock",
+          "gain": 0.10649600000000001,
+          "speed": 0.9999999999999999,
+          "dur": 0.23
+        },
+        {
+          "type": "Bongos",
+          "gain": 0.05963776000000001,
+          "speed": 0.9399999999999998,
+          "dur": 0.23,
+          "offset": 0.012
+        }
+      ]
+    },
+    {
+      "sec": 29.0,
+      "cue": "Ball rebounds",
+      "pan": -0.2,
+      "layers": [
+        {
+          "type": "Woodblock",
+          "gain": 0.26,
+          "speed": 1.2,
+          "dur": 0.23
+        },
+        {
+          "type": "Bongos",
+          "gain": 0.1456,
+          "speed": 1.128,
+          "dur": 0.23,
+          "offset": 0.012
+        }
+      ]
+    },
+    {
+      "sec": 29.6283,
+      "cue": "Ball rebounds",
+      "pan": -0.2,
+      "layers": [
+        {
+          "type": "Woodblock",
+          "gain": 0.16640000000000002,
+          "speed": 1.26,
+          "dur": 0.23
+        },
+        {
+          "type": "Bongos",
+          "gain": 0.09318400000000002,
+          "speed": 1.1844,
+          "dur": 0.23,
+          "offset": 0.012
+        }
+      ]
+    },
+    {
+      "sec": 30.2566,
+      "cue": "Ball rebounds",
+      "pan": -0.2,
+      "layers": [
+        {
+          "type": "Woodblock",
+          "gain": 0.10649600000000001,
+          "speed": 1.3199999999999998,
+          "dur": 0.23
+        },
+        {
+          "type": "Bongos",
+          "gain": 0.05963776000000001,
+          "speed": 1.2407999999999997,
+          "dur": 0.23,
+          "offset": 0.012
+        }
+      ]
+    },
+    {
+      "sec": 29.29,
+      "cue": "Ball rebounds",
+      "pan": 0.2,
+      "layers": [
+        {
+          "type": "Woodblock",
+          "gain": 0.26,
+          "speed": 0.8799999999999999,
+          "dur": 0.23
+        },
+        {
+          "type": "Bongos",
+          "gain": 0.1456,
+          "speed": 0.8271999999999998,
+          "dur": 0.23,
+          "offset": 0.012
+        }
+      ]
+    },
+    {
+      "sec": 29.9183,
+      "cue": "Ball rebounds",
+      "pan": 0.2,
+      "layers": [
+        {
+          "type": "Woodblock",
+          "gain": 0.16640000000000002,
+          "speed": 0.94,
+          "dur": 0.23
+        },
+        {
+          "type": "Bongos",
+          "gain": 0.09318400000000002,
+          "speed": 0.8835999999999999,
+          "dur": 0.23,
+          "offset": 0.012
+        }
+      ]
+    },
+    {
+      "sec": 30.5466,
+      "cue": "Ball rebounds",
+      "pan": 0.2,
+      "layers": [
+        {
+          "type": "Woodblock",
+          "gain": 0.10649600000000001,
+          "speed": 0.9999999999999999,
+          "dur": 0.23
+        },
+        {
+          "type": "Bongos",
+          "gain": 0.05963776000000001,
+          "speed": 0.9399999999999998,
+          "dur": 0.23,
+          "offset": 0.012
+        }
+      ]
+    },
+    {
+      "sec": 4.45,
+      "cue": "Doors separate",
+      "pan": 0,
+      "layers": [
+        {
+          "type": "tapeSmooth",
+          "gain": 0.42,
+          "speed": 0.85,
+          "dur": 1.35
+        }
+      ]
+    },
+    {
+      "sec": 5.95,
+      "cue": "Door stop",
+      "pan": 0,
+      "layers": [
+        {
+          "type": "Claves",
+          "gain": 0.23,
+          "speed": 1,
+          "dur": 0.62
+        },
+        {
+          "type": "Hand Chimes",
+          "gain": 0.12880000000000003,
+          "speed": 0.94,
+          "dur": 0.36,
+          "offset": 0.012
+        }
+      ]
+    },
+    {
+      "sec": 12.42,
+      "cue": "Sign locks",
+      "pan": 0,
+      "layers": [
+        {
+          "type": "Slapstick",
+          "gain": 0.23,
+          "speed": 1,
+          "dur": 0.23
+        },
+        {
+          "type": "Cajon",
+          "gain": 0.12880000000000003,
+          "speed": 0.94,
+          "dur": 0.23,
+          "offset": 0.012
+        }
+      ]
+    },
+    {
+      "sec": 15.42,
+      "cue": "Sign locks",
+      "pan": 0,
+      "layers": [
+        {
+          "type": "Slapstick",
+          "gain": 0.23,
+          "speed": 0.86,
+          "dur": 0.23
+        },
+        {
+          "type": "Cajon",
+          "gain": 0.12880000000000003,
+          "speed": 0.8083999999999999,
+          "dur": 0.23,
+          "offset": 0.012
+        }
+      ]
+    },
+    {
+      "sec": 21.93,
+      "cue": "Clock tick",
+      "pan": 0,
+      "layers": [
+        {
+          "type": "Claves",
+          "gain": 0.14,
+          "speed": 1.0,
+          "dur": 0.12
+        }
+      ]
+    },
+    {
+      "sec": 22.93,
+      "cue": "Clock tick",
+      "pan": 0,
+      "layers": [
+        {
+          "type": "Claves",
+          "gain": 0.14,
+          "speed": 1.32,
+          "dur": 0.12
+        }
+      ]
+    },
+    {
+      "sec": 23.93,
+      "cue": "Clock tick",
+      "pan": 0,
+      "layers": [
+        {
+          "type": "Claves",
+          "gain": 0.14,
+          "speed": 1.0,
+          "dur": 0.12
+        }
+      ]
+    },
+    {
+      "sec": 24.43,
+      "cue": "Shop lights",
+      "pan": 0,
+      "layers": [
+        {
+          "type": "electricSpark",
+          "gain": 0.32,
+          "speed": 1,
+          "dur": 0.23
+        },
+        {
+          "type": "Woodblock",
+          "gain": 0.17920000000000003,
+          "speed": 0.94,
+          "dur": 0.23,
+          "offset": 0.012
+        }
+      ]
+    },
+    {
+      "sec": 32.55,
+      "cue": "Cake settles",
+      "pan": 0,
+      "layers": [
+        {
+          "type": "Conga",
+          "gain": 0.23,
+          "speed": 1,
+          "dur": 0.23
+        },
+        {
+          "type": "Cajon",
+          "gain": 0.12880000000000003,
+          "speed": 0.94,
+          "dur": 0.23,
+          "offset": 0.012
+        }
+      ]
+    },
+    {
+      "sec": 34.92,
+      "cue": "Toy store lands",
+      "pan": -0.23,
+      "layers": [
+        {
+          "type": "Woodblock",
+          "gain": 0.23,
+          "speed": 0.87,
+          "dur": 0.23
+        },
+        {
+          "type": "Cajon",
+          "gain": 0.12880000000000003,
+          "speed": 0.8178,
+          "dur": 0.23,
+          "offset": 0.012
+        }
+      ]
+    },
+    {
+      "sec": 35.4,
+      "cue": "Toy store lands",
+      "pan": 0.0,
+      "layers": [
+        {
+          "type": "Woodblock",
+          "gain": 0.23,
+          "speed": 1.06,
+          "dur": 0.23
+        },
+        {
+          "type": "Cajon",
+          "gain": 0.12880000000000003,
+          "speed": 0.9964,
+          "dur": 0.23,
+          "offset": 0.012
+        }
+      ]
+    },
+    {
+      "sec": 35.88,
+      "cue": "Toy store lands",
+      "pan": 0.23,
+      "layers": [
+        {
+          "type": "Woodblock",
+          "gain": 0.23,
+          "speed": 1.25,
+          "dur": 0.23
+        },
+        {
+          "type": "Cajon",
+          "gain": 0.12880000000000003,
+          "speed": 1.1749999999999998,
+          "dur": 0.23,
+          "offset": 0.012
+        }
+      ]
+    },
+    {
+      "sec": 37.48,
+      "cue": "Hands rewind",
+      "pan": 0,
+      "layers": [
+        {
+          "type": "crankTurn",
+          "gain": 0.33,
+          "speed": 1,
+          "dur": 1.25
+        }
+      ]
+    },
+    {
+      "sec": 43.93,
+      "cue": "Ice slides",
+      "pan": -0.22,
+      "layers": [
+        {
+          "type": "Guiro",
+          "gain": 0.23,
+          "speed": 0.6,
+          "dur": 1.35
+        }
+      ]
+    },
+    {
+      "sec": 45.58,
+      "cue": "Ice stops",
+      "pan": -0.2,
+      "layers": [
+        {
+          "type": "Brake Drum",
+          "gain": 0.23,
+          "speed": 0.73,
+          "dur": 0.23
+        },
+        {
+          "type": "Cajon",
+          "gain": 0.12880000000000003,
+          "speed": 0.6861999999999999,
+          "dur": 0.23,
+          "offset": 0.012
+        }
+      ]
+    },
+    {
+      "sec": 46.78,
+      "cue": "Milk bottle",
+      "pan": 0,
+      "layers": [
+        {
+          "type": "Triangles",
+          "gain": 0.23,
+          "speed": 1.32,
+          "dur": 0.46
+        },
+        {
+          "type": "Woodblock",
+          "gain": 0.12880000000000003,
+          "speed": 1.2408,
+          "dur": 0.36,
+          "offset": 0.012
+        }
+      ]
+    },
+    {
+      "sec": 47.51,
+      "cue": "Bread",
+      "pan": 0.18,
+      "layers": [
+        {
+          "type": "Cajon",
+          "gain": 0.23,
+          "speed": 0.8,
+          "dur": 0.23
+        },
+        {
+          "type": "Conga",
+          "gain": 0.12880000000000003,
+          "speed": 0.752,
+          "dur": 0.23,
+          "offset": 0.012
+        }
+      ]
+    },
+    {
+      "sec": 51.31,
+      "cue": "Board raised",
+      "pan": 0,
+      "layers": [
+        {
+          "type": "Ratchet",
+          "gain": 0.23,
+          "speed": 0.76,
+          "dur": 1.2
+        }
+      ]
+    },
+    {
+      "sec": 54.1,
+      "cue": "New sign settles",
+      "pan": 0,
+      "layers": [
+        {
+          "type": "Frame Drum",
+          "gain": 0.23,
+          "speed": 1,
+          "dur": 0.46
+        },
+        {
+          "type": "Slapstick",
+          "gain": 0.12880000000000003,
+          "speed": 0.94,
+          "dur": 0.36,
+          "offset": 0.012
+        }
+      ]
+    },
+    {
+      "sec": 57.85,
+      "cue": "Shutter travels",
+      "pan": 0,
+      "layers": [
+        {
+          "type": "Ratchet",
+          "gain": 0.23,
+          "speed": 0.66,
+          "dur": 2.17
+        }
+      ]
+    },
+    {
+      "sec": 60.1,
+      "cue": "Shutter hits ground",
+      "pan": 0,
+      "layers": [
+        {
+          "type": "Brake Drum",
+          "gain": 0.23,
+          "speed": 0.78,
+          "dur": 0.45
+        },
+        {
+          "type": "Bass Drum 1",
+          "gain": 0.12880000000000003,
+          "speed": 0.7332,
+          "dur": 0.36,
+          "offset": 0.012
+        }
+      ]
+    },
+    {
+      "sec": 61.04,
+      "cue": "Shutter lifts",
+      "pan": 0,
+      "layers": [
+        {
+          "type": "Ratchet",
+          "gain": 0.23,
+          "speed": 1.2,
+          "dur": 1.24
+        }
+      ]
+    },
+    {
+      "sec": 62.42,
+      "cue": "Opening stop",
+      "pan": 0,
+      "layers": [
+        {
+          "type": "Woodblock",
+          "gain": 0.23,
+          "speed": 1,
+          "dur": 0.5
+        },
+        {
+          "type": "Hand Chimes",
+          "gain": 0.12880000000000003,
+          "speed": 0.94,
+          "dur": 0.36,
+          "offset": 0.012
+        }
+      ]
+    },
+    {
+      "sec": 64.08,
+      "cue": "Dial advances",
+      "pan": 0,
+      "layers": [
+        {
+          "type": "crankTurn",
+          "gain": 0.28,
+          "speed": 1,
+          "dur": 1.22
+        }
+      ]
+    },
+    {
+      "sec": 65.88,
+      "cue": "Week light",
+      "pan": -0.27,
+      "layers": [
+        {
+          "type": "Woodblock",
+          "gain": 0.155,
+          "speed": 0.81,
+          "dur": 0.14
+        }
+      ]
+    },
+    {
+      "sec": 66.085,
+      "cue": "Week light",
+      "pan": -0.18,
+      "layers": [
+        {
+          "type": "Woodblock",
+          "gain": 0.155,
+          "speed": 0.874848388502768,
+          "dur": 0.14
+        }
+      ]
+    },
+    {
+      "sec": 66.29,
+      "cue": "Week light",
+      "pan": -0.09,
+      "layers": [
+        {
+          "type": "Woodblock",
+          "gain": 0.155,
+          "speed": 0.9448885220566544,
+          "dur": 0.14
+        }
+      ]
+    },
+    {
+      "sec": 66.495,
+      "cue": "Week light",
+      "pan": 0.0,
+      "layers": [
+        {
+          "type": "Woodblock",
+          "gain": 0.155,
+          "speed": 1.0205360504148473,
+          "dur": 0.14
+        }
+      ]
+    },
+    {
+      "sec": 66.7,
+      "cue": "Week light",
+      "pan": 0.09,
+      "layers": [
+        {
+          "type": "Woodblock",
+          "gain": 0.155,
+          "speed": 1.1022399001412453,
+          "dur": 0.14
+        }
+      ]
+    },
+    {
+      "sec": 66.905,
+      "cue": "Week light",
+      "pan": 0.18,
+      "layers": [
+        {
+          "type": "Woodblock",
+          "gain": 0.155,
+          "speed": 1.190484938743235,
+          "dur": 0.14
+        }
+      ]
+    },
+    {
+      "sec": 67.11,
+      "cue": "Week light",
+      "pan": 0.27,
+      "layers": [
+        {
+          "type": "Woodblock",
+          "gain": 0.155,
+          "speed": 1.2857948520942415,
+          "dur": 0.14
+        }
+      ]
+    },
+    {
+      "sec": 80.65,
+      "cue": "Back to lotto",
+      "pan": 0,
+      "layers": [
+        {
+          "type": "Bongos",
+          "gain": 0.23,
+          "speed": 0.92,
+          "dur": 0.23
+        },
+        {
+          "type": "Woodblock",
+          "gain": 0.12880000000000003,
+          "speed": 0.8648,
+          "dur": 0.23,
+          "offset": 0.012
+        }
+      ]
+    }
+  ],
+  "ambience": [],
+  "mix": {
+    "lead": [
+      5,
+      5
+    ],
+    "bass": [
+      -1,
+      4
+    ],
+    "harmony": [
+      2,
+      5
+    ],
+    "rhythm": [
+      7,
+      4
+    ],
+    "foley": [
+      2,
+      3
+    ],
+    "accents": [
+      0,
+      4
+    ],
+    "ambience": [
+      0,
+      1
+    ],
+    "transitions": [
+      0,
+      3
+    ]
+  }
+}

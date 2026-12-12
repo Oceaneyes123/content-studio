@@ -1,0 +1,9 @@
+{
+  "slug": "gasolina-martes",
+  "engineVersion": 2,
+  "environment": "shop",
+  "intent": "demonstration",
+  "approved": false,
+  "productionFolder": "50-presyo-ng-gasolina-tuwing-martes",
+  "timingFile": "jesse-stress/timing.json"
+}

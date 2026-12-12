@@ -19,7 +19,18 @@ Read the user request first. Follow one row. Open only the guide needed for the 
 
 If the user requests only a plan, stop after the plan. For a full production, continue through the requested stages. If the folder already exists, resume it. If the request names no episode and several match, ask which one. Never pick the renderer's default episode by accident.
 
-## 2. Make the next scene
+## 2. Direct the episode
+
+For new productions, inspect two successful episodes from 43-48, including their PLAN.ts, sets.ts and available footage. Yakult and Mang Inasal at f2fb16f0 show how props, framing and movement carry an explanation. Keep current engine features. Use original staging.
+
+Before building sets, complete the [sequence board](references/PREPRODUCTION_GUIDE.md) and [camera choreography](references/CAMERA_CHOREOGRAPHY.md) for every sequence. Keep independent registration in episode.tsx, shot and acting plans in PLAN.ts and physical locations in sets.ts. Keep existing layouts when revising older work.
+
+- Give each location a recognizable silhouette, layout and working props. A recolored room or shirt cannot establish a new place or person on its own.
+- Stage cause, action and consequence in the world. Use purposeful gaze, contact and reaction. A gesture or a written action description alone cannot demonstrate a mechanism.
+- Author camera arrivals with keys, endpoints or direction. Vary scale and viewpoint as evidence changes. Justify still holds. Never add jitter or drift to pass motion checks.
+- Reserve graphics for brief explanations that physical staging cannot show clearly. Avoid a permanent presenter beneath changing cards. Review all overlays in the composite, including components outside StudioSceneComposer.
+
+### Make the next scene
 
 For animation work, repeat these steps for each sequence.
 

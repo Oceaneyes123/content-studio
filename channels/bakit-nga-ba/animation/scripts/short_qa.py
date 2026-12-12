@@ -2,7 +2,7 @@
 # motion, black-white-frozen-pop detection (ignoring planned flashes and crossfades), per-shot colour stats and 2 s
 # contact sheets (60 frames each, frame numbers burned in for the reviewer only).
 # Usage: python scripts/short_qa.py <video.mp4> <outdir> [shots.json]
-#   shots.json: [{"id":1,"a":0,"b":130}, ...] plus optional {"flash":[130,134], "xfade":[[1131,1137], ...]}
+#   shots.json: {"shots":[{"id":1,"a":0,"b":130}, ...]} plus optional {"flash":[130,134], "xfade":[[1131,1137], ...]}
 import json, os, subprocess, sys
 import numpy as np
 from PIL import Image, ImageDraw
@@ -33,9 +33,15 @@ if au:
     R.append("SILENCES " + ("; ".join(l.split("] ")[-1] for l in e.splitlines() if "silence_" in l) or "none"))
 
 W, H = 180, 320
-raw = subprocess.run(["ffmpeg", "-v", "error", "-i", vid, "-vf", f"scale={W}:{H}:flags=area", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
+raw = subprocess.run(["ffmpeg", "-v", "error", "-i", vid, "-vf", f"scale={W}:{H}:flags=area", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True, check=True).stdout
 F = np.frombuffer(raw, np.uint8).reshape(-1, H, W, 3)
 n = len(F)
+if n < 2:
+    sys.exit("Insufficient video frames")
+if shots and (shots[-1]["b"] != n or any(
+        s["a"] != (shots[i-1]["b"] if i else 0) or s["b"] <= s["a"]
+        for i, s in enumerate(shots))):
+    sys.exit("Shot metadata does not cover the decoded frames. Repeat preflight.")
 f32 = F.astype(np.float32) / 255
 luma = (f32 @ np.array([0.2126, 0.7152, 0.0722], np.float32))
 mx, mn = f32.max(-1), f32.min(-1)
@@ -54,6 +60,11 @@ for i in range(len(diff)):
     else:
         if run_start is not None and i - run_start >= 12: frozen.append((run_start, i))
         run_start = None
+if run_start is not None and len(diff) - run_start >= 12:
+    frozen.append((run_start, len(diff)))
+held = (diff < 0.3).mean()
+if held > 0.10:
+    R.append("REVIEW low motion. Inspect the flagged shots muted for missing action.")
 R.append(f"FRAMES {n}; black {black[:20]}; unplanned white {white[:20]}; frozen spans >=12f {frozen[:20]}")
 R.append(f"POPS (unplanned frame-diff spikes > 3x local median): {pops[:40]}")
 R.append(f"MOTION mean diff {diff.mean():.2f}; frames with diff<0.3 (held): {int((diff < 0.3).sum())} ({(diff < 0.3).mean() * 100:.0f}%)")
@@ -62,6 +73,9 @@ R.append("\nPER SHOT  (luma mean / std / p2 / p98 / saturation mean, medians ove
 for s in shots or [{"id": 0, "a": 0, "b": n}]:
     a, b = s["a"], min(s["b"], n)
     if a >= b: continue
+    if b-a > 1:
+        local = diff[a:b-1]
+        R.append(f"  motion shot {s['id']} mean {local.mean():.2f}, held {(local < .3).mean():.1%}")
     R.append(f"  shot {s['id']:>2} f{a}-{b - 1}: " + " / ".join(f"{np.median(stats[k][a:b]):.3f}" for k in ("mean", "std", "p2", "p98", "sat")))
 np.savez(os.path.join(out, "perframe.npz"), diff=diff, **stats)
 
@@ -76,3 +90,6 @@ for k in range(0, n, 60):
     S.save(os.path.join(out, f"sheet_{k:04d}.jpg"), quality=85)
 open(os.path.join(out, "report.md"), "w", encoding="utf-8").write("\n".join(R) + "\n")
 print("\n".join(R))
+
+if shots and held > 0.25:
+    sys.exit("Over 25% low-motion frames. Resolve staging or review intentional holds before delivery.")

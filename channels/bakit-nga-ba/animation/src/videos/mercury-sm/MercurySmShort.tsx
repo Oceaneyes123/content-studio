@@ -1,13 +1,8 @@
 import {useCallback, useEffect, useState} from "react";
 import {AbsoluteFill, cancelRender, continueRender, delayRender, staticFile, useCurrentFrame} from "remotion";
-import words from "../../../../../../productions/bakit-nga-ba/mercury-drug-sa-sm/jesse-stress-revised-ending/caption-words.json";
-import {groupWordsToCards, StudioSceneComposer} from "../../engine";
+import {StudioSceneComposer} from "../../engine";
 import {cue, FPS, PLAN} from "./PLAN";
 import {buildSets, type BrandImages} from "./sets";
-
-const captions = groupWordsToCards(words, {
-  maxWords: 2, maxChars: 18, maxGapSec: .22, endTimeLimit: PLAN.durationSec,
-});
 
 function ContextLabel() {
   const t = useCurrentFrame() / FPS;
@@ -15,11 +10,11 @@ function ContextLabel() {
   const statement = t >= cue.letter && t < cue.venture;
   if (!rumor && !statement) return null;
   return (
-    <AbsoluteFill style={{pointerEvents: "none", padding: "140px 80px", alignItems: "flex-start"}}>
+    <AbsoluteFill style={{pointerEvents: "none", padding: "215px 80px", alignItems: "flex-start"}}>
       <div style={{
-        background: rumor ? "#893b4a" : "#315477", border: "4px solid #2d243a", borderRadius: 14,
-        padding: "12px 24px", fontFamily: "Arial, sans-serif", fontSize: 44, fontWeight: 800,
-        color: "#fff5dc", boxShadow: "0 6px 0 #2d243a",
+        background: rumor ? "#692738" : "#254768", borderRadius: 12,
+        padding: "10px 20px", fontFamily: "Arial, sans-serif", fontSize: 38, fontWeight: 700,
+        color: "#fff9ed",
       }}>
         {rumor ? "Kuwentong kumalat" : "Pahayag ng SM · 2002"}
       </div>
@@ -56,7 +51,7 @@ export function MercurySmShort() {
   if (!logos) return null;
   return (
     <AbsoluteFill>
-      <StudioSceneComposer plan={PLAN} buildSets={episodeSets} captions={captions} audioSrc="mercury-sm-music-up/mix.wav" />
+      <StudioSceneComposer plan={PLAN} buildSets={episodeSets} captions={[]} audioSrc="mercury-sm/mix-cartoon-revision.wav" />
       <ContextLabel />
     </AbsoluteFill>
   );

@@ -1,6 +1,6 @@
 # Board one sequence before drawing it
 
-Use the approved narration and reviewed word times. Keep creative notes outside the spoken script. Use seconds. Save the board with the episode. In the independent workflow edit the plan in episode.tsx. For existing episodes follow their imports.
+Use the approved narration and reviewed word times. Keep creative notes outside the spoken script. Use seconds. Save the board with the episode. In the independent workflow edit the plan in PLAN.ts. For existing episodes follow their imports.
 
 ## Copy this row for each shot
 

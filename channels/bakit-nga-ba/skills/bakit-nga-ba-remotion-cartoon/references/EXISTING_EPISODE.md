@@ -4,7 +4,7 @@ Run commands in channels/bakit-nga-ba/animation. Find the requested folder under
 
 | Files found | Action |
 |---|---|
-| episode.json with engineVersion 2 and episode.tsx | Keep the existing files. Resume [independent workflow](NEW_EPISODE.md) at step 3. Skip creation. |
+| episode.json with engineVersion 2 and episode.tsx | Keep the existing files. Keep existing module boundaries, including inline plans. Apply the requested edits and resume [independent workflow](NEW_EPISODE.md) at step 4. |
 | A matching Composition in src/Root.tsx | Copy its exact id and trace its imports to the active plan and sets. Use the commands below. |
 | Source folder only | Search for its registerRoot entry or sandbox instructions. If neither exists, report the missing registration. Avoid replacing it with a starter. |
 

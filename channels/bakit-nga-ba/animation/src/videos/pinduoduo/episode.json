@@ -1,0 +1,9 @@
+{
+  "slug": "pinduoduo",
+  "engineVersion": 2,
+  "environment": "shop",
+  "intent": "discovery",
+  "approved": false,
+  "productionFolder": "49-bakit-mura-ang-pinduoduo",
+  "timingFile": "jesse-pronunciation-03/timing.json"
+}

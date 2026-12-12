@@ -40,6 +40,7 @@ export interface SpectatorGazeFinding {
 }
 
 export interface SceneAuditReport {
+  shots: {id:number; a:number; b:number}[];
   slug: string;
   continuity: ContinuityLintResult;
   drawCallsBySet: Record<string, number>;
@@ -126,8 +127,52 @@ function isOpaqueGeometry(obj: THREE.Object3D): boolean {
  * raycasts camera -> actorHead for accidental wall/prop face occlusions,
  * verifies PropSocket bindings & <= 4px hand lock, and verifies crowd gaze alignment.
  */
+export function auditCoverage(shots: ShotSpec[], director: CameraDirector, fps: number, durationSec: number) {
+  const errors: string[] = [], warnings: string[] = [];
+  const frame = (sec:number) => Math.ceil(sec * fps - 1e-7);
+  const ranges = shots.map(({id,startSec,endSec}) => ({id,a:frame(startSec),b:frame(endSec)}));
+  let end = 0;
+  const ids = new Set<number>();
+  for (const {id,a,b} of ranges) {
+    if (ids.has(id) || a !== end || !Number.isFinite(b) || b <= a) errors.push("Invalid shot boundary or duplicate id at "+id);
+    end = b;
+    ids.add(id);
+  }
+  if (!ranges.length || end !== Math.ceil(durationSec * fps)) errors.push("Shots must cover the full narration");
+  if (errors.length) return {ranges,errors,warnings};
+
+  const sample = (f:number) => director.evaluate(f/fps,fps);
+  type Pose = ReturnType<typeof sample>;
+  const similar = (a:Pose,b:Pose,scale:number) =>
+    a.pos.distanceTo(b.pos) < .15*scale && a.target.distanceTo(b.target) < .12*scale &&
+    Math.abs(a.fov-b.fov) < 3*scale && Math.abs(a.roll-b.roll) < .05*scale;
+  const opening = sample(0);
+  let sameFraming = true;
+  let previous: Pose | undefined;
+  let repeats = 0, moving = false;
+  for (const {id,a,b} of ranges) {
+    const start = sample(a);
+    if (!similar(opening,start,1)) sameFraming = false;
+    const middle = sample(Math.floor((a+b-1)/2));
+    repeats = previous && similar(previous,middle,1) ? repeats+1 : 1;
+    if (repeats === 3) warnings.push("Similar framing for three shots through "+id);
+    previous = middle;
+    let held = true;
+    for (let i=1; i<=8; i++) {
+      const pose = sample(a+Math.floor((b-a-1)*i/8));
+      if (!similar(opening,pose,1)) sameFraming = false;
+      if (!similar(start,pose,.1)) held = false;
+    }
+    if (held && b-a >= fps*3) warnings.push("Review static camera in shot "+id);
+    if (!held) moving = true;
+  }
+  if (durationSec >= 12 && !moving) errors.push("No substantial camera travel across the episode. Author motivated movement.");
+  if (durationSec >= 12 && moving && sameFraming) errors.push("One framing throughout the episode. Review shot scale and viewpoint.");
+  return {ranges,errors,warnings};
+}
+
 export function auditEpisodeScene(
-  plan: { slug: string; shots: ShotSpec[]; actors: { character: CharacterIdentity }[] },
+  plan: { slug: string; durationSec: number; shots: ShotSpec[]; actors: { character: CharacterIdentity }[] },
   world: WorldStage,
   camDirector: CameraDirector,
   choreo: ChoreographyStage,
@@ -138,15 +183,26 @@ export function auditEpisodeScene(
   const errors: string[] = [...continuity.errors];
   const warnings: string[] = [...continuity.warnings];
 
+  const coverage = auditCoverage(plan.shots,camDirector,fps,plan.durationSec);
+  errors.push(...coverage.errors);
+  warnings.push(...coverage.warnings);
+  const layouts = new Map<string,string>();
   // Count batched meshes per StageSet
   const drawCallsBySet: Record<string, number> = {};
   for (const [id, set] of world.sets) {
+    const layout: string[] = [];
     let meshCount = 0;
     set.group.traverse((o) => {
       if ((o as THREE.Mesh).isMesh || (o as THREE.InstancedMesh).isInstancedMesh) {
+        const geometry = (o as THREE.Mesh).geometry;
+        geometry.computeBoundingBox();
+        layout.push(JSON.stringify([geometry.type,geometry.boundingBox,o.position,o.rotation.toArray(),o.scale]));
         meshCount++;
       }
     });
+    const signature = layout.sort().join("|");
+    if (layout.length && layouts.has(signature)) warnings.push("Check matching mesh bounds and transforms in "+layouts.get(signature)+" and "+id);
+    layouts.set(signature,id);
     drawCallsBySet[id] = meshCount;
     if (meshCount > 140) {
       errors.push(`StageSet '${id}' has ${meshCount} meshes (> 140 max). Batch static boxes with Batch.`);
@@ -420,6 +476,7 @@ export function auditEpisodeScene(
 
   return {
     slug: plan.slug,
+    shots: coverage.ranges,
     continuity,
     drawCallsBySet,
     faceOcclusions,

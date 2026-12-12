@@ -1,0 +1,7 @@
+{
+  "slug": "seven-eleven",
+  "engineVersion": 2,
+  "environment": "shop",
+  "intent": "discovery",
+  "approved": false
+}

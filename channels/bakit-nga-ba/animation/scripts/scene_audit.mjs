@@ -126,4 +126,6 @@ for (const e of capturedReport.errors ?? []) {
 if ((capturedReport.errors ?? []).length > 0) {
   process.exit(1);
 }
+if (!capturedReport.shots?.length) throw Error("Missing shot metadata");
+fs.writeFileSync(path.join(outDir,"shots.json"),JSON.stringify({shots:capturedReport.shots},null,2));
 console.log(`  [PASS] Scene audit complete -> ${reportPath}`);

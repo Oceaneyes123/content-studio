@@ -11,6 +11,7 @@
     "stills": "node scripts/stills.mjs",
     "episode:new": "node scripts/episode.mjs new",
     "episode:check": "node scripts/episode.mjs check",
+    "episode:review": "node scripts/episode.mjs review",
     "episode:render": "node scripts/episode.mjs render",
     "benchmark": "node scripts/benchmark.mjs",
     "test:camera": "node scripts/check-camera.mjs",

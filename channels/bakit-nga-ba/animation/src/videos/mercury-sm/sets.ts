@@ -1,5 +1,5 @@
 import * as T from "three";
-import {buildInteriorRoom, makeToonMaterial, type StageSetHandle} from "../../engine";
+import {batchScenery, buildInteriorRoom, makeToonMaterial, paintedFinish, type StageSetHandle} from "../../engine";
 import {cue} from "./PLAN";
 
 const toon = (color: string) => makeToonMaterial({color, blotch: .045});
@@ -8,6 +8,8 @@ const sand = toon("#deb88a"), wood = toon("#9f6753"), leather = toon("#704a41");
 const blue = toon("#385bab"), sky = toon("#83b9d6"), pane = toon("#3d5980");
 const green = toon("#178b85"), mint = toon("#9de0bf"), red = toon("#c34453");
 const yellow = toon("#edb953"), purple = toon("#8177a2"), asphalt = toon("#686e86");
+const roadFinish = paintedFinish("asphalt", 1.8);
+const tableFinish = paintedFinish("oak", .8);
 const cube = new T.BoxGeometry();
 const cylinder = new T.CylinderGeometry(1, 1, 1, 18);
 const sphere = new T.SphereGeometry(1, 16, 12);
@@ -187,8 +189,10 @@ function mall(signs: Signs, other = false) {
     box(g, i % 2 ? sky : pane, .077, 1.86, .032, -2.49 + i * .38, 1.04, -1.69);
   }
   if (!other) {
-    box(g, asphalt, 1.14, .022, 6.1, .69, .014, 2.78);
+    box(g, roadFinish, 1.14, .022, 6.1, .69, .014, 2.78);
     for (let i = 0; i < 6; i++) box(g, chalk, .097, .009, .332, .69, .029, .06 + i * .89);
+    for (const x of [.08, 1.30]) box(g, chalk, .08, .065, 6.1, x, .039, 2.78);
+    for (let i = 0; i < 4; i++) box(g, chalk, .88, .007, .071, .69, .029, 1.90 + i * .16);
     mercuryStorefront(g, signs.mercury, 1.54, .025, .29, .98);
     box(g, purple, 1.12, 1.92, .66, 3, .97, -.07);
     box(g, sand, 1.22, .24, .72, 3, 1.95, -.03);
@@ -227,7 +231,7 @@ function street(sign: T.Material) {
     awning.rotation.x = .21;
   }
   box(g, chalk, 5.2, .071, .46, -.36, .042, -1.05);
-  box(g, wood, .95, .11, .62, -.73, .86, .19);
+  box(g, tableFinish, .95, .11, .62, -.73, .86, .19);
   for (const x of [-1.06, -.41]) {
     for (const z of [-.01, .39]) box(g, leather, .085, .81, .093, x, .41, z);
   }
@@ -236,7 +240,10 @@ function street(sign: T.Material) {
   shoe(g, -.99, .13, ink).rotation.y = .25;
   box(g, wood, .31, .22, .32, -.72, .11, .22);
   box(g, chalk, 4.35, .035, .04, -.58, .027, .89);
-  set.onTick = t => { lead.rotation.y = -.13 + .20 * ease(t, cue.shoes, cue.proposal); };
+  set.onTick = t => {
+    lead.rotation.y = -.33 + .48 * ease(t, 20.1, 20.60);
+    lead.position.z = .24 + .08 * ease(t, 20.1, 20.60);
+  };
   return set;
 }
 
@@ -268,12 +275,13 @@ function office() {
   for (let i = 0; i < 3; i++) batch.box(chalk, .70, .025, .053, 1.33, .28 + i * .24, -1.906);
   batch.flush(g);
   desk(g, 2.03);
-  paper(g, -.41, .986, .14, chalk, -.18, 1.04);
-  box(g, ink, .021, .021, .238, -.19, 1.008, .19).rotation.y = -.23;
-  const lease = paper(g, .32, .99, .08, chalk, .10);
+  const letter = paper(g, -.41, .986, .14, chalk, -.18, 1.04);
+  const pen = box(g, ink, .021, .021, .238, -.19, 1.008, .19);
+  pen.rotation.y = -.23;
+  const lease = paper(g, .15, .99, -.08, chalk, .10);
   const left = paper(g, -.81, .995, -.12, sky, -.12);
   const right = paper(g, .81, .995, -.10, mint, .17);
-  const coinPiles = [-.14, .50].map((x, side) => {
+  const coinPiles = [-.36, .66].map((x, side) => {
     const pile = group(g, x, .995, .33);
     for (let i = 0; i < 2 + 3 * side; i++) {
       shape(pile, cylinder, yellow, .047, .020, .047, 0, .012 + i * .020, 0);
@@ -281,23 +289,33 @@ function office() {
     return pile;
   });
   set.onTick = t => {
-    const talk = ease(t, cue.rent, cue.rent + 1.35);
-    const deal = ease(t, cue.venture, cue.venture + 1.55);
-    coinPiles[0].position.x = -.38 + .25 * talk;
-    coinPiles[1].position.x = .75 - .22 * talk;
-    coinPiles.forEach(pile => { pile.visible = t < cue.venture; });
-    left.position.x = -.82 + .62 * deal;
-    right.position.x = .83 - .63 * deal;
-    lease.visible = t < cue.venture + 1.2;
+    const withdraw = ease(t, 46.50, 47.20);
+    coinPiles[0].position.x = -.40 + .31 * ease(t, 44.68, 45.27) - .36 * withdraw;
+    coinPiles[1].position.x = .74 - .36 * ease(t, 45.34, 45.93) + .37 * withdraw;
+    coinPiles.forEach(pile => { pile.visible = t >= cue.rent && t < cue.venture; });
+    letter.visible = pen.visible = t < cue.rent;
+    lease.visible = t >= cue.rent && t < cue.venture;
+    left.visible = right.visible = t >= cue.venture;
+    const deal = ease(t, 49.00, 50.33);
+    left.position.x = -.82 + .65 * deal;
+    right.position.x = .83 - .66 * deal;
+    left.rotation.y = -.12 * (1 - deal);
+    right.rotation.y = .17 * (1 - deal);
   };
   return set;
 }
 
-function tower(g: T.Group, x: number, z: number, height: number) {
+function tower(g: T.Group, x: number, z: number, height: number, entrance = false) {
   const b = group(g, x, .98, z);
-  box(b, blue, .69, height, .45, 0, height / 2);
+  if (entrance) {
+    box(b, pane, .69, height, .065, 0, height / 2, -.19);
+    for (const side of [-1, 1]) box(b, blue, .14, height, .45, side * .275, height / 2);
+    box(b, blue, .69, .12, .45, 0, height - .06);
+  } else {
+    box(b, blue, .69, height, .45, 0, height / 2);
+    for (let i = 0; i < 3; i++) box(b, sky, .10, height * .57, .032, -.23 + i * .23, height * .55, .237);
+  }
   box(b, chalk, .75, .055, .49, 0, height);
-  for (let i = 0; i < 3; i++) box(b, sky, .10, height * .57, .032, -.23 + i * .23, height * .55, .237);
   return b;
 }
 
@@ -305,37 +323,40 @@ function model(signs: Signs) {
   const set = stage("model"), g = set.group;
   path(g, purple);
   box(g, sky, 10, 4, .12, 0, 1.99, -3);
-  desk(g, 2.08);
-  box(g, chalk, 1.98, .035, .96, 0, .99, .05);
-  box(g, asphalt, 1.82, .009, .133, 0, 1.013, .387);
-  for (let i = 0; i < 8; i++) box(g, chalk, .091, .005, .018, -.79 + i * .22, 1.02, .387);
-  const shopMall = tower(g, -.41, -.19, .61);
+  const platform = group(g);
+  platform.position.z = .18;
+  desk(platform, 2.08);
+  box(g, chalk, 1.98, .035, 1.26, 0, .99, .23);
+  box(g, asphalt, 1.88, .009, .170, 0, 1.013, .44);
+  for (let i = 0; i < 8; i++) box(g, chalk, .091, .005, .018, -.79 + i * .22, 1.02, .44);
+  const shopMall = tower(g, -.41, -.19, .61, true);
   const high = tower(g, .40, -.15, .81);
   signFace(shopMall, signs.sm, .65, .096, 0, .567, .256);
   signFace(high, signs.sm, .65, .096, 0, .765, .256);
-  const teal = storefront(g, green, -.46, 1.015, .09, .25, signs.watsons);
-  const competitor = mercuryStorefront(g, signs.mercury, .49, 1.015, .25, .25);
-  const bar = group(g, .43, 1.21, .461);
-  for (const dx of [-.22, .22]) box(bar, ink, .025, .23, .031, dx, -.09);
-  const arm = box(bar, red, .48, .052, .030);
-  for (let i = 0; i < 5; i++) box(bar, chalk, .028, .053, .035, -.19 + i * .09);
-  const tokens = Array.from({length: 7}, (_, i) =>
-    shape(g, cylinder, yellow, .064, .027, .064, -.66 + .19 * i, 1.045, .17));
+  const teal = storefront(g, green, -.41, 1.015, .09, .205, signs.watsons);
+  const competitor = mercuryStorefront(g, signs.mercury, .49, 1.015, .25, .22);
+  const gate = group(g, .43, 1.20, .59);
+  for (const dx of [-.24, .24]) box(gate, ink, .025, .26, .041, dx, -.065);
+  const arm = group(gate, -.24);
+  box(arm, red, .48, .052, .030, .24);
+  for (let i = 0; i < 5; i++) box(arm, chalk, .028, .053, .035, .05 + i * .09);
+  const annex = tower(g, .69, -.27, .35);
+  annex.scale.x = .57;
   set.onTick = t => {
-    shopMall.scale.y = t < cue.legend ? .95 : .54 + .46 * ease(t, cue.mallRise, cue.barred);
-    high.visible = t < cue.legend || t >= cue.mallRise + .6;
-    high.scale.y = .64 + .36 * ease(t, cue.mallRise, cue.barred);
+    const opening = t < cue.legend;
+    shopMall.scale.y = opening ? .95 : .49 + .51 * ease(t, 30.48, 31.34);
+    const highRise = opening ? ease(t, 9.65, 10.57) : ease(t, 31.26, 32.22);
+    high.visible = highRise > 0 && t < cue.arrival;
+    high.scale.y = highRise;
+    const annexRise = opening ? ease(t, 10.66, 11.60) : 0;
+    annex.visible = annexRise > 0;
+    annex.scale.y = annexRise;
     teal.visible = t >= cue.arrival;
-    teal.position.z = .32 - .28 * ease(t, cue.arrival, cue.home);
-    competitor.visible = t >= cue.barred;
-    competitor.position.z = t < cue.venture ? .35 : .16 + .34 * ease(t, cue.strategy, cue.inside);
-    bar.visible = t >= cue.barred && t < cue.correction;
-    arm.scale.x = .32 + .16 * ease(t, cue.barred, cue.barred + .36);
-    tokens.forEach((coin, i) => {
-      coin.visible = t < cue.legend;
-      coin.position.y = 1.035 + .30 * ease(t, cue.stakes + i * .11, cue.stakes + i * .11 + 1.6);
-      coin.rotation.z = .1 + 1.3 * ease(t, cue.stakes + i * .11, cue.stakes + i * .11 + 2.0);
-    });
+    teal.position.z = .43 - .42 * ease(t, 51.77, 53.13);
+    competitor.visible = (t >= cue.barred && t < cue.correction) || t >= cue.strategy;
+    competitor.position.z = t < cue.venture ? .35 : .25 + .49 * ease(t, 69.55, 71.57);
+    gate.visible = t >= cue.barred && t < cue.correction;
+    arm.rotation.z = Math.PI * .42 * (1 - ease(t, 33.56, 34.13));
   };
   return set;
 }
@@ -354,9 +375,10 @@ function house(signs: Signs) {
   planter(g, -1.46, -.41);
   planter(g, 1.38, -.55);
   set.onTick = t => {
-    const approach = ease(t, cue.rival - 2.35, cue.rival + 1.3);
-    rival.position.x = .94 - .60 * approach;
+    const approach = ease(t, 58.83, 60.20);
+    rival.position.x = 1.21 - .40 * approach;
     rival.position.z = .58 - .29 * approach;
+    rival.rotation.y = -.22 * (1 - approach);
   };
   return set;
 }
@@ -367,5 +389,15 @@ export function buildSets(logos: BrandImages) {
     sm: officialSign(logos.sm, "#fff5e4", 148, 952),
     watsons: officialSign(logos.watsons, "#008b89", 222, 920),
   };
-  return [mall(signs), mall(signs, true), street(mercurySign()), office(), model(signs), house(signs)];
+  const sets = [mall(signs), mall(signs, true), street(mercurySign()), model(signs), house(signs)];
+  sets.forEach(set => batchSetGroups(set.group));
+  return [...sets, office()];
+}
+
+// Motion is applied to parent groups. Merge only the geometry attached to each group.
+function batchSetGroups(parent: T.Group) {
+  for (const child of parent.children) {
+    if (child instanceof T.Group) batchSetGroups(child);
+  }
+  batchScenery(parent);
 }
