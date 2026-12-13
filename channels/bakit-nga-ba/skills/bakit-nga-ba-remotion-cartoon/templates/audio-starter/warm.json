@@ -1,0 +1,23 @@
+{
+  "style": "warm",
+  "duration": 8,
+  "sections": [
+    [0, 2.5, 90, [60, 64, 67], [60, null, 64, null, null, 67, null, null], 0.58],
+    [2.5, 4, 90, [57, 60, 64], [null, 64, null, 60, null], 0.42],
+    [4.33, 7, 90, [53, 57, 60], [57, null, null, 60, 64, null, null, null], 0.74],
+    [7, 8, 90, [55, 59, 62], [62, 59, null], 0.46]
+  ],
+  "events": [
+    {"sec": 1.2, "type": "Woodblock", "vary": true, "mask": "bright", "duck_db": 3},
+    {"sec": 1.7, "type": "Woodblock", "vary": true, "mask": "bright", "duck_db": 3},
+    {"sec": 4, "duck_db": 4, "layers": [
+      {"type": "metalTap", "gain": 0.45},
+      {"type": "Frame Drum", "offset": 0.012, "gain": 0.2, "dur": 0.24}
+    ]}
+  ],
+  "ambience": [[0, 8, "room", 0.005]],
+  "mix": {
+    "lead": [-3, 5], "bass": [0, 4], "harmony": [-4, 5], "rhythm": [-4, 4],
+    "foley": [2, 3], "accents": [0, 4], "ambience": [-2, 2], "transitions": [0, 3]
+  }
+}

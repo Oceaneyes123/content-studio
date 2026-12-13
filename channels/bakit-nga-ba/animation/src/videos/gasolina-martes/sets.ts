@@ -121,7 +121,7 @@ function socket(
   z = 0,
 ) {
   set.sockets[
-    ["cab", "dream", "market", "doe"].includes(set.id) ? set.id + name : name
+    ["cab", "market", "doe"].includes(set.id) ? set.id + name : name
   ] = group(parent, x, y, z);
 }
 function stage(id: string): StageSetHandle {
@@ -294,7 +294,7 @@ function driver(id: string) {
 
   set.onTick = (t) => {
     const id = shotAt(t);
-    mobile.visible = [1, 2, 6, 7, 8, 33].includes(id);
+    mobile.visible = id === 8;
     mobile.position.y =
       1.32 -
       0.34 * (id === 33 ? 1 - ease(t, 76.67, 77.47) : ease(t, 14.27, 15.13));
@@ -647,10 +647,139 @@ function office(id: "market" | "doe") {
   };
   return set;
 }
+function road() {
+  const set = exterior("road"),
+    g = set.group,
+    strip = group(g);
+  box(strip, paper, 23, 0.18, 2, 0, 0.05, -0.81);
+  for (let i = -7; i <= 7; i++)
+    box(strip, paper, 0.74, 0.015, 0.08, i * 1.5, 0.006, 1.29);
+  const stations = [gold, blue, red].map((color, i) => {
+    const bay = group(strip, (i - 1) * 3.25, 0, -0.64);
+    box(bay, ink, 0.17, 3, 0.16, -1, 1.54, -0.51);
+    box(bay, ink, 0.17, 3, 0.16, 1, 1.54, -0.51);
+    box(bay, color, 2.89, 0.23, 1.52, 0, 2.89, 0);
+    box(bay, paper, 2.9, 0.065, 1.53, 0, 2.73, 0);
+    box(bay, ink, 1.18, 1.08, 0.12, 0, 2.27, 0.16);
+    box(bay, paper, 1.08, 1, 0.13, 0, 2.27, 0.18);
+    logo(bay, i, 0.87, 0, 2.27, 0.257);
+    box(bay, color, 1.02, 1.56, 0.5, 0, 0.92, 0);
+    box(bay, ink, 0.88, 0.73, 0.05, 0, 1.24, 0.267);
+    sign(bay, "₱ / L", 0.72, 0.25, 0, 1.45, 0.298);
+    const bar = box(bay, gold, 0.53, 0.087, 0.033, 0, 1, 0.302);
+    for (let n = 0; n < 3; n++)
+      box(bay, paper, 0.06, 0.024, 0.032, -0.35, 1 + n * 0.12, 0.303);
+    const hose = hoop(bay, ink, 0.32, 0.04, 0.58, 0.77, 0.03);
+    hose.rotation.x = 0;
+    hose.scale.y = 1.7;
+    box(bay, ink, 0.135, 0.38, 0.15, 0.6, 1.16, 0.22).rotation.z = -0.24;
+    return { bar, bay };
+  });
+  const car = group(g, 0, 0, 0.68);
+  box(car, ink, 1.76, 0.34, 0.74, 0, 0.4, 0);
+  box(car, mint, 1.82, 0.31, 0.76, 0, 0.45, 0);
+  box(car, ink, 1.1, 0.445, 0.66, -0.06, 0.8, 0);
+  box(car, blue, 1, 0.36, 0.025, -0.06, 0.8, 0.335);
+  box(car, mint, 1.18, 0.075, 0.73, -0.06, 1.04, 0);
+  box(car, ink, 0.055, 0.41, 0.035, -0.15, 0.8, 0.36);
+  box(car, gold, 0.18, 0.106, 0.04, 0.79, 0.498, 0.384);
+  box(car, red, 0.12, 0.13, 0.04, -0.84, 0.494, 0.384);
+  box(car, ink, 0.13, 0.037, 0.03, 0.02, 0.528, 0.386);
+  car.scale.setScalar(0.88);
+  const head = group(car, 0.126, 0.801, 0.365);
+  ball(head, ink, [0.151, 0.15, 0.04], [0, 0, 0]);
+  ball(head, paint("#c77f58"), [0.137, 0.136, 0.038], [0, 0, 0.009]);
+  ball(head, ink, [0.145, 0.073, 0.045], [0, 0.082, 0.01]);
+  for (const x of [0.012, 0.091])
+    ball(head, ink, [0.014, 0.024, 0.01], [x, 0, 0.052]);
+  const wheels = [-0.58, 0.58].map((x) => {
+    const w = group(car, x, 0.206, 0.39);
+    cylinder(w, ink, 0.206, 0.206, 0.094, 0, 0, 0).rotation.x = pi / 2;
+    cylinder(w, paper, 0.115, 0.115, 0.098, 0, 0, 0).rotation.x = pi / 2;
+    box(w, blue, 0.154, 0.035, 0.018, 0, 0, 0.055);
+    return w;
+  });
+  set.onTick = (t) => {
+    const search = t > 26 && t < 34;
+    const local = t > 76 ? t - 77.6666667 : t;
+    const sweep = search
+      ? ease(t, 28.83, 30.63)
+      : ease(local, 2.04, 2.39) + ease(local, 2.59, 2.96);
+    strip.position.x = 3.25 * (1 - (search ? 2 : 1) * sweep);
+    car.position.x = search
+      ? -0.63 + 1.15 * ease(t, 28.83, 31.29)
+      : -0.41 + 0.49 * ease(local, -0.95, 1.23) + 0.38 * ease(local, 3, 3.73);
+    head.rotation.z = 0.27 * ease(local, 0, 1.1) - 0.24 * ease(local, 3, 3.65);
+    wheels.forEach(
+      (w) => (w.rotation.z = (strip.position.x - car.position.x) / 0.206),
+    );
+    stations.forEach(({ bar, bay }, i) => {
+      const at = search ? 29.03 + i * 0.8 : 0.17;
+      bar.position.y =
+        1 + 0.035 * i + 0.23 * ease(t > 76 ? -1 : t, at, at + 0.35);
+      bay.position.y =
+        0.12 *
+        Math.sin(
+          Math.PI * ease(local, [1.86, 2.3, 2.85][i], [2.2, 2.64, 3.18][i]),
+        );
+    });
+  };
+  return set;
+}
+
+// A wind-up miniature keeps the hypothetical closure separate from real brands.
+function toy() {
+  const set = stage("toy"),
+    g = set.group;
+  box(g, paint("#89c6bf"), 20, 15, 0.15, 0, 2, -3);
+  box(g, paint("#c08a56"), 15, 0.2, 10, 0, -0.12, 0);
+  cylinder(g, ink, 1.63, 1.7, 0.21, 0, 0.1, 0);
+  cylinder(g, paper, 1.57, 1.59, 0.05, 0, 0.221, 0);
+  box(g, red, 2.36, 0.2, 0.88, 0, 1.82, -0.44);
+  box(g, paper, 2.4, 0.06, 0.89, 0, 1.694, -0.44);
+  for (const x of [-1, 1]) box(g, ink, 0.09, 1.52, 0.09, x, 0.98, -0.68);
+  const drums = [-0.65, 0, 0.65].map((x) => {
+    box(g, mint, 0.51, 1.02, 0.44, x, 0.77, -0.32);
+    box(g, ink, 0.444, 0.48, 0.035, x, 0.96, -0.083);
+    return box(g, gold, 0.314, 0.085, 0.028, x, 0.84, -0.05);
+  });
+  const lever = group(g, 0, 0.44, 1.09);
+  box(g, ink, 0.88, 0.17, 0.53, 0, 0.314, 1.09);
+  cylinder(lever, ink, 0.038, 0.038, 0.65, 0, 0.325, 0);
+  ball(lever, red, [0.145, 0.145, 0.145], [0, 0.65, 0]);
+  const gate = group(g, -1.13, 0.79, 0.46);
+  box(g, ink, 0.16, 0.64, 0.17, -1.13, 0.55, 0.46);
+  box(gate, red, 2.27, 0.22, 0.115, 1.135, 0, 0);
+  for (let j = 0; j < 7; j++)
+    box(
+      gate,
+      paper,
+      0.139,
+      0.215,
+      0.014,
+      0.15 + 0.32 * j,
+      0,
+      0.061,
+    ).rotation.z = -0.24;
+  const lock = group(g, 0, 0.83, 0.62);
+  hoop(lock, ink, 0.178, 0.045, 0, 0.143, 0).rotation.x = 0;
+  box(lock, gold, 0.46, 0.328, 0.09, 0, -0.061, 0);
+  ball(lock, ink, [0.042, 0.064, 0.025], [0, -0.065, 0.05]);
+  set.onTick = (t) => {
+    const pull = ease(t, 10.28, 11.1);
+    lever.rotation.z = 0.84 - 1.68 * pull;
+    drums.forEach((d) => (d.position.y = 0.84 + 0.251 * ease(t, 11.09, 11.52)));
+    gate.rotation.z = 1.49 * (1 - ease(t, 12.36, 13.23));
+    lock.scale.setScalar(Math.max(0.001, ease(t, 13.23, 13.46)));
+  };
+  return set;
+}
+
 export function buildSets() {
   return [
     driver("cab"),
-    driver("dream"),
+    road(),
+    toy(),
     station(),
     queue(),
     port(),
@@ -660,5 +789,4 @@ export function buildSets() {
     stage("week"),
   ];
 }
-
 

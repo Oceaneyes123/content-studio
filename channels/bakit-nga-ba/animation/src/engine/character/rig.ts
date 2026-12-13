@@ -36,7 +36,7 @@ export const SILHOUETTES = {
   elderStooped: { a: 120, torso: 1.04, legs: 1.16, tw: 0.82 },
 } as const;
 
-function rigMetrics2D(build: keyof typeof SILHOUETTES) {
+export function rigMetrics2D(build: keyof typeof SILHOUETTES) {
   const Bd = SILHOUETTES[build];
   const W = 2 * Bd.a;
   const HH = 2 * (Bd.a * 0.95);
@@ -620,7 +620,7 @@ function drawProfile(p: Pen, char: CharacterIdentity, pose: EvaluatedActorPose) 
   const HH = 2 * H.b, ankY = CARD_SOLE_Y - 4 * u;
   const legLen = (SILHOUETTES[char.build].legs + 0.12) * HH - 4 * u;
   const ankleOffset = 4 * u;
-  const hipY = ankY - Math.sqrt(Math.max(1, (legLen * 0.995) ** 2 - ankleOffset ** 2));
+  const hipY = ankY - Math.sqrt(Math.max(1, (legLen * 0.995) ** 2 - ankleOffset ** 2)) + (pose.hipDrop ?? 0);
   const torsoBot = hipY + 0.12 * HH, chin = torsoBot - SILHOUETTES[char.build].torso * HH, hc = chin - H.b;
   const light = -120 * Math.PI / 180, thick = thickAngle(light), ow = 5 * u;
   for (const isNear of [false, true]) {
@@ -716,7 +716,8 @@ export function drawCharacterRig(
     return;
   }
 
-  const torsoBot = M.torsoBot;
+  const drop = pose.hipDrop ?? 0;
+  const torsoBot = M.torsoBot + drop;
   const chin = torsoBot - Bd.torso * M.HH;
   const hc = chin - M.headRy;
   const hipY = torsoBot - 0.12 * M.HH;
@@ -732,7 +733,7 @@ export function drawCharacterRig(
     const hx = 300 + side * legSpread;
     const fx = hx + side * 5 * M.u;
     const fy = M.sole - (4+Math.max(0,side*(pose.stride ?? 0))*12)*M.u;
-    const kx = (hx + fx) * 0.5 + (pose.stride ?? 0)*M.u*6;
+    const kx = (hx + fx) * 0.5 + (pose.stride ?? 0)*M.u*6 + side * drop * .62;
     const ky = (hipY + fy) * 0.5;
     g.lineCap = "round";
     g.strokeStyle = legCol;
@@ -815,8 +816,8 @@ export function drawCharacterRig(
   p.inkRing(tp, ow, thick);
 
   // Foreground arms (always drawn cleanly in front!)
-  drawArmLimb(p, g, tcx - shoulderSpan, M.shoulderY, leftArmSpec, M.armLength, M.u, armCol, char.skin);
-  drawArmLimb(p, g, tcx + shoulderSpan, M.shoulderY, rightArmSpec, M.armLength, M.u, armCol, char.skin);
+  drawArmLimb(p, g, tcx - shoulderSpan, M.shoulderY + drop, leftArmSpec, M.armLength, M.u, armCol, char.skin);
+  drawArmLimb(p, g, tcx + shoulderSpan, M.shoulderY + drop, rightArmSpec, M.armLength, M.u, armCol, char.skin);
 
   // 3. Head (`headBlob` + 2-step crescent shading + tapered inkRing + hair/hat + face)
   g.save();

@@ -29,7 +29,12 @@ function Gap({ x, y, h }: { x: number; y: number; h: number }) {
   );
 }
 function Compare({ t, id }: { t: number; id: number }) {
-  const scale = id === 3 ? 1 + 0.6 * (1 - ramp(t, 3.73, 4.57)) : 1;
+  const scale =
+    id === 3
+      ? 1 + 0.6 * (1 - ramp(t, 3.73, 4.57))
+      : id === 15
+        ? 1 + 0.41 * ramp(t, 31.85, 32.5)
+        : 1;
   return (
     <g transform={`translate(180 320) scale(${scale}) translate(-180 -320)`}>
       <rect width="360" height="640" fill={ink} />
@@ -119,21 +124,11 @@ function Compare({ t, id }: { t: number; id: number }) {
               rx="4"
             />
             {id === 29 && u > 0.1 && <Gap x={9} y={y} h={base - y} />}
-            {id === 15 && (
-              <path d={`M0 99V${24 * u}`} stroke={ink} strokeWidth="5" />
-            )}
+
             <rect x="-29" y="420" width="58" height="13" fill={ink} rx="4" />
           </g>
         );
       })}
-      {id === 15 && (
-        <path
-          d="M-10 90 Q10 30 63 61 Q96 5 156 44 Q210 8 262 50 Q331 15 370 97V-5H-10Z"
-          fill={cream}
-          stroke={ink}
-          strokeWidth="5"
-        />
-      )}
     </g>
   );
 }
@@ -271,148 +266,10 @@ function Week({ t, id }: { t: number; id: number }) {
     </g>
   );
 }
-function Thought({ t, id }: { t: number; id: number }) {
-  const open =
-    id === 1
-      ? ramp(t, 0.83, 1.32)
-      : id === 13
-        ? ramp(t, 28.33, 28.8)
-        : id === 7
-          ? 1 - ramp(t, 13.8, 14.12)
-          : id === 30
-            ? 1 - ramp(t, 71.68, 71.97)
-            : 1;
-  const pull = ramp(t, 30.34, 30.63);
-  const fold = ramp(t, 12.86, 13.23);
-  return (
-    <g transform={`translate(180 155) scale(${open})`}>
-      <circle
-        cx="-69"
-        cy="125"
-        r="7"
-        fill={cream}
-        stroke={ink}
-        strokeWidth="3"
-      />
-      <circle
-        cx="-43"
-        cy="108"
-        r="13"
-        fill={cream}
-        stroke={ink}
-        strokeWidth="3"
-      />
-      <path
-        d="M-143 19Q-181 -28 -121 -57Q-109 -107 -52 -87Q-9 -125 34 -92Q98 -112 117 -62Q180 -44 146 10Q178 69 104 70Q74 116 16 86Q-46 116 -73 78Q-145 92 -143 19Z"
-        fill={cream}
-        stroke={ink}
-        strokeWidth="5"
-      />
-      {id === 1 ? (
-        <text y="24" fontSize="88" fill={ink}>
-          ?
-        </text>
-      ) : id === 2 ? (
-        marks.map((_, i) => (
-          <g
-            key={i}
-            opacity={ramp(t, [2, 2.38, 2.94][i] - 0.08, [2, 2.38, 2.94][i])}
-          >
-            <Mark i={i} x={-82 + 82 * i} y={-16} h={57} />
-            <text x={-82 + 82 * i} y={42} fontSize="23" fill={ink}>
-              •••
-            </text>
-          </g>
-        ))
-      ) : id === 7 ? (
-        <g transform={`scale(1 ${1 - 0.78 * fold})`}>
-          <rect
-            x="-93"
-            y="-53"
-            width="186"
-            height="19"
-            fill="#e75742"
-            stroke={ink}
-            strokeWidth="4"
-          />
-          {[-56, 0, 56].map((x) => (
-            <rect
-              key={x}
-              x={x - 18}
-              y="-24"
-              width="36"
-              height="73"
-              fill={teal}
-              stroke={ink}
-              strokeWidth="4"
-            />
-          ))}
-          <rect x="-106" y="46" width="212" height="10" fill={ink} />
-        </g>
-      ) : id === 6 ? (
-        <g>
-          {[-1, 0, 1].map((i) => (
-            <g
-              key={i}
-              transform={`translate(${i * 84 * (1 - ramp(t, 9.2, 10.3))} 12)`}
-            >
-              <rect
-                x="-34"
-                y="-12"
-                width="68"
-                height="50"
-                rx="12"
-                fill={teal}
-                stroke={ink}
-                strokeWidth="4"
-              />
-              <text y="21" fontSize="23">
-                •••
-              </text>
-            </g>
-          ))}
-          <path
-            d="M-25 -76v28q-20 -16 -20 0l22 24h22v29q8 11 15 0v-38l18 -2v-41"
-            transform={`translate(0 ${-12 + 20 * ramp(t, 10.5, 11.1)})`}
-            fill="#d88d61"
-            stroke={ink}
-            strokeWidth="4"
-          />
-        </g>
-      ) : (
-        <g>
-          {[-1, 0, 1].map((i) => (
-            <path
-              key={i}
-              d={`M${i * 92} 58Q${i * 64} ${5 + 56 * ramp(t, 71.17, 71.87)} 0 ${-8 + pull * 18}`}
-              stroke={ink}
-              fill="none"
-              strokeWidth="5"
-            />
-          ))}
-          <path
-            d={`M0 ${-8 + pull * 18}l${60 * pull - 30} -53`}
-            stroke={ink}
-            strokeWidth="9"
-          />
-          <circle
-            cx={60 * pull - 30}
-            cy={-61 + pull * 18}
-            r="17"
-            fill="#ef5141"
-            stroke={ink}
-            strokeWidth="4"
-          />
-        </g>
-      )}
-    </g>
-  );
-}
 export function Inserts() {
   const t = useCurrentFrame() / 30,
     id = shotAt(t);
-  if (![1, 2, 3, 4, 6, 7, 13, 14, 15, 21, 22, 23, 28, 29, 30].includes(id))
-    return null;
+  if (![3, 4, 15, 21, 22, 23, 28, 29].includes(id)) return null;
   return (
     <AbsoluteFill style={{ pointerEvents: "none" }}>
       <svg
@@ -425,10 +282,8 @@ export function Inserts() {
       >
         {[3, 4, 15, 29].includes(id) ? (
           <Compare t={t} id={id} />
-        ) : [21, 22, 23, 28].includes(id) ? (
-          <Week t={t} id={id} />
         ) : (
-          <Thought t={t} id={id} />
+          <Week t={t} id={id} />
         )}
       </svg>
     </AbsoluteFill>

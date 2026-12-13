@@ -1,4 +1,4 @@
-import {posture,type BodyLanguage} from "../character/performance";
+import {cardContact, kneeDrop, posture,type BodyLanguage} from "../character/performance";
 import {expressionAt, type Reaction} from "../character/expressions";
 import * as THREE from "three";
 import {
@@ -13,6 +13,7 @@ import {
 } from "../character/turnaround";
 import {
   drawCharacterRig,
+  rigMetrics2D,
   resolutionTierForDist,
   makeContactShadowTexture,
 } from "../character/rig";
@@ -41,6 +42,8 @@ export type GestureType =
   | "highFive";
 
 export interface ActionBeat {
+  /** Start and end knee bend, from standing (0) to seated (1), over actionSec. */
+  kneeBend?: [number, number];
   reaction?: Reaction;
   body?: BodyLanguage;
   startSec: number;
@@ -73,6 +76,8 @@ export interface ActorTrackSpec {
   initialYaw?: number;
   waypoints?: Waypoint[];
   performance?: boolean;
+  /** Project prop contacts onto the billboard, accounting for depth and pose. */
+  fitSockets?: boolean;
   beats: ActionBeat[];
 }
 
@@ -396,6 +401,7 @@ export class ChoreographyStage {
       const actionSec = Math.max(1 / 30, Math.min(beatDur, beat?.actionSec ?? 0.9));
       const beatU = beat ? clamp01((tSec - beat.startSec) / actionSec) : 0;
       const env = anticipationEnvelope(beatU);
+      const hipDrop = kneeDrop(beat?.kneeBend, beatU);
 
       // Natural deterministic periodic blink + automatic blink-cloaked expression swap (first 2 frames of beat!)
       const blinkPeriod = 3.4 + (idx % 5) * 0.65;
@@ -506,20 +512,28 @@ export class ChoreographyStage {
         rightArm = {...grip, wristY: grip.wristY - 16 * Math.max(0, env.main)};
       }
 
+      function wrist(socket: THREE.Object3D, side: -1 | 1) {
+        socket.getWorldPosition(_sockPos);
+        if (!spec.fitSockets) {
+          return projectSocketToShoulder2D(_sockPos, loco.pos, spec.character.heightM,
+            camera, 300 + side * 48, 600, isMirrored);
+        }
+        const hit = cardContact(camera.position, loco.pos, _sockPos);
+        const scale = 1000 / (spec.character.heightM * 1.12);
+        const m = rigMetrics2D(spec.character.build);
+        const profile = turn === "W" || turn === "E";
+        const shoulder = profile ? (side === 1 ? 3.55 : -1.45) * m.u : side * .86 * m.ta;
+        return {
+          wristX: hit.x * scale * (isMirrored ? -1 : 1) - shoulder,
+          wristY: CARD_SOLE_Y - (hit.y - hopY) * scale - m.shoulderY - hipDrop,
+        };
+      }
+
       // Override wrist targets when a gesture uses a prop socket.
       if (beat?.rightHandSocket && sockets[beat.rightHandSocket]) {
-        sockets[beat.rightHandSocket].getWorldPosition(_sockPos);
-        const target2D = projectSocketToShoulder2D(
-          _sockPos,
-          loco.pos,
-          spec.character.heightM,
-          camera,
-          348,
-          600,
-          isMirrored
-        );
-        torsoLean = clamp01(Math.abs(target2D.wristX) / 180) * 0.14 * Math.sign(target2D.wristX);
-        stretchY = 1 - Math.sin(target2D.wristY * 0.025) * 0.04;
+        const target2D = wrist(sockets[beat.rightHandSocket], 1);
+        torsoLean = spec.fitSockets ? 0 : clamp01(Math.abs(target2D.wristX) / 180) * 0.14 * Math.sign(target2D.wristX);
+        stretchY = spec.fitSockets ? 1 : 1 - Math.sin(target2D.wristY * 0.025) * 0.04;
         rightArm = {
           wristX: target2D.wristX,
           wristY: target2D.wristY - patLift,
@@ -531,16 +545,7 @@ export class ChoreographyStage {
       }
 
       if (beat?.leftHandSocket && sockets[beat.leftHandSocket]) {
-        sockets[beat.leftHandSocket].getWorldPosition(_sockPos);
-        const target2D = projectSocketToShoulder2D(
-          _sockPos,
-          loco.pos,
-          spec.character.heightM,
-          camera,
-          252,
-          600,
-          isMirrored
-        );
+        const target2D = wrist(sockets[beat.leftHandSocket], -1);
         leftArm = {
           wristX: target2D.wristX,
           wristY: target2D.wristY - patLift,
@@ -555,7 +560,7 @@ export class ChoreographyStage {
       inst.cardMesh.position.y = hopY;
       inst.headWorldPos.set(
         loco.pos.x,
-        loco.pos.y + hopY + spec.character.heightM * 0.85,
+        loco.pos.y + hopY + spec.character.heightM * (0.85 - hipDrop * 1.12 / 1000),
         loco.pos.z
       );
 
@@ -581,7 +586,7 @@ export class ChoreographyStage {
 
       const handsBusy = beat?.rightHandSocket || beat?.leftHandSocket;
       const relative = worldYaw - inst.cardMesh.rotation.y;
-      const stride = spec.performance && !handsBusy ? Math.min(1,loco.speed*2) *
+      const stride = spec.performance && (!handsBusy || spec.fitSockets) ? Math.min(1,loco.speed*2) *
         Math.sin((loco.traveled ?? 0)*2*Math.PI/(spec.character.heightM*.71)) : 0;
       const quarter = spec.performance && turn === "S" ? Math.sin(relative) : 0;
       if (spec.performance) {
@@ -600,7 +605,7 @@ export class ChoreographyStage {
         stretchY += motion.stretch;
       }
       const pose: EvaluatedActorPose = {
-        stride, quarter,
+        stride, quarter, hipDrop,
         browBlend: beat?.brow ? undefined : reaction?.browBlend,
         mouthScale: beat?.mouth ? undefined : reaction?.mouthScale,
         turn,
@@ -626,7 +631,7 @@ export class ChoreographyStage {
       const cacheKey = [
         spec.character.id,
         tier,
-        pose.turn, q(stride,.04), q(quarter,.03),
+        pose.turn, q(stride,.04), q(quarter,.03), q(hipDrop,1),
         q(pose.stretchY, 0.015),
         q(pose.torsoLean, 0.015),
         q(pose.headTilt, 0.02),

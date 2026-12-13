@@ -9,4 +9,6 @@
 # Local episode audio used by Remotion.
 /public/**/narration.wav
 /public/**/*foley.ogg
+/public/gasolina-martes/road-score.wav
+/public/walang-upuan/score-foley.wav
 /src/videos/*/approved-timing.json

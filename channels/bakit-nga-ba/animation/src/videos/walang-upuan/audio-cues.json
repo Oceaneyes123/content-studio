@@ -1,0 +1,938 @@
+{
+  "duration": 74.814625,
+  "sections": [
+    [
+      0,
+      3.3,
+      110,
+      [
+        57,
+        60,
+        64
+      ],
+      [
+        69,
+        null,
+        72,
+        76,
+        null,
+        71,
+        null,
+        null
+      ],
+      0.72
+    ],
+    [
+      3.3,
+      5.68,
+      110,
+      [
+        53,
+        57,
+        60
+      ],
+      [
+        65,
+        69,
+        null,
+        72,
+        74,
+        null,
+        76,
+        null
+      ],
+      0.63
+    ],
+    [
+      5.68,
+      9.22,
+      110,
+      [
+        55,
+        59,
+        62
+      ],
+      [
+        67,
+        null,
+        71,
+        74,
+        null,
+        77,
+        74,
+        null
+      ],
+      0.78
+    ],
+    [
+      9.22,
+      12.34,
+      110,
+      [
+        60,
+        64,
+        67
+      ],
+      [
+        65,
+        69,
+        null,
+        72,
+        74,
+        null,
+        76,
+        null
+      ],
+      0.8
+    ],
+    [
+      12.34,
+      16,
+      110,
+      [
+        57,
+        60,
+        64
+      ],
+      [
+        69,
+        null,
+        null,
+        64,
+        null,
+        null,
+        71,
+        null
+      ],
+      0.47
+    ],
+    [
+      16,
+      20.02,
+      110,
+      [
+        53,
+        57,
+        60
+      ],
+      [
+        69,
+        null,
+        72,
+        76,
+        null,
+        71,
+        null,
+        null
+      ],
+      0.61
+    ],
+    [
+      20.02,
+      22.58,
+      110,
+      [
+        55,
+        59,
+        62
+      ],
+      [
+        76,
+        null,
+        72,
+        null,
+        69,
+        67,
+        null,
+        null
+      ],
+      0.58
+    ],
+    [
+      22.58,
+      26.02,
+      110,
+      [
+        60,
+        64,
+        67
+      ],
+      [
+        65,
+        69,
+        null,
+        72,
+        74,
+        null,
+        76,
+        null
+      ],
+      0.77
+    ],
+    [
+      26.02,
+      30.26,
+      110,
+      [
+        57,
+        60,
+        64
+      ],
+      [
+        69,
+        72,
+        null,
+        76,
+        79,
+        null,
+        81,
+        null
+      ],
+      0.66
+    ],
+    [
+      30.26,
+      35.26,
+      110,
+      [
+        53,
+        57,
+        60
+      ],
+      [
+        76,
+        null,
+        72,
+        null,
+        69,
+        67,
+        null,
+        null
+      ],
+      0.57
+    ],
+    [
+      36.38,
+      39.16,
+      110,
+      [
+        55,
+        59,
+        62
+      ],
+      [
+        67,
+        null,
+        71,
+        null,
+        74,
+        null,
+        null,
+        null
+      ],
+      0.55
+    ],
+    [
+      39.16,
+      42.72,
+      110,
+      [
+        60,
+        64,
+        67
+      ],
+      [
+        69,
+        72,
+        null,
+        76,
+        79,
+        null,
+        81,
+        null
+      ],
+      0.86
+    ],
+    [
+      42.72,
+      46.22,
+      110,
+      [
+        57,
+        60,
+        64
+      ],
+      [
+        76,
+        null,
+        72,
+        null,
+        69,
+        67,
+        null,
+        null
+      ],
+      0.52
+    ],
+    [
+      46.22,
+      49.64,
+      110,
+      [
+        53,
+        57,
+        60
+      ],
+      [
+        65,
+        69,
+        null,
+        72,
+        74,
+        null,
+        76,
+        null
+      ],
+      0.75
+    ],
+    [
+      49.64,
+      54.68,
+      92,
+      [
+        55,
+        59,
+        62
+      ],
+      [
+        71,
+        null,
+        74,
+        77,
+        76,
+        null,
+        74,
+        null
+      ],
+      0.77
+    ],
+    [
+      54.68,
+      57.94,
+      110,
+      [
+        60,
+        64,
+        67
+      ],
+      [
+        69,
+        72,
+        null,
+        76,
+        79,
+        null,
+        81,
+        null
+      ],
+      0.84
+    ],
+    [
+      57.94,
+      61.22,
+      110,
+      [
+        53,
+        57,
+        60
+      ],
+      [
+        65,
+        69,
+        null,
+        72,
+        74,
+        null,
+        76,
+        null
+      ],
+      0.72
+    ],
+    [
+      61.22,
+      66.12,
+      110,
+      [
+        57,
+        60,
+        64
+      ],
+      [
+        76,
+        null,
+        72,
+        null,
+        69,
+        67,
+        null,
+        null
+      ],
+      0.56
+    ],
+    [
+      66.12,
+      70.58,
+      110,
+      [
+        60,
+        64,
+        67
+      ],
+      [
+        69,
+        72,
+        null,
+        76,
+        79,
+        null,
+        81,
+        null
+      ],
+      0.74
+    ],
+    [
+      70.58,
+      73.04,
+      110,
+      [
+        57,
+        60,
+        64
+      ],
+      [
+        69,
+        null,
+        72,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      0.48
+    ]
+  ],
+  "events": [
+    {
+      "sec": 0.66,
+      "duck_db": 3,
+      "layers": [
+        {
+          "type": "Guiro",
+          "gain": 0.17,
+          "dur": 0.29
+        },
+        {
+          "type": "Bongos",
+          "gain": 0.06,
+          "dur": 0.12,
+          "offset": 0.012
+        }
+      ]
+    },
+    {
+      "sec": 4.38,
+      "duck_db": 3,
+      "layers": [
+        {
+          "type": "Shaker, Small",
+          "gain": 0.17,
+          "dur": 0.29
+        },
+        {
+          "type": "Bongos",
+          "gain": 0.06,
+          "dur": 0.12,
+          "offset": 0.012
+        }
+      ]
+    },
+    {
+      "sec": 6.88,
+      "duck_db": 3,
+      "layers": [
+        {
+          "type": "Woodblock",
+          "gain": 0.17,
+          "dur": 0.29
+        },
+        {
+          "type": "Bongos",
+          "gain": 0.06,
+          "dur": 0.12,
+          "offset": 0.012
+        }
+      ]
+    },
+    {
+      "sec": 10.54,
+      "duck_db": 3,
+      "layers": [
+        {
+          "type": "Guiro",
+          "gain": 0.17,
+          "dur": 0.29
+        },
+        {
+          "type": "Bongos",
+          "gain": 0.06,
+          "dur": 0.12,
+          "offset": 0.012
+        }
+      ]
+    },
+    {
+      "sec": 14.18,
+      "duck_db": 3,
+      "layers": [
+        {
+          "type": "Glockenspiel",
+          "gain": 0.17,
+          "dur": 0.29
+        },
+        {
+          "type": "Bongos",
+          "gain": 0.06,
+          "dur": 0.12,
+          "offset": 0.012
+        }
+      ]
+    },
+    {
+      "sec": 21.8,
+      "duck_db": 3,
+      "layers": [
+        {
+          "type": "Shaker, Small",
+          "gain": 0.17,
+          "dur": 0.29
+        },
+        {
+          "type": "Bongos",
+          "gain": 0.06,
+          "dur": 0.12,
+          "offset": 0.012
+        }
+      ]
+    },
+    {
+      "sec": 23.34,
+      "duck_db": 3,
+      "layers": [
+        {
+          "type": "Guiro",
+          "gain": 0.17,
+          "dur": 0.29
+        },
+        {
+          "type": "Bongos",
+          "gain": 0.06,
+          "dur": 0.12,
+          "offset": 0.012
+        }
+      ]
+    },
+    {
+      "sec": 24.46,
+      "duck_db": 3,
+      "layers": [
+        {
+          "type": "Woodblock",
+          "gain": 0.17,
+          "dur": 0.29
+        },
+        {
+          "type": "Bongos",
+          "gain": 0.06,
+          "dur": 0.12,
+          "offset": 0.012
+        }
+      ]
+    },
+    {
+      "sec": 27.8,
+      "duck_db": 3,
+      "layers": [
+        {
+          "type": "Glockenspiel",
+          "gain": 0.17,
+          "dur": 0.29
+        },
+        {
+          "type": "Bongos",
+          "gain": 0.06,
+          "dur": 0.12,
+          "offset": 0.012
+        }
+      ]
+    },
+    {
+      "sec": 28.3,
+      "duck_db": 3,
+      "layers": [
+        {
+          "type": "Guiro",
+          "gain": 0.17,
+          "dur": 0.29
+        },
+        {
+          "type": "Bongos",
+          "gain": 0.06,
+          "dur": 0.12,
+          "offset": 0.012
+        }
+      ]
+    },
+    {
+      "sec": 32.54,
+      "duck_db": 3,
+      "layers": [
+        {
+          "type": "Shaker, Small",
+          "gain": 0.17,
+          "dur": 0.29
+        },
+        {
+          "type": "Bongos",
+          "gain": 0.06,
+          "dur": 0.12,
+          "offset": 0.012
+        }
+      ]
+    },
+    {
+      "sec": 35.26,
+      "duck_db": 3,
+      "layers": [
+        {
+          "type": "Woodblock",
+          "gain": 0.17,
+          "dur": 0.29
+        },
+        {
+          "type": "Bongos",
+          "gain": 0.06,
+          "dur": 0.12,
+          "offset": 0.012
+        }
+      ]
+    },
+    {
+      "sec": 37.96,
+      "duck_db": 3,
+      "layers": [
+        {
+          "type": "Woodblock",
+          "gain": 0.17,
+          "dur": 0.29
+        },
+        {
+          "type": "Bongos",
+          "gain": 0.06,
+          "dur": 0.12,
+          "offset": 0.012
+        }
+      ]
+    },
+    {
+      "sec": 40.88,
+      "duck_db": 3,
+      "layers": [
+        {
+          "type": "Cajon",
+          "gain": 0.17,
+          "dur": 0.29
+        },
+        {
+          "type": "Bongos",
+          "gain": 0.06,
+          "dur": 0.12,
+          "offset": 0.012
+        }
+      ]
+    },
+    {
+      "sec": 41.39,
+      "duck_db": 3,
+      "layers": [
+        {
+          "type": "Cajon",
+          "gain": 0.17,
+          "dur": 0.29
+        },
+        {
+          "type": "Bongos",
+          "gain": 0.06,
+          "dur": 0.12,
+          "offset": 0.012
+        }
+      ]
+    },
+    {
+      "sec": 45.66,
+      "duck_db": 3,
+      "layers": [
+        {
+          "type": "Guiro",
+          "gain": 0.17,
+          "dur": 0.29
+        },
+        {
+          "type": "Bongos",
+          "gain": 0.06,
+          "dur": 0.12,
+          "offset": 0.012
+        }
+      ]
+    },
+    {
+      "sec": 46.86,
+      "duck_db": 3,
+      "layers": [
+        {
+          "type": "Glockenspiel",
+          "gain": 0.17,
+          "dur": 0.29
+        },
+        {
+          "type": "Bongos",
+          "gain": 0.06,
+          "dur": 0.12,
+          "offset": 0.012
+        }
+      ]
+    },
+    {
+      "sec": 48.78,
+      "duck_db": 3,
+      "layers": [
+        {
+          "type": "Woodblock",
+          "gain": 0.17,
+          "dur": 0.29
+        },
+        {
+          "type": "Bongos",
+          "gain": 0.06,
+          "dur": 0.12,
+          "offset": 0.012
+        }
+      ]
+    },
+    {
+      "sec": 52.18,
+      "duck_db": 3,
+      "layers": [
+        {
+          "type": "Glockenspiel",
+          "gain": 0.17,
+          "dur": 0.29
+        },
+        {
+          "type": "Bongos",
+          "gain": 0.06,
+          "dur": 0.12,
+          "offset": 0.012
+        }
+      ]
+    },
+    {
+      "sec": 53.86,
+      "duck_db": 3,
+      "layers": [
+        {
+          "type": "Shaker, Small",
+          "gain": 0.17,
+          "dur": 0.29
+        },
+        {
+          "type": "Bongos",
+          "gain": 0.06,
+          "dur": 0.12,
+          "offset": 0.012
+        }
+      ]
+    },
+    {
+      "sec": 56.48,
+      "duck_db": 3,
+      "layers": [
+        {
+          "type": "Shaker, Small",
+          "gain": 0.17,
+          "dur": 0.29
+        },
+        {
+          "type": "Bongos",
+          "gain": 0.06,
+          "dur": 0.12,
+          "offset": 0.012
+        }
+      ]
+    },
+    {
+      "sec": 60.62,
+      "duck_db": 3,
+      "layers": [
+        {
+          "type": "Woodblock",
+          "gain": 0.17,
+          "dur": 0.29
+        },
+        {
+          "type": "Bongos",
+          "gain": 0.06,
+          "dur": 0.12,
+          "offset": 0.012
+        }
+      ]
+    },
+    {
+      "sec": 61.36,
+      "duck_db": 3,
+      "layers": [
+        {
+          "type": "Shaker, Small",
+          "gain": 0.17,
+          "dur": 0.29
+        },
+        {
+          "type": "Bongos",
+          "gain": 0.06,
+          "dur": 0.12,
+          "offset": 0.012
+        }
+      ]
+    },
+    {
+      "sec": 61.8,
+      "duck_db": 3,
+      "layers": [
+        {
+          "type": "Glockenspiel",
+          "gain": 0.17,
+          "dur": 0.29
+        },
+        {
+          "type": "Bongos",
+          "gain": 0.06,
+          "dur": 0.12,
+          "offset": 0.012
+        }
+      ]
+    },
+    {
+      "sec": 63.74,
+      "duck_db": 3,
+      "layers": [
+        {
+          "type": "Cajon",
+          "gain": 0.17,
+          "dur": 0.29
+        },
+        {
+          "type": "Bongos",
+          "gain": 0.06,
+          "dur": 0.12,
+          "offset": 0.012
+        }
+      ]
+    },
+    {
+      "sec": 64.38,
+      "duck_db": 3,
+      "layers": [
+        {
+          "type": "Cajon",
+          "gain": 0.17,
+          "dur": 0.29
+        },
+        {
+          "type": "Bongos",
+          "gain": 0.06,
+          "dur": 0.12,
+          "offset": 0.012
+        }
+      ]
+    },
+    {
+      "sec": 68.86,
+      "duck_db": 3,
+      "layers": [
+        {
+          "type": "Shaker, Small",
+          "gain": 0.17,
+          "dur": 0.29
+        },
+        {
+          "type": "Bongos",
+          "gain": 0.06,
+          "dur": 0.12,
+          "offset": 0.012
+        }
+      ]
+    },
+    {
+      "sec": 71.96,
+      "duck_db": 3,
+      "layers": [
+        {
+          "type": "Woodblock",
+          "gain": 0.17,
+          "dur": 0.29
+        },
+        {
+          "type": "Bongos",
+          "gain": 0.06,
+          "dur": 0.12,
+          "offset": 0.012
+        }
+      ]
+    }
+  ],
+  "ambience": [],
+  "mix": {
+    "lead": [
+      5,
+      5
+    ],
+    "bass": [
+      -1,
+      4
+    ],
+    "harmony": [
+      2,
+      5
+    ],
+    "rhythm": [
+      7,
+      4
+    ],
+    "foley": [
+      2,
+      3
+    ],
+    "accents": [
+      0,
+      4
+    ],
+    "ambience": [
+      0,
+      1
+    ],
+    "transitions": [
+      0,
+      3
+    ]
+  }
+}

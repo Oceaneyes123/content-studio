@@ -10,6 +10,16 @@ Plan the viewer's next discovery before choosing a move. Use the approved narrat
 4. Give the viewer time to see the result before another move. Delay secondary reactions so they do not compete with contact. In a crowded scene, let the camera reveal distinct tasks while other actors settle.
 5. Escalate by revealing more distance, scale or urgency. Slow down for mechanisms. Let the payoff breathe. For a loop, match the final visible framing and motion to the opening.
 
+## Stage the opening reveal
+
+Name what viewers see immediately and what they discover next. Time the reveal to the action. A repeated phrase like “Akala mo ba” supplies no camera cue by itself.
+
+- **Comparison** — Hold a wide shot when viewers need to see several price displays change together. A pan could hide the coincidence.
+- **Missing context** — Start tight on a diner juggling a tray. Pull back as they turn to show why they have nowhere to sit.
+- **Consequence** — Follow a rolling coin until it stops beside an empty wallet. Let the viewer register the result before cutting to a reaction.
+
+If the opening repeats a recent setup, change the action or reveal order first. A faster zoom leaves the same story beat intact.
+
 ## Choose a path
 
 | Story need | Camera and blocking |

@@ -11,6 +11,8 @@
     "stills": "node scripts/stills.mjs",
     "episode:new": "node scripts/episode.mjs new",
     "episode:check": "node scripts/episode.mjs check",
+    "episode:style": "node scripts/episode.mjs style",
+    "test:style": "node --test scripts/check-style.test.mjs",
     "episode:review": "node scripts/episode.mjs review",
     "episode:render": "node scripts/episode.mjs render",
     "benchmark": "node scripts/benchmark.mjs",
@@ -38,6 +40,7 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@types/three": "^0.179.0",
+    "esbuild": "0.28.1",
     "typescript": "^5.9.3"
   },
   "private": true

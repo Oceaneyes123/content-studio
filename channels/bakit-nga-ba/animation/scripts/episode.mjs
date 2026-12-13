@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import {checkStyle} from "./check-style.mjs";
 import path from "node:path";
 import {spawnSync} from "node:child_process";
 import {createHash} from "node:crypto";
@@ -46,9 +47,11 @@ export function buildSets(): StageSetHandle[] {
 `);
   fs.writeFileSync(manifest,JSON.stringify({slug,engineVersion:2,environment,intent,approved:false},null,2)+"\n");
   console.log("Created",folder);
-} else if (["check","review","render"].includes(command)) {
+} else if (["style","check","review","render"].includes(command)) {
   const spec=JSON.parse(fs.readFileSync(manifest,"utf8"));
   if(spec.slug!==slug || spec.engineVersion!==2) throw Error("Review episode version before migration");
+  checkStyle(folder,spec);
+  if(command==="style") process.exit(0);
   const wav=path.join("public",slug,"narration.wav");
   const timing=path.resolve("../../../productions/bakit-nga-ba",spec.productionFolder ?? slug,spec.timingFile ?? "timing.json");
   const missing=[entry,wav,timing].filter(file=>!fs.existsSync(file)||!fs.statSync(file).size);
@@ -93,4 +96,4 @@ export function buildSets(): StageSetHandle[] {
     run(["scripts/render.mjs",slug,"out/"+slug+"/video.mp4"]);
     analyze("video.mp4","qa");
   }
-} else throw Error("Use new, check, review or render");
+} else throw Error("Use new, style, check, review or render");

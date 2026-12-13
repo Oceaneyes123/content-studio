@@ -25,7 +25,9 @@ Use room or shop. Choose discovery, reaction, demonstration, pursuit or comparis
 - ../../../productions/bakit-nga-ba/sample-story/timing.json contains duration_seconds from the final read.
 - public/sample-story/narration.wav is the matching playback copy.
 
-5. Run preflight.
+5. For Studio-only work run `npm run episode:style -- sample-story`, typecheck the independent entry and open `npx remotion studio src/videos/sample-story/episode.tsx`. Complete the [style review](QA_GATES.md#style-review) and share the live composition URL. Stop here when asked for no render. The full check below generates audit imagery.
+
+For an export run preflight.
 
 ```sh
 npm run episode:check -- sample-story

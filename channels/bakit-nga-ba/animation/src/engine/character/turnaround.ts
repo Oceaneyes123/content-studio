@@ -84,6 +84,7 @@ export interface ArmTarget2D {
 }
 
 export interface EvaluatedActorPose {
+  hipDrop?: number;
   turn: TurnAngle;
   stride?: number;
   quarter?: number;

@@ -13,6 +13,24 @@ For each applicable check record pass, fail or unverified plus evidence. A comma
 | 7. Export | Final file and report.md | Expected dimensions, duration, frame rate and audio track. Inspect unexpected black, white, frozen or popping frames. |
 | 8. Playback | Entire exported MP4 with sound | No clipping, missing artwork, distracting jumps or sync drift. Record what remains for human review. |
 
+## Review the opening
+
+For the story check, watch 0–3 seconds muted at phone size. Describe the subject, the action already underway and the question it raises using only what the scene shows. If captions or narration supply the missing idea, restage the action and replay it.
+
+Compare playback with this story's [opening notes](PREPRODUCTION_GUIDE.md#choose-the-opening). Check the intended reveal order and make sure the action is specific to this puzzle.
+
+## Style review
+
+The style command also runs inside check, review and render. It checks the composer, active cast and likely overlay sources. For genuinely character-free work, explain the dramatic purpose in episode.json under `castFreeReason`. Use this only when no characters appear. Warnings request visual judgment and do not block experiments.
+
+In Studio, compare the opening, a contact, a wide shot, the explanation and the loop side by side within the current episode. Inspect moving poses at phone size. Look for consistent ink and expressions, believable weight, readable painted depth, motivated changes in light and a camera that follows the evidence. Check every flagged layer for hidden actors or replacement art. Correct visible style breaks before sharing. Structure checks cannot prove visual continuity. Record what was sampled and leave untested playback unverified.
+
+During full playback, check each thought bubble. What imagined event could viewers mistake for reality without it? If none, use acting, a cutaway or a physical consequence. Flag repeated face-and-bubble shots and repeated substitutes such as floating question marks.
+
+## Listen against picture
+
+Solo the music for fatigue, repeated phrases and section resets. Solo effects for material, variation and contact within one frame. Play music and effects together without voice, then the full mix. Confirm every priority cue survives and Tagalog remains clear. Play the entire short three times consecutively on headphones and a mono phone speaker. Flag clicks, clipped tails, obvious restarts, pumping and harsh passages with device and timestamp. Compare against the sound board. Record missing listening checks as unverified.
+
 ## Required production review
 
 Compare the muted preview at phone size with two successful productions. For every board row record timestamped approach, contact and result evidence or the equivalent reveal. Flag missing actions, lookalike sets, persistent presenter panels, repeated framing and unexplained holds. Resolve failures before approval. Empty prop or gaze checks mean no evidence. Camera regression tests exercise a reference plan. The scene audit samples the selected episode. At 12 seconds or longer it rejects a single near-identical view or absent camera movement. Review flagged shots in context. Matching mesh bounds and transforms are a clue to reused sets, not proof.

@@ -100,7 +100,14 @@ const adjusted = fit(cameraPos,new Vector3(),25,{platform:"shorts",points:()=>[[
 assert.ok(adjusted>25 && cameraPos.z<3);
 const spline = {kind:"spline", via:[[0,1,0],[2,1,0]]};
 assert.deepEqual(railPosition([0,0,0],[2,2,0],[0,0,0],spline,1).toArray(),[2,2,0]);
-const {posture,responseChain} = load(new URL("../src/engine/character/performance.ts",import.meta.url));
+const {posture,responseChain,kneeDrop,cardContact} = load(new URL("../src/engine/character/performance.ts",import.meta.url));
+assert.equal(kneeDrop(undefined,.5),0);
+assert.equal(kneeDrop([0,1],.5),72.5);
+assert.equal(kneeDrop([1,0],1),0);
+assert.equal(kneeDrop([1,1],.25),145);
+// Halfway to the camera, the socket projects to double its lateral offset.
+assert.deepEqual(cardContact(new Vector3(0,2,4),new Vector3(),new Vector3(.2,1.5,2)),{x:.4,y:1});
+assert.deepEqual(cardContact(new Vector3(4,2,0),new Vector3(),new Vector3(2,1.5,-.2)),{x:.4,y:1});
 assert.equal(responseChain(1,["panic","curiosity"],"lamp")[1].startSec,1.21);
 assert.ok(posture("celebrate",.5).stretch>0);
 

@@ -1,5 +1,22 @@
 import type {ActionBeat} from "../choreo/timeline";
 import type {ExpressionName} from "./expressions";
+import type {Vector3} from "three";
+
+export function kneeDrop(bend: ActionBeat["kneeBend"], u: number) {
+  if (!bend) return 0;
+  const [from, to] = bend;
+  return 145 * Math.max(0, Math.min(1, from + (to - from) * u ** 2 * (3 - 2 * u)));
+}
+
+/** Intersect the sight line through a prop with the upright character card. */
+export function cardContact(camera: Vector3, feet: Vector3, socket: Vector3) {
+  const normal = camera.clone().sub(feet).setY(0).normalize();
+  const ray = socket.clone().sub(camera);
+  const distance = camera.clone().sub(feet).dot(normal);
+  const hit = ray.multiplyScalar(distance / Math.max(.001, -ray.dot(normal)))
+    .add(camera).sub(feet);
+  return {x: hit.x * normal.z - hit.z * normal.x, y: hit.y};
+}
 
 export type BodyLanguage = "listen"|"recoil"|"celebrate"|"hesitate"|"inspect";
 const gestures = {

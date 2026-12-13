@@ -1,0 +1,9 @@
+{
+  "slug": "walang-upuan",
+  "productionFolder": "52-walang-upuan-sa-7-eleven",
+  "timingFile": "jesse-stress/timing.json",
+  "engineVersion": 2,
+  "environment": "shop",
+  "intent": "demonstration",
+  "approved": false
+}

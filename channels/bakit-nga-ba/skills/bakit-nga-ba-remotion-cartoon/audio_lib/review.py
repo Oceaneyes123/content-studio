@@ -1,6 +1,7 @@
 """Build a separate A/B/C review. Times are seconds from the narration start."""
 
 import argparse
+import math
 import json
 import subprocess
 from functools import lru_cache
@@ -46,14 +47,38 @@ def play(bus, t, x, gain, pan=0, dur=2, speed=1):
 
 
 def compose(cfg, buses, bank, out):
+    style = cfg.get("style", "legacy")
+    if style not in ("legacy", "warm", "acoustic"):
+        raise ValueError(style)
+    modern = style != "legacy"
     midi = mido.MidiFile()
     roots = {}
     for item in bank["Marimba"]:
         pitch = item["name"].split("_")[-3]
         roots[12 * (int(pitch[1]) + 1) + "C D EF G A B".index(pitch[0])] = item["file"]
+    programs = {"lead": 24, "harmony": 48} if style == "acoustic" else {}
     for channel, part in enumerate(PARTS):
+        beat = 0
+        previous = 0
+        if modern:
+            if style == "acoustic" and part in ("lead", "harmony"):
+                instrument = "guitar" if part == "lead" else "strings"
+                roots = {int(k): v for k, v in cfg["samples"][instrument].items()}
+            else:
+                if "Soft Piano" not in bank:
+                    raise ValueError("Run audio_lib/fetch_samples.py for Soft Piano")
+                roots = {
+                    12 * (int(x["name"].split("_")[2][1]) + 1): x["file"]
+                    for x in bank["Soft Piano"]
+                }
         track = midi.add_track(part)
-        track.append(mido.Message("program_change", program=12, channel=channel))
+        track.append(
+            mido.Message(
+                "program_change",
+                program=programs.get(part, 0 if modern else 12),
+                channel=channel,
+            )
+        )
         events = []
         for start, end, bpm, chord, pattern, level in cfg["sections"]:
             if (
@@ -62,17 +87,39 @@ def compose(cfg, buses, bank, out):
                 or not pattern
             ):
                 raise ValueError("Invalid section")
-            for i, t in enumerate(np.arange(start, end - 0.05, 30 / bpm)):
+            if modern and start < previous:
+                raise ValueError("Overlapping music sections")
+            step = 30 / bpm
+            if not modern or start > previous:
+                beat = 0
+            previous = end
+            first = math.ceil(beat - 1e-8)
+            phase = beat
+            beat += (end - start) / step
+            times = (
+                start + (np.arange(first, math.ceil(beat - 1e-8)) - phase) * step
+                if modern
+                else np.arange(start, end - 0.05, step)
+            )
+            for local, t in enumerate(times):
+                i = first + local
                 j = i % 8
-                note = pattern[i % len(pattern)]
+                cycle, index = divmod(local, len(pattern))
+                note = pattern[index]
+                if modern and part == "lead" and cycle:
+                    # Leave space on alternate phrases and answer on a chord tone.
+                    if cycle % 2 and index % 3 == 0:
+                        note = None
+                    elif note is not None and index >= len(pattern) // 2:
+                        note = chord[cycle % len(chord)]
                 if part == "rhythm":
-                    if level < 0.7 or j % 2 == 0:
+                    if level < 0.7 or (j != 4 if modern else j % 2 == 0):
                         continue
-                    pool = bank["Shaker, Small"]
+                    pool = bank["Cajon" if modern else "Shaker, Small"]
                     play(
                         buses[part],
                         t,
-                        sample(pool[i % len(pool)]["file"]),
+                        sample(pool[(i // 8 if modern else i) % len(pool)]["file"]),
                         0.056 * level,
                         0.32,
                         0.14,
@@ -96,6 +143,12 @@ def compose(cfg, buses, bank, out):
                     "harmony": (0.12, 0.2),
                 }[part]
                 length = min(end - t, 0.85 if part == "bass" else 0.52)
+                if modern:
+                    length = min(
+                        cfg["duration"] - t, step * (5 if part == "harmony" else 3)
+                    )
+                    if length < 1 / SR:
+                        continue
                 play(
                     buses[part],
                     t,
@@ -123,7 +176,49 @@ def compose(cfg, buses, bank, out):
                 )
             )
             last = tick
+    if modern:
+        for part in PARTS:
+            x = buses[part]
+            cutoff = {"bass": 650, "lead": 3200, "rhythm": 1600, "harmony": 2100}[part]
+            x[:] = signal.sosfilt(
+                signal.butter(2, cutoff, fs=SR, output="sos"), x, axis=0
+            )
+            fade = min(len(x), round(0.025 * SR))
+            x[-fade:] *= np.linspace(1, 0, fade)[:, None]
+            x[: min(96, len(x))] *= np.linspace(0, 1, min(96, len(x)))[:, None]
+        protect_contacts(cfg, buses)
     midi.save(out / "score.mid")
+
+
+def protect_contacts(cfg, buses):
+    # Maximum reduction wins when several cues overlap.
+    for part in PARTS:
+        x = buses[part]
+        reduction = np.zeros(len(x), dtype=np.float32)
+        for event in cfg["events"]:
+            if "duck_db" not in event:
+                continue
+            depth = event["duck_db"]
+            band = event.get("mask", "all")
+            hold = event.get("hold", 0.1)
+            if (
+                not 0 <= depth <= 12
+                or hold < 0
+                or band not in ("all", "bright", "body")
+            ):
+                raise ValueError(event)
+            if band != "all" and (band == "bright") != (part in ("lead", "rhythm")):
+                continue
+            t = event["sec"]
+            a = max(0, round((t - 0.025) * SR))
+            b = min(len(x), round((t + hold + 0.16) * SR))
+            curve = np.interp(
+                np.arange(a, b) / SR - t,
+                [-0.025, 0, hold, hold + 0.16],
+                [0, depth, depth, 0],
+            )
+            reduction[a:b] = np.maximum(reduction[a:b], curve)
+        x *= 10 ** (-reduction[:, None] / 20)
 
 
 def effects(cfg, buses, bank):
@@ -137,6 +232,7 @@ def effects(cfg, buses, bank):
         chalkWrite=fx.sfx_chalk_write,
         crowdCheer=fx.sfx_crowd_cheer,
     )
+    counts = {}
     for i, event in enumerate(cfg["events"]):
         t = event["sec"]
         if not 0 <= t < cfg["duration"]:
@@ -145,11 +241,14 @@ def effects(cfg, buses, bank):
             name = layer["type"]
             bus = layer.get("bus", "foley")
             dur = layer.get("dur", event.get("dur", 2))
+            vary = event.get("vary", False)
+            take = counts.get(name, 0) if vary else i
+            counts[name] = take + 1
             if name in synth:
                 x = synth[name]()
             elif name in bank:
                 pool = bank[name]
-                x = sample(pool[i % len(pool)]["file"])
+                x = sample(pool[take % len(pool)]["file"])
             else:
                 raise ValueError("Unknown sound " + name)
             play(
@@ -159,7 +258,7 @@ def effects(cfg, buses, bank):
                 layer.get("gain", 0.8 if name in synth else 0.32),
                 event.get("pan", 0),
                 dur,
-                layer.get("speed", 1),
+                layer.get("speed", 1) * ((1, 0.975, 1.02)[take % 3] if vary else 1),
             )
     rng = np.random.default_rng(48)
     for start, end, kind, gain in cfg["ambience"]:
@@ -239,9 +338,21 @@ def build(cfg, voice, baseline, out):
         sf.write(out / (key + ".wav"), x, SR, subtype="FLOAT")
     b = sum(buses[k] for k in PARTS) + buses["foley"]
     c = b + buses["accents"] + buses["transitions"] + buses["ambience"]
+    comparisons = [("A", baseline), ("B", b), ("C", c)]
+    if cfg.get("compare_acoustic"):
+        if cfg.get("style") != "warm":
+            raise ValueError("Start the acoustic comparison from warm")
+        alt = {k: np.zeros_like(voice) for k in PARTS}
+        acoustic = out / "acoustic"
+        acoustic.mkdir()
+        compose(dict(cfg, style="acoustic"), alt, bank, acoustic)
+        for key, x in alt.items():
+            gain, duck = cfg["mix"][key]
+            x *= 10 ** ((gain - duck * speech) / 20)
+        shared = sum(buses[k] for k in ("foley", "accents", "transitions", "ambience"))
+        comparisons = [("A", baseline), ("B", c), ("C", sum(alt.values()) + shared)]
     report = {
-        key: master(out / (key + ".wav"), voice + bed)
-        for key, bed in [("A", baseline), ("B", b), ("C", c)]
+        key: master(out / (key + ".wav"), voice + bed) for key, bed in comparisons
     }
     print(report)
     (out / "metrics.json").write_text(json.dumps(report, indent=2))

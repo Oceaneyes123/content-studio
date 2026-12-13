@@ -77,7 +77,12 @@ def fetch(item):
     )
 
 
+# Quiet sustained C notes, spaced one octave apart.
 items = []
+for octave in range(2, 6):
+    suffix = f"/Grand Piano, Kawai/Sustains/GPiano_sus_C{octave}_v1_rr1_Player.wav"
+    entry = next(e for e in tree if e["path"].endswith(suffix))
+    items.append(("Soft Piano", entry))
 for group in dict.fromkeys(groups):
     options = [
         e for e in tree if f"/{group}/" in e["path"] and e["path"].endswith(".wav")

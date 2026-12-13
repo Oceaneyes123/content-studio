@@ -21,7 +21,26 @@ If the user requests only a plan, stop after the plan. For a full production, co
 
 ## 2. Direct the episode
 
-For new productions, inspect two successful episodes from 43-48, including their PLAN.ts, sets.ts and available footage. Yakult and Mang Inasal at f2fb16f0 show how props, framing and movement carry an explanation. Keep current engine features. Use original staging.
+### Vary the opening across episodes
+
+- Keep the approved words. [Compare three concepts](references/PREPRODUCTION_GUIDE.md#choose-the-opening) for this story. Check the chosen opening again in [muted playback](references/QA_GATES.md#review-the-opening).
+- Treat recurring phrases such as “Akala mo ba” and “Bakit nga ba” as spoken hooks. They do not call for a thought bubble. Open on the episode’s specific puzzle in motion. For fuel prices, three station meters could turn almost together as a driver looks from one to the next.
+- Before locking the board, test whether the opening could fit an unrelated topic with a prop swap. If so, restage it around a specific physical consequence, reveal or reaction.
+- Use thought bubbles sparingly throughout the episode. Reserve a brief bubble for an imagined event that viewers might otherwise mistake for reality. Avoid returning to the same face-and-bubble setup for each suspicion or question. Let the next action carry the idea forward.
+
+- Apply the same rule to “Paano kung” and other questions. Show a character testing an assumption, cut to the consequence or let the setting reveal the problem. Avoid turning floating question marks or reaction close-ups into a recurring substitute.
+
+### Plan the sequence
+
+### Preserve the channel style as it evolves
+
+Use the current shared engine and design principles as the reference. Never lock style to an episode, video, screenshot or past commit. Boards supply the story, beats and timing. Rough drawings are staging notes. Keep exploring new sets, silhouettes, color, camera paths and performances.
+
+- Build a representative acting shot first. Use StudioSceneComposer, the shared inked character rig, expressions, choreography, painted Three.js props, motivated lighting and camera director. Check it in Studio before extending the sequence.
+- Bind hands to moving props and keep feet grounded. When an action is missing, extend the shared capability narrowly or restage the beat. Get explicit direction before replacing the shared cast with SVG, HTML, Canvas or video. Graphics, textures, diagrams and intentional holds remain available.
+- Run `npm run episode:style -- <slug>` before sharing any Studio link. Resolve errors and inspect warnings in context using [style review](references/QA_GATES.md#style-review). An unusual shot can be successful. Its purpose and visual result matter more than matching a template.
+
+### Stage the action
 
 Before building sets, complete the [sequence board](references/PREPRODUCTION_GUIDE.md) and [camera choreography](references/CAMERA_CHOREOGRAPHY.md) for every sequence. Keep independent registration in episode.tsx, shot and acting plans in PLAN.ts and physical locations in sets.ts. Keep existing layouts when revising older work.
 
@@ -29,6 +48,10 @@ Before building sets, complete the [sequence board](references/PREPRODUCTION_GUI
 - Stage cause, action and consequence in the world. Use purposeful gaze, contact and reaction. A gesture or a written action description alone cannot demonstrate a mechanism.
 - Author camera arrivals with keys, endpoints or direction. Vary scale and viewpoint as evidence changes. Justify still holds. Never add jitter or drift to pass motion checks.
 - Reserve graphics for brief explanations that physical staging cannot show clearly. Avoid a permanent presenter beneath changing cards. Review all overlays in the composite, including components outside StudioSceneComposer.
+
+### Plan sound with the storyboard
+
+Before animation, [board music and effects](references/PREPRODUCTION_GUIDE.md#board-the-sound) against the approved voice. Favor warm, playful curiosity. Prioritize narration, important physical sounds, music, then ambience. After blocking, confirm contacts against the picture, [produce the mix](references/AUDIO_DIRECTION.md) and [review playback](references/QA_GATES.md#listen-against-picture). Revisit cues after timing edits.
 
 ### Make the next scene
 
