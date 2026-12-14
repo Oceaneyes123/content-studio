@@ -1,0 +1,10 @@
+{
+  "dependencies": {
+    "gsap": "^3.13.0",
+    "three": "^0.180.0"
+  },
+  "type": "module",
+  "scripts": {
+    "test": "node --test shared/check.test.js shared/performance.test.js"
+  }
+}

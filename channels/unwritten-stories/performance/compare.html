@@ -1,0 +1,71 @@
+<!doctype html><meta charset="utf-8"><title>Rig matching</title>
+<canvas></canvas>
+<script>
+const load=async src=>{let image=new Image();image.src=src;await image.decode();return image}
+async function sheet(mode,tag,previous){
+const cv=document.querySelector('canvas'),g=cv.getContext('2d')
+const art=await load('/visual-identity/v1/char.png')
+const focused = mode === 'anatomy'
+if (mode === 'features' || focused) {
+  const rows = focused ? [
+    ['Eyes',99,97,166,70],
+    ['Hair',26,11,290,256],
+    ['Right',51,288,49,80],
+    ['Left',201,288,49,80],
+  ] : [
+    ['Eyes', 102, 100, 158, 64],
+    ['Nose', 145, 150, 76, 46],
+    ['Lips', 140, 191, 90, 36],
+    ['Hair', 37, 12, 255, 236],
+    ['Hands', 46, 280, 206, 98],
+  ]
+  window.featureCrops = {}
+  cv.width=1170; cv.height=focused?810:826
+  g.fillStyle='#101923'; g.fillRect(0,0,cv.width,cv.height)
+  g.font='17px Arial'; g.fillStyle='#ffdfac'
+  const labels=['Approved art','Previous rig','Updated rig','50% overlay']
+  for (const [col,label] of labels.entries()) {
+    const left=118+col*262
+    g.fillText(label,left,32)
+    const dir='/__comparison__/'+(col===1?previous:tag)+'/'
+    const face=await load(dir+'neutral.png'), front=await load(dir+'front.png')
+    let top=50
+    for(const [name,x,y,w,h] of rows) {
+      const hands=name==='Hands'||name==='Left'||name==='Right'
+      const width=focused&&hands?110:252
+      const height=Math.round(h*width/w)
+      const offset=left+(252-width)/2
+      if(col<3) (window.featureCrops[name] ??= []).push([offset,top,width,height])
+      if (!col) g.fillText(name,18,top+height/2)
+      const a=hands?1:459/360, b=hands?1:600/360
+      if(col===0||col===3)
+        g.drawImage(art,(hands?132:36)+x*a,(hands?0:565)+y*a,w*a,h*a,offset,top,width,height)
+      g.globalAlpha=col===3?.5:1
+      if(col) g.drawImage(hands?front:face,x*b,y*b,w*b,h*b,offset,top,width,height)
+      g.globalAlpha=1
+      top+=height+14
+    }
+  }
+  return cv.toDataURL().split(',')[1]
+}
+const body=mode==='body',angles=mode==='angles',faces=mode==='faces'
+const w=body||angles?300:360,h=body||angles?590:360
+cv.width=w*4;cv.height=h+60
+g.fillStyle='#101923';g.fillRect(0,0,cv.width,cv.height)
+const names=angles?['front','turn','side','back']:body?Array(4).fill('front'):faces?Array(4).fill('neutral'):['neutral','doubt','alarm','blink']
+const labels=faces||body?['Approved art','Previous rig','Updated rig','50% overlay']:names
+for(const [i,n] of names.entries()){
+ const model=await load('/__comparison__/'+((body||faces)&&i===1?previous:tag)+'/'+n+'.png')
+ g.save();g.translate(i*w,0);g.fillStyle='#ffdfac';g.textAlign='center';g.font='20px Arial';g.fillText(labels[i],w/2,32)
+ g.translate(0,50);g.beginPath();g.rect(2,0,w-4,h);g.clip()
+ if((faces||body)&&(i===0||i===3)){
+ if(body)g.drawImage(art,132,0,300,590,0,0,w,h)
+ else g.drawImage(art,36,565,459,459,0,0,w,h)
+ g.globalAlpha=i===0?0:.5
+ }
+ g.drawImage(model,0,0,w,h)
+ g.restore()
+}
+return cv.toDataURL().split(',')[1]
+}
+</script>
