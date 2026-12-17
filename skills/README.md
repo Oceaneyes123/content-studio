@@ -2,6 +2,7 @@
 
 | Skill | Use it for |
 | --- | --- |
+| [unwritten-stories](../.agents/skills/unwritten-stories/SKILL.md) | Start here to create or resume an episode from scriptwriting through quality review. |
 | [google-colab](../.agents/skills/google-colab/SKILL.md) | Preview and render expressive narration on Google Colab and verify session shutdown. |
 | [character-from-image](../.agents/skills/character-from-image/SKILL.md) | Reconstruct and verify editable Three.js characters against artwork. |
 | [unwritten-stories-scriptwriting](scriptwriting/storytelling/unwritten-stories-scriptwriting/SKILL.md) | Outline, draft, and revise Unwritten Stories narration. |

@@ -1,0 +1,36 @@
+---
+name: unwritten-stories
+description: Guide a new or existing Unwritten Stories episode from English mystery scriptwriting through narration, timing, visual direction, storyboarding, HyperFrames, sound and independent quality review. Use for guided production, handoffs, resuming an episode or deciding what comes next. For an isolated craft task, use the corresponding specialist directly.
+---
+
+# Unwritten Stories
+
+Follow the [channel workflow](../../../channels/unwritten-stories/README.md) and [handoff rules](../../../channels/unwritten-stories/skills/unwritten-stories-quality-review/handoffs.md). Open the specialist for the current task and use its relevant worksheet. Keep the conversation focused on the decision in front of the user.
+
+## Start or resume
+
+- Identify the requested outcome and stopping point. For a walkthrough, explain the path and current decision without creating files. For production, do the authorized work and present the result. A pitch, preview or review request ends there.
+- Use the episode named in the request or established in context. Inspect notes, approvals and actual files under `productions/unwritten-stories/<episode>/` before asking for information. If several episodes fit, ask which one. Distinguish shared character studies from approved episode assets.
+- For a fresh start with no premise, ask whether the user has a story in mind or wants mystery pitches. With a premise, start the blueprint. With a supplied script, preserve their words and start with the requested review or next handoff.
+- For a continuation, identify the last valid handoff and earliest missing or stale input required for the requested work. A file's presence does not establish approval. Reuse explicit decisions and authorizations. For a targeted change or audit, stay within scope and report dependencies that limit verification.
+
+## Guide the episode
+
+1. **Develop the story.** Use [scriptwriting](../../../skills/scriptwriting/storytelling/unwritten-stories-scriptwriting/SKILL.md). Establish the disturbance, believable choices, clues and payoff. Prepare the blueprint and clue ledger, then draft and review `SCRIPT.md`. Keep only spoken English in `## Narration`. Separate sources, speaker assignments, pronunciation and directions. Present the script for approval before recording.
+2. **Choose the performance.** Use [voice setup](../../../voice/README.md) and [Google Colab](../google-colab/SKILL.md). Confirm an explicit voice reference for each role. Offer available choices if missing. Preview a representative passage with the intended pacing. Link the playable preview and ask for the take or changes. After approval and authorization, produce the narration master, verify it against the script and confirm Colab shutdown.
+3. **Review timing.** Follow [alignment](../../../alignment/README.md) on the exact final PCM WAV. Verify the source hashes in `timing.json` and pair it with `timing.srt`. Listen against the script, resolve flagged words, boundaries and subtitle breaks, and record unchecked spans. Use seconds and half-open word ranges. Convert to frames only in the renderer.
+4. **Set the look.** Use [visual direction](../../../channels/unwritten-stories/skills/unwritten-stories-visual-direction/SKILL.md). Check the [visual identity](../../../channels/unwritten-stories/visual-identity/v1/README.md) and the [default low-poly character engine](../../../channels/unwritten-stories/characters/README.md). Use the Room 404 design language unless the user requests a different style. Approve the episode cast separately. Present turnarounds, set geography, palette, lighting and key frames. Test phone readability and premature clues. Resolve the look before locking shots.
+5. **Board and spot sound.** Use [storyboarding](../../../channels/unwritten-stories/skills/unwritten-stories-storyboarding/SKILL.md) with [sound design](../../../channels/unwritten-stories/skills/unwritten-stories-sound-design/SKILL.md). Map shot IDs to reviewed words and seconds, stage actions, eyelines and prop transfers, and mark music, silence, ambience and Foley. Lock event IDs. Present the timed animatic and resolve pacing, geography and reveal order before animation.
+6. **Build the picture.** Use [HyperFrames animation](../../../channels/unwritten-stories/skills/unwritten-stories-hyperframes-animation/SKILL.md). Verify blocking, camera, hands, feet, prop ownership and seeking before polishing performance, lighting, graphics and captions. Run channel tests and the composition's HyperFrames check. Show a preview at the requested review point. Render only within the user's authorization.
+7. **Finish sound.** Return to sound design with the current picture. Check rights and event timing, retain stems, mix and audition dialogue, effects and music together. Measure and listen to the encoded export. Report masking or sync issues with timestamps.
+8. **Review independently.** Use [quality review](../../../channels/unwritten-stories/skills/unwritten-stories-quality-review/SKILL.md) on the exact export against the approved board. Identify the build and timing, inspect cuts and contacts, watch uninterrupted, and check phone and desktop delivery. Separate sampled evidence from complete playback. Report timestamped defects, severity, owner, missing checks and retest results. Withhold release approval for open P0/P1 defects, stale exports or missing mandatory evidence. Keep creative approval separate. End at review unless further action is requested.
+
+## Exceptions and revisions
+
+For an explicitly wordless story, document why speech checks are inapplicable. Use a visual beat sheet and timed animatic in seconds. Keep sound and picture checks. A missing WAV alone does not imply a wordless story.
+
+Preserve approved versions. Record revisions, inputs, hashes, outputs, approvals, observed checks and gaps in existing episode notes. A changed spoken line requires a new performance for the affected passage and fresh alignment of the resulting master. A master edit also invalidates prior timing. Recheck dependent shots, captions and sound. A visual-only fix keeps the approved script, voice and timing intact. Retest affected work and review the new export.
+
+## At each handoff
+
+Tell the user where the episode stands, link the artifact they can inspect, and summarize what passed or remains unverified. Recommend the next action. Ask one concrete question only when a decision, missing input or authorization is needed. Otherwise continue through the authorized scope. Never infer recording, rendering, publishing or sharing permission from a finished worksheet.

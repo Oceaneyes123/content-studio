@@ -1,5 +1,4 @@
 import * as THREE from "three";
-export { createScreenTexture, createIdCardTexture } from "./legacy-textures.js";
 export function createContactShadowTexture() {
   const canvas = document.createElement("canvas");
   canvas.width = 128;

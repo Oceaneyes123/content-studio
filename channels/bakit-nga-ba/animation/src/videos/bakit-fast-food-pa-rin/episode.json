@@ -1,0 +1,9 @@
+{
+  "slug": "bakit-fast-food-pa-rin",
+  "engineVersion": 2,
+  "environment": "shop",
+  "intent": "demonstration",
+  "productionFolder": "53-bakit-fast-food-pa-rin",
+  "timingFile": "jesse/timing.json",
+  "approved": false
+}

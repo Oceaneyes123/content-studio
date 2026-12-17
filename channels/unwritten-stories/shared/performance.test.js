@@ -1,39 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { Scene, Quaternion } from "three";
-import { actor } from "../performance/actor.js";
-import { buildFace } from "../performance/face-mesh.js";
-import { V, world, expressionAt, gaits, stride, grip } from "./performance.js";
+import { createLowPolyActor } from "../characters/lowpoly-cast.js";
+import { presets } from "../characters/presets.js";
+import { V, world, expressionAt, gaits, stride } from "./performance.js";
 import { expression } from "./acting.js";
-test("faceted face blends moving surface normals and resets on backward seek", () => {
-  const root = new Scene();
-  const pose = buildFace(root, { skin: 0xad714a });
-  const skull = root.children.find((node) => node.isMesh && node.material.vertexColors);
-  assert.equal(skull.material.flatShading, false);
-  const shader = { fragmentShader: "#include <normal_fragment_begin>" };
-  skull.material.onBeforeCompile(shader);
-  assert.match(shader.fragmentShader, /mix\(normal, planeNormal, 0\.55\)/);
-  const normals = skull.geometry.attributes.normal.array;
-  pose({ jaw: 0 });
-  const rest = normals.slice();
-  pose({ jaw: 0.85 });
-  assert.ok(normals.every(Number.isFinite));
-  assert.notDeepEqual(normals, rest);
-  pose({ jaw: 0 });
-  assert.deepEqual(normals, rest);
-});
-test("both pupils disappear at full blink and return on seek", () => {
-  const root = new Scene();
-  const pose = buildFace(root, { skin: 0xad714a });
-  for (const blink of [0, 1, 0]) {
-    pose({ blink, gaze: 0.8 });
-    let count = 0;
-    root.traverseVisible((node) => {
-      if (node.name === "pupil") count++;
-    });
-    assert.equal(count, blink ? 0 : 2);
-  }
-});
+
 test("blink reaches full coverage and releases, speech channels are independently timed", () => {
   const f = { mouth: { scale: {} } };
   for (const s of ["L", "R"])
@@ -54,63 +26,63 @@ test("blink reaches full coverage and releases, speech channels are independentl
     0.6,
   );
 });
-test("plant in world space for each gait and close the final step", () => {
-  const rig = actor(new Scene());
-  for (const [name, [length, period]] of Object.entries(gaits)) {
-    let last = [];
-    for (let i = 0; i <= Math.ceil(period * 8 * 60); i++) {
-      const t = i / 60;
-      const { feet, z, phase } = stride(t, name);
-      const err = rig.pose(t, {
-        position: V(
-          -0.035 * Math.sin(phase),
-          0.916 - 0.011 * Math.cos(phase * 2),
-          z,
-        ),
-        feet,
+
+for (const kind of Object.keys(presets)) {
+  test(kind + " restores skinned geometry on reverse seek", () => {
+    const scene = new Scene();
+    const rig = createLowPolyActor(scene, kind);
+    const sample = (t, controls) => {
+      rig.pose(t, controls);
+      scene.updateMatrixWorld(true);
+      const points = [];
+      scene.traverse(node => {
+        if (node.isSkinnedMesh) {
+          node.skeleton.update();
+          points.push(...node.skeleton.boneMatrices);
+        }
       });
-      assert.ok(err < 0.001, name + " reach " + err);
-      for (let j = 0; j < 2; j++) {
-        const actual = world(rig.legs[j].hand);
-        if (feet[j].support && last[j])
-          assert.ok(actual.distanceTo(last[j]) < 1e-6);
-        last[j] = feet[j].support ? actual : null;
-      }
-    }
-    assert.ok(last.every((v) => Math.abs(v.z - 6 * length) < 1e-6));
+      assert.ok(points.length && points.every(Number.isFinite));
+      return points;
+    };
+    const rest = sample(1);
+    assert.notDeepEqual(sample(2, {walk: 0.4, nod: 0.3}), rest);
+    assert.deepEqual(sample(1), rest);
+  });
+}
+
+test("guard holds a world target while leaning", () => {
+  const rig = createLowPolyActor(new Scene(), "guard");
+  const target = V(-.2, 1.1, .34);
+  for (const bend of [0, .18, 0]) {
+    rig.pose(1, {bend, targets:[target]});
+    assert.ok(world(rig.arms[0].hand).distanceTo(target) < .001);
   }
 });
-test("grip survives torso rotation and backward seek", () => {
-  const rig = actor(new Scene());
-  const hold = V(0.25, 1.16, 0.41);
-  const rotation = new Quaternion().setFromAxisAngle(V(0, 1, 0), 0.65);
-  const frame = (t) => {
-    assert.ok(
-      rig.pose(t, {
-        twist: 0.25 * Math.sin(t),
-        hands: [null, { point: hold, rotation, curl: 0.6 }],
-      }) < 0.001,
-    );
-    const arm = rig.arms[1];
-    assert.ok(
-      arm.hand.getWorldQuaternion(new Quaternion()).angleTo(rotation) < 1e-6,
-    );
-    assert.ok(world(arm.hand).distanceTo(hold) < 1e-6);
-    return arm.tips.map(world);
-  };
-  const before = frame(0.8);
-  const { thumb, thumbTip } = rig.arms[1];
-  const held = thumb.quaternion.clone();
-  const distal = thumbTip.quaternion.clone();
-  rig.pose(0);
-  assert.ok(thumb.quaternion.angleTo(held) > 0.1);
-  assert.ok(thumbTip.quaternion.angleTo(distal) > 0.1);
-  frame(4);
-  assert.ok(thumb.quaternion.angleTo(held) < 1e-6);
-  assert.ok(thumbTip.quaternion.angleTo(distal) < 1e-6);
-  frame(0.8).forEach((v, i) => assert.ok(v.distanceTo(before[i]) < 1e-6));
-  const arm = rig.arms[1];
-  grip(arm, 1, true);
-  assert.equal(arm.fingers[0][1].rotation.z, 0);
-  assert.ok(arm.fingers[1][1].rotation.z > 1);
+
+test("gaits close the final step and keep each support planted", () => {
+  for (const [name, [length, period]] of Object.entries(gaits)) {
+    const last = [];
+    for (let i = 0; i <= Math.ceil(period * 8 * 60); i++) {
+      stride(i / 60, name).feet.forEach(({point, support}, j) => {
+        if (support && last[j]) assert.ok(point.distanceTo(last[j]) < 1e-6);
+        last[j] = support ? point : null;
+      });
+    }
+    assert.ok(last.every(v => Math.abs(v.z - 6 * length) < 1e-6));
+  }
+});
+
+test("episode cues do not leak to another actor at the same timestamp", () => {
+  const scene = new Scene();
+  const neutral = createLowPolyActor(scene);
+  const actor = createLowPolyActor(scene, "staff", 0, 0, 0, {
+    performanceAt: t => ({ headTurn: t === 89 ? 1 : 0 }),
+  });
+  for (const t of [1, 89, 1]) {
+    neutral.pose(t);
+    actor.pose(t);
+    const posed = actor.face.getWorldQuaternion(new Quaternion());
+    const reference = neutral.face.getWorldQuaternion(new Quaternion());
+    assert.ok(Math.abs(posed.angleTo(reference) - (t === 89 ? .44 : 0)) < 1e-6);
+  }
 });

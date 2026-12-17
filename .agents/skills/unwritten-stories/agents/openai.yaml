@@ -1,0 +1,4 @@
+interface:
+  display_name: "Unwritten Stories"
+  short_description: "Guide an episode from script to quality review"
+  default_prompt: "Use $unwritten-stories to start or resume my episode and guide me through the next production decision."

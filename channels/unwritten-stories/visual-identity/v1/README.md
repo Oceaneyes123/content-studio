@@ -4,6 +4,8 @@
 
 ## A · Character and performance
 
+Use the [shared Room 404 low-poly engine](../../characters/README.md) as the current default. The earlier illustration below guides expression and staging. Use rendered character studies from the current rig for casting decisions.
+
 ![Turnaround and emotion keys](char.png)
 
 Use faceted adult characters whose emotions read from silhouette, eye direction and mouth shape. Keep broad planes over the temples, cheeks and jaw. Reserve small facets for the eye socket, lips and hands. Aim for roughly six to seven heads in an adult silhouette. Measure from skull rather than hair. Elbows land near the waist, wrists near hip level and relaxed fingers near mid-thigh. Vary stature, posture, hair mass and costume between characters. The bun and key belong to this librarian alone.

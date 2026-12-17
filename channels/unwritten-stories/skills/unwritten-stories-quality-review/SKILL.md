@@ -5,7 +5,9 @@ description: Audit rendered storytelling, choreography, continuity, synchronizat
 
 # Unwritten Stories — quality review
 
-Compare the actual export with the approved board. Run shared tests and HyperFrames check. Record dependency versions, timing hashes, exact render and missing checks. Test forward, backward and random seeks. Inspect every shot, adjacent cut frames and before/contact/after frames. Project critical targets and test declared bounds, hand distances, planted feet and ownership. Review intersections visually even when proxies pass.
+For low-poly characters, compare against the approved in-engine cast. Check facial resets, skinned clothing, feet and fingers at contacts, including reverse seeks.
+
+Compare the actual export with the approved board. Run shared tests and HyperFrames check. Record dependency versions, timing hashes, exact render and missing checks. Test forward, backward and random seeks. Inspect every shot, adjacent cut frames and before/contact/after frames. Project critical targets and test declared bounds, hand distances, planted feet and ownership. Review intersections visually even when proxies pass. Inspect rendered contact sheets by eye for hero prop readability, device/UI occlusion, character headroom, caption clearance, and walk-path obstacle clearance; treat passing automated scripts as necessary but not sufficient.
 
 Watch motion at normal speed and suspicious passages slowly. Check phone and desktop readability, reveal order, shadows, captions and final tail. Follow sound-design listening checks. Watch uninterrupted before approval. Keep sampled checks separate from full playback.
 

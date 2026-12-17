@@ -1,0 +1,342 @@
+{
+  "style": "warm",
+  "duration": 80.91135416666667,
+  "sections": [
+    [
+      0,
+      6.166666666666667,
+      95,
+      [
+        57,
+        60,
+        64
+      ],
+      [
+        64,
+        null,
+        67,
+        null,
+        69,
+        null,
+        null,
+        64
+      ],
+      0.46
+    ],
+    [
+      6.166666666666667,
+      17.033333333333335,
+      95,
+      [
+        53,
+        57,
+        60
+      ],
+      [
+        60,
+        null,
+        null,
+        65,
+        64,
+        null
+      ],
+      0.48
+    ],
+    [
+      17.033333333333335,
+      35.54,
+      95,
+      [
+        55,
+        59,
+        62
+      ],
+      [
+        62,
+        null,
+        64,
+        67,
+        null,
+        62
+      ],
+      0.63
+    ],
+    [
+      35.8,
+      46.7,
+      95,
+      [
+        60,
+        64,
+        67
+      ],
+      [
+        null,
+        67,
+        69,
+        null,
+        72,
+        null,
+        67
+      ],
+      0.5
+    ],
+    [
+      46.7,
+      59.266666666666666,
+      95,
+      [
+        60,
+        64,
+        67
+      ],
+      [
+        64,
+        null,
+        67,
+        null,
+        72,
+        71,
+        null
+      ],
+      0.69
+    ],
+    [
+      59.266666666666666,
+      73.46666666666667,
+      95,
+      [
+        53,
+        57,
+        60
+      ],
+      [
+        65,
+        null,
+        60,
+        62,
+        null,
+        57,
+        null
+      ],
+      0.72
+    ],
+    [
+      73.46666666666667,
+      80.91135416666667,
+      95,
+      [
+        57,
+        60,
+        64
+      ],
+      [
+        64,
+        null,
+        67,
+        null,
+        64,
+        null
+      ],
+      0.51
+    ]
+  ],
+  "events": [
+    {
+      "sec": 0.33599999999999997,
+      "type": "metalTap",
+      "gain": 0.62,
+      "vary": true,
+      "duck_db": 3,
+      "mask": "bright"
+    },
+    {
+      "sec": 0.952,
+      "type": "Woodblock",
+      "gain": 0.62,
+      "vary": true,
+      "duck_db": 3,
+      "mask": "bright"
+    },
+    {
+      "sec": 4.651666666666667,
+      "type": "tapeSmooth",
+      "gain": 0.62,
+      "vary": true,
+      "duck_db": 3,
+      "mask": "bright"
+    },
+    {
+      "sec": 6.938000000000001,
+      "type": "metalTap",
+      "gain": 0.62,
+      "vary": true,
+      "duck_db": 3,
+      "mask": "bright"
+    },
+    {
+      "sec": 11.218333333333334,
+      "type": "metalTap",
+      "gain": 0.62,
+      "vary": true,
+      "duck_db": 3,
+      "mask": "bright"
+    },
+    {
+      "sec": 25.113333333333333,
+      "type": "Woodblock",
+      "gain": 0.62,
+      "vary": true,
+      "duck_db": 3,
+      "mask": "bright"
+    },
+    {
+      "sec": 27.136666666666667,
+      "type": "Woodblock",
+      "gain": 0.62,
+      "vary": true,
+      "duck_db": 3,
+      "mask": "bright"
+    },
+    {
+      "sec": 43.888,
+      "type": "tapeSmooth",
+      "gain": 0.62,
+      "vary": true,
+      "duck_db": 3,
+      "mask": "bright"
+    },
+    {
+      "sec": 48.11,
+      "type": "metalTap",
+      "gain": 0.62,
+      "vary": true,
+      "duck_db": 3,
+      "mask": "bright"
+    },
+    {
+      "sec": 51.86666666666667,
+      "type": "Woodblock",
+      "gain": 0.62,
+      "vary": true,
+      "duck_db": 3,
+      "mask": "bright"
+    },
+    {
+      "sec": 54.71633333333333,
+      "type": "tapeSmooth",
+      "gain": 0.62,
+      "vary": true,
+      "duck_db": 3,
+      "mask": "bright"
+    },
+    {
+      "sec": 58.504,
+      "type": "Woodblock",
+      "gain": 0.62,
+      "vary": true,
+      "duck_db": 3,
+      "mask": "bright"
+    },
+    {
+      "sec": 60.592666666666666,
+      "type": "tapeSmooth",
+      "gain": 0.62,
+      "vary": true,
+      "duck_db": 3,
+      "mask": "bright"
+    },
+    {
+      "sec": 65.80166666666666,
+      "type": "Woodblock",
+      "gain": 0.62,
+      "vary": true,
+      "duck_db": 3,
+      "mask": "bright"
+    },
+    {
+      "sec": 71.45066666666666,
+      "type": "metalTap",
+      "gain": 0.62,
+      "vary": true,
+      "duck_db": 3,
+      "mask": "bright"
+    },
+    {
+      "sec": 72.40266666666666,
+      "type": "Frame Drum",
+      "gain": 0.62,
+      "vary": true,
+      "duck_db": 3,
+      "mask": "bright"
+    },
+    {
+      "sec": 78.8,
+      "type": "Woodblock",
+      "gain": 0.62,
+      "vary": true,
+      "duck_db": 3,
+      "mask": "bright"
+    }
+  ],
+  "ambience": [
+    [
+      0,
+      35.8,
+      "room",
+      0.004
+    ],
+    [
+      35.8,
+      59.266666666666666,
+      "grill",
+      0.005
+    ],
+    [
+      59.266666666666666,
+      73.46666666666667,
+      "grill",
+      0.01
+    ],
+    [
+      73.46666666666667,
+      80.91135416666667,
+      "room",
+      0.004
+    ]
+  ],
+  "mix": {
+    "lead": [
+      2,
+      5
+    ],
+    "bass": [
+      1,
+      4
+    ],
+    "harmony": [
+      -1,
+      5
+    ],
+    "rhythm": [
+      -4,
+      5
+    ],
+    "foley": [
+      3,
+      2
+    ],
+    "accents": [
+      0,
+      5
+    ],
+    "ambience": [
+      -3,
+      3
+    ],
+    "transitions": [
+      -4,
+      4
+    ]
+  }
+}

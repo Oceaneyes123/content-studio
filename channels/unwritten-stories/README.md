@@ -8,11 +8,17 @@ Use [Unwritten Stories Storyboarding](skills/unwritten-stories-storyboarding/SKI
 
 ## Production workflow
 
-Use the [six channel skills](../../skills/README.md) in sequence. Blueprint → approved SCRIPT.md → voice and pacing preview → approved master → reviewed timing.json and timing.srt → art bible → shot list → timed animatic → blocking and camera → lighting and acting polish → graphics and captions → mix → independent review → approved delivery. Keep each production under productions/unwritten-stories. The wordless Room 404 experiment skips narration.
+Use [`$unwritten-stories`](../../.agents/skills/unwritten-stories/SKILL.md) to start a story, resume an episode or check the next handoff.
+
+Use the [six channel skills](../../skills/README.md) in sequence. Blueprint → approved SCRIPT.md → voice and pacing preview → approved master → reviewed timing.json and timing.srt → art bible → shot list → timed animatic → blocking and camera → lighting and acting polish → graphics and captions → mix → independent review → approved delivery. Keep each production under productions/unwritten-stories. Room 404 is a narrated mystery. Its approved low-poly cast establishes the channel default.
+
+## Characters
+
+Start with the [shared low-poly rig and presets](characters/README.md). Keep casting decisions, timing, blocking and prop coordinates in the episode. Check changes against a previously approved composition before adopting them across the channel.
 
 ## Shared checks
 
-Run npm ci and npm test here with Node 24. Resolve Three.js and GSAP from this channel. Bundle the shared folder with each episode, including relative imports. Check local asset paths before preview and run HyperFrames check in the composition. The external legacy project is reference only.
+Run npm ci and npm test here with Node 24. Resolve Three.js and GSAP from this channel. Bundle the modules imported by each episode directly from this channel. Check local asset paths before preview and run HyperFrames check in the composition. The external legacy project is reference only.
 
 Use shared/review.js from Node. Pass verifyTiming the timing object, original script and WAV paths, and half-open word ranges in playback order. For verifySample pass world-space point pairs with tolerances, forbidden Box3 pairs, prop IDs with expected and observed owners, reveal visibility and earliest seconds, and actual versus expected audio onsets with optional offsets. Supply measured text width to verifyCards. These checks need episode observations. They cannot infer contacts or visibility from a finished MP4.
 
