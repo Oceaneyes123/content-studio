@@ -1,0 +1,7 @@
+node_modules/
+out/
+.remotion/
+*.log
+/public/tito-boy/mix.wav
+/public/nanay/mix.wav
+/public/spaghetti/mix.wav

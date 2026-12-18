@@ -13,6 +13,8 @@ Eyes lead head and torso. Stagger listener reactions. Use asymmetrical brows for
 
 Use the [working reference](reference.md) and [channel workflow](../../README.md).
 
+For each decisive comparison, derive the visible change, device display, reflection and linked sound cue from the same timed event or recorded story state. Preserve deliberate differences between recorded footage and live action. Seek to the plant, change and payoff in both directions. Compare the actual frames at phone size. Check that the actor can perceive the clue before reacting and that a caption, light change or stray frame never reveals the answer early.
+
 ## Production handoff
 
 Read the field guide above. Copy the [worksheet](template.md) into the episode notes for production work. See [The Return Slot](example.md) for the expected depth. Use only the relevant sections for a targeted revision.

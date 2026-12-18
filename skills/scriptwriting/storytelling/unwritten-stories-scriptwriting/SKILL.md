@@ -13,6 +13,8 @@ Write SCRIPT.md with ## Narration. Inside that section use spoken prose only. Pu
 
 Use the [working reference](reference.md) and [channel workflow](../../../../channels/unwritten-stories/README.md).
 
+For research or a pitch, use the opening sections of the field guide and stop at the requested scope. For script development, resolve the pitch’s open question before drafting. Use the current episode’s approved facts when evaluating a title or thumbnail.
+
 ## Production handoff
 
 Read the field guide above. Copy the [worksheet](template.md) into the episode notes for production work. See [The Return Slot](example.md) for the expected depth. Use only the relevant sections for a targeted revision.

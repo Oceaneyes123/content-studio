@@ -13,6 +13,8 @@ Use 48 kHz stereo, float or 24-bit intermediate. Start at −16 to −14 LUFS in
 
 Use the [working reference](reference.md) and [channel workflow](../../README.md).
 
+When sound carries evidence, establish the ordinary sound first. Change one recognizable feature when the routine breaks, then let the listener hear its significance at the payoff. Tie it to the shot and clue IDs. Leave space around it by withdrawing competing music or effects. If a sting points to the culprit before the evidence does, audition the passage without it. At normal speed, record what the listener could identify before the narration explains it, including on mono playback.
+
 ## Production handoff
 
 Deliver a cue sheet, rights log, stems and encoded listening report. Leave licensing, speech and device checks open until verified.

@@ -4,6 +4,8 @@ Episode ___ · revision ___ · owner ___ · input revisions and paths ___ · req
 
 ## Build record
 
+- Clue ID / story time versus playback time / paired frames / first readable state / reaction onset / reverse seek result ___
+
 Root ID / dimensions / fps / audio duration / dependency lock ___
 Timing and event sources / asset inventory / missing capabilities ___
 World and UI layers / audio routing / render commands ___

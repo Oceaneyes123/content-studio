@@ -4,6 +4,8 @@ Episode ___ · revision ___ · owner ___ · input revisions and paths ___ · req
 
 ## Look sheet
 
+- Title and image promise / phone-size first read / hidden answer / witness sightline versus camera ___
+
 - Question / motif / silhouette / reference paths with rights ___
 - Front, side, back, three-quarter / expressions / attachment landmarks ___
 - Set scale / architecture / hero materials / wear and practical details ___

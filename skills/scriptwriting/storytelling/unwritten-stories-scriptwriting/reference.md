@@ -1,5 +1,25 @@
 # scriptwriting field guide
 
+## Research and rank original pitches
+
+When asked for outliers, compare original uploads with similar standalone videos from the same creator. Record links, snapshot date, upload age, format, runtime, views, comparison set and median. Prefer equal time since publication. Label unequal ages and small samples. Keep Studio scores separate from your own ratios. Identify reactions, reuploads, Shorts and seasonal effects. Sample a weaker related upload too. Distinguish thumbnail inspection, caption samples, full playback and private analytics. Public views alone cannot establish CTR, retention or why a video succeeded.
+
+Extract a storytelling device and a failure risk from each useful pair. For example, a parent arriving while still miles away needs little setup. Counting an extra dog requires establishing who knows every dog and why. Show that baseline in one action. Borrow the reasoning pattern and invent a different setting, conflict and solution.
+
+For each candidate, try saying the puzzle in one breath. Sketch one image that makes it visible. Rank by immediate comprehension, personal stakes, a choice viewers can debate, a surprising answer supported by evidence, freshness against recent episodes and feasibility in the low-poly sets. Explain the tradeoff and biggest unresolved question. Describe breakout potential as a judgment. A strong hook with an unsolved ending can remain a pitch.
+
+## Test the promise before drafting
+
+- Pair a truthful title with a thumbnail concept and the first observable disturbance. Name the question the viewer expects answered. Use a specific time, number or warning only when it matters. Check every alternate title against location, identity, chronology and outcome. In *Last Seen*, the friends skipped school at the mill. A title placing the ping behind their school changes the story.
+- Try the first 15 seconds without title, logo or setup. Establish the ordinary expectation and let the viewer hear or see it break. If the opening jumps ahead, establish when the story returns and add information on the replay. Check again against measured narration.
+- Write the answer in one causal sentence. Trace who wanted what, how they could do it, why now and what they risk. Verify any real device behavior on which the answer depends or explicitly establish the fictional device’s limits. Challenge the ending by removing a coincidence, a late confession or a hidden capability. Repair any broken link.
+- Give the viewer a reasonable wrong theory. Plant a detail that fits both readings, then a test that separates them. Specify when the viewer can solve it, when the character understands and what they do differently. Demonstrate the answer through a consequence or reconstruction. Save dialogue for motive and emotional cost.
+- For a paid task, explain why this worker, why payment continues and what makes quitting costly. For a collective rule, show who taught it, what it protects and why people comply or stay silent. For a workplace impostor, test the first ordinary identity check. For a disappearance, distinguish proof of an object’s movement from proof of its owner’s whereabouts. Choose only relevant tests.
+
+### Worked pitch check
+
+A sitter earns $50 to appear in a window. A sweater and a fixed time suggest an alibi, but a silhouette alone cannot establish identity. Establish the witness’s sightline and familiar routine. Let the sitter move the lamp and discover the witness can see the sweater but never the face. A timed payment request can corroborate the staging. It cannot prove who caused the disappearance. Promise the staged routine unless the plot independently resolves that crime.
+
 ## Choose the engine of suspense
 
 Write the answer privately first. State what actually happened, what the viewpoint character can observe and which mistaken explanation the audience should prefer. Write the ending from those facts. Remove any solution dependent on a rule first mentioned in the ending.

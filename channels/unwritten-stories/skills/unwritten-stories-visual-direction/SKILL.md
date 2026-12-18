@@ -15,6 +15,10 @@ Prefer physical screens. Use maps, evidence, comparisons and time inserts only t
 
 Use the [working reference](reference.md) and [channel workflow](../../README.md).
 
+For a thumbnail, build one readable comparison around a face, object or action and the detail that contradicts it. Try the image without copy first. If needed, add two to four words that change the viewer’s interpretation. Match the actual cast, set and evidence. Test at 320 × 180 with the duration area covered. Check the approved title and each variant for false implications or spoilers. When testing titles alone, hold the thumbnail constant. For a concept request, describe the test and mark it pending until an image exists.
+
+For a story clue, plan matching baseline and payoff views. Draw the witness’s actual sightline and the audience’s view separately. Check what distance, glass, reflections, light and occlusion permit. Make the change legible without drawing attention to the solution too soon.
+
 ## Production handoff
 
 Read the field guide above. Copy the [worksheet](template.md) into the episode notes for production work. See [The Return Slot](example.md) for the expected depth. Use only the relevant sections for a targeted revision.

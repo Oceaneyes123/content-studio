@@ -13,6 +13,10 @@ Preview timed silhouettes, rough light, camera and temporary cues against review
 
 Use the [working reference](reference.md) and [channel workflow](../../README.md).
 
+Board the opening disturbance before coverage. Test the opening once muted for action and once audio-only for the question. For each decisive clue, link the ordinary state, changed detail, test, reaction and eventual payoff to shot IDs. Allow time to notice the change before explaining it. Match framing when viewers must compare two states. Vary repeated screen beats through physical consequences.
+
+In the animatic, flag stretches of roughly a minute where the viewer’s belief, risk or emotional investment stays fixed. Compress repeated warnings or add a consequential choice. Preserve intentional search time and silence. If the climax relies on a speech, stage the earlier evidence again from the angle that makes the answer visible. Route missing story logic back to writing before changing approved lines.
+
 ## Production handoff
 
 Read the field guide above. Copy the [worksheet](template.md) into the episode notes for production work. See [The Return Slot](example.md) for the expected depth. Use only the relevant sections for a targeted revision.

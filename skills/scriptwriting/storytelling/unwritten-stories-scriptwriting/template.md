@@ -4,7 +4,11 @@ Episode ___ · revision ___ · owner ___ · input revisions and paths ___ · req
 
 ## Blueprint
 
-- Working title / title promise / opening question ___
+- IDEA.md open question / proposed answer / remaining uncertainty ___
+- Title variants / thumbnail comparison / story fact each promises / opening action and time ___
+- What distinguishes this episode from recent stories / hardest action to stage ___
+- Plausible competing explanation / test that separates it / why the obvious exit fails ___
+- Earliest viewer inference / character recognition / action proving the answer / limits of proof ___
 - Viewpoint / objective / vulnerability / obligation / why stay ___
 - True chronology / world rules / opposing force and limits ___
 - Structure / normal ritual / disruption / reasonable test / cost ___
@@ -16,7 +20,7 @@ Episode ___ · revision ___ · owner ___ · input revisions and paths ___ · req
 |---|---|---|---|---|
 | ___ | ___ | ___ | ___ | ___ |
 
-| Clue | Plant | Initial reading | Truth | Earliest disclosure | Payoff |
+| Clue ID and detail | Plant | Initial reading | Truth | Earliest disclosure | Payoff |
 |---|---|---|---|---|---|
 | ___ | ___ | ___ | ___ | ___ | ___ |
 

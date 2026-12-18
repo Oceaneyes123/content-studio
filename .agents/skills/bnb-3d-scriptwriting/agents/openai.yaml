@@ -1,0 +1,4 @@
+interface:
+  display_name: "Bakit Nga Ba 3D Storytelling"
+  short_description: "Write character-led Tagalog stories with earned twists"
+  default_prompt: "Use $bnb-3d-scriptwriting to write a third-person Tagalog story for Bakit Nga Ba 3D."

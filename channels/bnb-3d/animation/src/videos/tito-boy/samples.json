@@ -1,0 +1,82 @@
+[
+  {
+    "group": "Soft Piano",
+    "file": "d9a3a86ade95ae1015e6847728c209b67a829710.wav",
+    "source": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Grand%20Piano%2C%20Kawai/Sustains/GPiano_sus_C2_v1_rr1_Player.wav",
+    "name": "GPiano_sus_C2_v1_rr1_Player",
+    "license": "CC0-1.0",
+    "creator": "Versilian Studios / VCSL"
+  },
+  {
+    "group": "Soft Piano",
+    "file": "f1aad3b5a4eea04cfe4cd05ef85691eeaeedd435.wav",
+    "source": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Grand%20Piano%2C%20Kawai/Sustains/GPiano_sus_C3_v1_rr1_Player.wav",
+    "name": "GPiano_sus_C3_v1_rr1_Player",
+    "license": "CC0-1.0",
+    "creator": "Versilian Studios / VCSL"
+  },
+  {
+    "group": "Soft Piano",
+    "file": "3f44173e0c32ca3caab64725d980b51a3c7faad0.wav",
+    "source": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Grand%20Piano%2C%20Kawai/Sustains/GPiano_sus_C4_v1_rr1_Player.wav",
+    "name": "GPiano_sus_C4_v1_rr1_Player",
+    "license": "CC0-1.0",
+    "creator": "Versilian Studios / VCSL"
+  },
+  {
+    "group": "Soft Piano",
+    "file": "1bd041f897a0bbb593db9e93676a91476b9777df.wav",
+    "source": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Grand%20Piano%2C%20Kawai/Sustains/GPiano_sus_C5_v1_rr1_Player.wav",
+    "name": "GPiano_sus_C5_v1_rr1_Player",
+    "license": "CC0-1.0",
+    "creator": "Versilian Studios / VCSL"
+  },
+  {
+    "group": "Cajon",
+    "file": "479b7867e122f074dd230aaaf8a32a78d0145591.wav",
+    "source": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Cajon/Cajon_hit1_mp_rr2.wav",
+    "name": "Cajon_hit1_mp_rr2",
+    "license": "CC0-1.0",
+    "creator": "Versilian Studios / VCSL"
+  },
+  {
+    "group": "Shaker, Small",
+    "file": "fd25af874cd4dd934faf670403182aa8a57d3a59.wav",
+    "source": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Shaker%2C%20Small/Mid_ShakerLowFaster_Up_rr2.wav",
+    "name": "Mid_ShakerLowFaster_Up_rr2",
+    "license": "CC0-1.0",
+    "creator": "Versilian Studios / VCSL"
+  },
+  {
+    "group": "Woodblock",
+    "file": "63e544917f0dd25f9bd70314f57750243d506303.wav",
+    "source": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Woodblock/wood_click_pp_rr3.wav",
+    "name": "wood_click_pp_rr3",
+    "license": "CC0-1.0",
+    "creator": "Versilian Studios / VCSL"
+  },
+  {
+    "group": "Finger Cymbals",
+    "file": "bec68309c0e1fba1ebd94a690a55643d072fe15a.wav",
+    "source": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Finger%20Cymbals/Fing_Cymb.wav",
+    "name": "Fing_Cymb",
+    "license": "CC0-1.0",
+    "creator": "Versilian Studios / VCSL"
+  },
+  {
+    "group": "Claves",
+    "file": "63f9c85195facb28439f73ab634a6cc4794c79ad.wav",
+    "source": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Claves/Legacy/claves_pp1.wav",
+    "name": "claves_pp1",
+    "license": "CC0-1.0",
+    "creator": "Versilian Studios / VCSL"
+  },
+  {
+    "group": "Guiro",
+    "file": "82a52bc261a2f8eeb10cf6cb0a206f3967dc6ca4.wav",
+    "source": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Guiro/Legacy/guiro_short.wav",
+    "name": "guiro_short",
+    "license": "CC0-1.0",
+    "creator": "Versilian Studios / VCSL"
+  }
+]

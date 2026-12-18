@@ -16,6 +16,12 @@ Keep episode records under productions/unwritten-stories/<episode>/. These are p
 
 Spot sound during boarding. Lock event IDs before animation and finish the mix against picture. Use seconds throughout handoffs. Convert to frames in the renderer only. A wordless experiment can mark speech checks inapplicable with a reason. It cannot demonstrate voice balance.
 
+## Follow a clue across stages
+
+Reuse a short clue ID in the existing ledger, shot list and relevant sound events. Carry the title question, ordinary state, changed detail, plausible misreading, decisive test and permitted reveal forward. Replace estimated times with measured seconds at boarding. Review the same clue in the encoded output. Keep these notes outside narration. If a pitch changes, recheck the promise against each proposed title and thumbnail. A packaging change alone calls for a factual and spoiler check against the existing cut.
+
+When channel analytics are supplied for review, compare similar uploads at similar ages and traffic sources. Separate impressions and CTR from early retention and later dips. Map a dip or replay to the exact scene and propose one change to test next time. Avoid inferring motive from a graph. Let the story earn its length through choices and consequences.
+
 ## Revision discipline
 
 Record revision, input paths and hashes, change request, outputs, observed checks, unchecked items, owner and approval scope. Preserve earlier approved files. A change to speech or master reopens alignment, board, captions and sound. A changed cut reopens timing of nearby effects, subtitles and screen direction. A light or lens change reopens visibility and spoiler checks. Any new encode reopens delivery checks. Recheck affected outputs before closing.

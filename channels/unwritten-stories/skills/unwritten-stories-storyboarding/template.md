@@ -4,6 +4,8 @@ Episode ___ · revision ___ · owner ___ · input revisions and paths ___ · req
 
 ## Continuity bible
 
+- Opening promise / first visible or audible proof in seconds / clue ID and baseline, test, recognition and payoff shots / slow stretch and revision ___
+
 - Master / script hashes / duration / timing review ___
 - Style, silhouettes, wardrobe states, palette and light changes ___
 - Overhead plan with units, axis, landmarks, camera clearance and paths ___
@@ -13,7 +15,7 @@ Episode ___ · revision ___ · owner ___ · input revisions and paths ___ · req
 ## Repeat per shot
 
 - Scene / beat / shot ID / picture [in,out) / word [first,end) / speech bounds ___
-- Exact line or silent action / knowledge change / earliest reveal ___
+- Exact line or silent action / knowledge change / clue ID if relevant / earliest reveal ___
 - Lens and size / foreground, subject, background / focus / safe areas ___
 - Camera start → path → finish / motivation / continuity into next shot ___
 - Actor start → end / facing / gaze / emotion / support and contact ___

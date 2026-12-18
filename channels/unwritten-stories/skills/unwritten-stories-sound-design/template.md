@@ -2,6 +2,8 @@
 
 Episode ___ · build ___ · inputs ___ · owner ___
 
+- Clue ID / baseline and changed sound / earliest inference / music withdrawal / listener identification ___
+
 | Asset | Creator and source | License evidence | Allowed use, credit and restrictions | Decision |
 |---|---|---|---|---|
 | ___ | ___ | ___ | ___ | ___ |

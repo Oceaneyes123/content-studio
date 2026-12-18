@@ -15,6 +15,10 @@ P0 covers broken delivery, missing speech, major continuity or spoiled twists. P
 
 Use the [working reference](reference.md) and [channel workflow](../../README.md).
 
+Review the first 15 seconds at normal speed before consulting the solution when possible. Record the question raised and the evidence a viewer could actually see or hear. Compare the title, thumbnail and opening with the delivered resolution. Flag an inaccurate location, misleading identity or unsupported outcome with the precise source and timestamp. If packaging is pending, mark that comparison unchecked.
+
+Trace decisive clues in playback order. Record the first fair opportunity to infer the answer, any accidental spoiler and the action that proves it. Check whether an ordinary phone call, schedule conflict or unearned coincidence defeats the explanation. Separate story defects from visibility, pacing and audio defects. Label a reviewer who already knows the answer. Never present that read as a blind audience test.
+
 ## Production handoff
 
 Deliver a timestamped report tied to the exact export. Block release for open P0/P1 issues or missing required evidence. Track creative approval separately.

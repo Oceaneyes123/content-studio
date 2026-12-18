@@ -2,6 +2,8 @@
 
 Episode ___ · build ___ · inputs ___ · owner ___
 
+- Title and thumbnail match / opening question / first solvable time / proof on screen or in audio / premature disclosure / reviewer familiarity ___
+
 Export path and SHA-256 ___ · build versions ___ · approved inputs ___ · review request ___
 Coverage by method and interval ___ · skipped checks and reason ___
 
