@@ -17,6 +17,8 @@ Board the opening disturbance before coverage. Test the opening once muted for a
 
 In the animatic, flag stretches of roughly a minute where the viewer’s belief, risk or emotional investment stays fixed. Compress repeated warnings or add a consequential choice. Preserve intentional search time and silence. If the climax relies on a speech, stage the earlier evidence again from the angle that makes the answer visible. Route missing story logic back to writing before changing approved lines.
 
+During narrated conversations, give the character a task that changes with the dialogue. Show the decision through an interrupted action, such as stopping short of boarding a bus. For repeated routines, establish one view and vary a meaningful detail before breaking the pattern. Keep proof shots still enough to compare and preserve silence where a reaction is the payoff.
+
 ## Production handoff
 
 Read the field guide above. Copy the [worksheet](template.md) into the episode notes for production work. See [The Return Slot](example.md) for the expected depth. Use only the relevant sections for a targeted revision.

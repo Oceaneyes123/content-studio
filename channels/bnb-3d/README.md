@@ -15,3 +15,7 @@ Use [Jesse](../../voice/voice-profiles/bakit-nga-ba/jesse.json) unless the episo
 ```
 
 Audition the preview before the full take. Align the selected WAV against the locked script with `--language tl`. Keep the WAV and timing together in the same take folder.
+
+## Character appearances
+
+For new episodes, follow the [cast workflow](skills/bnb-3d-animation/SKILL.md#new-episode-appearances). In `animation/`, run `npm run appearances` to prepare saved looks and `npm run test:appearances` to test rotation and persistence. Remotion runs the same preparation on startup. Each scene uses `applyAppearance` on the character head.

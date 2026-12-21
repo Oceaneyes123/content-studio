@@ -1,7 +1,7 @@
 import * as T from 'three';
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 
-export function bakery(canvas){
+export function bakery(canvas,direction){
  const renderer=new T.WebGLRenderer({canvas,antialias:true});
  renderer.setSize(canvas.width,canvas.height,false);
  renderer.shadowMap.enabled=true;
@@ -54,15 +54,16 @@ export function bakery(canvas){
    }else bread(scene,i*.65,y+.24,-1.88);
   }
  }
- box(scene,wood,0,3.4,-2,4.25,.98,.16,.08);
- box(scene,'#a52d29',0,3.4,-1.9,4.1,.86,.1);
- label(scene,'PANADERYA',0,3.41,-1.84,3.92,.88);
+ const signY=direction?3.65:3.4;
+ box(scene,wood,0,signY,-2,4.25,.98,.16,.08);
+ box(scene,'#a52d29',0,signY,-1.9,4.1,.86,.1);
+ label(scene,direction?.sign??'PANADERYA',0,signY+.01,-1.84,direction?3.18:3.92,direction ? .71 : .88);
  for(let i=-9;i<=9;i++){
   const c=i%2?cream:'#ca3937';
   box(scene,c,i*.46,4.28,-.6,.46,.7,.15);
   ball(scene,c,i*.46,3.93,-.6,.23,.19,.076);
  }
- for(const x of [-1.68,1.68]){
+ for(const x of (direction ? [-2.23,2.23] : [-1.68,1.68])){
   box(scene,ink,x,4,.04,.025,1.6,.025);
   mesh(scene,new T.CylinderGeometry(.083,.32,.29,32),gold,x,3.26,.04);
   ball(scene,cream,x,3.1,.04,.113).material=new T.MeshBasicMaterial({color:0xfff5c4});
@@ -80,7 +81,7 @@ export function bakery(canvas){
   const x=side*.83, baker=side<0;
   const head=group(scene,x,2.24,0);
   ball(head,skin,0,0,0,.602,.565,.546);
-  ball(head,ink,0,.1,-.12,.635,.56,.53);
+  if(!direction) ball(head,ink,0,.1,-.12,.635,.56,.53);
   const eyes=[];
   for(const s of [-1,1]){
    ball(head,skin,s*.56,-.057,0,.11,.134,.094);
@@ -91,10 +92,11 @@ export function bakery(canvas){
    line(head,ink,.023,[s*.115,.161,.52],[s*.2,.197,.493],[s*.28,.18,.45]);
   }
   line(head,ink,.018,[-.112,-.121,.528],[0,-.174,.527],[.112,-.121,.528]);
-  if(baker){
+  const animate=direction?.dress(head,side);
+  if(!animate && baker){
    for(let i=-2;i<=2;i++)ball(head,cream,i*.208,.688-.035*i*i,0,.278,.257,.42);
    mesh(head,new T.CylinderGeometry(.56,.585,.2,48),cream,0,.372,0);
-  }else{
+  }else if(!animate){
    ball(head,ink,.29,.643,-.24,.32);
    for(let i=-2;i<=2;i++)ball(head,ink,i*.2,.414-.018*i*i,.298,.235,.134,.189).rotation.z=.38;
    line(head,gold,.041,[-.53,.33,.2],[0,.63,.14],[.53,.33,.2]);
@@ -114,7 +116,8 @@ export function bakery(canvas){
   return (t,contact,bun,lift)=>{
    const blink=Math.min(1,Math.abs(Math.sin((t+side*.7)*1.43))*14);
    eyes.forEach(e=>e.scale.y=Math.max(.06,blink));
-   head.rotation.set(.19-.17*lift,-side*.37-side*.13*lift,side*(.047+.08*lift));
+   if(animate) animate(t);
+   else head.rotation.set(.19-.17*lift,-side*.37-side*.13*lift,side*(.047+.08*lift));
    hand.position.set(x,1.14,.63).lerp(new T.Vector3(bun.x+side*.161,Math.max(1.09,bun.y-.161),bun.z),contact);
    const dir=hand.position.clone().sub(shoulder);
    arm.position.copy(shoulder).lerp(hand.position,.5);
@@ -130,7 +133,7 @@ export function bakery(canvas){
  key.castShadow=true;key.shadow.mapSize.set(1024,1024);
  add(scene,new T.DirectionalLight(0xffcf98,1.55),3,4,-2);
  // Each camera key contains time, eye position and the point of interest.
- const keys=[[0,0,2.35,7.6,0,1.93,0],[2,-1.52,2.25,4.65,-.8,2,0],
+ const keys=direction?.keys??[[0,0,2.35,7.6,0,1.93,0],[2,-1.52,2.25,4.65,-.8,2,0],
  [3.7,-.73,2.65,2.82,-.5,1.57,.73],[5,0,2.36,4.92,0,1.8,.55],
  [6.6,1.1,2.06,4.2,.74,1.94,.21],[8,1.23,2.22,4.2,.82,2.04,0],
  [10,0,2.35,7.6,0,1.93,0]];

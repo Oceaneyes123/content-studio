@@ -19,6 +19,8 @@ For a thumbnail, build one readable comparison around a face, object or action a
 
 For a story clue, plan matching baseline and payoff views. Draw the witness’s actual sightline and the audience’s view separately. Check what distance, glass, reflections, light and occlusion permit. Make the change legible without drawing attention to the solution too soon.
 
+Check the first payment, clue or other hero prop at 320 × 180 in the opening before extending the look. Build readable surface detail, thickness, grip and release into close shots. Stage rooms with foreground edges, action at mid-depth and a recognizable background landmark. Let practical light affect nearby surfaces. Reuse geometry and reset transforms when seeking back from later shots.
+
 ## Production handoff
 
 Read the field guide above. Copy the [worksheet](template.md) into the episode notes for production work. See [The Return Slot](example.md) for the expected depth. Use only the relevant sections for a targeted revision.

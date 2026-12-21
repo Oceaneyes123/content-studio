@@ -1,0 +1,44 @@
+{
+  "episode": "01-saranggola-preview",
+  "cast": [
+    {
+      "id": "maya",
+      "hair": 17,
+      "style": "Twin braids",
+      "accessory": "Ribbon"
+    },
+    {
+      "id": "nico",
+      "hair": 3,
+      "style": "Textured crop",
+      "accessory": "Baseball cap"
+    }
+  ],
+  "input": [
+    {
+      "id": "maya",
+      "styles": [
+        15,
+        17,
+        16
+      ],
+      "accessories": [
+        "Scrunchie",
+        "Ribbon",
+        "Straw hat"
+      ]
+    },
+    {
+      "id": "nico",
+      "styles": [
+        2,
+        3,
+        1
+      ],
+      "accessories": [
+        "Baseball cap",
+        "Straw hat"
+      ]
+    }
+  ]
+}

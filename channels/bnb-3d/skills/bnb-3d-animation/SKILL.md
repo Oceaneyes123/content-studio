@@ -10,3 +10,58 @@ Use [Bakery](../../animation/src/videos/bakery/bakery.js) for a working example 
 - Leave cheek blush off by default. Omit it for male characters and enable it only for selected female characters. Vary hair, brows, posture and gestures across the cast.
 - Plan what leads the eye, where the camera lands and when the evidence must be readable. Study the sauce pass at 0–8.3 s in reference/ref-2.mp4 and the sign-to-serving pan at 41.4–41.8 s in reference/ref-1.mp4.
 - For handoffs, keep one prop and check both grips before, during and after transfer. Review silhouettes, contact, occlusion, caption space and loop continuity at phone size and in motion.
+
+## New episode appearances
+
+Use the same numbered slug in `src/videos/<episode>/` and `productions/bnb-3d/<episode>/`. Before building scenes, derive the cast from the story and save `cast.json` beside `Episode.jsx`. Put the protagonist first. Choose suitable style pools for age, personality and activity. Use a stable channel-wide `identity` only for a returning character, starting with their first appearance.
+
+```json
+[
+  {"id":"bea","identity":"bea-delacruz","styles":[11,12,13,14,15,17],"accessories":["Hair clips","Ribbon","Headband","Scrunchie"]},
+  {"id":"vendor","styles":[1,2,3],"accessory":"Chef's hat"},
+  {"id":"lolo","styles":[22,23,24],"accessory":null},
+  {"id":"friend"}
+]
+```
+
+- Run `npm run appearances` in `channels/bnb-3d/animation` and review the printed choices. Remotion CLI also prepares appearances at startup. Run the command again when adding a cast to an open Studio session.
+- Use [style numbers](../../animation/src/characters/hair/catalog.js) and [compatible accessories](../../animation/src/characters/hair/accessories.js). Default choices exclude mature cuts and use optional decorative accessories. Supply everyday hats or occupational items when the story calls for them. Set `hair` to force a number, `accessory` to force a compatible item or `null` to keep hair uncovered. Explicit overrides take priority over returning looks and rotation. To change a returning hairstyle, specify the accessory too if needed.
+- Load the saved sheet in every new film. Call the helper once per head when constructing the rig. Remove any copied scalp, tuft, tuft animation and hat geometry. Keep facial hair and brows separate.
+
+```js
+import sheet from './appearance.json';
+import {applyAppearance} from '../../characters/appearance.js';
+
+// Inside the character builder, after creating the head group.
+applyAppearance(head, sheet, characterId);
+```
+
+The numbered episode folders define history. The selector avoids the preceding five lead styles when alternatives fit, prefers least recently used styles, and skips optional accessories worn in the preceding episode. Explicit looks and restricted pools can cause repeats. Review the cast at phone size and from the side before scene animation.
+
+Keep the renderer's `appearance.json` alongside its cast and the matching production copy. Both lock the input and selected looks. For a deliberate recast, archive both copies outside their original paths, revise the cast and rerun preparation. Later saved episodes stay locked. The four original compositions retain their authored looks and are excluded from rotation history.
+
+### Hair motion
+
+Keep the model returned by `applyAppearance`. Use a pure pose function in seconds that returns local head yaw and pitch in radians, including the resting pose before the shot. Apply the head transform and call the model on every draw. Pass shot-local time for a hard cut, continuous time for uninterrupted motion. Never accumulate rotation between rendered frames.
+
+```js
+const hairModel = applyAppearance(head, sheet, characterId);
+function drawHead(seconds) {
+  const {yaw, pitch} = poseAt(seconds);
+  head.rotation.set(pitch, yaw, 0, 'YXZ');
+  hairModel.updateMotion(seconds, poseAt);
+}
+```
+
+Check the fastest turn, nod, shoulder clearance and settling pose. Fitted hats hold the fringe still. To rebuild the interactive comparison, run `node src/characters/hair/build.mjs --motion` from `animation/` and open `out/hair-motion.html`.
+
+## Episode appearance review
+
+Use [Unang Pandesal](../../animation/src/videos/00-unang-pandesal-preview/film.js) as the working example for selection, fitted accessories and secondary motion. Its [cast](../../animation/src/videos/00-unang-pandesal-preview/cast.json) supplies choices for each role. The [saved sheet](../../animation/src/videos/00-unang-pandesal-preview/appearance.json) records the actual selection. Reserve numbered slugs ending in `-preview` for tests. They rotate against earlier numbered previews only. Production episodes use a separate history.
+
+1. Run `npm run appearances` and `npm run test:appearances` in `channels/bnb-3d/animation`. Compare the selected lead with the preceding five production leads. Check that each accessory fits the activity and the selected hair. Record any deliberate override. Repeat preparation and confirm both saved sheets remain identical.
+2. Fit the shared hair group to the head before animating. Reference skull radii are 0.555, 0.508 and 0.502 in local Three.js units. For a different rig, scale the parent by the ratio on each axis. Keep the hair and accessory under the same head transform. Use one pose sampler for the head and hair, including during cuts and seeks.
+3. Review the actual scene at phone size. Inspect a front view, a profile, the fastest turn, a nod and the settled pose. Check the hairline, eyebrows, ears, shoulders, hat edge and tie. Follow moving tips through the frame edges and keep handoffs visible. Fixed cuts may remain still. Check that attached accessories stay anchored while loose hair follows through.
+4. Revisit a moving frame after a seek and compare the pose. Verify the preview dimensions, duration, frame rate and full decode. Share the playable scene, selected looks and any remaining visual concerns for review before continuing.
+
+To reproduce the silent test, run `npx remotion render src/index.jsx UnangPandesalPreview out/UnangPandesal.mp4 --scale=0.6666666666666666 --gl=angle`. This ten-second motion test uses the Bakery set. Narrated episodes still require approved audio and reviewed timing.

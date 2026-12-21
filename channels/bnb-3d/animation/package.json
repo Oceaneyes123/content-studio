@@ -1,2 +1,1 @@
-{"name":"bnb-3d","private":true,"type":"module","scripts":{"studio":"remotion studio src/index.jsx --port=3093","still":"remotion still src/index.jsx Bakery out/frame.png --gl=angle"},"dependencies":{"three":"0.179.1","@remotion/cli":"4.0.548","react":"19.3.1","react-dom":"19.3.1","remotion":"4.0.548"}}
-
+{"name":"bnb-3d","private":true,"type":"module","scripts":{"studio":"remotion studio src/index.jsx --port=3093","still":"remotion still src/index.jsx Bakery out/frame.png --gl=angle","appearances":"node src/characters/prepare.mjs","test:appearances":"node --test src/characters/appearance.test.mjs"},"dependencies":{"three":"0.179.1","@remotion/cli":"4.0.548","react":"19.3.1","react-dom":"19.3.1","remotion":"4.0.548"}}

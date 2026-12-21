@@ -1,0 +1,43 @@
+{
+  "episode": "00-unang-pandesal-preview",
+  "cast": [
+    {
+      "id": "lina",
+      "hair": 15,
+      "style": "High ponytail",
+      "accessory": "Scrunchie"
+    },
+    {
+      "id": "mang-ben",
+      "hair": 2,
+      "style": "Side part",
+      "accessory": "Chef's hat"
+    }
+  ],
+  "input": [
+    {
+      "id": "lina",
+      "styles": [
+        15,
+        16,
+        17
+      ],
+      "accessories": [
+        "Scrunchie",
+        "Ribbon"
+      ]
+    },
+    {
+      "id": "mang-ben",
+      "styles": [
+        2,
+        3,
+        1
+      ],
+      "accessories": [
+        "Chef's hat",
+        "Hairnet"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"compilerOptions":{"allowJs":true,"noEmit":true,"jsx":"react-jsx","module":"ESNext","moduleResolution":"bundler","target":"ES2022"},"include":["src","remotion.config.ts"]}
