@@ -195,6 +195,7 @@ export async function uploadFacebookReel(episodeDir, {
       videoPath: release.videoPath,
       fileSizeBytes: fileStat.size,
       videoState: targetState,
+      isAiGenerated: true,
       scheduledPublishTime: scheduledPublishTime ?? null,
       title: release.title,
       description: release.description,
@@ -240,6 +241,7 @@ export async function uploadFacebookReel(episodeDir, {
     upload_phase: 'finish',
     video_id: startJson.video_id,
     video_state: targetState,
+    is_ai_generated: 'true',
     title: release.title ?? '',
     description: release.description ?? '',
   };
@@ -260,6 +262,7 @@ export async function uploadFacebookReel(episodeDir, {
     pageId,
     videoId: startJson.video_id,
     videoState: targetState,
+    isAiGenerated: true,
     scheduledPublishTime: scheduledPublishTime ?? null,
     videoSha256: release.videoSha256,
     uploadedAt: new Date().toISOString(),

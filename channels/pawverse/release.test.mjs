@@ -72,6 +72,7 @@ test('uploadFacebookReel supports dry-run and executes 3-phase DRAFT & SCHEDULED
     assert.equal(dry.dryRun, true);
     assert.equal(dry.credentialsConfigured, true);
     assert.equal(dry.videoState, 'DRAFT');
+    assert.equal(dry.isAiGenerated, true);
     assert.doesNotMatch(JSON.stringify(dry), /secret-token-should-not-leak/);
 
     // Missing credentials fail cleanly with actionable message.
@@ -110,6 +111,7 @@ test('uploadFacebookReel supports dry-run and executes 3-phase DRAFT & SCHEDULED
     assert.equal(calls[2].body.get('upload_phase'), 'finish');
     assert.equal(calls[2].body.get('video_id'), '999888');
     assert.equal(calls[2].body.get('video_state'), 'SCHEDULED');
+    assert.equal(calls[2].body.get('is_ai_generated'), 'true');
     assert.equal(calls[2].body.get('scheduled_publish_time'), String(futureUnix));
 
     const saved = await readFile(up.reportPath, 'utf8');
