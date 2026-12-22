@@ -1,0 +1,4 @@
+interface:
+  display_name: "Pawverse"
+  short_description: "Create Pawverse dog sitcoms from pitch to final Reel"
+  default_prompt: "Use $pawverse to turn my premise into a 20-second dog sitcom and show me the finished video."

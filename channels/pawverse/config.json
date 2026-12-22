@@ -1,0 +1,54 @@
+{
+  "channel": "pawverse",
+  "platform": "facebook-reels",
+  "generation": {
+    "provider": "google-flow-assisted",
+    "model": "omni-1.2",
+    "resolution": "360p",
+    "aspectRatio": "9:16"
+  },
+  "output": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "crf": 18,
+    "preset": "medium",
+    "audioCodec": "aac",
+    "audioBitrate": "192k",
+    "sampleRate": 48000,
+    "channels": 2,
+    "targetLufs": -14,
+    "truePeak": -1.5,
+    "lra": 11
+  },
+  "upscale": {
+    "flags": "lanczos",
+    "casLowRes": 0.45,
+    "casMidRes": 0.25,
+    "casHighRes": 0
+  },
+  "editing": {
+    "musicVolume": 0.14,
+    "musicFadeOut": 1.0,
+    "sfxVolume": 0.85,
+    "duckingThreshold": 0.04,
+    "duckingRatio": 6,
+    "captions": {
+      "font": "Impact",
+      "fontSize": 66,
+      "hookFontSize": 62,
+      "outline": 5,
+      "shadow": 2,
+      "marginBottom": 400,
+      "marginTop": 190,
+      "marginX": 96,
+      "colors": {
+        "default": "#FFFFFF",
+        "chihuahua": "#FFD84D",
+        "rottweiler": "#8ED8FF",
+        "narrator": "#FFFFFF",
+        "hook": "#FFFFFF"
+      }
+    }
+  }
+}

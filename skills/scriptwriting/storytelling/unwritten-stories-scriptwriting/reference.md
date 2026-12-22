@@ -10,6 +10,7 @@ For each candidate, try saying the puzzle in one breath. Sketch one image that m
 
 ## Test the promise before drafting
 
+- **Kid-test clarity (no deep cipher).** A kid or casual listener should follow the whole plot on a single watch without pausing or rewinding. Opening on a strong hook is great, then tell the story in clean chronological order—if you flash back once after the hook, clearly signpost the jump ("Three days earlier...") and stay linear from there. Do not stack multi-layered puzzle chains (e.g., date arithmetic + cropped background props + receipts + social comments) to explain one twist. Rely on **one** clear, visual, unmistakable reveal and state who everyone is and what just happened in plain everyday language.
 - Pair a truthful title with a thumbnail concept and the first observable disturbance. Name the question the viewer expects answered. Use a specific time, number or warning only when it matters. Check every alternate title against location, identity, chronology and outcome. In *Last Seen*, the friends skipped school at the mill. A title placing the ping behind their school changes the story.
 - Try the first 15 seconds without title, logo or setup. Establish the ordinary expectation and let the viewer hear or see it break. If the opening jumps ahead, establish when the story returns and add information on the replay. Check again against measured narration.
 - Write the answer in one causal sentence. Trace who wanted what, how they could do it, why now and what they risk. Verify any real device behavior on which the answer depends or explicitly establish the fictional device’s limits. Challenge the ending by removing a coincidence, a late confession or a hidden capability. Repair any broken link.
@@ -53,7 +54,7 @@ Give each speaker a private want, characteristic vocabulary and avoidance tactic
 
 ## Three revision passes
 
-- Structure. Read only the first and last line of each beat. Identify what changed and why the next action follows. Try leaving, calling for help or checking the obvious. Repair missing motives and coincidence.
+- Structure. Read only the first and last line of each beat. Identify what changed and why the next action follows. Try leaving, calling for help or checking the obvious. Repair missing motives and coincidence. Run the **one-listen clarity test**: cut or simplify any sub-clue, flashback hop, or indirect hint that requires decoding; if a 10-year-old couldn't retell the plot and twist in three sentences after one watch, simplify the plot line before drafting.
 - Continuity. Reconstruct the true chronology separately from disclosure order. Verify distances, clock arithmetic, prop access, names and conflicting testimony. Mark every planted clue paid, intentionally unresolved or removed. Check images, captions and sound for premature answers.
 - Ear. Read aloud without seeing the picture. Break breathless clauses and ambiguous pronouns. Start with one or two sentences per recording paragraph, keep a thought intact across breaths and avoid splitting dialogue mechanically. In new prose write times, currencies, initials and symbols as intended to be heard. Prefer speakable punctuation over em dashes and annotations. Preserve approved spelling in captions. Test unusual names in separate pronunciation notes and audition the exact reference voice.
 

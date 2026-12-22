@@ -12,6 +12,7 @@ node_modules/
 .pytest_cache/
 .ruff_cache/
 .codegraph/
+pawverse-flow-profile/
 
 # Video exports.
 *.mp4

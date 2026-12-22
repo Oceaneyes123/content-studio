@@ -1,0 +1,50 @@
+{
+  "channel": "pawverse",
+  "style": "Photorealistic vertical 9:16 pet comedy video, natural warm sunlight, soft shallow depth of field, candid handheld home-video realism, expressive natural animal body language, no text overlays, no watermarks.",
+  "scaleRule": "Strict size contrast: the Chihuahua is tiny (~5 lbs, knee-high to the Rottweiler) and the Rottweiler is massive (~105 lbs, broad-shouldered).",
+  "negative": "cartoon, CGI look, extra limbs, distorted faces, breed morphing, duplicate dogs, floating objects, on-screen text, subtitles, watermarks, collars changing colors",
+  "characters": {
+    "chihuahua": {
+      "name": "Chihuahua",
+      "referenceImage": "bible/chihuahua.png",
+      "description": "tiny smooth-coat fawn/tan Chihuahua with large upright ears, white chest patch, dark expressive eyes, no collar, fearless smug bossy attitude",
+      "role": "bold instigator who acts like he owns the house"
+    },
+    "rottweiler": {
+      "name": "Rottweiler",
+      "referenceImage": "bible/rottweiler.png",
+      "description": "massive black-and-tan Rottweiler with distinct tan eyebrow dots, broad muscular chest, floppy ears, no collar, patient deadpan gentle-giant expression",
+      "role": "stoic straight-man who delivers deadpan reactions straight to camera"
+    }
+  },
+  "sets": {
+    "living-room": {
+      "referenceImage": "bible/duo-living-room.png",
+      "description": "cozy sunlit modern living room with warm hardwood floors, large grey plush sofa, bright paned window with sheer curtains, potted plants, soft morning sunbeams casting gentle floor shadows"
+    }
+  },
+  "beatTemplate": [
+    {
+      "id": "shot_01",
+      "role": "hook and escalation",
+      "durationHint": 10,
+      "camera": "continuous eye-level vertical two-shot",
+      "characters": [
+        "chihuahua",
+        "rottweiler"
+      ],
+      "set": "living-room"
+    },
+    {
+      "id": "shot_02",
+      "role": "reaction and punchline",
+      "durationHint": 10,
+      "camera": "continuous eye-level vertical two-shot",
+      "characters": [
+        "chihuahua",
+        "rottweiler"
+      ],
+      "set": "living-room"
+    }
+  ]
+}
