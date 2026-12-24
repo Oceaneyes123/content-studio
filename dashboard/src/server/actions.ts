@@ -154,6 +154,12 @@ export async function saveProduction(id: string | null, ideaId: string | null, _
       return `/productions/${production.id}`;
     }
     const current = await tx.production.findUniqueOrThrow({ where: { id } });
+    if (current.channelId !== input.channelId || current.platform !== input.platform) {
+      if (await tx.youTubeProductionLink.findUnique({ where: { productionId: id } })) {
+        throw new CommandError("Unlink the YouTube video in Publishing before changing this channel or platform.");
+      }
+      await tx.productionEpisode.deleteMany({ where: { productionId: id } });
+    }
     const account = await tx.platformAccount.findUnique({ where: { channelId_platform: { channelId: input.channelId, platform: input.platform } } });
     if (!account) throw new CommandError("Choose a platform configured for this channel.");
     const engineId = input.engineId || null;

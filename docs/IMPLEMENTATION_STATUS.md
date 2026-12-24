@@ -87,3 +87,27 @@ Reports show pending dates until YouTube has supplied the core coverage. Saved r
 - Opened all three after restarting the dashboard. The daily report showed four views and four recent uploads. The weekly report showed 28 views versus 24 the week before and listed four traffic sources. The monthly report showed zero views and no audience breakdown from YouTube.
 - Regenerated the live monthly report under the same ID and verified three saved records with no duplicate channel, type and period keys. December 22–23 were still pending from YouTube.
 - Passed lint, typecheck, production build, 17 Vitest tests and five Chromium tests. Covered delayed data, missed weeks and days, year and leap-month boundaries, preservation during incomplete regeneration, frequency filters and persistence across database reopen. Reviewed desktop and mobile.
+
+## YouTube Analytics P4
+
+Episode links are available in **Publishing** on Unwritten Stories YouTube productions. Enter the confirmed video ID, story name and episode number. The app verifies channel ownership with YouTube and enforces one production per video and one sequence per story. Unlinking retains the local story assignment. Removing an upload from the authorized inventory clears its link and cached analysis.
+
+**Performance** compares linked productions from the same story and format at the first 7 and 28 complete Pacific reporting days. The publication day is shown separately. Analytics episode details also work for unlinked uploads. The requested retention curve shows approximate playback timestamps and highlights the sample nearest 30 seconds. [YouTube retention dimensions](https://developers.google.com/youtube/analytics/dimensions)
+
+### P4 verification
+
+- Applied the sixth migration to the isolated and live databases. Scheduled sync populated duration and privacy status for the live upload inventory.
+- The live unlinked upload “My First Ever Youtube Video” returned the first seven complete days, December 7–13, 2026. The 28-day window was still pending. YouTube returned 100 retention samples, and the sample nearest 30 seconds mapped to approximately 0:29 on the 323-second video and produced a 29-second playback link.
+- The isolated browser flow covers two productions in one story, duplicate video and sequence rejection, unlinking, an unlinked upload under 30 seconds, a video without a curve, and comparison and timestamp links. The live dashboard had no eligible production records to assign.
+- Passed lint, typecheck, the production build, 18 Vitest tests and five Chromium tests. Prisma found no migration drift.
+
+## YouTube Analytics P5
+
+Editorial review appears below audience retention on episode details and linked production Performance pages. Content Studio shows fixed editorial questions at the nearest reported samples to 30 seconds and the midpoint. Each card identifies the episode, Pacific reporting dates and YouTube watch ratio, and links to the sample table and approximate playback timestamp. A checkpoint appears only when its sample and neighboring YouTube buckets are present. Overlapping checkpoints that resolve to the same playback second appear once. [YouTube retention dimensions](https://developers.google.com/youtube/analytics/dimensions)
+
+The app uses existing authorized retention data and locally written questions. It displays the source measurements, sends no analytics data to an AI provider, and makes no script or idea changes. This follows the distinction between source data and app-authored guidance in the developer policies. [YouTube API Developer Policies](https://developers.google.com/youtube/terms/developer-policies)
+
+### P5 verification
+
+- On the live episode “My First Ever Youtube Video,” matched both cards to the retention table for December 6–22, 2026 (Pacific). The opening card shows 48% at approximately 0:29 and the midpoint card shows 12% at approximately 2:42. The playback links use 29 and 162 seconds respectively.
+- Passed lint, typecheck, production build, 19 Vitest tests and five Chromium tests. Unit tests covered sparse and unordered samples, coincident checkpoints and short videos. Chromium checked episode and date attribution, original watch ratios, source and playback links, and suppression when YouTube returned no curve. Reviewed desktop and mobile layouts. Prisma found no migration drift.

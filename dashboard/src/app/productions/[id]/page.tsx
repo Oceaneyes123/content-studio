@@ -8,6 +8,9 @@ import { dayValue, shortDate } from "@/domain/format";
 import { removeRecord, saveProduction, savePublishDate } from "@/server/actions";
 import { db } from "@/server/db";
 import { param, productionFormOptions, type Params } from "@/server/queries";
+import { EpisodePerformance, EpisodePublishing } from "@/app/analytics/episode-performance";
+import { eligibleProduction } from "@/server/analytics/episodes";
+import { episodeAnalytics } from "@/server/analytics/runtime";
 
 const parent = { href: "/productions", label: "Productions" };
 const tabs = [
@@ -45,11 +48,15 @@ export default async function ProductionPage({ params, searchParams }: { params:
   }
 
   const tabParam = param(query, "tab");
-  const tab = tabs.find(([key]) => key === tabParam) ?? tabs[0];
   const editing = tabParam === "edit";
   const path = `/productions/${id}`;
-  const production = await db.production.findUnique({ where: { id }, include: productionInclude });
+  const production = await db.production.findUnique({ where: { id }, include: { ...productionInclude, youtubeLink: true } });
   if (!production) notFound();
+  const hasPerformance = eligibleProduction(production) && Boolean(production.youtubeLink);
+  const availableTabs = hasPerformance ? [...tabs, ["performance", "Performance", ""] as const] : tabs;
+  const tab = availableTabs.find(([key]) => key === tabParam) ?? tabs[0];
+  const episode = eligibleProduction(production) && (tab[0] === "publishing" || tab[0] === "performance")
+    ? await episodeAnalytics.production(id) : null;
   const current = currentStage(production.stages);
   const [[channels, formats], activity] = await Promise.all([
     editing || tab[0] === "brief" ? productionFormOptions() : [[], []],
@@ -66,7 +73,7 @@ export default async function ProductionPage({ params, searchParams }: { params:
       <span>Engine: {production.engine?.name ?? "Unassigned"}</span>
     </div>
     <p className="production-next">Next action <strong>{production.nextAction || (production.publishedAt ? "Publication recorded" : current && stageLabel(current.key))}</strong></p>
-    <Tabs items={tabs.map(([key, label, later]) => ({ id: key, label, href: key === "overview" ? path : `${path}?tab=${key}`, later }))} current={editing ? "" : tab[0]} />
+    <Tabs items={availableTabs.map(([key, label, later]) => ({ id: key, label, href: key === "overview" ? path : `${path}?tab=${key}`, later }))} current={editing ? "" : tab[0]} />
     {editing ? <>
       <Section title="Production details" className="form-section">
         <ProductionForm action={saveProduction.bind(null, id, null)} channels={channels} formats={formats} defaults={production} editing />
@@ -86,6 +93,10 @@ export default async function ProductionPage({ params, searchParams }: { params:
           <div className="form-grid"><Field label="Target publication date" name="publishAt" type="date" value={dayValue(production.publishAt)} /></div>
         </StudioForm>
       </Section>}
+      {tab[0] === "publishing" && episode && <EpisodePublishing productionId={id} data={episode} />}
+      {tab[0] === "performance" && (episode?.video
+        ? <EpisodePerformance video={episode.video} latest={episode.latest} peers={episode.peers} />
+        : <Empty title="No linked video" detail="Link an upload in Publishing to see performance." />)}
     </>}
   </>;
 }

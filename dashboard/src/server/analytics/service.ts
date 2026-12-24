@@ -34,6 +34,20 @@ const availableLease = (now: Date) => ({ OR: [{ syncLeaseUntil: null }, { syncLe
 
 export function analyticsService(db: PrismaClient, vault: AnalyticsVault) {
   const connection = () => db.analyticsConnection.findUnique({ where: channelKey });
+  async function invalidate(existing: AnalyticsConnection, leaseId?: string) {
+    const invalidated = await db.$transaction(async (tx) => {
+      const updated = await tx.analyticsConnection.updateMany({
+        where: { ...sameConnection(existing), ...(leaseId && { syncLeaseId: leaseId }) },
+        data: { ...cacheFields, state: "EXPIRED", ...released },
+      });
+      if (updated.count) {
+        await clearCache(tx);
+        await audit(tx, "Cleared YouTube analytics after authorization failed");
+      }
+      return updated.count > 0;
+    });
+    if (invalidated) await vault.remove(existing.credentialRef);
+  }
 
   return {
     connection,
@@ -63,6 +77,28 @@ export function analyticsService(db: PrismaClient, vault: AnalyticsVault) {
         db.youTubeVideo.findMany({ where: { connectionId: unwrittenStories }, orderBy: { publishedAt: "desc" } }),
       ]);
       return { current, prior, daily, videos };
+    },
+
+    async withEpisodeAccess<T>(config: GoogleConfig, operation: (token: string, current: AnalyticsConnection) => Promise<T>) {
+      const current = await connection();
+      if (!current || current.state !== "ACTIVE") throw new AnalyticsError("expired");
+      if (current.youtubeChannelId !== config.expectedChannelId) throw new AnalyticsError("wrongChannel");
+      if (current.quotaPausedUntil && current.quotaPausedUntil > new Date()) throw new AnalyticsError("quota");
+      if (!current.verifiedAt || Date.now() - current.verifiedAt.getTime() >= cacheLifetime) throw new AnalyticsError("staleConnection");
+      const refresh = await vault.read(current.credentialRef);
+      if (!refresh) throw new AnalyticsError("credentials");
+      try {
+        const token = await refreshAccess(config, refresh);
+        requireChannel(await ownChannel(token), current.youtubeChannelId);
+        return await operation(token, current);
+      } catch (error) {
+        const notice = noticeFor(error);
+        if (notice === "expired" || notice === "wrongChannel") await invalidate(current);
+        if (notice === "quota") await db.analyticsConnection.updateMany({
+          where: sameConnection(current), data: { quotaPausedUntil: nextPacificMidnight() },
+        });
+        throw error;
+      }
     },
 
     async reportHistory(type: AnalyticsReportType | undefined, index: number, reportId: string | undefined) {
@@ -184,17 +220,7 @@ export function analyticsService(db: PrismaClient, vault: AnalyticsVault) {
           await db.analyticsConnection.updateMany({ where: scope, data: { quotaPausedUntil: nextPacificMidnight() } });
         }
         if (error instanceof AnalyticsError && ["expired", "wrongChannel"].includes(error.notice)) {
-          const invalidated = await db.$transaction(async (tx) => {
-            const updated = await tx.analyticsConnection.updateMany({
-              where: scope, data: { ...cacheFields, state: "EXPIRED", ...released },
-            });
-            if (updated.count) {
-              await clearCache(tx);
-              await audit(tx, "Cleared YouTube analytics after authorization failed");
-            }
-            return updated.count > 0;
-          });
-          if (invalidated) await vault.remove(existing.credentialRef);
+          await invalidate(existing, leaseId);
         }
         throw error;
       } finally {

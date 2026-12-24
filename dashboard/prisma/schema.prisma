@@ -108,7 +108,42 @@ model YouTubeVideo {
   title        String
   publishedAt  DateTime
   contentType  String?
+  durationSeconds Float?
+  privacyStatus String?
   dailyMetrics VideoDailyMetric[]
+  productionLink YouTubeProductionLink?
+  analysis     YouTubeEpisodeAnalysis?
+
+  @@id([connectionId, videoId])
+}
+
+model YouTubeProductionLink {
+  productionId String @id
+  production   Production @relation(fields: [productionId], references: [id], onDelete: Cascade)
+  connectionId String
+  videoId      String
+  video        YouTubeVideo @relation(fields: [connectionId, videoId], references: [connectionId, videoId], onDelete: Cascade)
+
+  @@unique([connectionId, videoId])
+}
+
+model ProductionEpisode {
+  productionId String @id
+  production   Production @relation(fields: [productionId], references: [id], onDelete: Cascade)
+  channelId    String
+  story        String
+  storyKey     String
+  sequence     Int
+
+  @@unique([channelId, storyKey, sequence])
+}
+
+model YouTubeEpisodeAnalysis {
+  connectionId String
+  videoId      String
+  video        YouTubeVideo @relation(fields: [connectionId, videoId], references: [connectionId, videoId], onDelete: Cascade)
+  publication  Json?
+  retention    Json?
 
   @@id([connectionId, videoId])
 }
@@ -309,6 +344,8 @@ model WorkflowStage {
 
 model Production {
   id           String           @id @default(cuid())
+  youtubeLink  YouTubeProductionLink?
+  episode     ProductionEpisode?
   title        String
   channelId    String
   channel      Channel          @relation(fields: [channelId], references: [id], onDelete: Restrict)

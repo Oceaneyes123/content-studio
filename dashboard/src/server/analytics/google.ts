@@ -43,6 +43,11 @@ export const messages = {
   reportMissing: "This report is unavailable. Reopen Reports and select a saved entry.",
   reportRevised: "The report was regenerated and saved.",
   reportPending: "YouTube has not supplied the complete report. Check its coverage and try again later.",
+  videoMissing: "YouTube did not return this video for the connected channel. Check the video ID and refresh Analytics.",
+  videoLinked: "This video is already linked to a production. Unlink it there before assigning it again.",
+  episodeSlot: "This story already has an episode with that sequence number.",
+  episodeInput: "Enter an 11-character YouTube video ID, a story name and a positive episode number.",
+  productionChannel: "Episode linking is available for Unwritten Stories YouTube productions.",
   failed: "Analytics could not complete the request. Check local database and credential storage access, then retry.",
   connected: "YouTube connected.",
   refreshed: "YouTube import complete.",
@@ -194,11 +199,34 @@ const playlistPage = z.object({
 const videoResult = z.object({
   items: z.array(z.object({
     id: z.string(), snippet: z.object({ channelId: z.string(), title: z.string(), publishedAt: z.iso.datetime() }),
+    contentDetails: z.object({ duration: z.string() }).optional(),
+    status: z.object({ privacyStatus: z.string() }).optional(),
   })),
 });
 
+export function durationSeconds(duration?: string) {
+  const parsed = duration?.match(/^P(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+(?:\.\d+)?)S)?)?$/);
+  if (!parsed) return null;
+  const [, days, hours, minutes, seconds] = parsed;
+  const result = Number(days ?? 0) * 86400 + Number(hours ?? 0) * 3600 + Number(minutes ?? 0) * 60 + Number(seconds ?? 0);
+  return Number.isFinite(result) && result > 0 ? result : null;
+}
+
+export async function videoDetails(token: string, channelId: string, ids: string[]) {
+  const details = videoResult.safeParse(await get(dataApi + "/videos", token, { id: ids.join(","), part: "snippet,contentDetails,status" }));
+  if (!details.success) throw new AnalyticsError("api");
+  return details.data.items.flatMap(({ id, snippet, contentDetails, status }) => {
+    if (snippet.channelId !== channelId || !ids.includes(id)) return [];
+    return [{
+      videoId: id, title: snippet.title, publishedAt: new Date(snippet.publishedAt),
+      durationSeconds: durationSeconds(contentDetails?.duration), privacyStatus: status?.privacyStatus ?? null,
+    }];
+  });
+}
+export type VideoDetails = Awaited<ReturnType<typeof videoDetails>>[number];
+
 export async function uploads(accessToken: string, channel: ChannelIdentity) {
-  const videos = new Map<string, { videoId: string; title: string; publishedAt: Date }>();
+  const videos = new Map<string, VideoDetails>();
   const seenPages = new Set<string>();
   let pageToken = "";
   do {
@@ -209,14 +237,7 @@ export async function uploads(accessToken: string, channel: ChannelIdentity) {
     }));
     if (!result.success) throw new AnalyticsError("api");
     const ids = result.data.items.map(({ contentDetails }) => contentDetails.videoId);
-    if (ids.length) {
-      const details = videoResult.safeParse(await get(dataApi + "/videos", accessToken, { id: ids.join(","), part: "snippet" }));
-      if (!details.success) throw new AnalyticsError("api");
-      for (const { id, snippet } of details.data.items) {
-        if (snippet.channelId !== channel.youtubeChannelId || !ids.includes(id)) throw new AnalyticsError("wrongChannel");
-        videos.set(id, { videoId: id, title: snippet.title, publishedAt: new Date(snippet.publishedAt) });
-      }
-    }
+    if (ids.length) for (const video of await videoDetails(accessToken, channel.youtubeChannelId, ids)) videos.set(video.videoId, video);
     pageToken = result.data.nextPageToken ?? "";
   } while (pageToken);
   return [...videos.values()];
@@ -243,6 +264,8 @@ export const channelMetricsSchema = z.object(metricsShape);
 export const episodeMetricsSchema = z.array(z.object({
   videoId: z.string(), contentType: kind, views: count, estimatedMinutes: measure, averagePercentage: measure, subscribersGained: count,
 }));
+export const publicationMetricsSchema = episodeMetricsSchema.element.omit({ videoId: true, contentType: true });
+export const retentionSampleSchema = z.object({ elapsedRatio: z.number().min(0).max(1), watchRatio: measure });
 export const trafficMetricsSchema = z.array(z.object({ source: kind, views: count, estimatedMinutes: measure }));
 export const audienceMetricsSchema = z.array(z.object({ ageGroup: kind, gender: kind, viewerPercentage: measure }));
 
@@ -345,4 +368,20 @@ export async function audiencePeriod(token: string, period: Period) {
   const rows = await report(token, period, ["ageGroup", "gender", "viewerPercentage"], z.tuple([kind, kind, measure]),
     { dimensions: "ageGroup,gender", metrics: "viewerPercentage" });
   return rows.map(([ageGroup, gender, viewerPercentage]) => ({ ageGroup, gender, viewerPercentage }));
+}
+
+export async function publicationPeriod(token: string, period: Period, videoId: string) {
+  const rows = await report(token, period, videoMetrics, z.tuple(videoCells),
+    { metrics: videoMetrics.join(","), filters: "video==" + videoId });
+  if (!rows.length) return null;
+  const [views, estimatedMinutes, averagePercentage, subscribersGained] = rows[0];
+  return { views, estimatedMinutes, averagePercentage, subscribersGained };
+}
+
+export async function retentionPeriod(token: string, period: Period, videoId: string) {
+  const rows = await report(token, period, ["elapsedVideoTimeRatio", "audienceWatchRatio"],
+    z.tuple([z.number().min(0).max(1), measure]), {
+      dimensions: "elapsedVideoTimeRatio", metrics: "audienceWatchRatio", filters: "video==" + videoId, sort: "elapsedVideoTimeRatio",
+    });
+  return rows.map(([elapsedRatio, watchRatio]) => ({ elapsedRatio, watchRatio })).sort((a, b) => a.elapsedRatio - b.elapsedRatio);
 }

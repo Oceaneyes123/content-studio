@@ -1,5 +1,5 @@
 import { Prisma, type AnalyticsConnection, type PrismaClient } from "../../generated/prisma/client";
-import { AnalyticsError, channelDays, channelPeriods, trafficPeriods, videoDays, videoPeriods, type ChannelIdentity } from "./google";
+import { AnalyticsError, channelDays, channelPeriods, trafficPeriods, videoDays, videoPeriods, type ChannelIdentity, type VideoDetails } from "./google";
 import { addDays, formats, periodDays, periodFor, presets, previousPeriod, type Period, type PeriodInput } from "./period";
 import type { SyncTrigger } from "./service";
 import { forgetRemovedVideos, generateDueReports } from "./saved-reports";
@@ -9,7 +9,7 @@ const batchLength = 28;
 const channelEarliest = "2005-04-23";
 
 export async function collectHistory(db: PrismaClient, connection: AnalyticsConnection, token: string, identity: ChannelIdentity,
-    videos: { videoId: string; title: string; publishedAt: Date }[], selection: PeriodInput, yesterday: string,
+    videos: VideoDetails[], selection: PeriodInput, yesterday: string,
     run: { id: string; trigger: SyncTrigger; checkpoint: (tx: Prisma.TransactionClient) => Promise<void>; now: Date; regenerateId?: string }) {
   const connectionId = connection.channelId;
   const active = { channelId: connectionId, credentialRef: connection.credentialRef, state: "ACTIVE" as const };
@@ -103,8 +103,8 @@ export async function collectHistory(db: PrismaClient, connection: AnalyticsConn
     const historyStart = latest ? addDays(latest, 1 - historyLength) : null;
     await db.$transaction(async (tx) => {
       await run.checkpoint(tx);
-      const existing = await tx.youTubeVideo.findMany({ where: { connectionId }, select: { videoId: true } });
-      const existingIds = new Set(existing.map(({ videoId }) => videoId));
+      const existing = await tx.youTubeVideo.findMany({ where: { connectionId } });
+      const existingById = new Map(existing.map((video) => [video.videoId, video]));
       const removed = existing.filter(({ videoId }) => !idSet.has(videoId)).map(({ videoId }) => videoId);
       if (removed.length) {
         await tx.youTubeVideo.deleteMany({ where: { connectionId, videoId: { in: removed } } });
@@ -113,12 +113,17 @@ export async function collectHistory(db: PrismaClient, connection: AnalyticsConn
       }
       for (const video of videos) {
         const key = { connectionId, videoId: video.videoId };
+        const previous = existingById.get(video.videoId);
+        if (previous && (previous.publishedAt.getTime() !== video.publishedAt.getTime() ||
+            previous.durationSeconds !== video.durationSeconds || previous.privacyStatus !== video.privacyStatus)) {
+          await tx.youTubeEpisodeAnalysis.deleteMany({ where: key });
+        }
         await tx.youTubeVideo.upsert({
           where: { connectionId_videoId: key }, create: { ...key, ...video },
-          update: { title: video.title, publishedAt: video.publishedAt },
+          update: video,
         });
       }
-      const newUploads = videos.some(({ videoId }) => !existingIds.has(videoId));
+      const newUploads = videos.some(({ videoId }) => !existingById.has(videoId));
       if (newUploads) await tx.analyticsDayCoverage.updateMany({ where: { connectionId }, data: { videoChecked: false } });
       if (historyStart) {
         const old = { connectionId, day: { lt: historyStart } };

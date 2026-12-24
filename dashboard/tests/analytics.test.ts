@@ -10,6 +10,9 @@ import { nextPacificMidnight, periodDays, periodFor, periodInput, previousPeriod
 import { dueReports, reportComparison } from "../src/server/analytics/report-calendar";
 import { analyticsReportFixture } from "./google-report-fixture.mjs";
 import type { GoogleConfig } from "../src/server/analytics/google";
+import { durationSeconds } from "../src/server/analytics/google";
+import { publicationWindows, timedSamples, watchLink } from "../src/server/analytics/episodes";
+import { reviewCheckpoints } from "../src/server/analytics/episode-review";
 import type { AnalyticsVault } from "../src/server/analytics/vault";
 
 const folder = mkdtempSync(join(tmpdir(), "studio-analytics-"));
@@ -113,6 +116,40 @@ it("uses completed Pacific dates across DST and validates custom input", () => {
   expect(() => periodInput({ days: "custom", start: "2025-02-29", end: "2025-03-01" }, "2025-03-10")).toThrow();
   expect(periodFor(periodInput(selection, "2025-01-04"), "2025-01-02")).toEqual({ start: range.start, end: "2025-01-02" });
   expect(previousPeriod(range)).toEqual({ start: "2024-12-29", end: "2024-12-31" });
+});
+
+it("anchors publication cohorts to Pacific dates and maps the nearest 30-second point to playback", () => {
+  const windows = publicationWindows(new Date("2025-03-09T06:59:00Z"));
+  expect(windows).toEqual([
+    { age: 0, start: "2025-03-08", end: "2025-03-08" },
+    { age: 7, start: "2025-03-09", end: "2025-03-15" },
+    { age: 28, start: "2025-03-09", end: "2025-04-05" },
+  ]);
+  expect(durationSeconds("PT1H2M3.5S")).toBe(3723.5);
+  expect(durationSeconds("PT0S")).toBeNull();
+  const samples = [{ elapsedRatio: 0.2, watchRatio: 1.2 }, { elapsedRatio: 0.25, watchRatio: 0.8 }];
+  expect(timedSamples(samples, 120).opening).toMatchObject({ seconds: 30, watchRatio: 0.8 });
+  expect(timedSamples(samples, 22).opening).toBeNull();
+  expect(timedSamples([], 120).opening).toBeNull();
+  expect(new URL(watchLink("episode0001", 30)).searchParams.get("t")).toBe("30s");
+});
+
+it("anchors review checkpoints to the original YouTube points and suppresses sparse evidence", () => {
+  const samples = [
+    { elapsedRatio: 0.24, watchRatio: 0.75 }, { elapsedRatio: 0.25, watchRatio: 0.72 }, { elapsedRatio: 0.26, watchRatio: 0.71 },
+    { elapsedRatio: 0.49, watchRatio: 0.56 }, { elapsedRatio: 0.5, watchRatio: 0.55 }, { elapsedRatio: 0.51, watchRatio: 0.53 },
+  ];
+  const { points } = timedSamples(samples, 120);
+  const prompts = reviewCheckpoints(points, 120);
+  expect(prompts.map(({ id, point }) => [id, point.seconds, point.watchRatio])).toEqual([
+    ["opening", 30, 0.72], ["midpoint", 60, 0.55],
+  ]);
+  expect(prompts[0].point).toBe(points[1]);
+  expect(reviewCheckpoints(points.slice(0, 3), 120).map(({ id }) => id)).toEqual(["opening"]);
+  expect(reviewCheckpoints(points.filter((_, index) => index % 2), 120)).toEqual([]);
+  expect(reviewCheckpoints([...points].reverse(), 120)).toEqual([]);
+  expect(reviewCheckpoints(timedSamples(samples, 60).points, 60).map(({ id }) => id)).toEqual(["opening"]);
+  expect(reviewCheckpoints(timedSamples(samples, 29).points, 29)).toEqual([]);
 });
 
 it("uses the configured 8 AM cutoff across Monday, year and leap-month boundaries", () => {

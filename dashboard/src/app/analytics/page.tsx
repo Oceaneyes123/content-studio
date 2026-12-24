@@ -114,7 +114,7 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
         {selection.days === "custom" && selection.end > selected.end &&
           <p className="notice">YouTube has reported through {selected.end}. This comparison uses the available part of your range.</p>}
         {view === "overview" && <Overview data={data} period={selected} previous={previous} />}
-        {view === "episodes" && <Episodes data={data} sort={sort} ascending={query.direction === "asc"} href={href} />}
+        {view === "episodes" && <Episodes data={data} sort={sort} ascending={query.direction === "asc"} href={href} channelWide={selection.format === "ALL"} />}
         {view === "discovery" && <Discovery data={data} />}
       </> : !badPeriod && (latest ? <Empty title="Reporting dates pending" detail={messages.reportingLag} /> :
         <Empty title="No daily report saved" detail="Select Refresh to import the channel’s first daily report." />)}

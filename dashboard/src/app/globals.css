@@ -270,6 +270,14 @@ input[type=checkbox] { accent-color: var(--accent); width: 15px; height: 15px; }
 .analytics-report-links small { grid-column: 2; grid-row: 1; }
 .analytics-report-list { padding-left: 20px; margin: 6px 0 12px; font-size: 13px; }
 .analytics-report-list li { margin-bottom: 5px; }
+.retention-plot { height: 150px; position: relative; border-bottom: 1px solid var(--line); }
+.retention-fill { position: absolute; inset: 0; background: linear-gradient(var(--accent), var(--surface)); }
+.retention-plot i { position: absolute; width: 9px; height: 9px; transform: translate(-50%, -50%); border: 1px solid var(--surface); border-radius: 50%; background: var(--text); }
+.analytics-table-detail[id] { scroll-margin-top: 70px; }
+.editorial-review-prompts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 10px; }
+.editorial-review-prompt { padding: 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.editorial-review-prompt h3 { margin: 0 0 6px; font-size: 14px; }
+.editorial-review-prompt p, .editorial-review-prompt .actions { font-size: 13px; }
 @media (max-width: 760px) {
   .analytics-report-layout { grid-template-columns: minmax(0, 1fr); }
 }

@@ -78,17 +78,19 @@ const episodeColumns: [EpisodeSort, string][] = [
 ];
 const date = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "America/Los_Angeles" });
 
-export function Episodes({ data, sort, ascending, href }: {
-  data: PeriodData; sort: EpisodeSort; ascending: boolean; href: (values: Record<string, string>) => string;
+export function Episodes({ data, sort, ascending, href, channelWide }: {
+  data: PeriodData; sort: EpisodeSort; ascending: boolean; href: (values: Record<string, string>) => string; channelWide: boolean;
 }) {
   const result = episodeMetricsSchema.safeParse(data.current?.episodes);
   if (!data.videos.length) return <Empty title="No uploads" detail="Refresh after the channel has uploaded a video." />;
-  if (!result.success) return <Empty title="No episode report saved" detail="Refresh to request the episode breakdown for these exact dates." />;
-  if (!result.data.length) return <Empty title="No episode metrics returned" detail="Try another date range or content format." />;
+  const reported = new Set(result.data?.map(({ videoId }) => videoId));
+  const other = channelWide ? data.videos.filter(({ videoId }) => !reported.has(videoId)) : [];
   const inventory = new Map(data.videos.map((video) => [video.videoId, video]));
-  const groups = Map.groupBy(result.data, ({ contentType }) => types[contentType] ?? "Format unavailable");
+  const groups = Map.groupBy(result.data ?? [], ({ contentType }) => types[contentType] ?? "Format unavailable");
   return <>
-    <p className="section-note">Episodes with metrics returned by YouTube for the selected period.</p>
+    {!result.success ? <Empty title="No episode report saved" detail="Refresh to request the episode breakdown for these exact dates." /> :
+      !result.data.length ? <Empty title="No episode metrics returned" detail="Try another date range or content format." /> :
+        <p className="section-note">Episodes with metrics returned by YouTube for the selected period.</p>}
     {Array.from(groups).sort(([a], [b]) => a.localeCompare(b)).map(([format, rows]) => {
       const sorted = rows.flatMap((metrics) => {
         const video = inventory.get(metrics.videoId);
@@ -104,7 +106,7 @@ export function Episodes({ data, sort, ascending, href }: {
               <Link prefetch={false} href={href({ sort: column, direction: sort === column && ascending ? "desc" : "asc" })}>{label}{sort === column ? ascending ? " ↑" : " ↓" : ""}</Link>
             </th>)}</tr></thead>
             <tbody>{sorted.map((row) => <tr key={row.videoId + row.contentType}>
-              <th scope="row"><a href={`https://www.youtube.com/watch?v=${encodeURIComponent(row.videoId)}`}>{row.title}</a></th>
+              <th scope="row"><Link href={`/analytics/episodes/${encodeURIComponent(row.videoId)}`}>{row.title}</Link></th>
               <td>{date.format(row.published)}</td><td>{value(row.views)}</td><td>{value(row.averagePercentage)}%</td>
               <td>{watchHours(row.estimatedMinutes)}</td><td>{value(row.subscribersGained)}</td>
             </tr>)}</tbody>
@@ -112,6 +114,11 @@ export function Episodes({ data, sort, ascending, href }: {
         </div>
       </Section>;
     })}
+    {other.length > 0 && <Section title="Uploads without period metrics">
+      <ul className="analytics-report-list">{other.map((video) => <li key={video.videoId}>
+        <Link className="analytics-link" href={`/analytics/episodes/${encodeURIComponent(video.videoId)}`}>{video.title}</Link>
+      </li>)}</ul>
+    </Section>}
   </>;
 }
 
