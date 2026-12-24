@@ -1,0 +1,8288 @@
+{
+  "coverage": [
+    {
+      "shot": 1,
+      "recipe": "walkProfile",
+      "reason": "Follow Daniel's approach toward the frame, not a static frontal close-up."
+    },
+    {
+      "shot": 2,
+      "recipe": "notice",
+      "reason": "Controlled memorial insert: face then name."
+    },
+    {
+      "shot": 3,
+      "recipe": "hallWide",
+      "reason": "Connect Daniel's window sightline with the mourning hall."
+    },
+    {
+      "shot": 4,
+      "recipe": "entryFollow",
+      "reason": "Cross the threshold from behind Daniel."
+    },
+    {
+      "shot": 5,
+      "recipe": "flowerTilt",
+      "reason": "Track the mourner's dropped flowers, then lift to her reaction."
+    },
+    {
+      "shot": 6,
+      "recipe": "reverseClose",
+      "reason": "Isolate the mourner's impossible recognition."
+    },
+    {
+      "shot": 7,
+      "recipe": "coffin",
+      "reason": "Motivated turn toward the coffin."
+    },
+    {
+      "shot": 8,
+      "recipe": "exteriorWide",
+      "reason": "Cold, wide arrival geography for estrangement."
+    },
+    {
+      "shot": 9,
+      "recipe": "walkProfile",
+      "reason": "Closer traveling angle moving with Daniel home."
+    },
+    {
+      "shot": 10,
+      "recipe": "tight",
+      "reason": "Pause on Daniel absorbing irony."
+    },
+    {
+      "shot": 11,
+      "recipe": "sideTwo",
+      "reason": "Aunt interrupts and redirects him into corridor."
+    },
+    {
+      "shot": 12,
+      "recipe": "reverseClose",
+      "reason": "Aunt's urgent warning in a tight reversal."
+    },
+    {
+      "shot": 13,
+      "recipe": "tight",
+      "reason": "Daniel's question close enough to read fear."
+    },
+    {
+      "shot": 14,
+      "recipe": "hallPeek",
+      "reason": "Look back toward the distant hall with aunt."
+    },
+    {
+      "shot": 15,
+      "recipe": "overShoulder",
+      "reason": "Aunt answers without revealing the secret."
+    },
+    {
+      "shot": 16,
+      "recipe": "guestbook",
+      "reason": "Read the physical guestbook."
+    },
+    {
+      "shot": 17,
+      "recipe": "reaction",
+      "reason": "Lift back to Daniel as unfamiliar names register."
+    },
+    {
+      "shot": 18,
+      "recipe": "guestbook",
+      "reason": "Second brief insert: reveal the mechanic clue."
+    },
+    {
+      "shot": 19,
+      "recipe": "lowClose",
+      "reason": "Hold disbelief in Daniel, not another book shot."
+    },
+    {
+      "shot": 20,
+      "recipe": "corridorWide",
+      "reason": "Stranger appears at end of corridor."
+    },
+    {
+      "shot": 21,
+      "recipe": "sideTwo",
+      "reason": "Show both men, clear personal distance."
+    },
+    {
+      "shot": 22,
+      "recipe": "tight",
+      "reason": "Daniel processes impossible familiarity."
+    },
+    {
+      "shot": 23,
+      "recipe": "overShoulder",
+      "reason": "Daniel asks from mechanic's eyeline."
+    },
+    {
+      "shot": 24,
+      "recipe": "reverseClose",
+      "reason": "Mechanic's ordinary answer contrasts panic."
+    },
+    {
+      "shot": 25,
+      "recipe": "photo",
+      "reason": "New physical evidence, three unique portraits."
+    },
+    {
+      "shot": 26,
+      "recipe": "scar",
+      "reason": "Punch in to the left-brow identifying mark."
+    },
+    {
+      "shot": 27,
+      "recipe": "tight",
+      "reason": "Recognition is Daniel's face rather than another evidence card."
+    },
+    {
+      "shot": 28,
+      "recipe": "extreme",
+      "reason": "Brief, still emotional recognition."
+    },
+    {
+      "shot": 29,
+      "recipe": "reaction",
+      "reason": "Wider profile and memory of leaving."
+    },
+    {
+      "shot": 30,
+      "recipe": "returnWide",
+      "reason": "Walk from corridor toward mother's seat by coffin."
+    },
+    {
+      "shot": 31,
+      "recipe": "overShoulder",
+      "reason": "Question from Daniel toward mother."
+    },
+    {
+      "shot": 32,
+      "recipe": "closeLow",
+      "reason": "Mother's seated reaction and tentative hand."
+    },
+    {
+      "shot": 33,
+      "recipe": "reverseClose",
+      "reason": "One-word answer: protect eye-line and silence."
+    },
+    {
+      "shot": 34,
+      "recipe": "tight",
+      "reason": "Daniel demands explanation."
+    },
+    {
+      "shot": 35,
+      "recipe": "motherProfile",
+      "reason": "Mother cannot answer; shift to profile and keep Daniel out of foreground."
+    },
+    {
+      "shot": 36,
+      "recipe": "slowPush",
+      "reason": "Suspicion builds in a slow controlled close movement."
+    },
+    {
+      "shot": 37,
+      "recipe": "sideTwo",
+      "reason": "Daniel and mother with open distance as he demands records."
+    },
+    {
+      "shot": 38,
+      "recipe": "returnWide",
+      "reason": "Mother stands and directs him onward."
+    },
+    {
+      "shot": 39,
+      "recipe": "paperwork",
+      "reason": "Top evidence angle confirms Aaron's official legal name."
+    },
+    {
+      "shot": 40,
+      "recipe": "notice",
+      "reason": "Matching memorial notice comparison distinguishes paper from alias."
+    },
+    {
+      "shot": 41,
+      "recipe": "tight",
+      "reason": "Daniel asks why; return to emotion."
+    },
+    {
+      "shot": 42,
+      "recipe": "phone",
+      "reason": "Angle down toward raised phone evidence."
+    },
+    {
+      "shot": 43,
+      "recipe": "reaction",
+      "reason": "Daniel sees daughter's unexpected existence."
+    },
+    {
+      "shot": 44,
+      "recipe": "reverseClose",
+      "reason": "Mother reveals Lucy's name."
+    },
+    {
+      "shot": 45,
+      "recipe": "garageWide",
+      "reason": "Flashback establishes distinct vehicle/workbench geography."
+    },
+    {
+      "shot": 46,
+      "recipe": "garageMedium",
+      "reason": "Closer mechanic's work interaction."
+    },
+    {
+      "shot": 47,
+      "recipe": "childWide",
+      "reason": "Shared bedroom geography, matching twin silhouettes."
+    },
+    {
+      "shot": 48,
+      "recipe": "childLow",
+      "reason": "Child-height isolation conveys comparison."
+    },
+    {
+      "shot": 49,
+      "recipe": "childTwo",
+      "reason": "Same actors share frame with distinct wardrobes."
+    },
+    {
+      "shot": 50,
+      "recipe": "slowPush",
+      "reason": "Present mother recounts failed promises."
+    },
+    {
+      "shot": 51,
+      "recipe": "hospitalWide",
+      "reason": "Hospital establishes changed stakes."
+    },
+    {
+      "shot": 52,
+      "recipe": "closeLow",
+      "reason": "Seated patient's vulnerable reaction with mother in depth."
+    },
+    {
+      "shot": 53,
+      "recipe": "notice",
+      "reason": "Memorial notice repeated to show her decision, not a new clue."
+    },
+    {
+      "shot": 54,
+      "recipe": "phone",
+      "reason": "Profile photograph explains the alias."
+    },
+    {
+      "shot": 55,
+      "recipe": "reaction",
+      "reason": "Mother's silence close."
+    },
+    {
+      "shot": 56,
+      "recipe": "deskReaction",
+      "reason": "Daniel studies the profile photograph; frame the character instead of repeating the earlier phone insert."
+    },
+    {
+      "shot": 57,
+      "recipe": "tight",
+      "reason": "Daniel voices hurt in isolated close."
+    },
+    {
+      "shot": 58,
+      "recipe": "closeLow",
+      "reason": "Mother's tearful regret, not an identical angle."
+    },
+    {
+      "shot": 59,
+      "recipe": "sideTwo",
+      "reason": "Quiet admission shared in one frame."
+    },
+    {
+      "shot": 60,
+      "recipe": "doorway",
+      "reason": "Lucy enters and changes the composition."
+    },
+    {
+      "shot": 61,
+      "recipe": "childLow",
+      "reason": "Her eye-level question invites empathy."
+    },
+    {
+      "shot": 62,
+      "recipe": "childTwo",
+      "reason": "Reaction match between child and uncle."
+    },
+    {
+      "shot": 63,
+      "recipe": "childLow",
+      "reason": "Lucy notices family resemblance."
+    },
+    {
+      "shot": 64,
+      "recipe": "drawing",
+      "reason": "New physical drawing clue; hold enough to read labels."
+    },
+    {
+      "shot": 65,
+      "recipe": "childTwo",
+      "reason": "Lucy asks about Aaron in the shared frame."
+    },
+    {
+      "shot": 66,
+      "recipe": "reverseClose",
+      "reason": "Mother starts to speak, Daniel interrupts."
+    },
+    {
+      "shot": 67,
+      "recipe": "quietChild",
+      "reason": "Daniel gently names Aaron from lower eye level."
+    },
+    {
+      "shot": 68,
+      "recipe": "childLow",
+      "reason": "Lucy processes contradictory names."
+    },
+    {
+      "shot": 69,
+      "recipe": "quietChild",
+      "reason": "Daniel makes the direct emotional confession."
+    },
+    {
+      "shot": 70,
+      "recipe": "childPhoto",
+      "reason": "Floor-level twin photo, intentionally repeated face motif."
+    },
+    {
+      "shot": 71,
+      "recipe": "childTwo",
+      "reason": "Daniel tells pirate story, subtle shared smiles."
+    },
+    {
+      "shot": 72,
+      "recipe": "childWide",
+      "reason": "Wider emotional relief before return to service."
+    },
+    {
+      "shot": 73,
+      "recipe": "returnWide",
+      "reason": "Re-establish chapel geography as Daniel approaches the front."
+    },
+    {
+      "shot": 74,
+      "recipe": "noticeAction",
+      "reason": "Daniel changes the memorial board."
+    },
+    {
+      "shot": 75,
+      "recipe": "notice",
+      "reason": "Match the opening evidence composition, now Aaron."
+    },
+    {
+      "shot": 76,
+      "recipe": "noticeAction",
+      "reason": "Show placement beside the coffin."
+    },
+    {
+      "shot": 77,
+      "recipe": "hallAddress",
+      "reason": "Daniel addresses the room with off-axis audiences."
+    },
+    {
+      "shot": 78,
+      "recipe": "reverseClose",
+      "reason": "Mechanic raises his hand."
+    },
+    {
+      "shot": 79,
+      "recipe": "audienceClose",
+      "reason": "Mechanic accepts his friend under the real name."
+    },
+    {
+      "shot": 80,
+      "recipe": "hallWide",
+      "reason": "Gathered people reconvene, no explanatory insert."
+    },
+    {
+      "shot": 81,
+      "recipe": "slowPush",
+      "reason": "Daniel listens and begins to understand."
+    },
+    {
+      "shot": 82,
+      "recipe": "coffin",
+      "reason": "Quiet physical reminder of the brother lost."
+    },
+    {
+      "shot": 83,
+      "recipe": "exiting",
+      "reason": "Slow move away from the corrected sign and protagonist."
+    },
+    {
+      "shot": 84,
+      "recipe": "finalHold",
+      "reason": "Final emotional portrait of Daniel beside Aaron's notice."
+    }
+  ],
+  "observed": [
+    {
+      "shot": "S001",
+      "stage": 0,
+      "set": 0,
+      "recipe": "walkProfile",
+      "insert": false,
+      "t": 3.3529411764705883,
+      "cameraMotion": {
+        "offset": [
+          0.003605006158420827,
+          -0.008804433358035596,
+          0.009579497891771468
+        ],
+        "strength": 0.68,
+        "position": [
+          -0.6591819543558131,
+          1.6911955666419645,
+          0.7739101320571169
+        ],
+        "quaternion": [
+          -0.042592517807750654,
+          -0.28826249016572425,
+          -0.01297732255077133,
+          0.9565156576291185
+        ]
+      },
+      "actingIntent": "Approach; eyes find the poster, footfall slows into a stop.",
+      "contacts": [],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "hero",
+          "pos": [
+            1.1622130394857662,
+            0,
+            -1.8356693658346548
+          ],
+          "yaw": 1.85
+        }
+      ]
+    },
+    {
+      "shot": "S002",
+      "stage": 0,
+      "set": 0,
+      "recipe": "notice",
+      "insert": true,
+      "t": 10.058823529411764,
+      "cameraMotion": {
+        "offset": [
+          0.007754833280938085,
+          -0.00246906575461234,
+          -0.0036917172654081266
+        ],
+        "strength": 0.32,
+        "position": [
+          2.585254833280938,
+          1.2475309342453877,
+          -0.6036917172654083
+        ],
+        "quaternion": [
+          -0.014207861206161777,
+          -0.015505284170743202,
+          -0.00011845613056914194,
+          0.9997788299473419
+        ]
+      },
+      "actingIntent": "Lean and reach toward own name, keep it visible.",
+      "contacts": [
+        {
+          "id": "mirror-name-edge",
+          "name": "hero",
+          "arm": 1,
+          "desired": 2.220446049250313e-16,
+          "solved": 2.220446049250313e-16,
+          "clamp": 0,
+          "target": [
+            2.19,
+            1.28,
+            -2.62
+          ],
+          "hand": [
+            2.19,
+            1.2800000000000002,
+            -2.62
+          ]
+        }
+      ],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "hero",
+          "pos": [
+            1.92,
+            0,
+            -2.27
+          ],
+          "yaw": 2.15
+        }
+      ]
+    },
+    {
+      "shot": "S003",
+      "stage": 0,
+      "set": 1,
+      "recipe": "hallWide",
+      "insert": false,
+      "t": 15.352941176470587,
+      "cameraMotion": {
+        "offset": [
+          -0.011579063471710139,
+          0.0018225295192411711,
+          0.011943161552356361
+        ],
+        "strength": 0.9,
+        "position": [
+          3.07842093652829,
+          2.041822529519241,
+          3.4319431615523563
+        ],
+        "quaternion": [
+          -0.06975843705200066,
+          0.28437712171193325,
+          0.02102424850037556,
+          0.9559400577870417
+        ]
+      },
+      "actingIntent": "Eyes turn to the grieving figure through entrance.",
+      "contacts": [
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestA",
+          "arm": 0,
+          "desired": 4.611102534756203e-16,
+          "solved": 4.611102534756203e-16,
+          "clamp": 0,
+          "target": [
+            -2.7124174714478344,
+            0.8,
+            -0.25951030950254933
+          ],
+          "hand": [
+            -2.712417471447834,
+            0.8000000000000002,
+            -0.2595103095025494
+          ]
+        },
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestA",
+          "arm": 1,
+          "desired": 5.551115123125783e-17,
+          "solved": 5.551115123125783e-17,
+          "clamp": 0,
+          "target": [
+            -2.8224174714478347,
+            0.8,
+            -0.25951030950254933
+          ],
+          "hand": [
+            -2.8224174714478347,
+            0.8,
+            -0.2595103095025494
+          ]
+        },
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestB",
+          "arm": 0,
+          "desired": 1.1102230246251565e-16,
+          "solved": 1.1102230246251565e-16,
+          "clamp": 0,
+          "target": [
+            3.013472613255085,
+            0.752,
+            2.029396263582288
+          ],
+          "hand": [
+            3.013472613255085,
+            0.7519999999999999,
+            2.029396263582288
+          ]
+        },
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestB",
+          "arm": 1,
+          "desired": 1.1102230246251565e-16,
+          "solved": 1.1102230246251565e-16,
+          "clamp": 0,
+          "target": [
+            2.9034726132550848,
+            0.752,
+            2.029396263582288
+          ],
+          "hand": [
+            2.9034726132550848,
+            0.7519999999999999,
+            2.029396263582288
+          ]
+        },
+        {
+          "id": "mother-grief-tissue",
+          "name": "mother",
+          "arm": 0,
+          "desired": 0,
+          "solved": 0,
+          "clamp": 0,
+          "target": [
+            0.25990408890216266,
+            1.0997999999999999,
+            -1.617394715399446
+          ],
+          "hand": [
+            0.25990408890216266,
+            1.0997999999999999,
+            -1.617394715399446
+          ]
+        }
+      ],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "hero",
+          "pos": [
+            -0.5000000000000002,
+            0,
+            1.2
+          ],
+          "yaw": 3
+        },
+        {
+          "name": "mother",
+          "pos": [
+            0.45,
+            0,
+            -1.65
+          ],
+          "yaw": -0.65
+        },
+        {
+          "name": "mourner",
+          "pos": [
+            0.7,
+            0,
+            1.3
+          ],
+          "yaw": -1.45
+        },
+        {
+          "name": "guestA",
+          "pos": [
+            -2.75,
+            0,
+            0.05
+          ],
+          "yaw": 3.1978076484202655
+        },
+        {
+          "name": "guestB",
+          "pos": [
+            2.98,
+            0,
+            2.32
+          ],
+          "yaw": 3.2155357434515732
+        }
+      ]
+    },
+    {
+      "shot": "S004",
+      "stage": 0,
+      "set": 1,
+      "recipe": "entryFollow",
+      "insert": false,
+      "t": 17.823529411764703,
+      "cameraMotion": {
+        "offset": [
+          0.005908101979972226,
+          -0.00901090788154312,
+          0.02002260037165919
+        ],
+        "strength": 0.68,
+        "position": [
+          -2.5540918980200287,
+          1.670989092118457,
+          3.0650226003716603
+        ],
+        "quaternion": [
+          -0.040999062505769845,
+          -0.1565317110215922,
+          -0.006233979277257922,
+          0.9868019243093679
+        ]
+      },
+      "actingIntent": "Enter, glance toward mourners.",
+      "contacts": [
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestA",
+          "arm": 0,
+          "desired": 5.551115123125783e-17,
+          "solved": 5.551115123125783e-17,
+          "clamp": 0,
+          "target": [
+            -2.718317952276292,
+            0.8,
+            -0.2591217771391084
+          ],
+          "hand": [
+            -2.718317952276292,
+            0.8,
+            -0.25912177713910844
+          ]
+        },
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestA",
+          "arm": 1,
+          "desired": 1.1102230246251565e-16,
+          "solved": 1.1102230246251565e-16,
+          "clamp": 0,
+          "target": [
+            -2.8283179522762922,
+            0.8,
+            -0.2591217771391084
+          ],
+          "hand": [
+            -2.8283179522762922,
+            0.8,
+            -0.2591217771391085
+          ]
+        },
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestB",
+          "arm": 0,
+          "desired": 0,
+          "solved": 0,
+          "clamp": 0,
+          "target": [
+            3.017871011845942,
+            0.752,
+            2.02910387117595
+          ],
+          "hand": [
+            3.017871011845942,
+            0.752,
+            2.02910387117595
+          ]
+        },
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestB",
+          "arm": 1,
+          "desired": 0,
+          "solved": 0,
+          "clamp": 0,
+          "target": [
+            2.9078710118459417,
+            0.752,
+            2.02910387117595
+          ],
+          "hand": [
+            2.9078710118459417,
+            0.752,
+            2.02910387117595
+          ]
+        },
+        {
+          "id": "mother-grief-tissue",
+          "name": "mother",
+          "arm": 0,
+          "desired": 2.220446049250313e-16,
+          "solved": 2.220446049250313e-16,
+          "clamp": 0,
+          "target": [
+            0.25990408890216266,
+            1.0997999999999999,
+            -1.617394715399446
+          ],
+          "hand": [
+            0.25990408890216266,
+            1.0998,
+            -1.617394715399446
+          ]
+        }
+      ],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "hero",
+          "pos": [
+            -0.5000000000000017,
+            0,
+            1.2
+          ],
+          "yaw": 3
+        },
+        {
+          "name": "mother",
+          "pos": [
+            0.45,
+            0,
+            -1.65
+          ],
+          "yaw": -0.65
+        },
+        {
+          "name": "mourner",
+          "pos": [
+            0.7,
+            0,
+            1.3
+          ],
+          "yaw": -1.45
+        },
+        {
+          "name": "guestA",
+          "pos": [
+            -2.75,
+            0,
+            0.05
+          ],
+          "yaw": 3.2168829664923533
+        },
+        {
+          "name": "guestB",
+          "pos": [
+            2.98,
+            0,
+            2.32
+          ],
+          "yaw": 3.2004082602801938
+        }
+      ]
+    },
+    {
+      "shot": "S005",
+      "stage": 0,
+      "set": 1,
+      "recipe": "flowerTilt",
+      "insert": false,
+      "t": 20.294117647058822,
+      "cameraMotion": {
+        "offset": [
+          0.004496920423381856,
+          0.002468054337423034,
+          -0.0026608473896188585
+        ],
+        "strength": 0.68,
+        "position": [
+          0.8694969204233819,
+          1.452468054337423,
+          2.7573391526103808
+        ],
+        "quaternion": [
+          -0.3499380334536379,
+          0.046607701821412925,
+          0.017333697401786224,
+          0.9354521034280217
+        ]
+      },
+      "actingIntent": "Mourner loses bouquet; hand recoils.",
+      "contacts": [
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestA",
+          "arm": 0,
+          "desired": 5.551115123125783e-17,
+          "solved": 5.551115123125783e-17,
+          "clamp": 0,
+          "target": [
+            -2.697216219962221,
+            0.8,
+            -0.2599920779134187
+          ],
+          "hand": [
+            -2.697216219962221,
+            0.8,
+            -0.2599920779134188
+          ]
+        },
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestA",
+          "arm": 1,
+          "desired": 1.2412670766236366e-16,
+          "solved": 1.2412670766236366e-16,
+          "clamp": 0,
+          "target": [
+            -2.8072162199622213,
+            0.8,
+            -0.2599920779134187
+          ],
+          "hand": [
+            -2.8072162199622213,
+            0.8000000000000002,
+            -0.2599920779134188
+          ]
+        },
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestB",
+          "arm": 0,
+          "desired": 0,
+          "solved": 0,
+          "clamp": 0,
+          "target": [
+            3.0421222757597004,
+            0.752,
+            2.0286870528314904
+          ],
+          "hand": [
+            3.0421222757597004,
+            0.752,
+            2.0286870528314904
+          ]
+        },
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestB",
+          "arm": 1,
+          "desired": 0,
+          "solved": 0,
+          "clamp": 0,
+          "target": [
+            2.9321222757597,
+            0.752,
+            2.0286870528314904
+          ],
+          "hand": [
+            2.9321222757597,
+            0.752,
+            2.0286870528314904
+          ]
+        },
+        {
+          "id": "bouquet-hand",
+          "name": "mourner",
+          "arm": 0,
+          "desired": 5.551115123125783e-17,
+          "solved": 5.551115123125783e-17,
+          "clamp": 0,
+          "target": [
+            0.4370291580788827,
+            1.1300480841472578,
+            1.1140845103612143
+          ],
+          "hand": [
+            0.43702915807888265,
+            1.1300480841472578,
+            1.1140845103612143
+          ]
+        }
+      ],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "hero",
+          "pos": [
+            -0.6399999999999999,
+            0,
+            1.2
+          ],
+          "yaw": 2
+        },
+        {
+          "name": "mother",
+          "pos": [
+            0.45,
+            0,
+            -1.65
+          ],
+          "yaw": -0.65
+        },
+        {
+          "name": "mourner",
+          "pos": [
+            0.7,
+            0,
+            1.3
+          ],
+          "yaw": -1.45
+        },
+        {
+          "name": "guestA",
+          "pos": [
+            -2.75,
+            0,
+            0.05
+          ],
+          "yaw": 3.1487418111414107
+        },
+        {
+          "name": "guestB",
+          "pos": [
+            2.98,
+            0,
+            2.32
+          ],
+          "yaw": 3.117148641645232
+        }
+      ]
+    },
+    {
+      "shot": "S006",
+      "stage": 0,
+      "set": 1,
+      "recipe": "reverseClose",
+      "insert": false,
+      "t": 23.647058823529413,
+      "cameraMotion": {
+        "offset": [
+          -0.0006903143129589166,
+          -0.01402742078725685,
+          -0.027842676743257112
+        ],
+        "strength": 0.9,
+        "position": [
+          -1.06249763072473,
+          1.6370991690617622,
+          2.110569501029676
+        ],
+        "quaternion": [
+          -0.04239715842375904,
+          -0.537509362899822,
+          -0.02706444613749037,
+          0.8417563076733605
+        ]
+      },
+      "actingIntent": "Stunned mourner recognizes him.",
+      "contacts": [
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestA",
+          "arm": 0,
+          "desired": 1.5700924586837752e-16,
+          "solved": 1.2412670766236366e-16,
+          "clamp": 5.551115123125783e-17,
+          "target": [
+            -2.6703981427487102,
+            0.8,
+            -0.25902224615678915
+          ],
+          "hand": [
+            -2.6703981427487102,
+            0.7999999999999999,
+            -0.25902224615678926
+          ]
+        },
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestA",
+          "arm": 1,
+          "desired": 0,
+          "solved": 0,
+          "clamp": 0,
+          "target": [
+            -2.7803981427487106,
+            0.8,
+            -0.25902224615678915
+          ],
+          "hand": [
+            -2.7803981427487106,
+            0.8,
+            -0.25902224615678915
+          ]
+        },
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestB",
+          "arm": 0,
+          "desired": 0,
+          "solved": 0,
+          "clamp": 0,
+          "target": [
+            3.0573686961172353,
+            0.752,
+            2.029459810983033
+          ],
+          "hand": [
+            3.0573686961172353,
+            0.752,
+            2.029459810983033
+          ]
+        },
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestB",
+          "arm": 1,
+          "desired": 1.1102230246251565e-16,
+          "solved": 1.1102230246251565e-16,
+          "clamp": 0,
+          "target": [
+            2.947368696117235,
+            0.752,
+            2.029459810983033
+          ],
+          "hand": [
+            2.947368696117235,
+            0.7519999999999999,
+            2.029459810983033
+          ]
+        },
+        {
+          "id": "recognition-hand",
+          "name": "mourner",
+          "arm": 1,
+          "desired": 2.220446049250313e-16,
+          "solved": 2.220446049250313e-16,
+          "clamp": 0,
+          "target": [
+            0.5314935741977853,
+            1.2878,
+            1.4719585544931184
+          ],
+          "hand": [
+            0.5314935741977851,
+            1.2878,
+            1.4719585544931184
+          ]
+        }
+      ],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "hero",
+          "pos": [
+            -0.49999999999999944,
+            0,
+            1.2
+          ],
+          "yaw": 3
+        },
+        {
+          "name": "mother",
+          "pos": [
+            0.45,
+            0,
+            -1.65
+          ],
+          "yaw": -0.65
+        },
+        {
+          "name": "mourner",
+          "pos": [
+            0.7,
+            0,
+            1.3
+          ],
+          "yaw": -1.45
+        },
+        {
+          "name": "guestA",
+          "pos": [
+            -2.75,
+            0,
+            0.05
+          ],
+          "yaw": 3.0621482824731796
+        },
+        {
+          "name": "guestB",
+          "pos": [
+            2.98,
+            0,
+            2.32
+          ],
+          "yaw": 3.0647542094181133
+        }
+      ]
+    },
+    {
+      "shot": "S007",
+      "stage": 0,
+      "set": 1,
+      "recipe": "coffin",
+      "insert": true,
+      "t": 26.470588235294116,
+      "cameraMotion": {
+        "offset": [
+          0.007407198836515238,
+          0.00030326223956183716,
+          -0.00042121505665166303
+        ],
+        "strength": 0.32,
+        "position": [
+          0.14740719883651526,
+          0.9603032622395618,
+          -0.6124212150566519
+        ],
+        "quaternion": [
+          -0.021672925653543236,
+          0.028224560425129004,
+          0.0007360747150580327,
+          0.9993663575868653
+        ]
+      },
+      "actingIntent": "Daniel pivots toward coffin.",
+      "contacts": [
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestA",
+          "arm": 0,
+          "desired": 5.551115123125783e-17,
+          "solved": 5.551115123125783e-17,
+          "clamp": 0,
+          "target": [
+            -2.6855750731072408,
+            0.8,
+            -0.2598566938974632
+          ],
+          "hand": [
+            -2.6855750731072408,
+            0.8,
+            -0.25985669389746324
+          ]
+        },
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestA",
+          "arm": 1,
+          "desired": 1.5700924586837752e-16,
+          "solved": 1.5700924586837752e-16,
+          "clamp": 0,
+          "target": [
+            -2.795575073107241,
+            0.8,
+            -0.2598566938974632
+          ],
+          "hand": [
+            -2.795575073107241,
+            0.7999999999999999,
+            -0.2598566938974633
+          ]
+        },
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestB",
+          "arm": 0,
+          "desired": 0,
+          "solved": 0,
+          "clamp": 0,
+          "target": [
+            3.0347645534376295,
+            0.752,
+            2.028600095118553
+          ],
+          "hand": [
+            3.0347645534376295,
+            0.752,
+            2.028600095118553
+          ]
+        },
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestB",
+          "arm": 1,
+          "desired": 0,
+          "solved": 0,
+          "clamp": 0,
+          "target": [
+            2.924764553437629,
+            0.752,
+            2.028600095118553
+          ],
+          "hand": [
+            2.924764553437629,
+            0.752,
+            2.028600095118553
+          ]
+        }
+      ],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "hero",
+          "pos": [
+            -0.4500000000000003,
+            0,
+            1.14
+          ],
+          "yaw": 2.6307963267948953
+        },
+        {
+          "name": "mother",
+          "pos": [
+            0.45,
+            0,
+            -1.65
+          ],
+          "yaw": -0.65
+        },
+        {
+          "name": "mourner",
+          "pos": [
+            0.7,
+            0,
+            1.3
+          ],
+          "yaw": -1.45
+        },
+        {
+          "name": "guestA",
+          "pos": [
+            -2.75,
+            0,
+            0.05
+          ],
+          "yaw": 3.111184977871426
+        },
+        {
+          "name": "guestB",
+          "pos": [
+            2.98,
+            0,
+            2.32
+          ],
+          "yaw": 3.1424006377627127
+        }
+      ]
+    },
+    {
+      "shot": "S008",
+      "stage": 1,
+      "set": 0,
+      "recipe": "exteriorWide",
+      "insert": false,
+      "t": 31.235294117647058,
+      "cameraMotion": {
+        "offset": [
+          -0.023080661868004455,
+          -0.005846855620394765,
+          0.000724184438271401
+        ],
+        "strength": 0.68,
+        "position": [
+          -3.3230806618680044,
+          1.7441531443796052,
+          3.2007241844382714
+        ],
+        "quaternion": [
+          -0.028712179297980315,
+          -0.301177616081332,
+          -0.00933640719813921,
+          0.9530899673337018
+        ]
+      },
+      "actingIntent": "Establish quiet homeward travel.",
+      "contacts": [],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "hero",
+          "pos": [
+            -0.85,
+            0,
+            -0.6
+          ],
+          "yaw": 1.18
+        }
+      ]
+    },
+    {
+      "shot": "S009",
+      "stage": 1,
+      "set": 0,
+      "recipe": "walkProfile",
+      "insert": false,
+      "t": 37.94117647058823,
+      "cameraMotion": {
+        "offset": [
+          0.012099628353596287,
+          -0.010169646768132921,
+          -0.009180939905851643
+        ],
+        "strength": 0.68,
+        "position": [
+          -2.6629003716464053,
+          1.689830353231867,
+          1.9908190600941489
+        ],
+        "quaternion": [
+          -0.04142778881270792,
+          -0.2900669173145872,
+          -0.01289310190598928,
+          0.9560223269970968
+        ]
+      },
+      "actingIntent": "Slow arrival memory.",
+      "contacts": [],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "hero",
+          "pos": [
+            -0.8500000000000014,
+            0,
+            -0.6
+          ],
+          "yaw": 1.18
+        }
+      ]
+    },
+    {
+      "shot": "S010",
+      "stage": 1,
+      "set": 0,
+      "recipe": "tight",
+      "insert": false,
+      "t": 42.352941176470594,
+      "cameraMotion": {
+        "offset": [
+          -0.0009572606387641554,
+          0.010532635401424897,
+          0.006367293332216459
+        ],
+        "strength": 0.9,
+        "position": [
+          0.5255278573612056,
+          1.8150454903606772,
+          0.4493383954844382
+        ],
+        "quaternion": [
+          -0.0753892589689296,
+          0.44476781866374043,
+          0.03752569483047485,
+          0.8916781198059668
+        ]
+      },
+      "actingIntent": "Regret: hands pause, chin lowers.",
+      "contacts": [],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "hero",
+          "pos": [
+            -0.8499999999999956,
+            0,
+            -0.6
+          ],
+          "yaw": 1.18
+        }
+      ]
+    },
+    {
+      "shot": "S011",
+      "stage": 1,
+      "set": 2,
+      "recipe": "sideTwo",
+      "insert": false,
+      "t": 46.23529411764706,
+      "cameraMotion": {
+        "offset": [
+          0.004759303591421572,
+          -0.008126720370892905,
+          0.00005145319787129679
+        ],
+        "strength": 0.9,
+        "position": [
+          1.5097593035914216,
+          1.9513053894969878,
+          1.4950514531978716
+        ],
+        "quaternion": [
+          -0.10804017235372067,
+          0.23227924497112387,
+          0.025852007333414043,
+          0.9662842993810133
+        ]
+      },
+      "actingIntent": "Aunt tries to steer Daniel by the wrist.",
+      "contacts": [
+        {
+          "id": "hero-wrist",
+          "name": "hero",
+          "arm": 1,
+          "desired": 2.482534153247273e-16,
+          "solved": 2.5438405243138006e-16,
+          "clamp": 5.551115123125783e-17,
+          "target": [
+            -0.3316350742051543,
+            0.98,
+            -1.3794029767753644
+          ],
+          "hand": [
+            -0.3316350742051543,
+            0.9800000000000001,
+            -1.3794029767753642
+          ]
+        },
+        {
+          "id": "aunt-wrist-guidance",
+          "name": "aunt",
+          "arm": 0,
+          "desired": 5.551115123125783e-17,
+          "solved": 5.551115123125783e-17,
+          "clamp": 0,
+          "target": [
+            -0.3316350742051543,
+            0.9800000000000001,
+            -1.3794029767753642
+          ],
+          "hand": [
+            -0.33163507420515437,
+            0.9800000000000001,
+            -1.3794029767753642
+          ]
+        }
+      ],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "hero",
+          "pos": [
+            -0.6600000000000003,
+            0,
+            -1.36
+          ],
+          "yaw": 0.4
+        },
+        {
+          "name": "aunt",
+          "pos": [
+            0.12500000000000003,
+            0,
+            -1.23
+          ],
+          "yaw": -1
+        }
+      ]
+    },
+    {
+      "shot": "S012",
+      "stage": 1,
+      "set": 2,
+      "recipe": "reverseClose",
+      "insert": false,
+      "t": 50.294117647058826,
+      "cameraMotion": {
+        "offset": [
+          -0.006079190937568834,
+          0.0017645181198135552,
+          -0.01983105919264601
+        ],
+        "strength": 0.9,
+        "position": [
+          -0.7579921417678674,
+          1.652219705834937,
+          0.4167029242315106
+        ],
+        "quaternion": [
+          -0.050370912514679386,
+          -0.3466684456014255,
+          -0.01898388765671385,
+          0.936441867926764
+        ]
+      },
+      "actingIntent": "Aunt whispers and withdraws hand.",
+      "contacts": [
+        {
+          "id": "hushed-warning",
+          "name": "aunt",
+          "arm": 0,
+          "desired": 2.2887833992611187e-16,
+          "solved": 2.2887833992611187e-16,
+          "clamp": 0,
+          "target": [
+            0.3306563694874848,
+            1.2784,
+            -1.0663035549367577
+          ],
+          "hand": [
+            0.3306563694874847,
+            1.2784,
+            -1.0663035549367574
+          ]
+        }
+      ],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "hero",
+          "pos": [
+            -0.725,
+            0,
+            -1.45
+          ],
+          "yaw": 0.55
+        },
+        {
+          "name": "aunt",
+          "pos": [
+            0.5,
+            0,
+            -1.06
+          ],
+          "yaw": -1.02
+        }
+      ]
+    },
+    {
+      "shot": "S013",
+      "stage": 1,
+      "set": 2,
+      "recipe": "tight",
+      "insert": false,
+      "t": 52.411764705882355,
+      "cameraMotion": {
+        "offset": [
+          0.015280163971288386,
+          -0.01327114827546238,
+          -0.01731416470956035
+        ],
+        "strength": 0.9,
+        "position": [
+          0.40187470246215085,
+          1.794101610270659,
+          -0.18995063697077041
+        ],
+        "quaternion": [
+          -0.07147412671904085,
+          0.3572029863286176,
+          0.028169732620513678,
+          0.9308619349461856
+        ]
+      },
+      "actingIntent": "Daniel pulls back to question.",
+      "contacts": [
+        {
+          "id": "question-palm",
+          "name": "hero",
+          "arm": 1,
+          "desired": 0,
+          "solved": 0,
+          "clamp": 0,
+          "target": [
+            -0.3858653087570175,
+            1.17,
+            -1.3177590789674885
+          ],
+          "hand": [
+            -0.3858653087570175,
+            1.17,
+            -1.3177590789674885
+          ]
+        }
+      ],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "hero",
+          "pos": [
+            -0.725,
+            0,
+            -1.45
+          ],
+          "yaw": 0.55
+        },
+        {
+          "name": "aunt",
+          "pos": [
+            0.5,
+            0,
+            -1.06
+          ],
+          "yaw": -1.02
+        }
+      ]
+    },
+    {
+      "shot": "S014",
+      "stage": 1,
+      "set": 2,
+      "recipe": "hallPeek",
+      "insert": false,
+      "t": 54.1764705882353,
+      "cameraMotion": {
+        "offset": [
+          -0.001980190129156922,
+          0.003400825929148531,
+          0.016713101759401813
+        ],
+        "strength": 0.9,
+        "position": [
+          -2.1119801901291573,
+          1.6034008259291486,
+          0.6367131017594018
+        ],
+        "quaternion": [
+          -0.050096516004684635,
+          -0.2814606464688039,
+          -0.014415279049508168,
+          0.9581557510673722
+        ]
+      },
+      "actingIntent": "Aunt glances toward hall.",
+      "contacts": [],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "hero",
+          "pos": [
+            -0.725,
+            0,
+            -1.45
+          ],
+          "yaw": 0.55
+        },
+        {
+          "name": "aunt",
+          "pos": [
+            0.5,
+            0,
+            -1.06
+          ],
+          "yaw": -1.02
+        }
+      ]
+    },
+    {
+      "shot": "S015",
+      "stage": 1,
+      "set": 2,
+      "recipe": "overShoulder",
+      "insert": false,
+      "t": 55.94117647058823,
+      "cameraMotion": {
+        "offset": [
+          -0.004234966470850395,
+          0.016377176336450448,
+          0.0049103368875712105
+        ],
+        "strength": 0.9,
+        "position": [
+          -0.32923496647085115,
+          1.7843173777394619,
+          0.2949103368875717
+        ],
+        "quaternion": [
+          -0.10447574209810537,
+          -0.26703495522189874,
+          -0.029406270326276674,
+          0.9575554413548005
+        ]
+      },
+      "actingIntent": "Aunt points toward mother's seat.",
+      "contacts": [
+        {
+          "id": "route-indication",
+          "name": "aunt",
+          "arm": 1,
+          "desired": 1.2412670766236366e-16,
+          "solved": 1.2412670766236366e-16,
+          "clamp": 0,
+          "target": [
+            0.3136983731620597,
+            1.1844,
+            -0.6808181124611346
+          ],
+          "hand": [
+            0.31369837316205973,
+            1.1844,
+            -0.6808181124611344
+          ]
+        }
+      ],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "hero",
+          "pos": [
+            -0.7250000000000008,
+            0,
+            -1.45
+          ],
+          "yaw": 0.55
+        },
+        {
+          "name": "aunt",
+          "pos": [
+            0.5,
+            0,
+            -1.06
+          ],
+          "yaw": -1.02
+        }
+      ]
+    },
+    {
+      "shot": "S016",
+      "stage": 1,
+      "set": 2,
+      "recipe": "guestbook",
+      "insert": true,
+      "t": 60.17647058823529,
+      "cameraMotion": {
+        "offset": [
+          -0.00150772889487733,
+          -0.003772031519283833,
+          0.004334281853827177
+        ],
+        "strength": 0.32,
+        "position": [
+          0.6584922711051225,
+          2.594227968480716,
+          -2.535665718146173
+        ],
+        "quaternion": [
+          -0.5591599898842405,
+          -0.40091426543530856,
+          -0.35380115110832744,
+          0.6335870918488994
+        ]
+      },
+      "actingIntent": "Daniel bends to inspect guestbook, prepares page.",
+      "contacts": [
+        {
+          "id": "guestbook-edge",
+          "name": "hero",
+          "arm": 1,
+          "desired": 4.440892098500626e-16,
+          "solved": 4.440892098500626e-16,
+          "clamp": 0,
+          "target": [
+            0.54,
+            1.09,
+            -2.42
+          ],
+          "hand": [
+            0.54,
+            1.09,
+            -2.4200000000000004
+          ]
+        }
+      ],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "hero",
+          "pos": [
+            0.72,
+            0,
+            -1.99
+          ],
+          "yaw": 3.191592653589793
+        },
+        {
+          "name": "aunt",
+          "pos": [
+            0.5,
+            0,
+            -1.06
+          ],
+          "yaw": -1.02
+        }
+      ]
+    },
+    {
+      "shot": "S017",
+      "stage": 1,
+      "set": 2,
+      "recipe": "reaction",
+      "insert": false,
+      "t": 66.88235294117646,
+      "cameraMotion": {
+        "offset": [
+          0.007399628946060785,
+          -0.005388392380624038,
+          0.015544196640055949
+        ],
+        "strength": 0.9,
+        "position": [
+          1.1033187798777544,
+          1.7997366759124849,
+          -0.052408971385643946
+        ],
+        "quaternion": [
+          -0.06156812856686505,
+          0.44153955440434733,
+          0.029676516240422068,
+          0.8946348371402807
+        ]
+      },
+      "actingIntent": "His gaze rises from unfamiliar names.",
+      "contacts": [],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "hero",
+          "pos": [
+            -0.7250000000000004,
+            0,
+            -1.45
+          ],
+          "yaw": 0.55
+        },
+        {
+          "name": "aunt",
+          "pos": [
+            0.5,
+            0,
+            -1.06
+          ],
+          "yaw": -1.02
+        }
+      ]
+    },
+    {
+      "shot": "S018",
+      "stage": 1,
+      "set": 2,
+      "recipe": "guestbook",
+      "insert": true,
+      "t": 71.8235294117647,
+      "cameraMotion": {
+        "offset": [
+          0.006040831257757056,
+          0.0023846011791170407,
+          0.0015393358860998326
+        ],
+        "strength": 0.32,
+        "position": [
+          0.9465408312577571,
+          2.136384601179117,
+          -2.4784606641139
+        ],
+        "quaternion": [
+          -0.608449290652555,
+          0.2580282571870215,
+          0.21870796397277423,
+          0.7178981165125832
+        ]
+      },
+      "actingIntent": "Page turns and exposes mechanic clue.",
+      "contacts": [
+        {
+          "id": "guestbook-edge",
+          "name": "hero",
+          "arm": 1,
+          "desired": 1.1102230246251565e-16,
+          "solved": 1.1102230246251565e-16,
+          "clamp": 0,
+          "target": [
+            0.54,
+            1.09,
+            -2.42
+          ],
+          "hand": [
+            0.5400000000000001,
+            1.09,
+            -2.42
+          ]
+        }
+      ],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "hero",
+          "pos": [
+            0.72,
+            0,
+            -1.99
+          ],
+          "yaw": 3.191592653589793
+        },
+        {
+          "name": "aunt",
+          "pos": [
+            0.5,
+            0,
+            -1.06
+          ],
+          "yaw": -1.02
+        }
+      ]
+    },
+    {
+      "shot": "S019",
+      "stage": 1,
+      "set": 2,
+      "recipe": "lowClose",
+      "insert": false,
+      "t": 74.47058823529412,
+      "cameraMotion": {
+        "offset": [
+          -0.015002626354544623,
+          -0.0037725688966337924,
+          -0.015921475112864077
+        ],
+        "strength": 0.9,
+        "position": [
+          -0.3368146889615944,
+          1.6413868961101428,
+          0.3396087758496664
+        ],
+        "quaternion": [
+          -0.0302834769285871,
+          0.10824712569685989,
+          0.0029591408446052545,
+          0.9936582482367595
+        ]
+      },
+      "actingIntent": "Daniel recoils at the contradiction.",
+      "contacts": [],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "hero",
+          "pos": [
+            -0.725,
+            0,
+            -1.45
+          ],
+          "yaw": 0.55
+        },
+        {
+          "name": "aunt",
+          "pos": [
+            0.5,
+            0,
+            -1.06
+          ],
+          "yaw": -1.02
+        }
+      ]
+    },
+    {
+      "shot": "S020",
+      "stage": 2,
+      "set": 2,
+      "recipe": "corridorWide",
+      "insert": false,
+      "t": 77.11764705882354,
+      "cameraMotion": {
+        "offset": [
+          0.00240661954496978,
+          0.00032735010474106013,
+          -0.007423789155641642
+        ],
+        "strength": 0.68,
+        "position": [
+          -0.8475933804550345,
+          2.2094441539895833,
+          2.067576210844358
+        ],
+        "quaternion": [
+          -0.105936087468175,
+          -0.25048879257458134,
+          -0.027653282642655843,
+          0.9619086267029467
+        ]
+      },
+      "actingIntent": "Mechanic crosses into conversation.",
+      "contacts": [],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "hero",
+          "pos": [
+            -0.7249999999999991,
+            0,
+            -1.45
+          ],
+          "yaw": 0.55
+        },
+        {
+          "name": "mechanic",
+          "pos": [
+            1.1499999999999964,
+            0,
+            -1.5
+          ],
+          "yaw": -1.35
+        }
+      ]
+    },
+    {
+      "shot": "S021",
+      "stage": 2,
+      "set": 2,
+      "recipe": "sideTwo",
+      "insert": false,
+      "t": 81,
+      "cameraMotion": {
+        "offset": [
+          0.009600573826944923,
+          0.0011330722732719677,
+          0.011954063393022267
+        ],
+        "strength": 0.9,
+        "position": [
+          1.3271005738269448,
+          2.0590300726277717,
+          1.2619540633930222
+        ],
+        "quaternion": [
+          -0.10843258922812939,
+          0.23078529274584422,
+          0.02610354557575422,
+          0.966591499628397
+        ]
+      },
+      "actingIntent": "Mechanic reaches in friendly explanation.",
+      "contacts": [
+        {
+          "id": "open-explanation",
+          "name": "mechanic",
+          "arm": 0,
+          "desired": 5.551115123125783e-17,
+          "solved": 2.7755575615628914e-17,
+          "clamp": 2.7755575615628914e-17,
+          "target": [
+            0.19521567241248255,
+            1.16,
+            -1.380628109927331
+          ],
+          "hand": [
+            0.1952156724124826,
+            1.16,
+            -1.380628109927331
+          ]
+        }
+      ],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "hero",
+          "pos": [
+            -0.725,
+            0,
+            -1.45
+          ],
+          "yaw": 0.55
+        },
+        {
+          "name": "mechanic",
+          "pos": [
+            0.6,
+            0,
+            -1.5
+          ],
+          "yaw": -0.65
+        }
+      ]
+    },
+    {
+      "shot": "S022",
+      "stage": 2,
+      "set": 2,
+      "recipe": "tight",
+      "insert": false,
+      "t": 84,
+      "cameraMotion": {
+        "offset": [
+          -0.02333214812319407,
+          0.01047030360504526,
+          0.015728583090054413
+        ],
+        "strength": 0.9,
+        "position": [
+          -0.2505552655151757,
+          1.8174477091709922,
+          0.21942691565891903
+        ],
+        "quaternion": [
+          -0.08145671907971841,
+          0.14036996160928625,
+          0.010971389779119193,
+          0.9866816636589989
+        ]
+      },
+      "actingIntent": "Daniel freezes in disbelief.",
+      "contacts": [],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "hero",
+          "pos": [
+            -0.725,
+            0,
+            -1.45
+          ],
+          "yaw": 0.55
+        },
+        {
+          "name": "mechanic",
+          "pos": [
+            0.6,
+            0,
+            -1.5
+          ],
+          "yaw": -0.65
+        }
+      ]
+    },
+    {
+      "shot": "S023",
+      "stage": 2,
+      "set": 2,
+      "recipe": "overShoulder",
+      "insert": false,
+      "t": 85.58823529411765,
+      "cameraMotion": {
+        "offset": [
+          0.0016310731106522198,
+          -0.010055672763328352,
+          -0.0022252506658329155
+        ],
+        "strength": 0.9,
+        "position": [
+          1.0016310731106521,
+          1.7578743369083913,
+          0.23777474933416637
+        ],
+        "quaternion": [
+          -0.04282991610719707,
+          0.39045464668061425,
+          0.018154361236925633,
+          0.9194461302000494
+        ]
+      },
+      "actingIntent": "Daniel steps forward to ask.",
+      "contacts": [
+        {
+          "id": "open-explanation",
+          "name": "hero",
+          "arm": 1,
+          "desired": 0,
+          "solved": 0,
+          "clamp": 0,
+          "target": [
+            -0.34268045686929294,
+            1.16,
+            -1.2855865974431262
+          ],
+          "hand": [
+            -0.34268045686929294,
+            1.16,
+            -1.2855865974431262
+          ]
+        }
+      ],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "hero",
+          "pos": [
+            -0.7249999999999984,
+            0,
+            -1.45
+          ],
+          "yaw": 0.55
+        },
+        {
+          "name": "mechanic",
+          "pos": [
+            0.6,
+            0,
+            -1.5
+          ],
+          "yaw": -0.65
+        }
+      ]
+    },
+    {
+      "shot": "S024",
+      "stage": 2,
+      "set": 2,
+      "recipe": "reverseClose",
+      "insert": false,
+      "t": 87.17647058823529,
+      "cameraMotion": {
+        "offset": [
+          0.023601243776780252,
+          -0.008825153258219903,
+          -0.011961588044659098
+        ],
+        "strength": 0.9,
+        "position": [
+          -0.002421651734478107,
+          1.738791845698662,
+          0.3360090108274388
+        ],
+        "quaternion": [
+          -0.05179053191337767,
+          -0.1576912134979165,
+          -0.008030822734330312,
+          0.9860967132466744
+        ]
+      },
+      "actingIntent": "Mechanic answers evenly.",
+      "contacts": [
+        {
+          "id": "open-explanation",
+          "name": "mechanic",
+          "arm": 0,
+          "desired": 2.2887833992611187e-16,
+          "solved": 2.2887833992611187e-16,
+          "clamp": 0,
+          "target": [
+            0.19521567241248255,
+            1.16,
+            -1.380628109927331
+          ],
+          "hand": [
+            0.1952156724124826,
+            1.1600000000000001,
+            -1.380628109927331
+          ]
+        }
+      ],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "hero",
+          "pos": [
+            -0.725,
+            0,
+            -1.45
+          ],
+          "yaw": 0.55
+        },
+        {
+          "name": "mechanic",
+          "pos": [
+            0.6,
+            0,
+            -1.5
+          ],
+          "yaw": -0.65
+        }
+      ]
+    },
+    {
+      "shot": "S025",
+      "stage": 2,
+      "set": 2,
+      "recipe": "photo",
+      "insert": true,
+      "t": 92.29411764705881,
+      "cameraMotion": {
+        "offset": [
+          -0.00883598808249977,
+          -0.001908855047064501,
+          0.0026283986550340436
+        ],
+        "strength": 0.32,
+        "position": [
+          0.6247743844895367,
+          1.3580911449529356,
+          -0.3707544966544628
+        ],
+        "quaternion": [
+          -0.07029286338867471,
+          0.0846318531555435,
+          0.00574470883164237,
+          0.9939131557176006
+        ]
+      },
+      "actingIntent": "Photo physically supported at edges by mechanic.",
+      "contacts": [
+        {
+          "id": "garage-photo-edges",
+          "name": "mechanic",
+          "arm": 0,
+          "desired": 2.2887833992611187e-16,
+          "solved": 2.2887833992611187e-16,
+          "clamp": 0,
+          "target": [
+            0.2836103725720365,
+            1.15,
+            -1.148782895309497
+          ],
+          "hand": [
+            0.28361037257203653,
+            1.1500000000000001,
+            -1.148782895309497
+          ]
+        },
+        {
+          "id": "garage-photo-edges",
+          "name": "mechanic",
+          "arm": 1,
+          "desired": 2.220446049250313e-16,
+          "solved": 2.220446049250313e-16,
+          "clamp": 0,
+          "target": [
+            0.7036103725720364,
+            1.15,
+            -1.148782895309497
+          ],
+          "hand": [
+            0.7036103725720364,
+            1.15,
+            -1.1487828953094972
+          ]
+        }
+      ],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "hero",
+          "pos": [
+            -0.7250000000000003,
+            0,
+            -1.45
+          ],
+          "yaw": 0.55
+        },
+        {
+          "name": "mechanic",
+          "pos": [
+            0.61,
+            0,
+            -1.48
+          ],
+          "yaw": -0.32
+        }
+      ]
+    },
+    {
+      "shot": "S026",
+      "stage": 2,
+      "set": 2,
+      "recipe": "scar",
+      "insert": true,
+      "t": 98.47058823529412,
+      "cameraMotion": {
+        "offset": [
+          -0.0006181049575205619,
+          0.0012373705300433083,
+          -0.00005371202625184905
+        ],
+        "strength": 0.32,
+        "position": [
+          0.5129922676145159,
+          1.3712373705300431,
+          -0.44883660733574876
+        ],
+        "quaternion": [
+          -0.02608905500473873,
+          0.014389138918256566,
+          0.0005383373583417938,
+          0.9995559134350811
+        ]
+      },
+      "actingIntent": "Scar-focused evidence; Daniel leans in.",
+      "contacts": [
+        {
+          "id": "garage-photo-edges",
+          "name": "mechanic",
+          "arm": 0,
+          "desired": 5.551115123125783e-17,
+          "solved": 5.551115123125783e-17,
+          "clamp": 0,
+          "target": [
+            0.2836103725720365,
+            1.15,
+            -1.148782895309497
+          ],
+          "hand": [
+            0.2836103725720364,
+            1.15,
+            -1.148782895309497
+          ]
+        },
+        {
+          "id": "garage-photo-edges",
+          "name": "mechanic",
+          "arm": 1,
+          "desired": 0,
+          "solved": 0,
+          "clamp": 0,
+          "target": [
+            0.7036103725720364,
+            1.15,
+            -1.148782895309497
+          ],
+          "hand": [
+            0.7036103725720364,
+            1.15,
+            -1.148782895309497
+          ]
+        }
+      ],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "hero",
+          "pos": [
+            -0.725,
+            0,
+            -1.45
+          ],
+          "yaw": 0.55
+        },
+        {
+          "name": "mechanic",
+          "pos": [
+            0.61,
+            0,
+            -1.48
+          ],
+          "yaw": -0.32
+        }
+      ]
+    },
+    {
+      "shot": "S027",
+      "stage": 2,
+      "set": 2,
+      "recipe": "tight",
+      "insert": false,
+      "t": 103.05882352941177,
+      "cameraMotion": {
+        "offset": [
+          -0.003077945048185827,
+          0.0035451128211624913,
+          -0.0009144093375086966
+        ],
+        "strength": 0.9,
+        "position": [
+          0.3835165934426768,
+          1.8090768205966317,
+          -0.17355088159871884
+        ],
+        "quaternion": [
+          -0.07744153765116518,
+          0.3493945822022784,
+          0.028876712461712455,
+          0.933323293211587
+        ]
+      },
+      "actingIntent": "Daniel looks up in stunned recognition.",
+      "contacts": [],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "hero",
+          "pos": [
+            -0.7249999999999995,
+            0,
+            -1.45
+          ],
+          "yaw": 0.55
+        },
+        {
+          "name": "mechanic",
+          "pos": [
+            0.6,
+            0,
+            -1.5
+          ],
+          "yaw": -0.65
+        }
+      ]
+    },
+    {
+      "shot": "S028",
+      "stage": 2,
+      "set": 2,
+      "recipe": "extreme",
+      "insert": false,
+      "t": 106.05882352941177,
+      "cameraMotion": {
+        "offset": [
+          0.013658694834226817,
+          -0.0051838882189261795,
+          0.00408700677335029
+        ],
+        "strength": 0.9,
+        "position": [
+          -0.06488501864599712,
+          1.7015433873977017,
+          -0.5637031147855501
+        ],
+        "quaternion": [
+          -0.04647757471674997,
+          0.3190409549649801,
+          0.01623076409677148,
+          0.9464614447510884
+        ]
+      },
+      "actingIntent": "Hold face; no generic gesture.",
+      "contacts": [],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "hero",
+          "pos": [
+            -0.7249999999999921,
+            0,
+            -1.45
+          ],
+          "yaw": 0.55
+        },
+        {
+          "name": "mechanic",
+          "pos": [
+            0.6,
+            0,
+            -1.5
+          ],
+          "yaw": -0.65
+        }
+      ]
+    },
+    {
+      "shot": "S029",
+      "stage": 2,
+      "set": 2,
+      "recipe": "reaction",
+      "insert": false,
+      "t": 107.8235294117647,
+      "cameraMotion": {
+        "offset": [
+          0.012087954369095958,
+          -0.0032842386131138996,
+          0.019819974454082793
+        ],
+        "strength": 0.9,
+        "position": [
+          1.1080071053007894,
+          1.7970297343256192,
+          -0.04813319357161722
+        ],
+        "quaternion": [
+          -0.06410761200274333,
+          0.4416576223901969,
+          0.03194617530778317,
+          0.8943199654212961
+        ]
+      },
+      "actingIntent": "He drops his eyes before deciding.",
+      "contacts": [],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "hero",
+          "pos": [
+            -0.7250000000000009,
+            0,
+            -1.45
+          ],
+          "yaw": 0.55
+        },
+        {
+          "name": "mechanic",
+          "pos": [
+            0.6,
+            0,
+            -1.5
+          ],
+          "yaw": -0.65
+        }
+      ]
+    },
+    {
+      "shot": "S030",
+      "stage": 2,
+      "set": 1,
+      "recipe": "returnWide",
+      "insert": false,
+      "t": 110.47058823529412,
+      "cameraMotion": {
+        "offset": [
+          -0.014987274223361423,
+          0.009772008851385716,
+          -0.007472054200123881
+        ],
+        "strength": 0.68,
+        "position": [
+          -3.0149872742233614,
+          1.7897720088513858,
+          2.4875279457998762
+        ],
+        "quaternion": [
+          -0.06082595656336627,
+          -0.20411337462823265,
+          -0.01307301642035496,
+          0.9769682848218252
+        ]
+      },
+      "actingIntent": "Daniel moves toward the same front-row chair.",
+      "contacts": [
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestA",
+          "arm": 0,
+          "desired": 1.1102230246251565e-16,
+          "solved": 1.1102230246251565e-16,
+          "clamp": 0,
+          "target": [
+            -2.707979733138622,
+            0.8,
+            -0.2597281493949979
+          ],
+          "hand": [
+            -2.707979733138622,
+            0.8000000000000002,
+            -0.2597281493949979
+          ]
+        },
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestA",
+          "arm": 1,
+          "desired": 1.5700924586837752e-16,
+          "solved": 1.2412670766236366e-16,
+          "clamp": 5.551115123125783e-17,
+          "target": [
+            -2.8179797331386225,
+            0.8,
+            -0.2597281493949979
+          ],
+          "hand": [
+            -2.8179797331386225,
+            0.8000000000000002,
+            -0.2597281493949978
+          ]
+        },
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestB",
+          "arm": 0,
+          "desired": 0,
+          "solved": 0,
+          "clamp": 0,
+          "target": [
+            3.016037676048579,
+            0.752,
+            2.0292176238656108
+          ],
+          "hand": [
+            3.016037676048579,
+            0.752,
+            2.0292176238656108
+          ]
+        },
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestB",
+          "arm": 1,
+          "desired": 4.577566798522237e-16,
+          "solved": 4.577566798522237e-16,
+          "clamp": 0,
+          "target": [
+            2.906037676048579,
+            0.752,
+            2.0292176238656108
+          ],
+          "hand": [
+            2.906037676048579,
+            0.7520000000000001,
+            2.0292176238656103
+          ]
+        }
+      ],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "hero",
+          "pos": [
+            -0.835,
+            0,
+            -1.2
+          ],
+          "yaw": 0.8
+        },
+        {
+          "name": "mother",
+          "pos": [
+            0.45,
+            0,
+            -1.65
+          ],
+          "yaw": -0.65
+        },
+        {
+          "name": "mechanic",
+          "pos": [
+            2.1,
+            0,
+            -0.3
+          ],
+          "yaw": -0.2
+        },
+        {
+          "name": "guestA",
+          "pos": [
+            -2.75,
+            0,
+            0.05
+          ],
+          "yaw": 3.1834750039381015
+        },
+        {
+          "name": "guestB",
+          "pos": [
+            2.98,
+            0,
+            2.32
+          ],
+          "yaw": 3.2067118445146843
+        }
+      ]
+    },
+    {
+      "shot": "S031",
+      "stage": 2,
+      "set": 1,
+      "recipe": "overShoulder",
+      "insert": false,
+      "t": 112.58823529411765,
+      "cameraMotion": {
+        "offset": [
+          0.00824751731803352,
+          0.004681801678315837,
+          -0.01798951793770312
+        ],
+        "strength": 0.9,
+        "position": [
+          0.8582475173180336,
+          1.357181606292237,
+          0.07201048206229639
+        ],
+        "quaternion": [
+          0.04583249767323095,
+          0.3492084377619689,
+          -0.017391564041462363,
+          0.9357619262681456
+        ]
+      },
+      "actingIntent": "Daniel lowers himself near mother.",
+      "contacts": [
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestA",
+          "arm": 0,
+          "desired": 1.1102230246251565e-16,
+          "solved": 1.1102230246251565e-16,
+          "clamp": 0,
+          "target": [
+            -2.719747755760058,
+            0.8,
+            -0.2590105962339163
+          ],
+          "hand": [
+            -2.719747755760058,
+            0.8,
+            -0.2590105962339162
+          ]
+        },
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestA",
+          "arm": 1,
+          "desired": 1.2412670766236366e-16,
+          "solved": 1.2412670766236366e-16,
+          "clamp": 0,
+          "target": [
+            -2.8297477557600583,
+            0.8,
+            -0.2590105962339163
+          ],
+          "hand": [
+            -2.8297477557600583,
+            0.7999999999999999,
+            -0.25901059623391626
+          ]
+        },
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestB",
+          "arm": 0,
+          "desired": 4.440892098500626e-16,
+          "solved": 4.440892098500626e-16,
+          "clamp": 0,
+          "target": [
+            3.0131565033549683,
+            0.752,
+            2.029419853303226
+          ],
+          "hand": [
+            3.0131565033549683,
+            0.752,
+            2.0294198533032257
+          ]
+        },
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestB",
+          "arm": 1,
+          "desired": 1.1102230246251565e-16,
+          "solved": 1.1102230246251565e-16,
+          "clamp": 0,
+          "target": [
+            2.903156503354968,
+            0.752,
+            2.029419853303226
+          ],
+          "hand": [
+            2.903156503354968,
+            0.7519999999999999,
+            2.029419853303226
+          ]
+        }
+      ],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "hero",
+          "pos": [
+            -0.37,
+            0,
+            -1.33
+          ],
+          "yaw": 0.72
+        },
+        {
+          "name": "mother",
+          "pos": [
+            0.45,
+            0,
+            -1.65
+          ],
+          "yaw": -0.65
+        },
+        {
+          "name": "mechanic",
+          "pos": [
+            2.1,
+            0,
+            -0.3
+          ],
+          "yaw": -0.2
+        },
+        {
+          "name": "guestA",
+          "pos": [
+            -2.75,
+            0,
+            0.05
+          ],
+          "yaw": 3.221509163065572
+        },
+        {
+          "name": "guestB",
+          "pos": [
+            2.98,
+            0,
+            2.32
+          ],
+          "yaw": 3.2166235570614434
+        }
+      ]
+    },
+    {
+      "shot": "S032",
+      "stage": 2,
+      "set": 1,
+      "recipe": "closeLow",
+      "insert": false,
+      "t": 116.11764705882354,
+      "cameraMotion": {
+        "offset": [
+          -0.000009794154410143181,
+          0.006696476547490876,
+          0.0001805416761407803
+        ],
+        "strength": 0.9,
+        "position": [
+          -0.323795605806699,
+          1.2969319344436854,
+          0.1611900716581361
+        ],
+        "quaternion": [
+          -0.047494487184147116,
+          -0.19778994124083132,
+          -0.009274408783006465,
+          0.979049231741075
+        ]
+      },
+      "actingIntent": "Mother reaches for Daniel's hand.",
+      "contacts": [
+        {
+          "id": "reassurance-hand",
+          "name": "hero",
+          "arm": 1,
+          "desired": 5.551115123125783e-17,
+          "solved": 2.7755575615628914e-17,
+          "clamp": 2.7755575615628914e-17,
+          "target": [
+            0.03,
+            1.01,
+            -1.34
+          ],
+          "hand": [
+            0.030000000000000054,
+            1.01,
+            -1.34
+          ]
+        },
+        {
+          "id": "mother-holds-hand",
+          "name": "mother",
+          "arm": 0,
+          "desired": 2.2247786310271853e-16,
+          "solved": 2.2247786310271853e-16,
+          "clamp": 2.7755575615628914e-17,
+          "target": [
+            0.030000000000000054,
+            1.01,
+            -1.34
+          ],
+          "hand": [
+            0.03000000000000004,
+            1.01,
+            -1.3399999999999999
+          ]
+        }
+      ],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "hero",
+          "pos": [
+            -0.37,
+            0,
+            -1.33
+          ],
+          "yaw": 0.72
+        },
+        {
+          "name": "mother",
+          "pos": [
+            0.45,
+            0,
+            -1.65
+          ],
+          "yaw": -0.65
+        },
+        {
+          "name": "mechanic",
+          "pos": [
+            2.1,
+            0,
+            -0.3
+          ],
+          "yaw": -0.2
+        }
+      ]
+    },
+    {
+      "shot": "S033",
+      "stage": 2,
+      "set": 1,
+      "recipe": "reverseClose",
+      "insert": false,
+      "t": 118.76470588235294,
+      "cameraMotion": {
+        "offset": [
+          -0.015305799259349596,
+          0.010238302048399713,
+          -0.013881995722713703
+        ],
+        "strength": 0.9,
+        "position": [
+          -1.2899243367683049,
+          1.342518292227183,
+          -0.6510686367663503
+        ],
+        "quaternion": [
+          -0.04586539230210965,
+          -0.5004355947021506,
+          -0.026919993364355046,
+          0.864138817147651
+        ]
+      },
+      "actingIntent": "Mother answers from seated height.",
+      "contacts": [],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "hero",
+          "pos": [
+            -0.37,
+            0,
+            -1.33
+          ],
+          "yaw": 0.72
+        },
+        {
+          "name": "mother",
+          "pos": [
+            0.45,
+            0,
+            -1.65
+          ],
+          "yaw": -0.65
+        },
+        {
+          "name": "mechanic",
+          "pos": [
+            2.1,
+            0,
+            -0.3
+          ],
+          "yaw": -0.2
+        }
+      ]
+    },
+    {
+      "shot": "S034",
+      "stage": 2,
+      "set": 1,
+      "recipe": "tight",
+      "insert": false,
+      "t": 119.8235294117647,
+      "cameraMotion": {
+        "offset": [
+          0.008112871549639813,
+          -0.0064400848848623245,
+          0.013036694056447197
+        ],
+        "strength": 0.9,
+        "position": [
+          -0.04411024584234445,
+          1.8011416288277713,
+          0.16673502662531223
+        ],
+        "quaternion": [
+          -0.07526549321857684,
+          0.1454697015806037,
+          0.010721387088014745,
+          0.9864373894533414
+        ]
+      },
+      "actingIntent": "Daniel rises to demand explanation.",
+      "contacts": [
+        {
+          "id": "records-question",
+          "name": "hero",
+          "arm": 1,
+          "desired": 2.237726045655905e-16,
+          "solved": 2.237726045655905e-16,
+          "clamp": 0,
+          "target": [
+            -0.19655456546237193,
+            1.25,
+            -1.306153863065305
+          ],
+          "hand": [
+            -0.19655456546237196,
+            1.25,
+            -1.3061538630653047
+          ]
+        }
+      ],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "hero",
+          "pos": [
+            -0.5500000000000038,
+            0,
+            -1.5
+          ],
+          "yaw": 0.55
+        },
+        {
+          "name": "mother",
+          "pos": [
+            0.45,
+            0,
+            -1.65
+          ],
+          "yaw": -0.65
+        },
+        {
+          "name": "mechanic",
+          "pos": [
+            2.1,
+            0,
+            -0.3
+          ],
+          "yaw": -0.2
+        }
+      ]
+    },
+    {
+      "shot": "S035",
+      "stage": 2,
+      "set": 1,
+      "recipe": "motherProfile",
+      "insert": false,
+      "t": 121.58823529411765,
+      "cameraMotion": {
+        "offset": [
+          0.011582050309364583,
+          -0.006654502126271703,
+          0.012431209235487961
+        ],
+        "strength": 0.9,
+        "position": [
+          0.24793869838845475,
+          1.2607190242861837,
+          0.4610870929334308
+        ],
+        "quaternion": [
+          -0.02928467318143881,
+          -0.05053879329616216,
+          -0.0016910678260891453,
+          0.9982912293406327
+        ]
+      },
+      "actingIntent": "Mother folds hands and looks away.",
+      "contacts": [
+        {
+          "id": "mother-folded-hands",
+          "name": "mother",
+          "arm": 0,
+          "desired": 0,
+          "solved": 0,
+          "clamp": 0,
+          "target": [
+            0.2725362035077058,
+            0.94,
+            -1.4928530581664163
+          ],
+          "hand": [
+            0.2725362035077058,
+            0.94,
+            -1.4928530581664163
+          ]
+        },
+        {
+          "id": "mother-folded-hands",
+          "name": "mother",
+          "arm": 1,
+          "desired": 1.1102230246251565e-16,
+          "solved": 1.1102230246251565e-16,
+          "clamp": 0,
+          "target": [
+            0.3885362035077058,
+            0.94,
+            -1.4928530581664163
+          ],
+          "hand": [
+            0.3885362035077057,
+            0.94,
+            -1.4928530581664163
+          ]
+        }
+      ],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "hero",
+          "pos": [
+            -0.5499999999999963,
+            0,
+            -1.5
+          ],
+          "yaw": 0.55
+        },
+        {
+          "name": "mother",
+          "pos": [
+            0.45,
+            0,
+            -1.65
+          ],
+          "yaw": -0.65
+        },
+        {
+          "name": "mechanic",
+          "pos": [
+            2.1,
+            0,
+            -0.3
+          ],
+          "yaw": -0.2
+        }
+      ]
+    },
+    {
+      "shot": "S036",
+      "stage": 2,
+      "set": 1,
+      "recipe": "slowPush",
+      "insert": false,
+      "t": 128.11764705882354,
+      "cameraMotion": {
+        "offset": [
+          -0.008536259441426487,
+          -0.01623538173782269,
+          -0.012188730005186502
+        ],
+        "strength": 0.9,
+        "position": [
+          0.012722838997857488,
+          1.8111227271253243,
+          0.4718130448050914
+        ],
+        "quaternion": [
+          -0.07365637448066059,
+          0.14046051548106772,
+          0.010049427794594694,
+          0.9872915431067758
+        ]
+      },
+      "actingIntent": "Daniel takes a restrained, anxious step.",
+      "contacts": [
+        {
+          "id": "records-question",
+          "name": "hero",
+          "arm": 1,
+          "desired": 3.152427400121712e-16,
+          "solved": 3.152427400121712e-16,
+          "clamp": 0,
+          "target": [
+            -0.19655456546236705,
+            1.25,
+            -1.306153863065305
+          ],
+          "hand": [
+            -0.19655456546236702,
+            1.2499999999999998,
+            -1.3061538630653051
+          ]
+        }
+      ],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "hero",
+          "pos": [
+            -0.5499999999999989,
+            0,
+            -1.5
+          ],
+          "yaw": 0.55
+        },
+        {
+          "name": "mother",
+          "pos": [
+            0.45,
+            0,
+            -1.65
+          ],
+          "yaw": -0.65
+        },
+        {
+          "name": "mechanic",
+          "pos": [
+            2.1,
+            0,
+            -0.3
+          ],
+          "yaw": -0.2
+        }
+      ]
+    },
+    {
+      "shot": "S037",
+      "stage": 2,
+      "set": 1,
+      "recipe": "sideTwo",
+      "insert": false,
+      "t": 135.1764705882353,
+      "cameraMotion": {
+        "offset": [
+          -0.004049344273249095,
+          -0.008647871389613322,
+          0.013319004147428828
+        ],
+        "strength": 0.9,
+        "position": [
+          1.3259506557267517,
+          1.8415758292110027,
+          1.163319004147427
+        ],
+        "quaternion": [
+          -0.10619990990632587,
+          0.2303005079647845,
+          0.025296724469133388,
+          0.9669763859051487
+        ]
+      },
+      "actingIntent": "Daniel spreads one palm toward records.",
+      "contacts": [
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestA",
+          "arm": 0,
+          "desired": 2.0014830212433605e-16,
+          "solved": 2.0014830212433605e-16,
+          "clamp": 0,
+          "target": [
+            -2.6799839008723203,
+            0.8,
+            -0.2596361037847294
+          ],
+          "hand": [
+            -2.6799839008723203,
+            0.7999999999999999,
+            -0.25963610378472957
+          ]
+        },
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestA",
+          "arm": 1,
+          "desired": 5.551115123125783e-17,
+          "solved": 0,
+          "clamp": 5.551115123125783e-17,
+          "target": [
+            -2.7899839008723206,
+            0.8,
+            -0.2596361037847294
+          ],
+          "hand": [
+            -2.7899839008723206,
+            0.8,
+            -0.25963610378472946
+          ]
+        },
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestB",
+          "arm": 0,
+          "desired": 0,
+          "solved": 0,
+          "clamp": 0,
+          "target": [
+            3.04078238281369,
+            0.752,
+            2.0286573768756173
+          ],
+          "hand": [
+            3.04078238281369,
+            0.752,
+            2.0286573768756173
+          ]
+        },
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestB",
+          "arm": 1,
+          "desired": 4.440892098500626e-16,
+          "solved": 4.440892098500626e-16,
+          "clamp": 0,
+          "target": [
+            2.93078238281369,
+            0.752,
+            2.0286573768756173
+          ],
+          "hand": [
+            2.93078238281369,
+            0.752,
+            2.028657376875617
+          ]
+        },
+        {
+          "id": "records-question",
+          "name": "hero",
+          "arm": 1,
+          "desired": 5.551115123125783e-17,
+          "solved": 5.551115123125783e-17,
+          "clamp": 0,
+          "target": [
+            -0.19655456546236338,
+            1.25,
+            -1.306153863065305
+          ],
+          "hand": [
+            -0.19655456546236333,
+            1.25,
+            -1.306153863065305
+          ]
+        }
+      ],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "hero",
+          "pos": [
+            -0.5499999999999953,
+            0,
+            -1.5
+          ],
+          "yaw": 0.55
+        },
+        {
+          "name": "mother",
+          "pos": [
+            0.45,
+            0,
+            -1.65
+          ],
+          "yaw": -0.65
+        },
+        {
+          "name": "mechanic",
+          "pos": [
+            2.1,
+            0,
+            -0.3
+          ],
+          "yaw": -0.2
+        },
+        {
+          "name": "guestA",
+          "pos": [
+            -2.75,
+            0,
+            0.05
+          ],
+          "yaw": 3.093134661715352
+        },
+        {
+          "name": "guestB",
+          "pos": [
+            2.98,
+            0,
+            2.32
+          ],
+          "yaw": 3.121747895998618
+        }
+      ]
+    },
+    {
+      "shot": "S038",
+      "stage": 2,
+      "set": 1,
+      "recipe": "returnWide",
+      "insert": false,
+      "t": 137.64705882352942,
+      "cameraMotion": {
+        "offset": [
+          0.0049730505618612595,
+          0.005726029925721614,
+          -0.0019782701226781865
+        ],
+        "strength": 0.68,
+        "position": [
+          -2.9950269494381385,
+          1.7857260299257216,
+          2.493021729877322
+        ],
+        "quaternion": [
+          -0.06048612300881625,
+          -0.20100421591553924,
+          -0.012987809929344556,
+          0.977634927209938
+        ]
+      },
+      "actingIntent": "Mother stands using chair, leads onward.",
+      "contacts": [
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestA",
+          "arm": 0,
+          "desired": 1.2412670766236366e-16,
+          "solved": 1.2412670766236366e-16,
+          "clamp": 0,
+          "target": [
+            -2.7065766912215565,
+            0.8,
+            -0.25978376364871153
+          ],
+          "hand": [
+            -2.7065766912215565,
+            0.7999999999999999,
+            -0.2597837636487115
+          ]
+        },
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestA",
+          "arm": 1,
+          "desired": 5.551115123125783e-17,
+          "solved": 5.551115123125783e-17,
+          "clamp": 0,
+          "target": [
+            -2.816576691221557,
+            0.8,
+            -0.25978376364871153
+          ],
+          "hand": [
+            -2.816576691221557,
+            0.8,
+            -0.2597837636487116
+          ]
+        },
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestB",
+          "arm": 0,
+          "desired": 0,
+          "solved": 0,
+          "clamp": 0,
+          "target": [
+            3.0169583241868794,
+            0.752,
+            2.02915905045222
+          ],
+          "hand": [
+            3.0169583241868794,
+            0.752,
+            2.02915905045222
+          ]
+        },
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestB",
+          "arm": 1,
+          "desired": 0,
+          "solved": 0,
+          "clamp": 0,
+          "target": [
+            2.906958324186879,
+            0.752,
+            2.02915905045222
+          ],
+          "hand": [
+            2.906958324186879,
+            0.752,
+            2.02915905045222
+          ]
+        }
+      ],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "hero",
+          "pos": [
+            -0.55,
+            0,
+            -1.5
+          ],
+          "yaw": 0.55
+        },
+        {
+          "name": "mother",
+          "pos": [
+            0.45,
+            0,
+            -1.65
+          ],
+          "yaw": -0.65
+        },
+        {
+          "name": "mechanic",
+          "pos": [
+            2.1,
+            0,
+            -0.3
+          ],
+          "yaw": -0.2
+        },
+        {
+          "name": "guestA",
+          "pos": [
+            -2.75,
+            0,
+            0.05
+          ],
+          "yaw": 3.1789455042182504
+        },
+        {
+          "name": "guestB",
+          "pos": [
+            2.98,
+            0,
+            2.32
+          ],
+          "yaw": 3.2035460589323725
+        }
+      ]
+    },
+    {
+      "shot": "S039",
+      "stage": 3,
+      "set": 3,
+      "recipe": "paperwork",
+      "insert": true,
+      "t": 144.88235294117646,
+      "cameraMotion": {
+        "offset": [
+          -0.004812138797084875,
+          0.00292864520555071,
+          0.0060257459115670665
+        ],
+        "strength": 0.32,
+        "position": [
+          0.8446878612029153,
+          2.0267286452055506,
+          -2.493974254088433
+        ],
+        "quaternion": [
+          -0.5117200582262409,
+          0.44742408836804676,
+          0.3574785840195707,
+          0.6404399496629776
+        ]
+      },
+      "actingIntent": "Mother touches certificate corner, Daniel studies name.",
+      "contacts": [
+        {
+          "id": "certificate-corner",
+          "name": "mother",
+          "arm": 0,
+          "desired": 2.482534153247273e-16,
+          "solved": 2.482534153247273e-16,
+          "clamp": 0,
+          "target": [
+            0.85,
+            1.01,
+            -2.31
+          ],
+          "hand": [
+            0.8500000000000001,
+            1.0099999999999998,
+            -2.31
+          ]
+        }
+      ],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "hero",
+          "pos": [
+            -0.46,
+            0,
+            -1.48
+          ],
+          "yaw": 2.5
+        },
+        {
+          "name": "mother",
+          "pos": [
+            0.76,
+            0,
+            -1.8
+          ],
+          "yaw": 3.141592653589793
+        }
+      ]
+    },
+    {
+      "shot": "S040",
+      "stage": 3,
+      "set": 1,
+      "recipe": "notice",
+      "insert": true,
+      "t": 153.1764705882353,
+      "cameraMotion": {
+        "offset": [
+          -0.004360381700107345,
+          0.0025471976363240162,
+          -0.004919347662847601
+        ],
+        "strength": 0.32,
+        "position": [
+          -2.726860381700107,
+          1.6125471976363241,
+          -1.0949193476628478
+        ],
+        "quaternion": [
+          -0.017007469278948324,
+          -0.020621448663706868,
+          -0.00039259684318283567,
+          0.9996426099919183
+        ]
+      },
+      "actingIntent": "Return to the misleading notice; no premature correction.",
+      "contacts": [],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "mother",
+          "pos": [
+            -2.05,
+            0,
+            -1.9
+          ],
+          "yaw": 0.5
+        }
+      ]
+    },
+    {
+      "shot": "S041",
+      "stage": 3,
+      "set": 3,
+      "recipe": "tight",
+      "insert": false,
+      "t": 156,
+      "cameraMotion": {
+        "offset": [
+          0.012578655701592141,
+          -0.005347852164123165,
+          -0.004413595422901951
+        ],
+        "strength": 0.9,
+        "position": [
+          0.47614341687451395,
+          1.799951165093163,
+          0.0955941545479301
+        ],
+        "quaternion": [
+          -0.07382689842017284,
+          0.4005602144814896,
+          0.03213469694892298,
+          0.9127258432279659
+        ]
+      },
+      "actingIntent": "Daniel questions with one hand open.",
+      "contacts": [
+        {
+          "id": "hurt-self-touch",
+          "name": "hero",
+          "arm": 1,
+          "desired": 0,
+          "solved": 0,
+          "clamp": 0,
+          "target": [
+            -0.593561795227328,
+            1.24,
+            -0.9931452328057551
+          ],
+          "hand": [
+            -0.593561795227328,
+            1.24,
+            -0.9931452328057551
+          ]
+        }
+      ],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "hero",
+          "pos": [
+            -0.7699999999999999,
+            0,
+            -1.06
+          ],
+          "yaw": 0.65
+        },
+        {
+          "name": "mother",
+          "pos": [
+            0.82,
+            0,
+            -1.45
+          ],
+          "yaw": -0.6
+        }
+      ]
+    },
+    {
+      "shot": "S042",
+      "stage": 4,
+      "set": 3,
+      "recipe": "phone",
+      "insert": true,
+      "t": 162.52941176470588,
+      "cameraMotion": {
+        "offset": [
+          -0.0032877278718876865,
+          -0.005241534374169727,
+          -0.003925808409424016
+        ],
+        "strength": 0.32,
+        "position": [
+          0.3189470000304231,
+          1.2609584656258304,
+          -0.6788016420550064
+        ],
+        "quaternion": [
+          -0.09070905264547958,
+          -0.14438758303940927,
+          -0.01344537820007748,
+          0.9852630691532359
+        ]
+      },
+      "actingIntent": "Mother raises phone for him to see.",
+      "contacts": [
+        {
+          "id": "phone-base",
+          "name": "mother",
+          "arm": 0,
+          "desired": 1.1102230246251565e-16,
+          "solved": 1.1102230246251565e-16,
+          "clamp": 0,
+          "target": [
+            0.4722347279023108,
+            1.0062,
+            -1.3120758336455822
+          ],
+          "hand": [
+            0.4722347279023107,
+            1.0062,
+            -1.3120758336455822
+          ]
+        }
+      ],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "hero",
+          "pos": [
+            -0.7699999999999999,
+            0,
+            -1.06
+          ],
+          "yaw": 0.65
+        },
+        {
+          "name": "mother",
+          "pos": [
+            0.79,
+            0,
+            -1.48
+          ],
+          "yaw": -0.65
+        }
+      ]
+    },
+    {
+      "shot": "S043",
+      "stage": 4,
+      "set": 3,
+      "recipe": "reaction",
+      "insert": true,
+      "t": 169.76470588235293,
+      "cameraMotion": {
+        "offset": [
+          0.0027755353225999303,
+          -0.0020420497490671536,
+          0.007329680979207168
+        ],
+        "strength": 0.32,
+        "position": [
+          1.1825721323360814,
+          1.804938329537166,
+          0.1406834551277838
+        ],
+        "quaternion": [
+          -0.062365921633992676,
+          0.48671884182931147,
+          0.03503056168875994,
+          0.8706251320602034
+        ]
+      },
+      "actingIntent": "Daniel lowers hand, reacts to daughter.",
+      "contacts": [],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "hero",
+          "pos": [
+            -0.7700000000000007,
+            0,
+            -1.06
+          ],
+          "yaw": 0.65
+        },
+        {
+          "name": "mother",
+          "pos": [
+            0.82,
+            0,
+            -1.45
+          ],
+          "yaw": -0.6
+        }
+      ]
+    },
+    {
+      "shot": "S044",
+      "stage": 4,
+      "set": 3,
+      "recipe": "reverseClose",
+      "insert": false,
+      "t": 172.76470588235293,
+      "cameraMotion": {
+        "offset": [
+          0.013822960836733433,
+          0.015413053760451401,
+          0.01179388947328454
+        ],
+        "strength": 0.9,
+        "position": [
+          0.30094246629991867,
+          1.6654641465876114,
+          0.4387431105611128
+        ],
+        "quaternion": [
+          -0.05552771226935515,
+          -0.13703419351895124,
+          -0.008176168506146702,
+          0.9889749507673596
+        ]
+      },
+      "actingIntent": "Mother nods and explains.",
+      "contacts": [
+        {
+          "id": "mother-explains",
+          "name": "mother",
+          "arm": 1,
+          "desired": 1.1102230246251565e-16,
+          "solved": 1.1102230246251565e-16,
+          "clamp": 0,
+          "target": [
+            0.7898023300454909,
+            1.0903999999999998,
+            -1.1062015405367287
+          ],
+          "hand": [
+            0.789802330045491,
+            1.0903999999999998,
+            -1.1062015405367287
+          ]
+        }
+      ],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "hero",
+          "pos": [
+            -0.7700000000000007,
+            0,
+            -1.06
+          ],
+          "yaw": 0.65
+        },
+        {
+          "name": "mother",
+          "pos": [
+            0.82,
+            0,
+            -1.45
+          ],
+          "yaw": -0.6
+        }
+      ]
+    },
+    {
+      "shot": "S045",
+      "stage": 4,
+      "set": 4,
+      "recipe": "garageWide",
+      "insert": false,
+      "t": 177.70588235294116,
+      "cameraMotion": {
+        "offset": [
+          -0.004553265240763904,
+          -0.004384239572143555,
+          -0.016685904970158726
+        ],
+        "strength": 0.68,
+        "position": [
+          -3.0245532652407654,
+          2.0956157604278567,
+          2.3833140950298413
+        ],
+        "quaternion": [
+          -0.07837218999030063,
+          -0.32202119839789817,
+          -0.026190492756511415,
+          0.9431194016176727
+        ]
+      },
+      "actingIntent": "Garage workbench actions, contextual props.",
+      "contacts": [
+        {
+          "id": "car-inspection",
+          "name": "aaron",
+          "arm": 1,
+          "desired": 0,
+          "solved": 0,
+          "clamp": 0,
+          "target": [
+            1.1212500493165785,
+            1.06,
+            -1.6699933244953375
+          ],
+          "hand": [
+            1.1212500493165785,
+            1.06,
+            -1.6699933244953375
+          ]
+        },
+        {
+          "id": "tool-hand",
+          "name": "mechanic",
+          "arm": 0,
+          "desired": 0,
+          "solved": 0,
+          "clamp": 0,
+          "target": [
+            -1.6376640937029152,
+            1.1,
+            -0.9395172328448563
+          ],
+          "hand": [
+            -1.6376640937029152,
+            1.1,
+            -0.9395172328448563
+          ]
+        }
+      ],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "mechanic",
+          "pos": [
+            -1.65,
+            0,
+            -1.3
+          ],
+          "yaw": 0.8
+        },
+        {
+          "name": "aaron",
+          "pos": [
+            0.72,
+            0,
+            -1.55
+          ],
+          "yaw": 1.28
+        }
+      ]
+    },
+    {
+      "shot": "S046",
+      "stage": 4,
+      "set": 4,
+      "recipe": "garageMedium",
+      "insert": false,
+      "t": 184.41176470588235,
+      "cameraMotion": {
+        "offset": [
+          0.01403517591365485,
+          -0.00016083248437174418,
+          0.007048787923441549
+        ],
+        "strength": 0.9,
+        "position": [
+          0.6990351759136549,
+          2.0032390954225847,
+          1.0570487879234416
+        ],
+        "quaternion": [
+          -0.1175103664899696,
+          0.21508225368142525,
+          0.02617186642519002,
+          0.9691470328729971
+        ]
+      },
+      "actingIntent": "Mechanic points at work while Aaron inspects it.",
+      "contacts": [
+        {
+          "id": "car-inspection",
+          "name": "aaron",
+          "arm": 1,
+          "desired": 0,
+          "solved": 0,
+          "clamp": 0,
+          "target": [
+            1.1212500493165785,
+            1.06,
+            -1.6699933244953375
+          ],
+          "hand": [
+            1.1212500493165785,
+            1.06,
+            -1.6699933244953375
+          ]
+        },
+        {
+          "id": "tool-hand",
+          "name": "mechanic",
+          "arm": 0,
+          "desired": 2.220446049250313e-16,
+          "solved": 2.220446049250313e-16,
+          "clamp": 0,
+          "target": [
+            -1.6376640937029152,
+            1.1,
+            -0.9395172328448563
+          ],
+          "hand": [
+            -1.6376640937029154,
+            1.1,
+            -0.9395172328448563
+          ]
+        }
+      ],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "mechanic",
+          "pos": [
+            -1.65,
+            0,
+            -1.3
+          ],
+          "yaw": 0.8
+        },
+        {
+          "name": "aaron",
+          "pos": [
+            0.72,
+            0,
+            -1.55
+          ],
+          "yaw": 1.28
+        }
+      ]
+    },
+    {
+      "shot": "S047",
+      "stage": 4,
+      "set": 5,
+      "recipe": "childWide",
+      "insert": false,
+      "t": 190.41176470588235,
+      "cameraMotion": {
+        "offset": [
+          0.023095971114189137,
+          -0.010779352004644383,
+          -0.008323444671979364
+        ],
+        "strength": 0.9,
+        "position": [
+          -2.551904028885811,
+          1.5492206479953556,
+          2.6416765553280204
+        ],
+        "quaternion": [
+          -0.06257247768498066,
+          -0.2527683704941392,
+          -0.016792853002918266,
+          0.9653552900368455
+        ]
+      },
+      "actingIntent": "Twins stand side-by-side before comparison.",
+      "contacts": [
+        {
+          "id": "childhood-twin-gesture",
+          "name": "boyD",
+          "arm": 1,
+          "desired": 1.1102230246251565e-16,
+          "solved": 1.1102230246251565e-16,
+          "clamp": 0,
+          "target": [
+            0.6617772003647142,
+            0.7995,
+            -0.9839580597614708
+          ],
+          "hand": [
+            0.6617772003647142,
+            0.7995,
+            -0.9839580597614707
+          ]
+        }
+      ],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "boyA",
+          "pos": [
+            -0.72,
+            0,
+            -1.24
+          ],
+          "yaw": 0.5
+        },
+        {
+          "name": "boyD",
+          "pos": [
+            0.65,
+            0,
+            -1.22
+          ],
+          "yaw": -0.5
+        }
+      ]
+    },
+    {
+      "shot": "S048",
+      "stage": 4,
+      "set": 5,
+      "recipe": "childLow",
+      "insert": false,
+      "t": 196.41176470588235,
+      "cameraMotion": {
+        "offset": [
+          0.0031896846349080167,
+          -0.011658617314154344,
+          0.02263590912996908
+        ],
+        "strength": 0.9,
+        "position": [
+          0.3341839957531936,
+          1.0978690176510244,
+          -0.12786376595176788
+        ],
+        "quaternion": [
+          -0.03436227599845962,
+          0.372347849026751,
+          0.013650571831814241,
+          0.9273564445249852
+        ]
+      },
+      "actingIntent": "Child's hand briefly lifts as he seeks approval.",
+      "contacts": [
+        {
+          "id": "childhood-twin-gesture",
+          "name": "boyA",
+          "arm": 1,
+          "desired": 2.482534153247273e-16,
+          "solved": 2.482534153247273e-16,
+          "clamp": 0,
+          "target": [
+            -0.515014307577792,
+            0.7995,
+            -1.122376167796709
+          ],
+          "hand": [
+            -0.515014307577792,
+            0.7994999999999999,
+            -1.1223761677967088
+          ]
+        }
+      ],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "boyA",
+          "pos": [
+            -0.72,
+            0,
+            -1.24
+          ],
+          "yaw": 0.5
+        },
+        {
+          "name": "boyD",
+          "pos": [
+            0.65,
+            0,
+            -1.22
+          ],
+          "yaw": -0.5
+        }
+      ]
+    },
+    {
+      "shot": "S049",
+      "stage": 4,
+      "set": 5,
+      "recipe": "childTwo",
+      "insert": false,
+      "t": 202.76470588235293,
+      "cameraMotion": {
+        "offset": [
+          -0.009744531084482045,
+          -0.012566125534231355,
+          -0.014164211338424833
+        ],
+        "strength": 0.9,
+        "position": [
+          0.775255468915518,
+          1.2174288846753405,
+          1.0708357886615751
+        ],
+        "quaternion": [
+          -0.06853493072782148,
+          0.16481567563733251,
+          0.01209817270905968,
+          0.9838660429913435
+        ]
+      },
+      "actingIntent": "Twin reacts to brother's pose.",
+      "contacts": [
+        {
+          "id": "childhood-twin-gesture",
+          "name": "boyD",
+          "arm": 1,
+          "desired": 1.5700924586837752e-16,
+          "solved": 1.5700924586837752e-16,
+          "clamp": 0,
+          "target": [
+            0.6617772003647142,
+            0.7995,
+            -0.9839580597614708
+          ],
+          "hand": [
+            0.6617772003647142,
+            0.7994999999999999,
+            -0.9839580597614707
+          ]
+        }
+      ],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "boyA",
+          "pos": [
+            -0.72,
+            0,
+            -1.24
+          ],
+          "yaw": 0.5
+        },
+        {
+          "name": "boyD",
+          "pos": [
+            0.65,
+            0,
+            -1.22
+          ],
+          "yaw": -0.5
+        }
+      ]
+    },
+    {
+      "shot": "S050",
+      "stage": 4,
+      "set": 3,
+      "recipe": "slowPush",
+      "insert": false,
+      "t": 209.8235294117647,
+      "cameraMotion": {
+        "offset": [
+          -0.0047999552741155495,
+          -0.0007439706177512309,
+          0.021592678122732016
+        ],
+        "strength": 0.9,
+        "position": [
+          -0.762373065530559,
+          1.7297738850869384,
+          -0.09654280857427766
+        ],
+        "quaternion": [
+          -0.07022584696764712,
+          -0.41488787918659165,
+          -0.03232481098135644,
+          0.9065823099513625
+        ]
+      },
+      "actingIntent": "Mother lowers gaze before illness memory.",
+      "contacts": [
+        {
+          "id": "mother-explains",
+          "name": "mother",
+          "arm": 1,
+          "desired": 2.482534153247273e-16,
+          "solved": 2.482534153247273e-16,
+          "clamp": 0,
+          "target": [
+            0.7898023300454909,
+            1.0903999999999998,
+            -1.1062015405367287
+          ],
+          "hand": [
+            0.7898023300454908,
+            1.0903999999999996,
+            -1.1062015405367287
+          ]
+        }
+      ],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "hero",
+          "pos": [
+            -0.7699999999999999,
+            0,
+            -1.06
+          ],
+          "yaw": 0.65
+        },
+        {
+          "name": "mother",
+          "pos": [
+            0.82,
+            0,
+            -1.45
+          ],
+          "yaw": -0.6
+        }
+      ]
+    },
+    {
+      "shot": "S051",
+      "stage": 4,
+      "set": 6,
+      "recipe": "hospitalWide",
+      "insert": false,
+      "t": 214.58823529411762,
+      "cameraMotion": {
+        "offset": [
+          0.004574810517367585,
+          0.005816101911696977,
+          -0.00014131217646649787
+        ],
+        "strength": 0.68,
+        "position": [
+          -2.380425189482636,
+          1.855816101911697,
+          2.6998586878235336
+        ],
+        "quaternion": [
+          -0.062302164472881304,
+          -0.30070670925800635,
+          -0.01958499618112442,
+          0.951477978323093
+        ]
+      },
+      "actingIntent": "Hospital quiet: patient settles into chair.",
+      "contacts": [],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "mother",
+          "pos": [
+            -0.2,
+            0,
+            -1.1
+          ],
+          "yaw": 0.9
+        },
+        {
+          "name": "aaron",
+          "pos": [
+            1.15,
+            0,
+            -1.12
+          ],
+          "yaw": 0.4
+        }
+      ]
+    },
+    {
+      "shot": "S052",
+      "stage": 4,
+      "set": 6,
+      "recipe": "closeLow",
+      "insert": false,
+      "t": 220.58823529411762,
+      "cameraMotion": {
+        "offset": [
+          -0.01284054346423018,
+          0.012631943501458015,
+          0.0066728748072887555
+        ],
+        "strength": 0.9,
+        "position": [
+          2.3230577674666777,
+          1.3505532102392293,
+          0.45897856904464707
+        ],
+        "quaternion": [
+          -0.04635195455937915,
+          0.3141488076333143,
+          0.01579312943959464,
+          0.9481100147312
+        ]
+      },
+      "actingIntent": "Mother touches Aaron's hand, patient listens.",
+      "contacts": [
+        {
+          "id": "patient-hand",
+          "name": "aaron",
+          "arm": 0,
+          "desired": 2.482534153247273e-16,
+          "solved": 2.482534153247273e-16,
+          "clamp": 0,
+          "target": [
+            1.1014070696305567,
+            0.96,
+            -0.8497432200330389
+          ],
+          "hand": [
+            1.1014070696305565,
+            0.96,
+            -0.8497432200330388
+          ]
+        },
+        {
+          "id": "mother-patient-comfort",
+          "name": "mother",
+          "arm": 1,
+          "desired": 2.482534153247273e-16,
+          "solved": 2.482534153247273e-16,
+          "clamp": 0,
+          "target": [
+            1.1014070696305565,
+            0.96,
+            -0.8497432200330388
+          ],
+          "hand": [
+            1.1014070696305567,
+            0.9600000000000001,
+            -0.8497432200330388
+          ]
+        }
+      ],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "mother",
+          "pos": [
+            0.58,
+            0,
+            -0.98
+          ],
+          "yaw": 1.2
+        },
+        {
+          "name": "aaron",
+          "pos": [
+            1.15,
+            0,
+            -1.12
+          ],
+          "yaw": 0.4
+        }
+      ]
+    },
+    {
+      "shot": "S053",
+      "stage": 4,
+      "set": 1,
+      "recipe": "notice",
+      "insert": true,
+      "t": 229.23529411764707,
+      "cameraMotion": {
+        "offset": [
+          -0.00392629976726756,
+          0.002648911611323486,
+          -0.00723712310737832
+        ],
+        "strength": 0.32,
+        "position": [
+          -2.7264262997672675,
+          1.6126489116113236,
+          -1.0972371231073785
+        ],
+        "quaternion": [
+          -0.016976375003164842,
+          -0.019458844631208082,
+          -0.00023157274389694893,
+          0.9996664956031259
+        ]
+      },
+      "actingIntent": "Earlier memorial under false name.",
+      "contacts": [],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "mother",
+          "pos": [
+            -2.05,
+            0,
+            -1.9
+          ],
+          "yaw": 0.5
+        }
+      ]
+    },
+    {
+      "shot": "S054",
+      "stage": 4,
+      "set": 3,
+      "recipe": "phone",
+      "insert": true,
+      "t": 235.94117647058823,
+      "cameraMotion": {
+        "offset": [
+          0.0004208485126397084,
+          0.003269863194499522,
+          0.006208879532089481
+        ],
+        "strength": 0.32,
+        "position": [
+          0.32265557641495046,
+          1.2694698631944996,
+          -0.6686669541134929
+        ],
+        "quaternion": [
+          -0.09452923267065168,
+          -0.13935657261083198,
+          -0.013404041054915036,
+          0.9856288863077511
+        ]
+      },
+      "actingIntent": "Mother raises different phone profile.",
+      "contacts": [
+        {
+          "id": "phone-base",
+          "name": "mother",
+          "arm": 0,
+          "desired": 2.2887833992611187e-16,
+          "solved": 2.2887833992611187e-16,
+          "clamp": 0,
+          "target": [
+            0.4722347279023108,
+            1.0062,
+            -1.3120758336455822
+          ],
+          "hand": [
+            0.47223472790231086,
+            1.0062,
+            -1.312075833645582
+          ]
+        }
+      ],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "hero",
+          "pos": [
+            -0.7699999999999999,
+            0,
+            -1.06
+          ],
+          "yaw": 0.65
+        },
+        {
+          "name": "mother",
+          "pos": [
+            0.79,
+            0,
+            -1.48
+          ],
+          "yaw": -0.65
+        }
+      ]
+    },
+    {
+      "shot": "S055",
+      "stage": 4,
+      "set": 3,
+      "recipe": "reaction",
+      "insert": false,
+      "t": 239.8235294117647,
+      "cameraMotion": {
+        "offset": [
+          -0.010914326056631521,
+          -0.008621588742638062,
+          0.0029860148026965285
+        ],
+        "strength": 0.9,
+        "position": [
+          1.1688822709568492,
+          1.796035056257529,
+          0.1363397889512726
+        ],
+        "quaternion": [
+          -0.060131727504712136,
+          0.488887454371868,
+          0.03441067582279878,
+          0.8695913624769465
+        ]
+      },
+      "actingIntent": "She stops, shoulders settle.",
+      "contacts": [],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "hero",
+          "pos": [
+            -0.7699999999999999,
+            0,
+            -1.06
+          ],
+          "yaw": 0.65
+        },
+        {
+          "name": "mother",
+          "pos": [
+            0.82,
+            0,
+            -1.45
+          ],
+          "yaw": -0.6
+        }
+      ]
+    },
+    {
+      "shot": "S056",
+      "stage": 4,
+      "set": 3,
+      "recipe": "deskReaction",
+      "insert": false,
+      "t": 241.23529411764707,
+      "cameraMotion": {
+        "offset": [
+          0.0031917193216757468,
+          0.009128052016689642,
+          -0.011220135172783726
+        ],
+        "strength": 0.9,
+        "position": [
+          1.1931917193216715,
+          1.5691280520166897,
+          0.9687798648272162
+        ],
+        "quaternion": [
+          -0.05860023891983332,
+          0.25898855822026356,
+          0.015591947477848781,
+          0.9639750151758995
+        ]
+      },
+      "actingIntent": "Daniel studies phone then faces mother.",
+      "contacts": [],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "hero",
+          "pos": [
+            -0.7699999999999987,
+            0,
+            -1.06
+          ],
+          "yaw": 0.65
+        },
+        {
+          "name": "mother",
+          "pos": [
+            0.82,
+            0,
+            -1.45
+          ],
+          "yaw": -0.6
+        }
+      ]
+    },
+    {
+      "shot": "S057",
+      "stage": 4,
+      "set": 3,
+      "recipe": "tight",
+      "insert": false,
+      "t": 243,
+      "cameraMotion": {
+        "offset": [
+          -0.0006125961686300752,
+          0.0018809859397606499,
+          -0.02303255264438117
+        ],
+        "strength": 0.9,
+        "position": [
+          0.4629521650042917,
+          1.8066507845659407,
+          0.07697519732645089
+        ],
+        "quaternion": [
+          -0.07593978932363096,
+          0.399702717849659,
+          0.03264422520064032,
+          0.912910313394546
+        ]
+      },
+      "actingIntent": "Daniel touches chest, hurt.",
+      "contacts": [
+        {
+          "id": "hurt-self-touch",
+          "name": "hero",
+          "arm": 1,
+          "desired": 2.220446049250313e-16,
+          "solved": 2.220446049250313e-16,
+          "clamp": 0,
+          "target": [
+            -0.593561795227328,
+            1.24,
+            -0.9931452328057551
+          ],
+          "hand": [
+            -0.593561795227328,
+            1.2399999999999998,
+            -0.9931452328057551
+          ]
+        }
+      ],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "hero",
+          "pos": [
+            -0.7699999999999999,
+            0,
+            -1.06
+          ],
+          "yaw": 0.65
+        },
+        {
+          "name": "mother",
+          "pos": [
+            0.82,
+            0,
+            -1.45
+          ],
+          "yaw": -0.6
+        }
+      ]
+    },
+    {
+      "shot": "S058",
+      "stage": 4,
+      "set": 3,
+      "recipe": "closeLow",
+      "insert": false,
+      "t": 244.76470588235293,
+      "cameraMotion": {
+        "offset": [
+          0.007631859962904369,
+          -0.011872976658954959,
+          0.005021366025907657
+        ],
+        "strength": 0.9,
+        "position": [
+          0.14532583093503246,
+          1.594839349985092,
+          0.4024407777330128
+        ],
+        "quaternion": [
+          -0.043921248427488166,
+          -0.1762724578240116,
+          -0.007950298019012996,
+          0.9833289059672058
+        ]
+      },
+      "actingIntent": "Mother folds hands in regret.",
+      "contacts": [
+        {
+          "id": "mother-folded-hands",
+          "name": "mother",
+          "arm": 0,
+          "desired": 2.482534153247273e-16,
+          "solved": 2.482534153247273e-16,
+          "clamp": 0,
+          "target": [
+            0.65053957575182,
+            0.94,
+            -1.2870787496168294
+          ],
+          "hand": [
+            0.65053957575182,
+            0.9399999999999998,
+            -1.2870787496168292
+          ]
+        },
+        {
+          "id": "mother-folded-hands",
+          "name": "mother",
+          "arm": 1,
+          "desired": 1.1102230246251565e-16,
+          "solved": 1.1102230246251565e-16,
+          "clamp": 0,
+          "target": [
+            0.7665395757518201,
+            0.94,
+            -1.2870787496168294
+          ],
+          "hand": [
+            0.7665395757518201,
+            0.9399999999999998,
+            -1.2870787496168294
+          ]
+        }
+      ],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "hero",
+          "pos": [
+            -0.7700000000000012,
+            0,
+            -1.06
+          ],
+          "yaw": 0.65
+        },
+        {
+          "name": "mother",
+          "pos": [
+            0.82,
+            0,
+            -1.45
+          ],
+          "yaw": -0.6
+        }
+      ]
+    },
+    {
+      "shot": "S059",
+      "stage": 4,
+      "set": 3,
+      "recipe": "sideTwo",
+      "insert": false,
+      "t": 249.3529411764706,
+      "cameraMotion": {
+        "offset": [
+          0.0033133563255206763,
+          0.01598226358058044,
+          0.016979806280665043
+        ],
+        "strength": 0.9,
+        "position": [
+          1.4083133563255203,
+          2.0249743604958317,
+          1.4869798062806645
+        ],
+        "quaternion": [
+          -0.10988179772976614,
+          0.23136384482167577,
+          0.026448912393043582,
+          0.9662800923491239
+        ]
+      },
+      "actingIntent": "Mother opens palm, then holds still.",
+      "contacts": [
+        {
+          "id": "mother-explains",
+          "name": "mother",
+          "arm": 1,
+          "desired": 0,
+          "solved": 0,
+          "clamp": 0,
+          "target": [
+            0.7898023300454909,
+            1.0903999999999998,
+            -1.1062015405367287
+          ],
+          "hand": [
+            0.7898023300454909,
+            1.0903999999999998,
+            -1.1062015405367287
+          ]
+        }
+      ],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "hero",
+          "pos": [
+            -0.7699999999999997,
+            0,
+            -1.06
+          ],
+          "yaw": 0.65
+        },
+        {
+          "name": "mother",
+          "pos": [
+            0.82,
+            0,
+            -1.45
+          ],
+          "yaw": -0.6
+        }
+      ]
+    },
+    {
+      "shot": "S060",
+      "stage": 5,
+      "set": 3,
+      "recipe": "doorway",
+      "insert": true,
+      "t": 255.7058823529412,
+      "cameraMotion": {
+        "offset": [
+          -0.0012646560287475216,
+          0.00357490849765439,
+          -0.0070296186438752045
+        ],
+        "strength": 0.32,
+        "position": [
+          -1.9012646560287474,
+          1.2835749084976544,
+          2.5929703813561247
+        ],
+        "quaternion": [
+          -0.04737965268923278,
+          -0.324188772445077,
+          -0.016100332791144575,
+          0.9446679774479585
+        ]
+      },
+      "actingIntent": "Lucy takes two hesitant steps into the room with service program.",
+      "contacts": [
+        {
+          "id": "program-edges",
+          "name": "lucy",
+          "arm": 0,
+          "desired": 1.9229626863835638e-16,
+          "solved": 1.9229626863835638e-16,
+          "clamp": 0,
+          "target": [
+            0.6551894895365341,
+            0.779,
+            0.7417880387087605
+          ],
+          "hand": [
+            0.6551894895365342,
+            0.7789999999999999,
+            0.7417880387087604
+          ]
+        },
+        {
+          "id": "program-edges",
+          "name": "lucy",
+          "arm": 1,
+          "desired": 1.9229626863835638e-16,
+          "solved": 1.9229626863835638e-16,
+          "clamp": 0,
+          "target": [
+            0.9951894895365342,
+            0.779,
+            0.7417880387087605
+          ],
+          "hand": [
+            0.9951894895365341,
+            0.7789999999999999,
+            0.7417880387087606
+          ]
+        }
+      ],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "hero",
+          "pos": [
+            -0.7699999999999999,
+            0,
+            -1.06
+          ],
+          "yaw": 0.65
+        },
+        {
+          "name": "mother",
+          "pos": [
+            0.82,
+            0,
+            -1.45
+          ],
+          "yaw": -0.6
+        },
+        {
+          "name": "lucy",
+          "pos": [
+            0.9349999999999999,
+            0,
+            0.57
+          ],
+          "yaw": -0.52
+        }
+      ]
+    },
+    {
+      "shot": "S061",
+      "stage": 5,
+      "set": 3,
+      "recipe": "childLow",
+      "insert": false,
+      "t": 259.05882352941177,
+      "cameraMotion": {
+        "offset": [
+          0.021409517529246365,
+          -0.013967099647621604,
+          0.013973425611689329
+        ],
+        "strength": 0.9,
+        "position": [
+          0.19653867866792102,
+          1.0956431329882523,
+          1.4026124086910894
+        ],
+        "quaternion": [
+          -0.03807814828558333,
+          -0.08096761961587784,
+          -0.0034669761571440865,
+          0.9959830717804424
+        ]
+      },
+      "actingIntent": "She asks, program held low.",
+      "contacts": [
+        {
+          "id": "program-edges",
+          "name": "lucy",
+          "arm": 0,
+          "desired": 1.3383253895372864e-16,
+          "solved": 1.2719202621569003e-16,
+          "clamp": 1.3877787807814457e-17,
+          "target": [
+            0.18387261696141813,
+            0.779,
+            0.07899880961994159
+          ],
+          "hand": [
+            0.1838726169614181,
+            0.7789999999999999,
+            0.07899880961994152
+          ]
+        },
+        {
+          "id": "program-edges",
+          "name": "lucy",
+          "arm": 1,
+          "desired": 1.3877787807814457e-17,
+          "solved": 0,
+          "clamp": 1.3877787807814457e-17,
+          "target": [
+            0.5238726169614182,
+            0.779,
+            0.07899880961994159
+          ],
+          "hand": [
+            0.5238726169614182,
+            0.779,
+            0.0789988096199416
+          ]
+        }
+      ],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "hero",
+          "pos": [
+            -0.7699999999999999,
+            0,
+            -1.06
+          ],
+          "yaw": 0.65
+        },
+        {
+          "name": "mother",
+          "pos": [
+            0.82,
+            0,
+            -1.45
+          ],
+          "yaw": -0.6
+        },
+        {
+          "name": "lucy",
+          "pos": [
+            0.45,
+            0,
+            -0.1
+          ],
+          "yaw": -0.45
+        }
+      ]
+    },
+    {
+      "shot": "S062",
+      "stage": 5,
+      "set": 3,
+      "recipe": "childTwo",
+      "insert": false,
+      "t": 262.05882352941177,
+      "cameraMotion": {
+        "offset": [
+          0.002976610854651281,
+          0.008630313609931124,
+          0.01372082148657463
+        ],
+        "strength": 0.9,
+        "position": [
+          1.2729766108546512,
+          1.238596860453115,
+          2.2287208214865744
+        ],
+        "quaternion": [
+          -0.07244738988551813,
+          0.16830108676583444,
+          0.012075672748016872,
+          0.9829955737539703
+        ]
+      },
+      "actingIntent": "Daniel lowers to her eye-level.",
+      "contacts": [
+        {
+          "id": "program-edges",
+          "name": "lucy",
+          "arm": 0,
+          "desired": 9.71445146547012e-17,
+          "solved": 5.551115123125783e-17,
+          "clamp": 4.163336342344337e-17,
+          "target": [
+            0.18387261696141813,
+            0.779,
+            0.07899880961994159
+          ],
+          "hand": [
+            0.18387261696141813,
+            0.779,
+            0.07899880961994168
+          ]
+        },
+        {
+          "id": "program-edges",
+          "name": "lucy",
+          "arm": 1,
+          "desired": 1.3092278833360675e-16,
+          "solved": 1.2412670766236366e-16,
+          "clamp": 1.3877787807814457e-17,
+          "target": [
+            0.5238726169614182,
+            0.779,
+            0.07899880961994159
+          ],
+          "hand": [
+            0.5238726169614182,
+            0.7789999999999999,
+            0.07899880961994166
+          ]
+        }
+      ],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "hero",
+          "pos": [
+            -0.7699999999999999,
+            0,
+            -1.06
+          ],
+          "yaw": 0.65
+        },
+        {
+          "name": "mother",
+          "pos": [
+            0.82,
+            0,
+            -1.45
+          ],
+          "yaw": -0.6
+        },
+        {
+          "name": "lucy",
+          "pos": [
+            0.45,
+            0,
+            -0.1
+          ],
+          "yaw": -0.45
+        }
+      ]
+    },
+    {
+      "shot": "S063",
+      "stage": 5,
+      "set": 3,
+      "recipe": "childLow",
+      "insert": false,
+      "t": 266.29411764705884,
+      "cameraMotion": {
+        "offset": [
+          0.004742412374307598,
+          -0.00842789444264988,
+          -0.009376684866020796
+        ],
+        "strength": 0.9,
+        "position": [
+          0.17987157351298225,
+          1.101387254162154,
+          1.3792622982133793
+        ],
+        "quaternion": [
+          -0.04044983864270803,
+          -0.09349847968794048,
+          -0.003396981350888895,
+          0.9947915889107247
+        ]
+      },
+      "actingIntent": "Lucy looks up at family resemblance.",
+      "contacts": [
+        {
+          "id": "program-edges",
+          "name": "lucy",
+          "arm": 0,
+          "desired": 1.3877787807814457e-17,
+          "solved": 2.7755575615628914e-17,
+          "clamp": 1.3877787807814457e-17,
+          "target": [
+            0.18387261696141813,
+            0.779,
+            0.07899880961994159
+          ],
+          "hand": [
+            0.18387261696141813,
+            0.779,
+            0.07899880961994157
+          ]
+        },
+        {
+          "id": "program-edges",
+          "name": "lucy",
+          "arm": 1,
+          "desired": 1.1443916996305594e-16,
+          "solved": 1.1443916996305594e-16,
+          "clamp": 0,
+          "target": [
+            0.5238726169614182,
+            0.779,
+            0.07899880961994159
+          ],
+          "hand": [
+            0.5238726169614182,
+            0.7789999999999999,
+            0.07899880961994156
+          ]
+        }
+      ],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "hero",
+          "pos": [
+            -0.7699999999999999,
+            0,
+            -1.06
+          ],
+          "yaw": 0.65
+        },
+        {
+          "name": "mother",
+          "pos": [
+            0.82,
+            0,
+            -1.45
+          ],
+          "yaw": -0.6
+        },
+        {
+          "name": "lucy",
+          "pos": [
+            0.45,
+            0,
+            -0.1
+          ],
+          "yaw": -0.45
+        }
+      ]
+    },
+    {
+      "shot": "S064",
+      "stage": 5,
+      "set": 3,
+      "recipe": "drawing",
+      "insert": true,
+      "t": 272.82352941176475,
+      "cameraMotion": {
+        "offset": [
+          -0.008818168198511358,
+          -0.0027369749508301304,
+          0.0044453726762790245
+        ],
+        "strength": 0.32,
+        "position": [
+          0.18505444876290678,
+          0.8612630250491699,
+          0.6509441822962203
+        ],
+        "quaternion": [
+          -0.08996156728709048,
+          -0.14587696838523295,
+          -0.013214962299538079,
+          0.9851153187710592
+        ]
+      },
+      "actingIntent": "Lucy turns the program to reveal drawing.",
+      "contacts": [
+        {
+          "id": "program-edges",
+          "name": "lucy",
+          "arm": 0,
+          "desired": 1.4488835837920476e-16,
+          "solved": 1.6184142622847344e-16,
+          "clamp": 4.163336342344337e-17,
+          "target": [
+            0.18387261696141813,
+            0.779,
+            0.07899880961994159
+          ],
+          "hand": [
+            0.18387261696141805,
+            0.7789999999999999,
+            0.07899880961994155
+          ]
+        },
+        {
+          "id": "program-edges",
+          "name": "lucy",
+          "arm": 1,
+          "desired": 1.1188630228279524e-16,
+          "solved": 1.1102230246251565e-16,
+          "clamp": 1.3877787807814457e-17,
+          "target": [
+            0.5238726169614182,
+            0.779,
+            0.07899880961994159
+          ],
+          "hand": [
+            0.5238726169614183,
+            0.779,
+            0.07899880961994157
+          ]
+        }
+      ],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "hero",
+          "pos": [
+            -0.7699999999999995,
+            0,
+            -1.06
+          ],
+          "yaw": 0.65
+        },
+        {
+          "name": "mother",
+          "pos": [
+            0.82,
+            0,
+            -1.45
+          ],
+          "yaw": -0.6
+        },
+        {
+          "name": "lucy",
+          "pos": [
+            0.45,
+            0,
+            -0.1
+          ],
+          "yaw": -0.45
+        }
+      ]
+    },
+    {
+      "shot": "S065",
+      "stage": 5,
+      "set": 3,
+      "recipe": "childTwo",
+      "insert": false,
+      "t": 280.5882352941177,
+      "cameraMotion": {
+        "offset": [
+          -0.019616348059593242,
+          -0.007432689466001477,
+          -0.0051733951623542255
+        ],
+        "strength": 0.9,
+        "position": [
+          0.6403836519404058,
+          1.501449984245746,
+          1.7298266048376438
+        ],
+        "quaternion": [
+          -0.07075750399452915,
+          0.16785005576166737,
+          0.011845950176578069,
+          0.9831985597394266
+        ]
+      },
+      "actingIntent": "Child questions while holding program.",
+      "contacts": [
+        {
+          "id": "program-edges",
+          "name": "lucy",
+          "arm": 0,
+          "desired": 3.1031676915590914e-17,
+          "solved": 3.925231146709438e-17,
+          "clamp": 1.3877787807814457e-17,
+          "target": [
+            0.18387261696141813,
+            0.779,
+            0.07899880961994159
+          ],
+          "hand": [
+            0.18387261696141816,
+            0.779,
+            0.0789988096199416
+          ]
+        },
+        {
+          "id": "program-edges",
+          "name": "lucy",
+          "arm": 1,
+          "desired": 1.1102230246251565e-16,
+          "solved": 1.1188630228279524e-16,
+          "clamp": 1.3877787807814457e-17,
+          "target": [
+            0.5238726169614182,
+            0.779,
+            0.07899880961994159
+          ],
+          "hand": [
+            0.5238726169614181,
+            0.779,
+            0.07899880961994159
+          ]
+        }
+      ],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "hero",
+          "pos": [
+            -0.7699999999999992,
+            0,
+            -1.06
+          ],
+          "yaw": 0.65
+        },
+        {
+          "name": "mother",
+          "pos": [
+            0.82,
+            0,
+            -1.45
+          ],
+          "yaw": -0.6
+        },
+        {
+          "name": "lucy",
+          "pos": [
+            0.45,
+            0,
+            -0.1
+          ],
+          "yaw": -0.45
+        }
+      ]
+    },
+    {
+      "shot": "S066",
+      "stage": 5,
+      "set": 3,
+      "recipe": "reverseClose",
+      "insert": false,
+      "t": 286.2352941176471,
+      "cameraMotion": {
+        "offset": [
+          0.011853059541547868,
+          -0.0037030655235827494,
+          0.021670417602903606
+        ],
+        "strength": 0.9,
+        "position": [
+          0.29897256500473285,
+          1.6486437529253455,
+          0.4486196386907288
+        ],
+        "quaternion": [
+          -0.050524967517151166,
+          -0.13517976453182115,
+          -0.00709192765914276,
+          0.9895066262944326
+        ]
+      },
+      "actingIntent": "Mother starts; Daniel gently signals to let him speak.",
+      "contacts": [
+        {
+          "id": "let-child-speak",
+          "name": "hero",
+          "arm": 1,
+          "desired": 5.551115123125783e-17,
+          "solved": 5.551115123125783e-17,
+          "clamp": 0,
+          "target": [
+            -0.4598115811291479,
+            1.34,
+            -1.0320152756239875
+          ],
+          "hand": [
+            -0.45981158112914783,
+            1.34,
+            -1.0320152756239875
+          ]
+        }
+      ],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "hero",
+          "pos": [
+            -0.769999999999999,
+            0,
+            -1.06
+          ],
+          "yaw": 0.65
+        },
+        {
+          "name": "mother",
+          "pos": [
+            0.82,
+            0,
+            -1.45
+          ],
+          "yaw": -0.6
+        },
+        {
+          "name": "lucy",
+          "pos": [
+            0.45,
+            0,
+            -0.1
+          ],
+          "yaw": -0.45
+        }
+      ]
+    },
+    {
+      "shot": "S067",
+      "stage": 5,
+      "set": 3,
+      "recipe": "quietChild",
+      "insert": false,
+      "t": 289.94117647058823,
+      "cameraMotion": {
+        "offset": [
+          -0.019342250103195707,
+          0.013520944046773292,
+          0.001207747366691365
+        ],
+        "strength": 0.9,
+        "position": [
+          -0.9843422501031956,
+          1.3382453887329073,
+          1.9012077473666913
+        ],
+        "quaternion": [
+          -0.06023290480349839,
+          -0.19846885897478975,
+          -0.011953675436260216,
+          0.9781815878658432
+        ]
+      },
+      "actingIntent": "Daniel lowers into a supported kneel.",
+      "contacts": [],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "hero",
+          "pos": [
+            -0.68,
+            0,
+            -0.15
+          ],
+          "yaw": 0.97
+        },
+        {
+          "name": "mother",
+          "pos": [
+            0.82,
+            0,
+            -1.45
+          ],
+          "yaw": -0.6
+        },
+        {
+          "name": "lucy",
+          "pos": [
+            0.45,
+            0,
+            -0.1
+          ],
+          "yaw": -0.45
+        }
+      ]
+    },
+    {
+      "shot": "S068",
+      "stage": 5,
+      "set": 3,
+      "recipe": "childLow",
+      "insert": false,
+      "t": 292.4117647058823,
+      "cameraMotion": {
+        "offset": [
+          0.013677450628445595,
+          -0.003713946221372601,
+          -0.0076662624568884005
+        ],
+        "strength": 0.9,
+        "position": [
+          -0.7206449616090826,
+          1.1066996468868862,
+          0.9416575311701728
+        ],
+        "quaternion": [
+          -0.03682316744767386,
+          -0.4079828271874563,
+          -0.016237322075822316,
+          0.9121021962647917
+        ]
+      },
+      "actingIntent": "Lucy reacts to contradictory names.",
+      "contacts": [],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "hero",
+          "pos": [
+            -0.68,
+            0,
+            -0.15
+          ],
+          "yaw": 0.97
+        },
+        {
+          "name": "mother",
+          "pos": [
+            0.82,
+            0,
+            -1.45
+          ],
+          "yaw": -0.6
+        },
+        {
+          "name": "lucy",
+          "pos": [
+            0.45,
+            0,
+            -0.1
+          ],
+          "yaw": -0.45
+        }
+      ]
+    },
+    {
+      "shot": "S069",
+      "stage": 5,
+      "set": 3,
+      "recipe": "quietChild",
+      "insert": false,
+      "t": 295.2352941176471,
+      "cameraMotion": {
+        "offset": [
+          0.00848696491008829,
+          0.0012819274036717134,
+          -0.011786102265097501
+        ],
+        "strength": 0.9,
+        "position": [
+          0.5134869649100854,
+          1.3026697230997386,
+          1.8882138977348988
+        ],
+        "quaternion": [
+          -0.05712827338834047,
+          0.14913930264687328,
+          0.008369510036690606,
+          0.9871290594888884
+        ]
+      },
+      "actingIntent": "Daniel answers quietly at child height.",
+      "contacts": [
+        {
+          "id": "gentle-palm",
+          "name": "hero",
+          "arm": 1,
+          "desired": 1.5700924586837752e-16,
+          "solved": 1.3877787807814457e-16,
+          "clamp": 2.7755575615628914e-17,
+          "target": [
+            -0.3251273750779977,
+            0.97,
+            -0.1371384261861992
+          ],
+          "hand": [
+            -0.3251273750779978,
+            0.97,
+            -0.1371384261861991
+          ]
+        }
+      ],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "hero",
+          "pos": [
+            -0.68,
+            0,
+            -0.15
+          ],
+          "yaw": 0.97
+        },
+        {
+          "name": "mother",
+          "pos": [
+            0.82,
+            0,
+            -1.45
+          ],
+          "yaw": -0.6
+        },
+        {
+          "name": "lucy",
+          "pos": [
+            0.45,
+            0,
+            -0.1
+          ],
+          "yaw": -0.45
+        }
+      ]
+    },
+    {
+      "shot": "S070",
+      "stage": 5,
+      "set": 3,
+      "recipe": "childPhoto",
+      "insert": true,
+      "t": 300.17647058823525,
+      "cameraMotion": {
+        "offset": [
+          -0.003094787887205972,
+          -0.001627808957632972,
+          0.004081223436951001
+        ],
+        "strength": 0.32,
+        "position": [
+          -0.42286674519262213,
+          1.038372191042367,
+          1.1043473722671056
+        ],
+        "quaternion": [
+          -0.06007523057539088,
+          -0.08930813266616053,
+          -0.005337303096369025,
+          0.9941763109764054
+        ]
+      },
+      "actingIntent": "Daniel settles on floor and supports twin photo.",
+      "contacts": [
+        {
+          "id": "twin-photo-edges",
+          "name": "hero",
+          "arm": 0,
+          "desired": 1.594436429147036e-16,
+          "solved": 1.594436429147036e-16,
+          "clamp": 0,
+          "target": [
+            -0.5197719573054161,
+            0.8,
+            0.15166614883015417
+          ],
+          "hand": [
+            -0.519771957305416,
+            0.7999999999999999,
+            0.1516661488301542
+          ]
+        },
+        {
+          "id": "twin-photo-edges",
+          "name": "hero",
+          "arm": 1,
+          "desired": 0.024421961744259386,
+          "solved": 1.2412670766236366e-16,
+          "clamp": 0.024421961744259355,
+          "target": [
+            0.00022804269458387427,
+            0.8,
+            0.15166614883015417
+          ],
+          "hand": [
+            -0.017923003413889804,
+            0.8017778387944995,
+            0.13542388821696044
+          ]
+        }
+      ],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "hero",
+          "pos": [
+            -0.62,
+            0,
+            -0.12
+          ],
+          "yaw": 0.65
+        },
+        {
+          "name": "mother",
+          "pos": [
+            0.82,
+            0,
+            -1.45
+          ],
+          "yaw": -0.6
+        },
+        {
+          "name": "lucy",
+          "pos": [
+            0.45,
+            0,
+            -0.1
+          ],
+          "yaw": -0.45
+        }
+      ]
+    },
+    {
+      "shot": "S071",
+      "stage": 5,
+      "set": 3,
+      "recipe": "childTwo",
+      "insert": false,
+      "t": 306.88235294117646,
+      "cameraMotion": {
+        "offset": [
+          -0.02189593814503958,
+          -0.008132395076387109,
+          -0.002684936467283726
+        ],
+        "strength": 0.9,
+        "position": [
+          0.7131040618549606,
+          1.22497911255819,
+          2.2023150635327164
+        ],
+        "quaternion": [
+          -0.07093625413854553,
+          0.16386177643842728,
+          0.011871517720189685,
+          0.9838579334122656
+        ]
+      },
+      "actingIntent": "Child leans toward photo, brother gives pirate gesture.",
+      "contacts": [
+        {
+          "id": "twin-photo-edges",
+          "name": "hero",
+          "arm": 0,
+          "desired": 1.5700924586837752e-16,
+          "solved": 1.3877787807814457e-16,
+          "clamp": 1.1443916996305594e-16,
+          "target": [
+            -0.5197719573054161,
+            0.52,
+            0.15166614883015417
+          ],
+          "hand": [
+            -0.519771957305416,
+            0.52,
+            0.15166614883015406
+          ]
+        },
+        {
+          "id": "twin-photo-edges",
+          "name": "hero",
+          "arm": 1,
+          "desired": 0.10701632674562375,
+          "solved": 2.633125101432526e-16,
+          "clamp": 0.10701632674562375,
+          "target": [
+            0.00022804269458387427,
+            0.52,
+            0.15166614883015417
+          ],
+          "hand": [
+            -0.070035715616213,
+            0.5704677200959886,
+            0.08867005620147614
+          ]
+        }
+      ],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "hero",
+          "pos": [
+            -0.62,
+            0,
+            -0.12
+          ],
+          "yaw": 0.65
+        },
+        {
+          "name": "mother",
+          "pos": [
+            0.82,
+            0,
+            -1.45
+          ],
+          "yaw": -0.6
+        },
+        {
+          "name": "lucy",
+          "pos": [
+            0.45,
+            0,
+            -0.1
+          ],
+          "yaw": -0.45
+        }
+      ]
+    },
+    {
+      "shot": "S072",
+      "stage": 5,
+      "set": 3,
+      "recipe": "childWide",
+      "insert": false,
+      "t": 312.1764705882353,
+      "cameraMotion": {
+        "offset": [
+          0.008810022463854173,
+          0.010080339537977559,
+          0.02481508331651316
+        ],
+        "strength": 0.9,
+        "position": [
+          -2.566189977536146,
+          1.5700803395379777,
+          2.674815083316513
+        ],
+        "quaternion": [
+          -0.06468175008864498,
+          -0.25095191343863166,
+          -0.017089127263715993,
+          0.9656849227757075
+        ]
+      },
+      "actingIntent": "Shared smile and pause.",
+      "contacts": [],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "hero",
+          "pos": [
+            -0.62,
+            0,
+            -0.12
+          ],
+          "yaw": 0.65
+        },
+        {
+          "name": "mother",
+          "pos": [
+            0.82,
+            0,
+            -1.45
+          ],
+          "yaw": -0.6
+        },
+        {
+          "name": "lucy",
+          "pos": [
+            0.45,
+            0,
+            -0.1
+          ],
+          "yaw": -0.45
+        }
+      ]
+    },
+    {
+      "shot": "S073",
+      "stage": 6,
+      "set": 1,
+      "recipe": "returnWide",
+      "insert": false,
+      "t": 317.29411764705884,
+      "cameraMotion": {
+        "offset": [
+          -0.006699699585704323,
+          0.006877528125118947,
+          -0.008803278940835007
+        ],
+        "strength": 0.68,
+        "position": [
+          -3.0066996995857043,
+          1.786877528125119,
+          2.486196721059165
+        ],
+        "quaternion": [
+          -0.059781994655158516,
+          -0.20376229012566086,
+          -0.012348354379969968,
+          0.9771154283818793
+        ]
+      },
+      "actingIntent": "Daniel walks down aisle to memorial.",
+      "contacts": [
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestA",
+          "arm": 0,
+          "desired": 0,
+          "solved": 0,
+          "clamp": 0,
+          "target": [
+            -2.7195688953127077,
+            0.8,
+            -0.2590248685512433
+          ],
+          "hand": [
+            -2.7195688953127077,
+            0.8,
+            -0.2590248685512433
+          ]
+        },
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestA",
+          "arm": 1,
+          "desired": 4.440892098500626e-16,
+          "solved": 4.440892098500626e-16,
+          "clamp": 0,
+          "target": [
+            -2.829568895312708,
+            0.8,
+            -0.2590248685512433
+          ],
+          "hand": [
+            -2.8295688953127085,
+            0.8,
+            -0.2590248685512433
+          ]
+        },
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestB",
+          "arm": 0,
+          "desired": 6.377745716588144e-16,
+          "solved": 6.377745716588144e-16,
+          "clamp": 0,
+          "target": [
+            3.0125625045575677,
+            0.752,
+            2.0294651160389328
+          ],
+          "hand": [
+            3.012562504557568,
+            0.7519999999999999,
+            2.0294651160389323
+          ]
+        },
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestB",
+          "arm": 1,
+          "desired": 1.1102230246251565e-16,
+          "solved": 1.1102230246251565e-16,
+          "clamp": 0,
+          "target": [
+            2.9025625045575674,
+            0.752,
+            2.0294651160389328
+          ],
+          "hand": [
+            2.9025625045575674,
+            0.7519999999999999,
+            2.0294651160389328
+          ]
+        }
+      ],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "hero",
+          "pos": [
+            -0.63,
+            0,
+            -0.32499999999999996
+          ],
+          "yaw": 3.241592653589793
+        },
+        {
+          "name": "mother",
+          "pos": [
+            0.45,
+            0,
+            -1.65
+          ],
+          "yaw": -0.65
+        },
+        {
+          "name": "aunt",
+          "pos": [
+            2.7,
+            0,
+            1.1
+          ],
+          "yaw": -0.05
+        },
+        {
+          "name": "mechanic",
+          "pos": [
+            2.15,
+            0,
+            -0.22
+          ],
+          "yaw": -0.2
+        },
+        {
+          "name": "mourner",
+          "pos": [
+            -2.9,
+            0,
+            1.2
+          ],
+          "yaw": 0.05
+        },
+        {
+          "name": "guestA",
+          "pos": [
+            -2.75,
+            0,
+            0.05
+          ],
+          "yaw": 3.2209303598979613
+        },
+        {
+          "name": "guestB",
+          "pos": [
+            2.98,
+            0,
+            2.32
+          ],
+          "yaw": 3.218667897886192
+        }
+      ]
+    },
+    {
+      "shot": "S074",
+      "stage": 6,
+      "set": 1,
+      "recipe": "noticeAction",
+      "insert": false,
+      "t": 324.7058823529412,
+      "cameraMotion": {
+        "offset": [
+          -0.0068069246147617595,
+          0.007204321829269975,
+          0.021938874333605703
+        ],
+        "strength": 0.68,
+        "position": [
+          -0.1668069246147624,
+          1.58720432182927,
+          -0.4280611256663943
+        ],
+        "quaternion": [
+          -0.03440162773556492,
+          0.35883455895303956,
+          0.013088794537704845,
+          0.9326751689455826
+        ]
+      },
+      "actingIntent": "He reaches and turns board, no name prematurely visible.",
+      "contacts": [
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestA",
+          "arm": 0,
+          "desired": 2.220446049250313e-16,
+          "solved": 2.220446049250313e-16,
+          "clamp": 0,
+          "target": [
+            -2.670465069980042,
+            0.8,
+            -0.2590275670695348
+          ],
+          "hand": [
+            -2.670465069980042,
+            0.8,
+            -0.259027567069535
+          ]
+        },
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestA",
+          "arm": 1,
+          "desired": 5.551115123125783e-17,
+          "solved": 5.551115123125783e-17,
+          "clamp": 0,
+          "target": [
+            -2.780465069980042,
+            0.8,
+            -0.2590275670695348
+          ],
+          "hand": [
+            -2.780465069980042,
+            0.8,
+            -0.25902756706953484
+          ]
+        },
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestB",
+          "arm": 0,
+          "desired": 0,
+          "solved": 0,
+          "clamp": 0,
+          "target": [
+            3.054990511006917,
+            0.752,
+            2.0292864993336526
+          ],
+          "hand": [
+            3.054990511006917,
+            0.752,
+            2.0292864993336526
+          ]
+        },
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestB",
+          "arm": 1,
+          "desired": 0,
+          "solved": 0,
+          "clamp": 0,
+          "target": [
+            2.9449905110069166,
+            0.752,
+            2.0292864993336526
+          ],
+          "hand": [
+            2.9449905110069166,
+            0.752,
+            2.0292864993336526
+          ]
+        },
+        {
+          "id": "memorial-edge",
+          "name": "hero",
+          "arm": 0,
+          "desired": 0.022055522050633106,
+          "solved": 6.280369834735101e-16,
+          "clamp": 0.0220555220506327,
+          "target": [
+            -2.2199999999999998,
+            1.4100000000000001,
+            -2.95
+          ],
+          "hand": [
+            -2.212185369109915,
+            1.4094138302259367,
+            -2.929383647219412
+          ]
+        }
+      ],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "hero",
+          "pos": [
+            -1.85,
+            0,
+            -2.24
+          ],
+          "yaw": -0.75
+        },
+        {
+          "name": "mother",
+          "pos": [
+            0.45,
+            0,
+            -1.65
+          ],
+          "yaw": -0.65
+        },
+        {
+          "name": "aunt",
+          "pos": [
+            2.7,
+            0,
+            1.1
+          ],
+          "yaw": -0.05
+        },
+        {
+          "name": "mechanic",
+          "pos": [
+            2.15,
+            0,
+            -0.22
+          ],
+          "yaw": -0.2
+        },
+        {
+          "name": "mourner",
+          "pos": [
+            -2.9,
+            0,
+            1.2
+          ],
+          "yaw": 0.05
+        },
+        {
+          "name": "guestA",
+          "pos": [
+            -2.75,
+            0,
+            0.05
+          ],
+          "yaw": 3.0623648579971516
+        },
+        {
+          "name": "guestB",
+          "pos": [
+            2.98,
+            0,
+            2.32
+          ],
+          "yaw": 3.072937114343292
+        }
+      ]
+    },
+    {
+      "shot": "S075",
+      "stage": 6,
+      "set": 1,
+      "recipe": "notice",
+      "insert": true,
+      "t": 329.11764705882354,
+      "cameraMotion": {
+        "offset": [
+          0.004501312761011361,
+          -0.0018551658352974167,
+          -0.0001996164376143191
+        ],
+        "strength": 0.32,
+        "position": [
+          -2.717998687238989,
+          1.6081448341647027,
+          -1.0901996164376146
+        ],
+        "quaternion": [
+          -0.016019454461506658,
+          -0.017947437422812847,
+          -0.00028658161259136636,
+          0.9997105503292888
+        ]
+      },
+      "actingIntent": "Hold on corrected name.",
+      "contacts": [
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestA",
+          "arm": 0,
+          "desired": 4.440892098500626e-16,
+          "solved": 4.440892098500626e-16,
+          "clamp": 0,
+          "target": [
+            -2.708950696685024,
+            0.8,
+            -0.25968593455628963
+          ],
+          "hand": [
+            -2.7089506966850245,
+            0.8,
+            -0.25968593455628963
+          ]
+        },
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestA",
+          "arm": 1,
+          "desired": 2.2887833992611187e-16,
+          "solved": 2.2887833992611187e-16,
+          "clamp": 0,
+          "target": [
+            -2.8189506966850244,
+            0.8,
+            -0.25968593455628963
+          ],
+          "hand": [
+            -2.8189506966850244,
+            0.7999999999999998,
+            -0.2596859345562897
+          ]
+        },
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestB",
+          "arm": 0,
+          "desired": 0,
+          "solved": 0,
+          "clamp": 0,
+          "target": [
+            3.015427771707566,
+            0.752,
+            2.0292580390111037
+          ],
+          "hand": [
+            3.015427771707566,
+            0.752,
+            2.0292580390111037
+          ]
+        },
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestB",
+          "arm": 1,
+          "desired": 0,
+          "solved": 0,
+          "clamp": 0,
+          "target": [
+            2.905427771707566,
+            0.752,
+            2.0292580390111037
+          ],
+          "hand": [
+            2.905427771707566,
+            0.752,
+            2.0292580390111037
+          ]
+        }
+      ],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "hero",
+          "pos": [
+            -0.79,
+            0,
+            -2.1
+          ],
+          "yaw": 0.08
+        },
+        {
+          "name": "mother",
+          "pos": [
+            0.45,
+            0,
+            -1.65
+          ],
+          "yaw": -0.65
+        },
+        {
+          "name": "aunt",
+          "pos": [
+            2.7,
+            0,
+            1.1
+          ],
+          "yaw": -0.05
+        },
+        {
+          "name": "mechanic",
+          "pos": [
+            2.15,
+            0,
+            -0.22
+          ],
+          "yaw": -0.2
+        },
+        {
+          "name": "mourner",
+          "pos": [
+            -2.9,
+            0,
+            1.2
+          ],
+          "yaw": 0.05
+        },
+        {
+          "name": "guestA",
+          "pos": [
+            -2.75,
+            0,
+            0.05
+          ],
+          "yaw": 3.1866101045961917
+        },
+        {
+          "name": "guestB",
+          "pos": [
+            2.98,
+            0,
+            2.32
+          ],
+          "yaw": 3.2088094493041974
+        }
+      ]
+    },
+    {
+      "shot": "S076",
+      "stage": 6,
+      "set": 1,
+      "recipe": "noticeAction",
+      "insert": false,
+      "t": 330.3529411764706,
+      "cameraMotion": {
+        "offset": [
+          0.008643630500609253,
+          -0.0015816251163665966,
+          0.0008707794675752601
+        ],
+        "strength": 0.68,
+        "position": [
+          -3.631356369499391,
+          1.6484183748836334,
+          0.13087077946757528
+        ],
+        "quaternion": [
+          -0.04415215415800676,
+          -0.236912257534629,
+          -0.010970773721190421,
+          0.9704652552446231
+        ]
+      },
+      "actingIntent": "Return to hand releasing notice.",
+      "contacts": [
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestA",
+          "arm": 0,
+          "desired": 1.1102230246251565e-16,
+          "solved": 1.1102230246251565e-16,
+          "clamp": 0,
+          "target": [
+            -2.7177742707981007,
+            0.8,
+            -0.2591623078410671
+          ],
+          "hand": [
+            -2.7177742707981007,
+            0.7999999999999999,
+            -0.2591623078410671
+          ]
+        },
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestA",
+          "arm": 1,
+          "desired": 5.551115123125783e-17,
+          "solved": 5.551115123125783e-17,
+          "clamp": 0,
+          "target": [
+            -2.827774270798101,
+            0.8,
+            -0.2591623078410671
+          ],
+          "hand": [
+            -2.827774270798101,
+            0.8,
+            -0.25916230784106703
+          ]
+        },
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestB",
+          "arm": 0,
+          "desired": 1.1102230246251565e-16,
+          "solved": 1.1102230246251565e-16,
+          "clamp": 0,
+          "target": [
+            3.011713136090982,
+            0.752,
+            2.02953196050291
+          ],
+          "hand": [
+            3.011713136090982,
+            0.7519999999999999,
+            2.02953196050291
+          ]
+        },
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestB",
+          "arm": 1,
+          "desired": 4.577566798522237e-16,
+          "solved": 4.577566798522237e-16,
+          "clamp": 0,
+          "target": [
+            2.9017131360909816,
+            0.752,
+            2.02953196050291
+          ],
+          "hand": [
+            2.9017131360909816,
+            0.7519999999999999,
+            2.0295319605029096
+          ]
+        },
+        {
+          "id": "memorial-edge",
+          "name": "hero",
+          "arm": 0,
+          "desired": 0.021940346862239297,
+          "solved": 2.220446049250313e-16,
+          "clamp": 0.021940346862239304,
+          "target": [
+            -2.2199999999999998,
+            1.4100000000000001,
+            -2.95
+          ],
+          "hand": [
+            -2.2122182189227835,
+            1.4094167601574334,
+            -2.9294943291992754
+          ]
+        }
+      ],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "hero",
+          "pos": [
+            -1.85,
+            0,
+            -2.24
+          ],
+          "yaw": -0.75
+        },
+        {
+          "name": "mother",
+          "pos": [
+            0.45,
+            0,
+            -1.65
+          ],
+          "yaw": -0.65
+        },
+        {
+          "name": "aunt",
+          "pos": [
+            2.7,
+            0,
+            1.1
+          ],
+          "yaw": -0.05
+        },
+        {
+          "name": "mechanic",
+          "pos": [
+            2.15,
+            0,
+            -0.22
+          ],
+          "yaw": -0.2
+        },
+        {
+          "name": "mourner",
+          "pos": [
+            -2.9,
+            0,
+            1.2
+          ],
+          "yaw": 0.05
+        },
+        {
+          "name": "guestA",
+          "pos": [
+            -2.75,
+            0,
+            0.05
+          ],
+          "yaw": 3.2151242883983593
+        },
+        {
+          "name": "guestB",
+          "pos": [
+            2.98,
+            0,
+            2.32
+          ],
+          "yaw": 3.2215916968111755
+        }
+      ]
+    },
+    {
+      "shot": "S077",
+      "stage": 6,
+      "set": 1,
+      "recipe": "hallAddress",
+      "insert": false,
+      "t": 335.29411764705884,
+      "cameraMotion": {
+        "offset": [
+          0.006528164365484658,
+          -0.008898362274994109,
+          0.006333866524401869
+        ],
+        "strength": 0.9,
+        "position": [
+          0.05652816436548466,
+          1.751101637725006,
+          0.2663338665244019
+        ],
+        "quaternion": [
+          -0.07650944970499847,
+          0.15831896070122844,
+          0.012776129548325653,
+          0.9843364167306244
+        ]
+      },
+      "actingIntent": "Open palm addresses gathered mourners.",
+      "contacts": [
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestA",
+          "arm": 0,
+          "desired": 1.1102230246251565e-16,
+          "solved": 1.1102230246251565e-16,
+          "clamp": 0,
+          "target": [
+            -2.6877368481015127,
+            0.8,
+            -0.259914902230434
+          ],
+          "hand": [
+            -2.6877368481015127,
+            0.7999999999999999,
+            -0.259914902230434
+          ]
+        },
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestA",
+          "arm": 1,
+          "desired": 1.1102230246251565e-16,
+          "solved": 1.1102230246251565e-16,
+          "clamp": 0,
+          "target": [
+            -2.797736848101513,
+            0.8,
+            -0.259914902230434
+          ],
+          "hand": [
+            -2.797736848101513,
+            0.8,
+            -0.2599149022304339
+          ]
+        },
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestB",
+          "arm": 0,
+          "desired": 0,
+          "solved": 0,
+          "clamp": 0,
+          "target": [
+            3.0499624041413043,
+            0.752,
+            2.028984387940591
+          ],
+          "hand": [
+            3.0499624041413043,
+            0.752,
+            2.028984387940591
+          ]
+        },
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestB",
+          "arm": 1,
+          "desired": 0,
+          "solved": 0,
+          "clamp": 0,
+          "target": [
+            2.939962404141304,
+            0.752,
+            2.028984387940591
+          ],
+          "hand": [
+            2.939962404141304,
+            0.752,
+            2.028984387940591
+          ]
+        },
+        {
+          "id": "address-open-palm",
+          "name": "hero",
+          "arm": 1,
+          "desired": 2.220446049250313e-16,
+          "solved": 2.220446049250313e-16,
+          "clamp": 0,
+          "target": [
+            -0.5401323950318895,
+            1.26,
+            -1.8263457583087845
+          ],
+          "hand": [
+            -0.5401323950318895,
+            1.2600000000000002,
+            -1.8263457583087845
+          ]
+        }
+      ],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "hero",
+          "pos": [
+            -0.94,
+            0,
+            -2.13
+          ],
+          "yaw": 0.15
+        },
+        {
+          "name": "mother",
+          "pos": [
+            0.45,
+            0,
+            -1.65
+          ],
+          "yaw": -0.65
+        },
+        {
+          "name": "aunt",
+          "pos": [
+            2.7,
+            0,
+            1.1
+          ],
+          "yaw": -0.05
+        },
+        {
+          "name": "mechanic",
+          "pos": [
+            2.15,
+            0,
+            -0.22
+          ],
+          "yaw": -0.2
+        },
+        {
+          "name": "mourner",
+          "pos": [
+            -2.9,
+            0,
+            1.2
+          ],
+          "yaw": 0.05
+        },
+        {
+          "name": "guestA",
+          "pos": [
+            -2.75,
+            0,
+            0.05
+          ],
+          "yaw": 3.118160987230117
+        },
+        {
+          "name": "guestB",
+          "pos": [
+            2.98,
+            0,
+            2.32
+          ],
+          "yaw": 3.0902234476138157
+        }
+      ]
+    },
+    {
+      "shot": "S078",
+      "stage": 6,
+      "set": 1,
+      "recipe": "reverseClose",
+      "insert": false,
+      "t": 341.29411764705884,
+      "cameraMotion": {
+        "offset": [
+          -0.012721889961144543,
+          -0.007861816132397241,
+          0.00034771672051416014
+        ],
+        "strength": 0.9,
+        "position": [
+          2.3773811263295617,
+          1.7400597816446068,
+          1.716645870819749
+        ],
+        "quaternion": [
+          -0.05130700893784682,
+          0.06182307307096946,
+          0.0025311869027913746,
+          0.9967643109395402
+        ]
+      },
+      "actingIntent": "Mechanic raises hand; attendees turn.",
+      "contacts": [
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestA",
+          "arm": 0,
+          "desired": 1.2412670766236366e-16,
+          "solved": 1.2412670766236366e-16,
+          "clamp": 0,
+          "target": [
+            -2.6929108981825634,
+            0.8,
+            -0.2599929606516838
+          ],
+          "hand": [
+            -2.6929108981825634,
+            0.8000000000000002,
+            -0.25999296065168387
+          ]
+        },
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestA",
+          "arm": 1,
+          "desired": 1.1102230246251565e-16,
+          "solved": 1.1102230246251565e-16,
+          "clamp": 0,
+          "target": [
+            -2.8029108981825637,
+            0.8,
+            -0.2599929606516838
+          ],
+          "hand": [
+            -2.8029108981825637,
+            0.8,
+            -0.2599929606516837
+          ]
+        },
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestB",
+          "arm": 0,
+          "desired": 0,
+          "solved": 0,
+          "clamp": 0,
+          "target": [
+            3.0277636432109007,
+            0.752,
+            2.0286898643362696
+          ],
+          "hand": [
+            3.0277636432109007,
+            0.752,
+            2.0286898643362696
+          ]
+        },
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestB",
+          "arm": 1,
+          "desired": 0,
+          "solved": 0,
+          "clamp": 0,
+          "target": [
+            2.9177636432109004,
+            0.752,
+            2.0286898643362696
+          ],
+          "hand": [
+            2.9177636432109004,
+            0.752,
+            2.0286898643362696
+          ]
+        },
+        {
+          "id": "mechanic-raised-hand",
+          "name": "mechanic",
+          "arm": 0,
+          "desired": 2.237726045655905e-16,
+          "solved": 2.237726045655905e-16,
+          "clamp": 0,
+          "target": [
+            1.7986315222397409,
+            1.49,
+            -0.0973615360645837
+          ],
+          "hand": [
+            1.7986315222397409,
+            1.4899999999999998,
+            -0.09736153606458367
+          ]
+        }
+      ],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "hero",
+          "pos": [
+            -0.79,
+            0,
+            -2.1
+          ],
+          "yaw": 0.08
+        },
+        {
+          "name": "mother",
+          "pos": [
+            0.45,
+            0,
+            -1.65
+          ],
+          "yaw": -0.65
+        },
+        {
+          "name": "aunt",
+          "pos": [
+            2.7,
+            0,
+            1.1
+          ],
+          "yaw": -0.05
+        },
+        {
+          "name": "mechanic",
+          "pos": [
+            2.15,
+            0,
+            -0.22
+          ],
+          "yaw": -0.2
+        },
+        {
+          "name": "mourner",
+          "pos": [
+            -2.9,
+            0,
+            1.2
+          ],
+          "yaw": 0.05
+        },
+        {
+          "name": "guestA",
+          "pos": [
+            -2.75,
+            0,
+            0.05
+          ],
+          "yaw": 3.134853564459495
+        },
+        {
+          "name": "guestB",
+          "pos": [
+            2.98,
+            0,
+            2.32
+          ],
+          "yaw": 3.166428277302934
+        }
+      ]
+    },
+    {
+      "shot": "S079",
+      "stage": 6,
+      "set": 1,
+      "recipe": "audienceClose",
+      "insert": false,
+      "t": 345.1764705882353,
+      "cameraMotion": {
+        "offset": [
+          0.026613298158253605,
+          0.005535243658171673,
+          -0.00639762874838808
+        ],
+        "strength": 0.9,
+        "position": [
+          1.1270018183144224,
+          1.7615670498580644,
+          1.4280556771445414
+        ],
+        "quaternion": [
+          -0.059103723925205326,
+          -0.27365337507004145,
+          -0.01643590555517996,
+          0.9598700126264648
+        ]
+      },
+      "actingIntent": "Mechanic offers affirmation.",
+      "contacts": [
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestA",
+          "arm": 0,
+          "desired": 1.6653345369377348e-16,
+          "solved": 1.6653345369377348e-16,
+          "clamp": 0,
+          "target": [
+            -2.71956255142212,
+            0.8,
+            -0.2590253728541327
+          ],
+          "hand": [
+            -2.71956255142212,
+            0.8,
+            -0.2590253728541325
+          ]
+        },
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestA",
+          "arm": 1,
+          "desired": 1.1102230246251565e-16,
+          "solved": 1.1102230246251565e-16,
+          "clamp": 0,
+          "target": [
+            -2.82956255142212,
+            0.8,
+            -0.2590253728541327
+          ],
+          "hand": [
+            -2.82956255142212,
+            0.8000000000000002,
+            -0.2590253728541327
+          ]
+        },
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestB",
+          "arm": 0,
+          "desired": 0,
+          "solved": 0,
+          "clamp": 0,
+          "target": [
+            3.014911002901118,
+            0.752,
+            2.029293288354807
+          ],
+          "hand": [
+            3.014911002901118,
+            0.752,
+            2.029293288354807
+          ]
+        },
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestB",
+          "arm": 1,
+          "desired": 0,
+          "solved": 0,
+          "clamp": 0,
+          "target": [
+            2.904911002901118,
+            0.752,
+            2.029293288354807
+          ],
+          "hand": [
+            2.904911002901118,
+            0.752,
+            2.029293288354807
+          ]
+        }
+      ],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "hero",
+          "pos": [
+            -0.79,
+            0,
+            -2.1
+          ],
+          "yaw": 0.08
+        },
+        {
+          "name": "mother",
+          "pos": [
+            0.45,
+            0,
+            -1.65
+          ],
+          "yaw": -0.65
+        },
+        {
+          "name": "aunt",
+          "pos": [
+            2.7,
+            0,
+            1.1
+          ],
+          "yaw": -0.05
+        },
+        {
+          "name": "mechanic",
+          "pos": [
+            2.15,
+            0,
+            -0.22
+          ],
+          "yaw": -0.2
+        },
+        {
+          "name": "mourner",
+          "pos": [
+            -2.9,
+            0,
+            1.2
+          ],
+          "yaw": 0.05
+        },
+        {
+          "name": "guestA",
+          "pos": [
+            -2.75,
+            0,
+            0.05
+          ],
+          "yaw": 3.2209098311766278
+        },
+        {
+          "name": "guestB",
+          "pos": [
+            2.98,
+            0,
+            2.32
+          ],
+          "yaw": 3.210586970501528
+        }
+      ]
+    },
+    {
+      "shot": "S080",
+      "stage": 6,
+      "set": 1,
+      "recipe": "hallWide",
+      "insert": false,
+      "t": 348.52941176470586,
+      "cameraMotion": {
+        "offset": [
+          -0.0020778882988350686,
+          -0.0068175808532075265,
+          0.012004196597807125
+        ],
+        "strength": 0.9,
+        "position": [
+          3.087922111701169,
+          2.0331824191467924,
+          3.432004196597807
+        ],
+        "quaternion": [
+          -0.06953643654779706,
+          0.28413532106367567,
+          0.020499317001632097,
+          0.9560395291611862
+        ]
+      },
+      "actingIntent": "Guests turn toward each other, gentle nods.",
+      "contacts": [
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestA",
+          "arm": 0,
+          "desired": 0,
+          "solved": 0,
+          "clamp": 0,
+          "target": [
+            -2.692467310382058,
+            0.8,
+            -0.2599896538326709
+          ],
+          "hand": [
+            -2.692467310382058,
+            0.8,
+            -0.2599896538326709
+          ]
+        },
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestA",
+          "arm": 1,
+          "desired": 1.2412670766236366e-16,
+          "solved": 1.2412670766236366e-16,
+          "clamp": 0,
+          "target": [
+            -2.8024673103820583,
+            0.8,
+            -0.2599896538326709
+          ],
+          "hand": [
+            -2.8024673103820583,
+            0.8000000000000002,
+            -0.25998965383267086
+          ]
+        },
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestB",
+          "arm": 0,
+          "desired": 1.1102230246251565e-16,
+          "solved": 1.1102230246251565e-16,
+          "clamp": 0,
+          "target": [
+            3.0462207010386324,
+            0.752,
+            2.028816113309473
+          ],
+          "hand": [
+            3.0462207010386324,
+            0.7519999999999999,
+            2.028816113309473
+          ]
+        },
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestB",
+          "arm": 1,
+          "desired": 0,
+          "solved": 0,
+          "clamp": 0,
+          "target": [
+            2.936220701038632,
+            0.752,
+            2.028816113309473
+          ],
+          "hand": [
+            2.936220701038632,
+            0.752,
+            2.028816113309473
+          ]
+        }
+      ],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "hero",
+          "pos": [
+            -0.7900000000000054,
+            0,
+            -2.1
+          ],
+          "yaw": 0.08
+        },
+        {
+          "name": "mother",
+          "pos": [
+            0.45,
+            0,
+            -1.65
+          ],
+          "yaw": -0.65
+        },
+        {
+          "name": "aunt",
+          "pos": [
+            2.7,
+            0,
+            1.1
+          ],
+          "yaw": -0.05
+        },
+        {
+          "name": "mechanic",
+          "pos": [
+            2.15,
+            0,
+            -0.22
+          ],
+          "yaw": -0.2
+        },
+        {
+          "name": "mourner",
+          "pos": [
+            -2.9,
+            0,
+            1.2
+          ],
+          "yaw": 0.05
+        },
+        {
+          "name": "guestA",
+          "pos": [
+            -2.75,
+            0,
+            0.05
+          ],
+          "yaw": 3.1334225961889386
+        },
+        {
+          "name": "guestB",
+          "pos": [
+            2.98,
+            0,
+            2.32
+          ],
+          "yaw": 3.1030769509090677
+        }
+      ]
+    },
+    {
+      "shot": "S081",
+      "stage": 6,
+      "set": 1,
+      "recipe": "slowPush",
+      "insert": false,
+      "t": 353.47058823529414,
+      "cameraMotion": {
+        "offset": [
+          0.020184955560976107,
+          0.002813885796165213,
+          0.007253492150807537
+        ],
+        "strength": 0.9,
+        "position": [
+          -1.1590257419068095,
+          1.8300429696254836,
+          -0.06515803062393938
+        ],
+        "quaternion": [
+          -0.07802979580619833,
+          -0.08716617357325775,
+          -0.00640497876260185,
+          0.9931124736897076
+        ]
+      },
+      "actingIntent": "Daniel listens, hands relax.",
+      "contacts": [
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestA",
+          "arm": 0,
+          "desired": 1.1102230246251565e-16,
+          "solved": 1.1102230246251565e-16,
+          "clamp": 0,
+          "target": [
+            -2.6778098147274494,
+            0.8,
+            -0.2595230161559805
+          ],
+          "hand": [
+            -2.6778098147274494,
+            0.8,
+            -0.2595230161559804
+          ]
+        },
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestA",
+          "arm": 1,
+          "desired": 0,
+          "solved": 0,
+          "clamp": 0,
+          "target": [
+            -2.7878098147274497,
+            0.8,
+            -0.2595230161559805
+          ],
+          "hand": [
+            -2.7878098147274497,
+            0.8,
+            -0.2595230161559805
+          ]
+        },
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestB",
+          "arm": 0,
+          "desired": 0,
+          "solved": 0,
+          "clamp": 0,
+          "target": [
+            3.043349392868964,
+            0.752,
+            2.028719640829115
+          ],
+          "hand": [
+            3.043349392868964,
+            0.752,
+            2.028719640829115
+          ]
+        },
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestB",
+          "arm": 1,
+          "desired": 0,
+          "solved": 0,
+          "clamp": 0,
+          "target": [
+            2.933349392868964,
+            0.752,
+            2.028719640829115
+          ],
+          "hand": [
+            2.933349392868964,
+            0.752,
+            2.028719640829115
+          ]
+        }
+      ],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "hero",
+          "pos": [
+            -0.7899999999999975,
+            0,
+            -2.1
+          ],
+          "yaw": 0.08
+        },
+        {
+          "name": "mother",
+          "pos": [
+            0.45,
+            0,
+            -1.65
+          ],
+          "yaw": -0.65
+        },
+        {
+          "name": "aunt",
+          "pos": [
+            2.7,
+            0,
+            1.1
+          ],
+          "yaw": -0.05
+        },
+        {
+          "name": "mechanic",
+          "pos": [
+            2.15,
+            0,
+            -0.22
+          ],
+          "yaw": -0.2
+        },
+        {
+          "name": "mourner",
+          "pos": [
+            -2.9,
+            0,
+            1.2
+          ],
+          "yaw": 0.05
+        },
+        {
+          "name": "guestA",
+          "pos": [
+            -2.75,
+            0,
+            0.05
+          ],
+          "yaw": 3.086111984863101
+        },
+        {
+          "name": "guestB",
+          "pos": [
+            2.98,
+            0,
+            2.32
+          ],
+          "yaw": 3.112936045032081
+        }
+      ]
+    },
+    {
+      "shot": "S082",
+      "stage": 6,
+      "set": 1,
+      "recipe": "coffin",
+      "insert": false,
+      "t": 360.17647058823525,
+      "cameraMotion": {
+        "offset": [
+          -0.003277427276909985,
+          0.0034236213855081527,
+          -0.0009749073689060344
+        ],
+        "strength": 0.32,
+        "position": [
+          1.7267225727230917,
+          1.5634236213855082,
+          -0.600974907368906
+        ],
+        "quaternion": [
+          -0.09525507045777205,
+          0.2751173939613512,
+          0.027426034038811015,
+          0.9562869358873943
+        ]
+      },
+      "actingIntent": "Coffin as emotional reminder.",
+      "contacts": [
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestA",
+          "arm": 0,
+          "desired": 1.5700924586837752e-16,
+          "solved": 1.5700924586837752e-16,
+          "clamp": 0,
+          "target": [
+            -2.7131766095858567,
+            0.8,
+            -0.25946665549613473
+          ],
+          "hand": [
+            -2.7131766095858567,
+            0.8000000000000002,
+            -0.2594666554961346
+          ]
+        },
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestA",
+          "arm": 1,
+          "desired": 5.551115123125783e-17,
+          "solved": 0,
+          "clamp": 5.551115123125783e-17,
+          "target": [
+            -2.823176609585857,
+            0.8,
+            -0.25946665549613473
+          ],
+          "hand": [
+            -2.823176609585857,
+            0.8,
+            -0.2594666554961348
+          ]
+        },
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestB",
+          "arm": 0,
+          "desired": 4.577566798522237e-16,
+          "solved": 4.577566798522237e-16,
+          "clamp": 0,
+          "target": [
+            3.0254272184874393,
+            0.752,
+            2.028757280169765
+          ],
+          "hand": [
+            3.025427218487439,
+            0.7519999999999999,
+            2.028757280169765
+          ]
+        },
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestB",
+          "arm": 1,
+          "desired": 4.440892098500626e-16,
+          "solved": 4.440892098500626e-16,
+          "clamp": 0,
+          "target": [
+            2.915427218487439,
+            0.752,
+            2.028757280169765
+          ],
+          "hand": [
+            2.915427218487439,
+            0.752,
+            2.0287572801697644
+          ]
+        }
+      ],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "hero",
+          "pos": [
+            -0.7900000000000025,
+            0,
+            -2.1
+          ],
+          "yaw": 0.08
+        },
+        {
+          "name": "mother",
+          "pos": [
+            0.45,
+            0,
+            -1.65
+          ],
+          "yaw": -0.65
+        },
+        {
+          "name": "aunt",
+          "pos": [
+            2.7,
+            0,
+            1.1
+          ],
+          "yaw": -0.05
+        },
+        {
+          "name": "mechanic",
+          "pos": [
+            2.15,
+            0,
+            -0.22
+          ],
+          "yaw": -0.2
+        },
+        {
+          "name": "mourner",
+          "pos": [
+            -2.9,
+            0,
+            1.2
+          ],
+          "yaw": 0.05
+        },
+        {
+          "name": "guestA",
+          "pos": [
+            -2.75,
+            0,
+            0.05
+          ],
+          "yaw": 3.200260527284357
+        },
+        {
+          "name": "guestB",
+          "pos": [
+            2.98,
+            0,
+            2.32
+          ],
+          "yaw": 3.174449565582875
+        }
+      ]
+    },
+    {
+      "shot": "S083",
+      "stage": 6,
+      "set": 1,
+      "recipe": "exiting",
+      "insert": false,
+      "t": 365.8235294117647,
+      "cameraMotion": {
+        "offset": [
+          -0.0008930647626783075,
+          0.010928058658381371,
+          0.010181112151591601
+        ],
+        "strength": 0.68,
+        "position": [
+          -0.1308930647626783,
+          1.7109280586583813,
+          1.7601811121515916
+        ],
+        "quaternion": [
+          -0.0327396630643411,
+          0.17397328613246738,
+          0.005672569311614948,
+          0.9841896322010858
+        ]
+      },
+      "actingIntent": "Daniel turns to leave.",
+      "contacts": [
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestA",
+          "arm": 0,
+          "desired": 5.551115123125783e-17,
+          "solved": 5.551115123125783e-17,
+          "clamp": 0,
+          "target": [
+            -2.6707371664825375,
+            0.8,
+            -0.2590490493590038
+          ],
+          "hand": [
+            -2.6707371664825375,
+            0.8,
+            -0.25904904935900386
+          ]
+        },
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestA",
+          "arm": 1,
+          "desired": 4.577566798522237e-16,
+          "solved": 4.577566798522237e-16,
+          "clamp": 0,
+          "target": [
+            -2.7807371664825378,
+            0.8,
+            -0.2590490493590038
+          ],
+          "hand": [
+            -2.7807371664825373,
+            0.8000000000000002,
+            -0.2590490493590038
+          ]
+        },
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestB",
+          "arm": 0,
+          "desired": 0,
+          "solved": 0,
+          "clamp": 0,
+          "target": [
+            3.0541786205426154,
+            0.752,
+            2.0292318096591675
+          ],
+          "hand": [
+            3.0541786205426154,
+            0.752,
+            2.0292318096591675
+          ]
+        },
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestB",
+          "arm": 1,
+          "desired": 0,
+          "solved": 0,
+          "clamp": 0,
+          "target": [
+            2.944178620542615,
+            0.752,
+            2.0292318096591675
+          ],
+          "hand": [
+            2.944178620542615,
+            0.752,
+            2.0292318096591675
+          ]
+        }
+      ],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "hero",
+          "pos": [
+            -0.995,
+            0,
+            -1.89
+          ],
+          "yaw": 0.5
+        },
+        {
+          "name": "mother",
+          "pos": [
+            0.45,
+            0,
+            -1.65
+          ],
+          "yaw": -0.65
+        },
+        {
+          "name": "aunt",
+          "pos": [
+            2.7,
+            0,
+            1.1
+          ],
+          "yaw": -0.05
+        },
+        {
+          "name": "mechanic",
+          "pos": [
+            2.15,
+            0,
+            -0.22
+          ],
+          "yaw": -0.2
+        },
+        {
+          "name": "mourner",
+          "pos": [
+            -2.9,
+            0,
+            1.2
+          ],
+          "yaw": 0.05
+        },
+        {
+          "name": "guestA",
+          "pos": [
+            -2.75,
+            0,
+            0.05
+          ],
+          "yaw": 3.063245319990651
+        },
+        {
+          "name": "guestB",
+          "pos": [
+            2.98,
+            0,
+            2.32
+          ],
+          "yaw": 3.0757296010174744
+        }
+      ]
+    },
+    {
+      "shot": "S084",
+      "stage": 6,
+      "set": 1,
+      "recipe": "finalHold",
+      "insert": false,
+      "t": 369.88235294117646,
+      "cameraMotion": {
+        "offset": [
+          -0.003280015038122661,
+          -0.012813691943233018,
+          -0.006817266481636874
+        ],
+        "strength": 0.9,
+        "position": [
+          -0.058280015038122655,
+          1.547186308056767,
+          0.7831827335183632
+        ],
+        "quaternion": [
+          -0.020092566623664508,
+          0.21034384788055535,
+          0.004640858465443107,
+          0.9774099533245911
+        ]
+      },
+      "actingIntent": "Quiet final reflection and lowered shoulders.",
+      "contacts": [
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestA",
+          "arm": 0,
+          "desired": 1.1102230246251565e-16,
+          "solved": 5.551115123125783e-17,
+          "clamp": 5.551115123125783e-17,
+          "target": [
+            -2.706884208220728,
+            0.8,
+            -0.25977211881472867
+          ],
+          "hand": [
+            -2.706884208220728,
+            0.8,
+            -0.2597721188147288
+          ]
+        },
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestA",
+          "arm": 1,
+          "desired": 5.551115123125783e-17,
+          "solved": 5.551115123125783e-17,
+          "clamp": 0,
+          "target": [
+            -2.816884208220728,
+            0.8,
+            -0.25977211881472867
+          ],
+          "hand": [
+            -2.816884208220728,
+            0.8,
+            -0.2597721188147286
+          ]
+        },
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestB",
+          "arm": 0,
+          "desired": 0,
+          "solved": 0,
+          "clamp": 0,
+          "target": [
+            3.0167527818932784,
+            0.752,
+            2.0291718737271687
+          ],
+          "hand": [
+            3.0167527818932784,
+            0.752,
+            2.0291718737271687
+          ]
+        },
+        {
+          "id": "quiet-guest-hands",
+          "name": "guestB",
+          "arm": 1,
+          "desired": 4.577566798522237e-16,
+          "solved": 4.577566798522237e-16,
+          "clamp": 0,
+          "target": [
+            2.906752781893278,
+            0.752,
+            2.0291718737271687
+          ],
+          "hand": [
+            2.906752781893278,
+            0.7519999999999999,
+            2.0291718737271682
+          ]
+        }
+      ],
+      "closePairs": [],
+      "actorRoots": [
+        {
+          "name": "hero",
+          "pos": [
+            -0.79,
+            0,
+            -2.1
+          ],
+          "yaw": 0.08
+        },
+        {
+          "name": "mother",
+          "pos": [
+            0.45,
+            0,
+            -1.65
+          ],
+          "yaw": -0.65
+        },
+        {
+          "name": "aunt",
+          "pos": [
+            2.7,
+            0,
+            1.1
+          ],
+          "yaw": -0.05
+        },
+        {
+          "name": "mechanic",
+          "pos": [
+            2.15,
+            0,
+            -0.22
+          ],
+          "yaw": -0.2
+        },
+        {
+          "name": "mourner",
+          "pos": [
+            -2.9,
+            0,
+            1.2
+          ],
+          "yaw": 0.05
+        },
+        {
+          "name": "guestA",
+          "pos": [
+            -2.75,
+            0,
+            0.05
+          ],
+          "yaw": 3.1799382055471277
+        },
+        {
+          "name": "guestB",
+          "pos": [
+            2.98,
+            0,
+            2.32
+          ],
+          "yaw": 3.2042527916558057
+        }
+      ]
+    }
+  ]
+}

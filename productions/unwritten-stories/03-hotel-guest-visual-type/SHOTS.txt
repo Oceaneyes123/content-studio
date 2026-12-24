@@ -1,0 +1,95 @@
+S001 0.00–4.24 hall/empty: Every room in the Ashford Hotel had been empty at some point.
+S002 4.24–5.29 hall/door: Except Room 308.
+S003 5.29–10.59 hall/empty: Someone had paid for that room every month for twenty years. But nobody currently working
+S004 10.59–15.53 hall/empty: at the hotel had ever seen the man whose name was on the register.
+S005 15.53–18.35 reception/ring: Then, one night, the telephone at reception rang.
+S006 18.35–19.76 reception/display: The display said 308.
+S007 19.76–24.71 reception/phone: A man on the other end asked, “Could you tell Daniel Mercer I'm here?”
+S008 24.71–27.88 reception/ledger: Owen, the night receptionist, checked the register. Daniel Mercer
+S009 27.88–31.06 reception/ledger: was the only person ever booked into Room 308.
+S010 31.06–34.94 reception/reaction: The caller's name, he would soon discover, was also Daniel Mercer.
+S011 34.94–39.18 exterior/establish: Owen had taken the night shift six weeks earlier. The Ashford was
+S012 39.18–43.41 exterior/establish: a small hotel, squeezed between two buildings on a quiet street. Most
+S013 43.41–46.94 exterior/establish: guests stayed one night, showered, slept, and disappeared before breakfast.
+S014 46.94–51.53 reception/booking: But whenever Owen tried to assign Room 308, the booking system turned red.
+S015 51.53–56.12 reception/booking: The same name appeared, followed by a note: permanent reservation. Do not release.
+S016 56.12–61.76 room/cleaner: One morning, Owen asked Elena, who cleaned the third floor, whether she'd ever met the guest.
+S017 61.76–63.18 room/cleaner: She shook her head.
+S018 63.18–67.41 room/cleaner: “I clean the room on Tuesdays,” she said. “It never needs cleaning.”
+S019 67.41–72.00 room/empty: No used towels. No open bottles of shampoo. No luggage. The bed looked
+S020 72.00–76.59 room/empty: exactly the same every week, as if nobody had ever sat on it.
+S021 76.59–81.18 room/think: That should have convinced Owen that the room was empty. Instead, he wondered
+S022 81.18–85.76 room/think: why somebody would spend so much money pretending to stay in a hotel.
+S023 85.76–91.41 reception/ledger: He checked the old paper ledgers. There was a payment for every month since October, twenty
+S024 91.41–97.06 reception/ledger: years earlier. The rate was much lower than the hotel's normal price, but the payments had
+S025 97.06–102.35 reception/ledger: never been late. Every entry was marked with the same note: held for D. Mercer.
+S026 102.35–107.65 reception/ledger: One detail bothered him. Other guests' records included an arrival date and a departure date.
+S027 107.65–108.71 reception/blank: Daniel's had neither.
+S028 108.71–114.35 reception/phone: Owen called the retired manager, who had run the hotel before the new owners took over.
+S029 114.35–116.12 reception/reaction: He remembered the reservation immediately.
+S030 116.12–120.71 reception/phone: “I made a promise,” he told Owen. “A man paid us to keep
+S031 120.71–125.29 reception/phone: that room available. It was a slow hotel back then. We agreed on
+S032 125.29–129.18 reception/phone: a rate, and I asked the new owners to honor it.”
+S033 129.18–130.94 reception/phone: “Did Mr. Mercer ever stay?”
+S034 130.94–132.00 reception/reaction: The manager paused.
+S035 132.00–134.82 reception/phone: “Not exactly. The room was for someone else.”
+S036 134.82–138.71 reception/reaction: He wouldn't say anything more. He only asked Owen to leave
+S037 138.71–142.24 reception/reaction: the reservation untouched until the person it belonged to arrived.
+S038 142.24–144.71 hall/door: That was three nights before the call.
+S039 144.71–147.88 reception/ring: When the telephone in Room 308 rang through to
+S040 147.88–150.71 reception/ring: reception, Owen assumed somebody had entered by mistake.
+S041 150.71–153.88 reception/phone: But the man speaking sounded confused rather than threatening.
+S042 153.88–159.18 room/danielPhone: “I'm in the room,” he said. “I have the key. My father should be here.”
+S043 159.18–164.47 hall/walk: Owen took the stairs to the third floor. A light was shining beneath the door.
+S044 164.47–169.76 room/danielKey: Inside stood a man about his age, holding an old brass key with a worn
+S045 169.76–175.06 room/danielKey: wooden tag attached. None of the keys currently used by the hotel looked like it.
+S046 175.06–180.71 hall/courtyard: Room 308 had two entrances. One opened onto the corridor. The other led to an exterior
+S047 180.71–186.35 hall/courtyard: walkway connected to the old courtyard stairs. The hotel no longer directed guests that way, but
+S048 186.35–192.00 hall/courtyard: the entrance remained usable. That explained how the man had reached the room without passing reception.
+S049 192.00–193.76 room/id: Owen asked him for identification.
+S050 193.76–195.53 room/id: His name was Daniel Mercer.
+S051 195.53–197.29 room/id: He was twenty-nine years old.
+S052 197.29–199.76 reception/ledger: But the reservation was twenty years old.
+S053 199.76–202.94 reception/reaction: He would have been nine when it was made.
+S054 202.94–208.59 room/talk: “That's my father,” he said when Owen showed him the register. “We have the same name.”
+S055 208.59–213.88 memory/family: Daniel explained that the Ashford had once been the only place his parents could afford
+S056 213.88–219.18 memory/family: after their house flooded. For three months, they had lived together in that exact room.
+S057 219.18–220.59 memory/parting: Then his parents separated.
+S058 220.59–225.88 memory/parting: His father had made promises before. He had missed birthdays, broken appointments, and disappeared for
+S059 225.88–231.18 memory/parting: days when Daniel needed him most. When his mother finally moved them away, Daniel was
+S060 231.18–235.76 memory/parting: angry enough to tell his father he never wanted to see him again.
+S061 235.76–239.29 memory/key: His father gave him the hotel's old courtyard key anyway.
+S062 239.29–244.24 memory/key: “If you change your mind,” he had said, “you know where to find me.”
+S063 244.24–248.82 memory/box: Daniel's mother had kept the key in a small box. He had found
+S064 248.82–253.41 memory/box: it recently while sorting through her belongings. He had come to the hotel
+S065 253.41–258.00 memory/box: hoping to find his father and finally ask him why he'd stopped trying.
+S066 258.00–261.53 reception/two: Owen took Daniel downstairs and called the retired manager again.
+S067 261.53–266.12 reception/drawer: This time, the manager asked whether they had checked the locked drawer beneath
+S068 266.12–270.35 reception/drawer: the reception desk. The key was inside the hotel's old cash tin.
+S069 270.35–275.65 reception/letters: In the drawer, Owen found a thick bundle of envelopes. They were all addressed to
+S070 275.65–280.59 reception/letters: Daniel Mercer, Room 308. They had been mailed from different addresses, over many years.
+S071 280.59–282.35 reception/letters: The oldest one explained everything.
+S072 282.35–287.29 reception/ledger: Daniel's father had booked the room in his son's name. He hadn't been living
+S073 287.29–292.24 reception/ledger: there. He hadn't even been paying for somewhere to sleep. He was paying the
+S074 292.24–296.82 reception/ledger: hotel to keep one promise to a child who no longer trusted him.
+S075 296.82–301.41 memory/door: He was leaving the door open, without demanding that Daniel walk through it.
+S076 301.41–306.35 reception/letters: Some letters contained birthday wishes. Others were apologies. A few were just ordinary accounts
+S077 306.35–311.29 reception/letters: of his day, written for somebody he hoped would eventually want to know him.
+S078 311.29–315.18 reception/final: And there was a final envelope, delivered recently by a relative.
+S079 315.18–317.65 reception/final: His father had died six weeks earlier.
+S080 317.65–319.76 reception/read: Daniel read the last letter silently.
+S081 319.76–323.29 reception/read: When he finished, he said, “I thought he forgot me.”
+S082 323.29–327.53 reception/key: He sat at the desk and turned the brass key over in
+S083 327.53–331.76 reception/key: his hand. Then he asked Owen if he could keep the letters.
+S084 331.76–334.24 reception/two: Of course he could. They were his.
+S085 334.24–339.53 reception/read: Daniel didn't say he'd forgiven his father. He didn't suddenly pretend that twenty years of
+S086 339.53–344.82 reception/read: silence had been easy. But he no longer believed the silence meant nobody was waiting.
+S087 344.82–347.29 room/night: He spent the night in Room 308.
+S088 347.29–351.18 reception/return: The following morning, he returned the key. He asked Owen to
+S089 351.18–354.71 reception/return: close the reservation. Another guest could use the room now.
+S090 354.71–358.94 reception/checkout: Owen opened the register, found the twenty-year-old entry, and finally filled in
+S091 358.94–362.82 reception/checkout: the two spaces that had been empty for all those years.
+S092 362.82–363.88 reception/arrival: Arrival: last night.
+S093 363.88–364.94 reception/departure: Departure: this morning.
+S094 364.94–368.12 room/morning: The hotel guest who had never checked out had,
+S095 368.12–370.94 room/morning: until that night, never checked in at all.

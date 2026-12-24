@@ -1,0 +1,8 @@
+# Unwritten Stories 02 — My Neighbor Knocked at 2:17 AM
+Interactive silent 3D review cut. 983 verified narration words at estimated 170 WPM (346.94 sec); no audio, music, sound or Colab. All timings provisional. Serve Content Studio repository root over HTTP and open /productions/unwritten-stories/02-neighbor-217-visual-type/index.html. Node24; channel npm ci. Shared Room 404 cast rig and Three.js; no outside art. Controls play/pause, seek, estimated captions. Three main sets: Evan apartment, shared hall and Mrs Bell apartment, plus a memory variant. Number 12 left, Mrs Bell's door right; recurring clock and hall reveal. No physical death shown. Materials are episode-local. Artistic approval and real audio timing pending.
+
+Visual polish variant: 94 individualized shot recipes; richer procedural details and practicals, low-poly shared rig preserved. Baseline original remains unchanged. Run CHROMIUM_BIN=/tmp/chromium LD_LIBRARY_PATH=/tmp node verify.mjs for full midpoint checks. All captions and cues are estimated / silent; no creative approval or audio conformance implied.
+
+Acting and detail v3. Preserve original polished cut; 94 shot timing identical. Story-specific gaze, gesture and hand anchors; two door number plaques, low-key practical modulation, shoe rack and late family photograph, real door/clock/phone/cup evidence beats. See acting contact report for sampled wrist target distances and coarse root pairs; not finger-perfect collision certification.
+
+Final in-scene typography pass: see `VISUAL_TYPE_REVIEW.md`. Existing caption styling/timing, acting and continuous camera movement are unchanged.

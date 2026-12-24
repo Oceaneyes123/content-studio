@@ -1,0 +1,84 @@
+S001  0.00–6.71s words 0:19 Daniel was walking home when he saw his own face outside a funeral home. Beneath the photograph were his
+S002  6.71–13.41s words 19:38 name, his birthday, and the date he had supposedly died. Three days ago. Through the glass doors, he could
+S003  13.41–17.29s words 38:49 see his mother sitting in the front row. She was crying.
+S004  17.29–18.35s words 49:52 Daniel stepped inside.
+S005  18.35–22.24s words 52:63 A woman near the entrance dropped the flowers she was holding.
+S006  22.24–25.06s words 63:71 “You can't be here,” she whispered. “You're dead.”
+S007  25.06–27.88s words 71:79 Daniel almost laughed. Then he noticed the coffin.
+S008  27.88–34.59s words 79:98 He had been away for six years. After an argument with his family, he'd moved across the country and
+S009  34.59–41.29s words 98:117 stopped answering their calls. Last week, he'd decided to come home without telling anyone. He'd imagined an awkward dinner,
+S010  41.29–43.41s words 117:123 maybe a few apologies. Not this.
+S011  43.41–49.06s words 123:139 His aunt recognized him first. She grabbed his wrist and pulled him into the empty corridor.
+S012  49.06–51.53s words 139:146 “Daniel, please. Not in front of everyone.”
+S013  51.53–53.29s words 146:151 “Who is in that coffin?”
+S014  53.29–55.06s words 151:156 She glanced toward the hall.
+S015  55.06–56.82s words 156:161 “Your mother needs to explain.”
+S016  56.82–63.53s words 161:180 Daniel pulled away. On a table beside the corridor was a guestbook. He flipped through the pages, expecting to
+S017  63.53–70.24s words 180:199 see relatives. Half the names meant nothing to him. People had written about his kindness, his terrible jokes, and
+S018  70.24–73.41s words 199:208 the hours he'd spent helping them fix their cars.
+S019  73.41–75.53s words 208:214 Daniel couldn't even change a tire.
+S020  75.53–78.71s words 214:223 A stranger approached. He wore a faded mechanic's jacket.
+S021  78.71–83.29s words 223:236 “I worked with him for four years,” he said. “Are you his brother?”
+S022  83.29–84.71s words 236:240 Daniel stared at him.
+S023  84.71–86.47s words 240:245 “Who did you work with?”
+S024  86.47–87.88s words 245:249 “Daniel. At the garage.”
+S025  87.88–96.71s words 249:274 The stranger held out a folded photograph. Three men were standing beside an old truck. The one in the middle had Daniel's face. Almost exactly.
+S026  96.71–100.24s words 274:284 But there was a small scar above his left eyebrow.
+S027  100.24–105.88s words 284:300 Daniel knew that scar. He'd accidentally given it to his twin brother when they were twelve.
+S028  105.88–106.24s words 300:301 Aaron.
+S029  106.24–109.41s words 301:310 They hadn't spoken since the night Daniel left home.
+S030  109.41–111.53s words 310:316 Daniel walked straight to his mother.
+S031  111.53–113.65s words 316:322 “That's Aaron in there, isn't it?”
+S032  113.65–118.59s words 322:336 She looked up. For a second, she seemed relieved. Then she took his hand.
+S033  118.59–118.94s words 336:337 “Yes.”
+S034  118.94–120.71s words 337:342 “Why is my name outside?”
+S035  120.71–122.47s words 342:347 She didn't answer quickly enough.
+S036  122.47–133.76s words 347:379 Daniel imagined the worst: a life insurance policy, a bank account, his signature somewhere he had never signed. Had Aaron stolen more than his face? Had his family helped him do it?
+S037  133.76–136.59s words 379:387 “Where are the paperwork and accounts?” Daniel asked.
+S038  136.59–138.71s words 387:393 His mother stood. “Come with me.”
+S039  138.71–151.06s words 393:428 In a small office behind the hall, she opened her bag. There was Aaron's death certificate, bearing his own name. There were hospital bills and a receipt for the funeral. Everything was addressed to Aaron.
+S040  151.06–155.29s words 428:440 The only place Daniel's name appeared was on the printed memorial notice.
+S041  155.29–156.71s words 440:444 “Why?” he asked again.
+S042  156.71–168.35s words 444:477 His mother took out an old phone. Its screen was cracked. She opened a folder of pictures: Aaron at the garage, Aaron cooking dinner, Aaron holding a tiny baby in a yellow blanket.
+S043  168.35–171.18s words 477:485 Daniel hadn't known his brother had a daughter.
+S044  171.18–174.35s words 485:494 “Her name is Lucy,” his mother said. “She's seven.”
+S045  174.35–181.06s words 494:513 It had begun years earlier, after their father died. Aaron had moved away and introduced himself to almost everyone
+S046  181.06–187.76s words 513:532 as Daniel. At first, it had been a joke between mechanics. The brothers had always traded names as children
+S047  187.76–193.06s words 532:547 to confuse their teachers. But Aaron had let it become part of his new life.
+S048  193.06–199.76s words 547:566 He'd spent years feeling like the disappointing twin. Their father had praised Daniel, then compared every one of Aaron's
+S049  199.76–205.76s words 566:583 mistakes to him. When Aaron moved away, being called Daniel felt like a chance to start again.
+S050  205.76–213.88s words 583:606 His mother had learned about it too late. She had urged him to tell his friends the truth. He kept promising he would.
+S051  213.88–215.29s words 606:610 Then he became ill.
+S052  215.29–225.88s words 610:640 In the hospital, he had asked her to invite his friends to his funeral. He had been afraid that an invitation under the name Aaron would mean nothing to them.
+S053  225.88–232.59s words 640:659 His mother had arranged the memorial under the only name they'd recognize. She'd used an old photograph of Daniel
+S054  232.59–239.29s words 659:678 that Aaron had kept as his profile picture. She had meant to explain during the service. But she hadn't
+S055  239.29–240.35s words 678:681 found the courage.
+S056  240.35–242.12s words 681:686 Daniel stared at the photo.
+S057  242.12–243.88s words 686:691 “You let them bury me.”
+S058  243.88–245.65s words 691:696 Her eyes filled with tears.
+S059  245.65–253.06s words 696:717 “I let your brother spend his life thinking he needed to be someone else. I didn't know how to undo that.”
+S060  253.06–258.35s words 717:732 A little girl appeared in the doorway. She held a funeral program against her chest.
+S061  258.35–259.76s words 732:736 “Are you my uncle?”
+S062  259.76–264.35s words 736:749 Daniel nodded. Lucy looked from his face to the photograph in her hands.
+S063  264.35–268.24s words 749:760 “Dad said you looked like him. I thought he was joking.”
+S064  268.24–277.41s words 760:786 She turned over the program. On the back she'd drawn a garage with three people standing outside: herself, her father, and someone she had labeled UNCLE.
+S065  277.41–283.76s words 786:804 “Sometimes Dad said another name when he talked in his sleep,” Lucy said. “Was Aaron somebody he knew?”
+S066  283.76–288.71s words 804:818 Daniel looked at his mother. She began to speak. He gently shook his head.
+S067  288.71–291.18s words 818:825 “It was his name,” he told Lucy.
+S068  291.18–293.65s words 825:832 She frowned. “But everyone calls him Daniel.”
+S069  293.65–296.82s words 832:841 “Your dad was Aaron. And he was my brother.”
+S070  296.82–303.53s words 841:860 He sat beside her on the floor and showed her a picture of the twins when they were little.
+S071  303.53–310.24s words 860:879 Then he told her about the scar, and how Aaron had insisted it made him look like a pirate.
+S072  310.24–314.12s words 879:890 Lucy laughed. For the first time that afternoon, Daniel did too.
+S073  314.12–320.47s words 890:908 When the service began again, he walked to the front. The mechanic stopped talking. The hall went quiet.
+S074  320.47–328.94s words 908:932 Daniel took the printed memorial notice from its stand and turned it around. On the blank back, he wrote one name in large letters.
+S075  328.94–329.29s words 932:933 AARON.
+S076  329.29–331.41s words 933:939 He placed it beside the photograph.
+S077  331.41–339.18s words 939:961 “There's been a mistake,” he told the people gathered there. “I'm Daniel. The man you came here to remember was my brother.”
+S078  339.18–343.41s words 961:973 He expected whispers and anger. Instead, the mechanic slowly raised his hand.
+S079  343.41–346.94s words 973:983 “Whatever his name was,” he said, “he was my friend.”
+S080  346.94–350.12s words 983:992 One by one, the others began to tell stories.
+S081  350.12–356.82s words 992:1011 And as Daniel listened, he realized something. For years, he'd believed Aaron had wanted to take his place. But
+S082  356.82–363.53s words 1011:1030 Aaron hadn't wanted Daniel's life at all. He'd only wanted a life where nobody told him he was less.
+S083  363.53–368.12s words 1030:1043 Daniel had walked into a funeral to discover who had stolen his name.
+S084  368.12–371.65s words 1043:1053 He left knowing the name of the brother he'd lost.

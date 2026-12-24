@@ -1,0 +1,14 @@
+# Funeral environment and shot coverage review
+Updated all seven recurring sets (exterior, hall, corridor, office, garage, childhood and hospital). Added wood/stone/linoleum surfaces, architectural trim, recessed openings, chapel arches, realistic furniture and storage, paper/prop readability, practical lights and shadow grounding. Used shot-specific palettes (cold approach, warm mourning hall, restrained office, cool garage and hospital, warm remembered childhood). Preserved shared Room 404 rig and episode timeline.
+
+Replaced repetitive modulo-5 camera cycling with 41 purposeful recipe types across all 84 original shots. The shot-design-audit.json includes actual midpoint recipe, set and shot and written purpose for every shot. The close memorial comparison is deliberately repeated with transformed name (Daniel → Aaron); evidence repeats now change their information or point of view. Added drop/reaction staging, speaker-specific gestures, different guestbook pages, separate profile phone texture, child program cover before drawing reveal, proper framing of twin photo and distinct closing board placement and address shots. Direct dialogue gestures follow the scripted speakers. No speech audio, WPM or script change.
+
+Validation: exact 1053 narration words and 84 contiguous shot spans, 371.647 seconds estimated 170 WPM. All 84 actual midpoint samples and reverse-seek byte-identity test passed, and four opening motion frames differ. Adjacent 64x32 image-only RGB mean-difference probe identified 0 near-repeated pairs under threshold 8 (heuristic, not a quality guarantee). Minimum difference 21.51 Review all 84 sampled stills, not uninterrupted playback. All seven sets observed. Before/after matched sheet includes the exterior hook, chapel entry, corridor evidence, office/phone, flashbacks, daughter and ending. Remaining: non-photorealistic stylized draft; production-quality cloth and hand contacts need manual review, real narration timing, render and creative approval deferred. No full audio/video export, push, or ZIP.
+
+Preview from Content Studio root: python3 -m http.server 8091 --bind 127.0.0.1 then /productions/unwritten-stories/01-own-funeral/index.html
+Sample-only audit: CHROMIUM_BIN=/tmp/chromium LD_LIBRARY_PATH=/tmp node render.mjs --samples-only --audit
+
+Final correction: continuous front-row mother chair and smaller program prop, distinct final placement angle.
+
+## Shared faceted caption treatment
+Matched Hotel overlay precisely: 19px bold DejaVu Sans, warm cream caption text, angular dark panel with cut corners and thin muted gold highlight, compact angular header. 199 captions checked with actual browser font metrics: 0 text/geometry failures; widest caption 490.84 px; panel starts y=311, ends y=346; all one line. Full 84-shot midpoint audit, reverse seek and motion tests passed; sampled evidence and caption legibility reviewed. No scene, camera, timing, or audio changes.
