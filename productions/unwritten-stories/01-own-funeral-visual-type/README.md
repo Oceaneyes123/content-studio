@@ -1,7 +1,10 @@
-# Funeral episode — silent review draft
-Source: private Google Doc, 1053 exact spoken words; estimated 170 WPM, no real audio or timing verification. SCRIPT.md words match verified narration; timing.estimated.json explicitly provisional; SHOTS.txt covers all words. No recording, sound or music was used. No shared channel files changed.
-Serve Content Studio repo root over a local HTTP server and open productions/unwritten-stories/01-own-funeral-visual-type/index.html. The entry point offers play, seek and optional captions. The deterministic Three.js shared rig render uses absolute seconds with code-built sets, actor motion, direct camera changes and clue inserts. Run node render.mjs from this episode directory to render to MP4 via Chromium+ffmpeg (default 12 FPS), or node render.mjs --samples-only for frame checks. Requires channel npm ci, Node 24 and Chromium. Draft is not release-ready; no audio timing/human creative approval, detailed per-frame contact or uninterrupted viewing verified.
+# Funeral episode — narration-synced audio review build
+Source: `SCRIPT.md` (1053 exact spoken words) and `voiceover/narration.wav` (48 kHz mono PCM, `386.824 s`, VoxCPM2 multi-speaker cast). `timing.json` is built from waveform-reviewed `faster-whisper` (`small.en`) alignment (`0` script mismatch spans, `0` timing issues, `163.3 WPM`, `84` shots, `213` captions). The prior `timing.estimated.json` (`371.65 s`, 170 WPM) is preserved for reference only.
 
-December 24 environment and repetition pass: see DESIGN_REVIEW.md; environment-design.js and camera-design.js are episode-local. For all 84 still midpoint samples, run node render.mjs --samples-only --audit; use CHROMIUM_BIN and LD_LIBRARY_PATH for an alternate installed Chromium runtime. Full video rendering remains deferred.
+Audio: `sound-design/build_sound.py` synthesizes 48 kHz stereo 24-bit stems (`music.wav`, `ambience.wav`, `foley.wav`) and loudness-normalizes `sound-design/Own-Funeral-mix.wav` (`-15.51 LUFS` integrated, `-1.49 dBTP`). See `sound-design/sound-design.md` and `sound-design/events.json` for cue timings and pending listening checks.
 
-Final in-scene typography pass: see `VISUAL_TYPE_REVIEW.md`. Existing caption styling/timing, acting and continuous camera movement are unchanged.
+Serve the repo root over an HTTP Range-capable (`206 Partial Content`) server and open `productions/unwritten-stories/01-own-funeral-visual-type/index.html` to play/seek the synced audio + picture with caption and mute toggles. Run `node render.mjs --samples-only` to verify shots, captions, and seek determinism, or `node render.mjs` to encode `01-own-funeral-synced.mp4` with the mixed audio track muxed in (AAC 192 kbps stereo).
+
+December 24 environment and repetition pass: see DESIGN_REVIEW.md; environment-design.js and camera-design.js are episode-local. For all 84 still midpoint samples, run node render.mjs --samples-only --audit; use CHROMIUM_BIN and LD_LIBRARY_PATH for an alternate installed Chromium runtime. Full video rendering remains deferred until requested.
+
+Final in-scene typography pass: see `VISUAL_TYPE_REVIEW.md`.

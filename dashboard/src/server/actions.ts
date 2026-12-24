@@ -216,6 +216,9 @@ export async function setStage(id: string, stageId: string, _previous: FormState
 export async function removeRecord(entity: "channel" | "engine" | "production", id: string) {
   return submit(async (tx) => {
     if (entity === "channel") {
+      if (await tx.analyticsConnection.findUnique({ where: { channelId: id }, select: { channelId: true } })) {
+        throw new CommandError("Disconnect YouTube in Analytics before removing this channel.");
+      }
       const channel = await tx.channel.delete({ where: { id } });
       await tx.workflow.deleteMany({ where: { id: `channel-${id}` } });
       await activity(tx, entity, id, `Removed ${channel.name}`);

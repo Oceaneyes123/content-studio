@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Activity, Archive, AudioLines, BookOpen, CalendarDays, ChevronDown, CircleCheck, Clapperboard, Cpu, Film, Inbox, Layers, ListTodo, Menu, Moon, PanelLeftClose, PanelLeftOpen, Plus, Search, Settings, Sun, X } from "lucide-react";
+import { Activity, Archive, AudioLines, BookOpen, CalendarDays, ChartNoAxesColumn, ChevronDown, CircleCheck, Clapperboard, Cpu, Film, Inbox, Layers, ListTodo, Menu, Moon, PanelLeftClose, PanelLeftOpen, Plus, Search, Settings, Sun, X } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { SearchSuggestions } from "./search-suggestions";
@@ -10,6 +10,7 @@ import { useShellState } from "./shell-state";
 
 const workspace = [
   ["/", "Overview", Layers], ["/ideas", "Idea Inbox", Inbox], ["/productions", "Productions", Film],
+  ["/analytics", "Analytics", ChartNoAxesColumn],
   ["/resources/approvals", "Approvals", CircleCheck, "P1"], ["/resources/calendar", "Publishing Calendar", CalendarDays, "P5"],
 ] as const;
 const resources = [

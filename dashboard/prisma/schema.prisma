@@ -67,8 +67,159 @@ model Channel {
   workflow          Workflow?         @relation(fields: [workflowId], references: [id], onDelete: SetNull)
   ideas             Idea[]
   productions       Production[]
+  analytics         AnalyticsConnection?
   createdAt         DateTime          @default(now())
   updatedAt         DateTime          @updatedAt
+}
+
+enum AnalyticsState {
+  ACTIVE
+  EXPIRED
+  DISCONNECTING
+}
+
+model AnalyticsConnection {
+  channelId          String @id
+  channel            Channel @relation(fields: [channelId], references: [id], onDelete: Restrict)
+  youtubeChannelId   String @unique
+  credentialRef      String @unique
+  state              AnalyticsState @default(ACTIVE)
+  title              String?
+  thumbnailUrl       String?
+  verifiedAt         DateTime?
+  lastSuccessfulSync DateTime?
+  reportStart        String?
+  reportEnd          String?
+  syncLeaseId        String?
+  syncLeaseUntil     DateTime?
+  quotaPausedUntil   DateTime?
+  videos             YouTubeVideo[]
+  dailyMetrics       ChannelDailyMetric[]
+  historyCoverage    AnalyticsDayCoverage[]
+  periods            AnalyticsPeriod[]
+  syncRuns           AnalyticsSyncRun[]
+  reports            AnalyticsReport[]
+}
+
+model YouTubeVideo {
+  connectionId String
+  connection   AnalyticsConnection @relation(fields: [connectionId], references: [channelId], onDelete: Cascade)
+  videoId      String
+  title        String
+  publishedAt  DateTime
+  contentType  String?
+  dailyMetrics VideoDailyMetric[]
+
+  @@id([connectionId, videoId])
+}
+
+model ChannelDailyMetric {
+  connectionId          String
+  connection            AnalyticsConnection @relation(fields: [connectionId], references: [channelId], onDelete: Cascade)
+  day                   String
+  contentFilter         String @default("ALL")
+  views                 BigInt
+  estimatedMinutes      Float
+  averageViewSeconds    Float
+  subscribersGained     BigInt
+  subscribersLost       BigInt
+
+  @@id([connectionId, day, contentFilter])
+}
+
+model VideoDailyMetric {
+  connectionId       String
+  videoId            String
+  video              YouTubeVideo @relation(fields: [connectionId, videoId], references: [connectionId, videoId], onDelete: Cascade)
+  day                String
+  contentType        String
+  views              BigInt
+  estimatedMinutes   Float
+  averagePercentage  Float
+  subscribersGained  BigInt
+
+  @@id([connectionId, videoId, day, contentType])
+  @@index([connectionId, day])
+}
+
+model AnalyticsDayCoverage {
+  connectionId String
+  connection   AnalyticsConnection @relation(fields: [connectionId], references: [channelId], onDelete: Cascade)
+  day          String
+  channelChecked Boolean @default(true)
+  videoChecked   Boolean @default(true)
+
+  @@id([connectionId, day])
+}
+
+model AnalyticsPeriod {
+  connectionId  String
+  connection    AnalyticsConnection @relation(fields: [connectionId], references: [channelId], onDelete: Cascade)
+  start         String
+  end           String
+  contentFilter String
+  updatedAt     DateTime
+  channel       Json?
+  episodes      Json?
+  traffic       Json?
+
+  @@id([connectionId, start, end, contentFilter])
+}
+
+enum AnalyticsSyncStatus {
+  RUNNING
+  COMPLETED
+  FAILED
+}
+
+model AnalyticsSyncRun {
+  id            String @id @default(cuid())
+  connectionId  String
+  connection    AnalyticsConnection @relation(fields: [connectionId], references: [channelId], onDelete: Cascade)
+  trigger       String
+  requestedStart String
+  requestedEnd   String
+  contentFilter String
+  status        AnalyticsSyncStatus @default(RUNNING)
+  coveredDays   Int @default(0)
+  channelDays   Int @default(0)
+  videoDays     Int @default(0)
+  channelPeriods Int @default(0)
+  videoPeriods   Int @default(0)
+  trafficPeriods Int @default(0)
+  error         String?
+  startedAt     DateTime @default(now())
+  finishedAt    DateTime?
+
+  @@index([connectionId, startedAt])
+}
+
+enum AnalyticsReportType {
+  DAILY
+  WEEKLY
+  MONTHLY
+}
+
+enum AnalyticsReportStatus {
+  PENDING
+  SAVED
+}
+
+model AnalyticsReport {
+  id           String                @id @default(cuid())
+  connectionId String
+  connection   AnalyticsConnection   @relation(fields: [connectionId], references: [channelId], onDelete: Cascade)
+  type         AnalyticsReportType
+  start        String
+  end          String
+  status       AnalyticsReportStatus @default(PENDING)
+  pendingDays  Json?
+  waitingFor   String?
+  content      Json?
+  generatedAt  DateTime?
+
+  @@unique([connectionId, type, start, end])
+  @@index([connectionId, end])
 }
 
 model PlatformAccount {

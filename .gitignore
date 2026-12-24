@@ -1,9 +1,10 @@
-# Local environment files. Keep templates available for setup.
+# Local environment files and OAuth secrets. Keep templates available for setup.
 .env
 .env.*
 !.env.example
 !.env.sample
 !.env.template
+client_secret*.json
 
 # Dependencies and local caches.
 .venv/
