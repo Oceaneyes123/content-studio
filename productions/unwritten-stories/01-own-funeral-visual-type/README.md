@@ -1,0 +1,7 @@
+# Funeral episode — silent review draft
+Source: private Google Doc, 1053 exact spoken words; estimated 170 WPM, no real audio or timing verification. SCRIPT.md words match verified narration; timing.estimated.json explicitly provisional; SHOTS.txt covers all words. No recording, sound or music was used. No shared channel files changed.
+Serve Content Studio repo root over a local HTTP server and open productions/unwritten-stories/01-own-funeral-visual-type/index.html. The entry point offers play, seek and optional captions. The deterministic Three.js shared rig render uses absolute seconds with code-built sets, actor motion, direct camera changes and clue inserts. Run node render.mjs from this episode directory to render to MP4 via Chromium+ffmpeg (default 12 FPS), or node render.mjs --samples-only for frame checks. Requires channel npm ci, Node 24 and Chromium. Draft is not release-ready; no audio timing/human creative approval, detailed per-frame contact or uninterrupted viewing verified.
+
+December 24 environment and repetition pass: see DESIGN_REVIEW.md; environment-design.js and camera-design.js are episode-local. For all 84 still midpoint samples, run node render.mjs --samples-only --audit; use CHROMIUM_BIN and LD_LIBRARY_PATH for an alternate installed Chromium runtime. Full video rendering remains deferred.
+
+Final in-scene typography pass: see `VISUAL_TYPE_REVIEW.md`. Existing caption styling/timing, acting and continuous camera movement are unchanged.

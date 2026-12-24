@@ -1,0 +1,94 @@
+S001 0.00–7.06 | hall/wait | [0,20) | The third time his neighbor knocked on his door at two seventeen in the morning, Evan was waiting for her.
+S002 7.06–14.12 | evan/power | [20,40) | He had switched off his television. He had unplugged his speakers. He had even turned off the electricity to his
+S003 14.12–14.47 | evan/power | [40,41) | apartment.
+S004 14.47–15.18 | hall/knock | [41,43) | Three knocks.
+S005 15.18–16.59 | hall/open | [43,47) | Evan opened the door.
+S006 16.59–22.94 | hall/bell | [47,65) | There stood Mrs. Bell, in her slippers and a blue coat that was much too big for her.
+S007 22.94–25.76 | hall/talkBell | [65,73) | “Could you turn your music down?” she asked.
+S008 25.76–28.24 | evan/dark | [73,80) | Behind Evan, the apartment was completely dark.
+S009 28.24–28.94 | hall/talkEvan | [80,82) | “What music?”
+S010 28.94–33.18 | hall/bell | [82,94) | She looked past his shoulder. Then she looked straight into his face.
+S011 33.18–33.88 | hall/talkBell | [94,96) | “Oh. Good.”
+S012 33.88–34.94 | hall/leave | [96,99) | She went home.
+S013 34.94–40.94 | evan/think | [99,116) | That was when Evan stopped thinking she was hearing something. Maybe she was waiting to hear something.
+S014 40.94–48.00 | evan/move | [116,136) | He had moved into number twelve on a Monday. It was the cheapest apartment he had found near his new
+S015 48.00–54.35 | evan/move | [136,154) | job. One bedroom, a kitchen, a narrow hallway, and a front door that took two attempts to lock.
+S016 54.35–61.41 | hall/box | [154,174) | Mrs. Bell lived directly opposite. When he arrived, she helped him carry a box up the stairs. She asked if
+S017 61.41–62.47 | hall/box | [174,177) | he lived alone.
+S018 62.47–63.53 | hall/talkEvan | [177,180) | “Yeah. Just me.”
+S019 63.53–70.59 | hall/box | [180,200) | She held onto the box a little longer than necessary. Then she smiled and told him where the rubbish bins
+S020 70.59–70.94 | hall/box | [200,201) | were.
+S021 70.94–73.76 | evan/sleep | [201,209) | That night, her first knock woke him up.
+S022 73.76–76.94 | hall/talkBell | [209,218) | “The music,” she said. “Could you turn it down?”
+S023 76.94–82.94 | hall/leave | [218,235) | Evan apologised, half asleep, before remembering that he hadn't played any. By then, her door was shut.
+S024 82.94–86.12 | evan/clock | [235,244) | The next night, it happened again. Exactly two seventeen.
+S025 86.12–91.76 | hall/talkEvan | [244,260) | He told her he didn't own a stereo. She said perhaps she had made a mistake.
+S026 91.76–98.12 | hall/think | [260,278) | But if she thought the sound came from somewhere else, why didn't she knock on anyone else's door?
+S027 98.12–105.18 | hall/manager | [278,298) | After the third night, Evan asked the building manager if there had been complaints about number twelve before he moved
+S028 105.18–105.53 | hall/manager | [298,299) | in.
+S029 105.53–109.06 | hall/talkManager | [299,309) | “No,” he said. “Place was empty for nearly six months.”
+S030 109.06–111.53 | hall/talkEvanManager | [309,316) | Evan asked who lived there before him.
+S031 111.53–114.00 | hall/manager | [316,323) | The manager glanced towards Mrs. Bell's door.
+S032 114.00–115.06 | hall/manager | [323,326) | “Someone she knew.”
+S033 115.06–119.29 | hall/manager | [326,338) | Then he changed the subject. That bothered Evan more than the knocking.
+S034 119.29–126.35 | hall/mat | [338,358) | Back upstairs, he noticed Mrs. Bell had put something on her doorstep. A little mat with the words WELCOME HOME.
+S035 126.35–133.41 | hall/wave | [358,378) | The odd thing was, it was facing outwards, towards his apartment. He waved at her through the doorway. She waved
+S036 133.41–135.53 | hall/wave | [378,384) | back and quickly moved it inside.
+S037 135.53–142.59 | evan/record | [384,404) | That evening, Evan left his phone recording beside the wall. If something was travelling through the pipes, he wanted proof.
+S038 142.59–145.06 | hall/knock | [404,411) | At two seventeen, the knock came again.
+S039 145.06–147.18 | evan/wait | [411,417) | This time, he didn't answer immediately.
+S040 147.18–149.29 | hall/talkBell | [417,423) | “Turn it down, please,” she called.
+S041 149.29–149.65 | evan/wait | [423,424) | Silence.
+S042 149.65–150.71 | evan/wait | [424,427) | Ten seconds passed.
+S043 150.71–152.47 | hall/knock | [427,432) | Then she knocked much harder.
+S044 152.47–152.82 | hall/knock | [432,433) | “Hello?”
+S045 152.82–153.88 | evan/wait | [433,436) | Evan said nothing.
+S046 153.88–154.94 | hall/knock | [436,439) | “Are you there?”
+S047 154.94–157.41 | hall/knock | [439,446) | For the first time, she sounded frightened.
+S048 157.41–162.35 | hall/open | [446,460) | He opened the door and told her he had been awake the whole time.
+S049 162.35–166.24 | hall/bell | [460,471) | She took one long breath. She wasn't angry. She looked relieved.
+S050 166.24–169.41 | hall/talkBell | [471,480) | “Sorry,” she whispered. “I thought you might be asleep.”
+S051 169.41–176.47 | evan/listen | [480,500) | When Evan listened to the recording the next morning, there was no music. No television from another apartment. Nothing except
+S052 176.47–181.41 | evan/listen | [500,514) | the refrigerator clicking off, the knocks, and her voice asking if he was there.
+S053 181.41–188.47 | evan/think | [514,534) | He looked at the recording once more. The knocking stopped the moment he spoke. She hadn't waited for him to
+S054 188.47–195.53 | evan/think | [534,554) | switch anything off. He was starting to wonder if the sound she heard in the first place had never mattered.
+S055 195.53–199.76 | hall/approach | [554,566) | So he did something he should have done on the first night.
+S056 199.76–202.59 | hall/evanKnock | [566,574) | He knocked on her door during the day.
+S057 202.59–209.65 | bell/tea | [574,594) | She invited him in. Her apartment smelled of tea. There was an old board game on the table, with two
+S058 209.65–212.12 | bell/tea | [594,601) | cups beside it, although she lived alone.
+S059 212.12–216.00 | bell/photo | [601,612) | And on a little shelf by the doorway was a photograph.
+S060 216.00–222.35 | bell/photo | [612,630) | Mrs. Bell stood next to a young man, outside the same apartment door Evan walked through every day.
+S061 222.35–223.76 | bell/talkEvan | [630,634) | He pointed at it.
+S062 223.76–224.82 | bell/talkEvan | [634,637) | “That's number twelve.”
+S063 224.82–225.53 | bell/talkBell | [637,639) | She nodded.
+S064 225.53–226.94 | bell/talkBell | [639,643) | “That's Oliver. My son.”
+S065 226.94–234.00 | memory/soup | [643,663) | She told Evan that Oliver had lived across the hall for almost a year. They liked having their own spaces,
+S066 234.00–239.65 | memory/soup | [663,679) | but they ate dinner together most Sundays. He always complained that she made too much soup.
+S067 239.65–241.76 | bell/phone | [679,685) | Then she showed him her phone.
+S068 241.76–246.00 | bell/phone | [685,697) | A missed call. Two seventeen AM. The date was six months ago.
+S069 246.00–253.06 | evan/memoryEmpty | [697,717) | Oliver had fallen in his apartment that night. He called his mother because she was just a few steps away.
+S070 253.06–260.12 | evan/memoryEmpty | [717,737) | Her phone was on silent. By the time she checked it in the morning and called for help, it was
+S071 260.12–260.82 | evan/memoryEmpty | [737,739) | too late.
+S072 260.82–262.94 | bell/think | [739,745) | Evan didn't know what to say.
+S073 262.94–270.00 | bell/talkBell | [745,765) | “Some nights,” she told him, “I wake up and look at the clock. I know he's gone. I know it's
+S074 270.00–274.94 | bell/talkBell | [765,779) | your flat now. But I still feel as though I have to go across.”
+S075 274.94–276.00 | bell/talkEvan | [779,782) | “And the music?”
+S076 276.00–279.18 | bell/talkBell | [782,791) | She smiled, but there were tears in her eyes.
+S077 279.18–286.24 | bell/talkBell | [791,811) | “I couldn't think of anything else to say. I didn't want to tell a stranger I was checking if he
+S078 286.24–286.94 | bell/talkBell | [811,813) | was alive.”
+S079 286.94–294.00 | hall/bell | [813,833) | Evan thought about the nights he had opened his door annoyed. The way she never waited for the sound to
+S080 294.00–296.47 | hall/bell | [833,840) | stop, just for him to say something.
+S081 296.47–299.65 | bell/cups | [840,849) | He thought about the two cups on her table.
+S082 299.65–301.76 | bell/talkEvan | [849,855) | “I'm sorry about Oliver,” he said.
+S083 301.76–304.24 | bell/still | [855,862) | For a while, neither of them spoke.
+S084 304.24–311.29 | bell/talkEvan | [862,882) | Before Evan left, he explained that he couldn't keep opening his door in the middle of the night. Sometimes he
+S085 311.29–318.00 | bell/talkEvan | [882,901) | worked early. Sometimes he would be away. But if she wanted company, she could knock in the morning instead.
+S086 318.00–325.06 | bell/tea | [901,921) | They agreed on Saturdays. Tea at ten. And he suggested she speak to her daughter, whom she said she'd been
+S087 325.06–326.47 | bell/tea | [921,925) | avoiding since Oliver died.
+S088 326.47–328.59 | evan/sleep | [925,931) | That evening, Evan slept badly anyway.
+S089 328.59–332.47 | evan/clock | [931,942) | He watched his clock roll from two sixteen to two seventeen.
+S090 332.47–333.53 | hall/empty | [942,945) | No knock came.
+S091 333.53–340.24 | hall/empty | [945,964) | A minute later, he heard a faint sound across the hall. Not music. Just a door being gently closed.
+S092 340.24–343.76 | hall/bread | [964,974) | On Saturday morning, he brought over a loaf of bread.
+S093 343.76–345.88 | bell/soup | [974,980) | She had made too much soup.
+S094 345.88–346.94 | bell/soup | [980,983) | He didn't complain.
