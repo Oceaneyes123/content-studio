@@ -30,21 +30,16 @@ export async function initEpisode(episodeDir, idea, { biblePath = DEFAULT_BIBLE_
     title: cleanIdea,
     downloadResolution: '720p Upscaled',
     idea: cleanIdea,
-    hook: {
-      text: cleanIdea.toUpperCase().slice(0, 38),
-      start: 0,
-      end: 2.4,
-    },
     shots: bible.beatTemplate.map((beat) => ({
       id: beat.id,
       role: beat.role,
       characters: beat.characters,
       set: beat.set,
       camera: beat.camera,
+      beats: beat.beats,
       action: `TODO (${beat.role}): describe the physical comedy beat for "${cleanIdea}"`,
       audio: 'natural room tone, subtle paws and dog reactions, no music',
       durationHint: beat.durationHint,
-      zoom: beat.role === 'reaction' ? 1.15 : 1,
       captions: [],
     })),
   };
@@ -92,12 +87,33 @@ export function compileShotPrompt(shot, bible, { continuation = false } = {}) {
     pushRef(resolve(extraRef));
   }
 
+  const beats = shot.beats;
+  if (beats !== undefined) {
+    const duration = Number(shot.durationHint);
+    if (!Array.isArray(beats) || beats[0]?.start !== 0 || !Number.isFinite(duration)) {
+      throw new Error('Start the storyboard at 0 seconds and specify a clip duration');
+    }
+    for (const [i, beat] of beats.entries()) {
+      if (!Number.isFinite(beat?.start) || beat.start >= duration || (i && beat.start <= beats[i - 1].start)) {
+        throw new Error('Beat times must increase within the clip');
+      }
+      if (![beat.action, beat.transition, beat.camera, beat.sound].every(v => typeof v === 'string' && v.trim())) {
+        throw new Error('Each beat needs action, transition, camera and sound');
+      }
+    }
+  }
   const visual = continuation ? [
-    'Animate the supplied start frame in place. Match its exact pose and composition on frame one.',
-    'Lock the camera, framing and perspective. Keep the same room, furniture, background, lighting and props.',
-    'No cuts, zooms, new subjects, extra limbs, added objects or text. Only the scripted action may change poses, expressions, prop positions or lighting.',
+    beats ? 'Match the supplied start frame exactly on frame one, then follow the timed edits.'
+      : 'Animate the supplied start frame in place. Match its exact pose and composition on frame one.',
+    ...(beats && shot.camera ? [`Framing after the match: ${shot.camera}.`] : []),
+    ...(beats ? [
+      'Preserve screen direction, eyelines, furniture, background, lighting and props. Only scripted changes and listed camera moves or cuts are allowed.',
+    ] : [
+      'Lock the camera, framing and perspective. Keep the same room, furniture, background, lighting and props.',
+      'No cuts, zooms, new subjects, extra limbs, added objects or text. Only the scripted action may change poses, expressions, prop positions or lighting.',
+    ]),
   ] : [
-    bible.style,
+    beats ? 'Photorealistic vertical 9:16 sitcom. Natural dog anatomy. No titles, subtitles or watermarks.' : bible.style,
     shot.camera ? `Camera: ${shot.camera}.` : '',
     charDescriptions.length ? `Subjects: ${charDescriptions.join('; ')}.` : '',
     charDescriptions.length > 1 ? bible.scaleRule : '',
@@ -108,6 +124,11 @@ export function compileShotPrompt(shot, bible, { continuation = false } = {}) {
     'Keep each dog identical throughout every frame. Preserve breed, face, muzzle, ears, coat length, markings and relative size. Keep the exact clothing, colors, patterns and accessories. No added fur, headwear or wardrobe changes.',
     `Action: ${String(shot.action ?? '').trim()}.`,
     shot.audio ? `Audio: ${String(shot.audio).trim()}.` : '',
+    ...(beats ? [
+      'Generate the finished edited sequence in this single video. Execute every timed cut and camera movement on screen. Keep audio continuous across cuts. Preserve identities, prop ownership and geography.',
+      ...beats.map((b, i) => `${b.start}–${beats[i + 1]?.start ?? shot.durationHint}s: ${b.transition}. ${b.camera}. ${b.action}. Sound: ${b.sound}.`),
+      continuation ? 'Hold the final reaction.' : 'End on a stable, unobstructed frame for the continuation.',
+    ] : []),
     bible.negative ? `Avoid: ${bible.negative}.` : '',
   ].filter(Boolean);
 
@@ -171,7 +192,7 @@ export async function compileEpisode(episodeDir, {
       edit: {
         in: shot.in ?? 0,
         out: shot.out ?? null,
-        zoom: shot.zoom ?? 1,
+        zoom: shot.beats ? 1 : shot.zoom ?? 1,
         zoomX: shot.zoomX ?? 0.5,
         zoomY: shot.zoomY ?? 0.5,
       },

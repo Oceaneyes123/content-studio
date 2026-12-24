@@ -115,6 +115,8 @@ These can pay off the story before the separate loop line.
 
 ## Tuldik for TTS
 
-- Mark words directly in the narration where stress or a final glottal stop changes meaning, or where a generated take misreads the word. Use the dictionary form for the meaning in context. Examples include **túbo** (pipe), **tubó** (sugarcane), **búrol** (wake), **buról** (hill), and **buô** (whole). Preserve the appropriate acute, grave, or circumflex rather than using the same accent for every word. [Tubo](https://diksiyonaryo.ph/search/tubo) · [Burol](https://diksiyonaryo.ph/search/burol) · [Buo](https://diksiyonaryo.ph/search/buo)
+Prepare a take-local copy using the [shared Tagalog stress dictionary](../../../voice/tagalog-stress.json) and [TTS preparation workflow](../../../voice/README.md#prepare-pronunciation). Use the approved narration for captions and alignment.
+
+- Mark words in the TTS copy where stress or a final glottal stop changes meaning, or where a generated take misreads the word. Use the dictionary form for the meaning in context. Examples include **túbo** (pipe), **tubó** (sugarcane), **búrol** (wake), **buról** (hill), and **buô** (whole). Preserve the appropriate acute, grave, or circumflex. [Tubo](https://diksiyonaryo.ph/search/tubo) · [Burol](https://diksiyonaryo.ph/search/burol) · [Buo](https://diksiyonaryo.ph/search/buo)
 - Apply marks selectively. Verify local names and Indigenous terms against a reliable pronunciation source or a speaker when their stress is uncertain.
 - Audition difficult words in their full sentence with the intended voice. If the engine overpronounces a glide or misreads a name, try a light phonetic respelling in the TTS input, such as `puwede` → `pwéde` or `kuwento` → `kwénto`. Keep standard spelling for captions. Avoid all caps or extra hyphens that make the engine pause or spell out a word.

@@ -4,6 +4,8 @@ Source project is [claude-animated](../../../claude-animated/). Use the shared [
 
 ## Audition a more expressive read
 
+Prepare narration using the [shared Tagalog stress dictionary](../../voice/tagalog-stress.json) and [TTS preparation workflow](../../voice/README.md#prepare-pronunciation).
+
 Untold Stories selected VoxCPM2’s style-guided cloning after comparing it with continuation from a reference transcript. The expressive Reid profile applies the same method to the Tagalog reference. The direction calls for a curious question, a brief pause before the reveal, and clear emphasis on the key word. [Untold Stories A/B results](../../../untold-stories/video/3-the-wallet-on-oak-street/ab_test/audio_AB_test.md), [VoxCPM2 cloning examples](https://github.com/OpenBMB/VoxCPM)
 
 From the studio root, preview the same approved excerpt with both profiles. Pick a short excerpt with a question and a reveal, then use `--dry-run` to check that it fits in one batch. Use the same seed, steps, and guidance in both runs. Each output directory keeps its own `batch_001.wav`.

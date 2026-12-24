@@ -28,23 +28,83 @@
       "id": "shot_01",
       "role": "hook and escalation",
       "durationHint": 10,
-      "camera": "continuous eye-level vertical two-shot",
+      "camera": "Vertical 9:16 multi-shot sequence, consistent screen direction and eyelines",
       "characters": [
         "chihuahua",
         "rottweiler"
       ],
-      "set": "living-room"
+      "set": "living-room",
+      "beats": [
+        {
+          "start": 0,
+          "action": "Show the giveaway immediately",
+          "camera": "Extreme close-up of the giveaway",
+          "sound": "Distinct opening sound",
+          "transition": "Open immediately"
+        },
+        {
+          "start": 2,
+          "action": "Reveal both spouses and their competing goals",
+          "camera": "Wide two-shot establishing both spouses and the room",
+          "sound": "Room tone",
+          "transition": "Hard cut"
+        },
+        {
+          "start": 5,
+          "action": "Show the evidence and the first reaction",
+          "camera": "Over-the-shoulder insert, rack focus to the evidence",
+          "sound": "Prop sound",
+          "transition": "Cut on the glance"
+        },
+        {
+          "start": 7.5,
+          "action": "Escalate and land on a clear trigger",
+          "camera": "Finish in a stable two-shot showing both faces and the trigger",
+          "sound": "Drop music before the trigger",
+          "transition": "Slow pullback"
+        }
+      ]
     },
     {
       "id": "shot_02",
       "role": "reaction and punchline",
       "durationHint": 10,
-      "camera": "continuous eye-level vertical two-shot",
+      "camera": "Vertical 9:16 multi-shot sequence, consistent screen direction and eyelines",
       "characters": [
         "chihuahua",
         "rottweiler"
       ],
-      "set": "living-room"
+      "set": "living-room",
+      "beats": [
+        {
+          "start": 0,
+          "action": "Respond immediately to the trigger",
+          "camera": "Medium close-up of the first reaction",
+          "sound": "Carry the trigger sound across the cut",
+          "transition": "Match the supplied frame exactly, then push in"
+        },
+        {
+          "start": 2.5,
+          "action": "Expose the contradiction",
+          "camera": "Settle on the guilty spouse",
+          "sound": "Brief pause",
+          "transition": "Whip pan along the eyeline"
+        },
+        {
+          "start": 5,
+          "action": "Deliver the reversal",
+          "camera": "Tight view of the evidence as the excuse falls apart",
+          "sound": "Punchline or impact",
+          "transition": "Smash cut"
+        },
+        {
+          "start": 7.5,
+          "action": "Hold the deadpan response and set up the loop",
+          "camera": "Close-up of the listener, hold the deadpan stare",
+          "sound": "Let the reaction breathe",
+          "transition": "Reaction cut"
+        }
+      ]
     }
   ]
 }

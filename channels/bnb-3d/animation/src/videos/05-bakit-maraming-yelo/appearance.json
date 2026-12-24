@@ -1,0 +1,24 @@
+{
+  "episode": "05-bakit-maraming-yelo",
+  "cast": [
+    {
+      "id": "nico",
+      "hair": 2,
+      "style": "Side part",
+      "accessory": null
+    }
+  ],
+  "input": [
+    {
+      "id": "nico",
+      "styles": [
+        2,
+        4,
+        5,
+        8,
+        10
+      ],
+      "accessory": null
+    }
+  ]
+}

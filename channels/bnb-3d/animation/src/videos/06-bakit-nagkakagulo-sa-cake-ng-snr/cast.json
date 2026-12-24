@@ -1,0 +1,6 @@
+[
+  {"id": "bea", "styles": [11, 13, 14, 15, 16, 17, 19, 20], "accessories": ["Headband", "Hair clips", "Ribbon", "Scrunchie"]},
+  {"id": "baker", "styles": [1, 2, 3], "accessory": "Chef's hat"},
+  {"id": "shopper1", "styles": [1, 3, 4, 5, 7, 8, 10], "accessory": null},
+  {"id": "shopper2", "styles": [11, 12, 13, 14, 15, 16], "accessory": null}
+]

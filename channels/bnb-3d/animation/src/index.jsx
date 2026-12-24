@@ -17,8 +17,14 @@ import {Spaghetti,duration as spaghettiFrames} from "./videos/spaghetti/Episode"
 import {pandesal} from './videos/00-unang-pandesal-preview/film';
 function UnangPandesal(){return <Shot create={pandesal}/>;}
 import {saranggola} from './videos/01-saranggola-preview/film';
+import {TawilisPreview,previewFrames} from './videos/04-sardinas-sa-lawa-ng-taal/Episode';
+import {FastFoodIce,calculateIceMetadata,defaultProps,episodeFrames} from './videos/05-bakit-maraming-yelo/Episode';
+import {SnrCake,calculateSnrCakeMetadata,defaultProps as snrDefaultProps,episodeFrames as snrFrames} from './videos/06-bakit-nagkakagulo-sa-cake-ng-snr/Episode';
 function Saranggola(){return <Shot create={saranggola}/>;}
 registerRoot(()=> <>
+ <Composition id="SnrCake" component={SnrCake} width={1080} height={1920} fps={30} durationInFrames={snrFrames} defaultProps={snrDefaultProps} calculateMetadata={calculateSnrCakeMetadata}/>
+ <Composition id="FastFoodIce" component={FastFoodIce} width={1080} height={1920} fps={30} durationInFrames={episodeFrames} defaultProps={defaultProps} calculateMetadata={calculateIceMetadata}/>
+ <Composition id="TawilisPreview" component={TawilisPreview} width={1080} height={1920} fps={30} durationInFrames={previewFrames}/>
  <Composition id="SaranggolaPreview" component={Saranggola} width={1080} height={1920} fps={30} durationInFrames={300}/>
  <Composition id="UnangPandesalPreview" component={UnangPandesal} width={1080} height={1920} fps={30} durationInFrames={300}/>
  <Composition id="Spaghetti" component={Spaghetti} width={1080} height={1920} fps={30} durationInFrames={spaghettiFrames}/>

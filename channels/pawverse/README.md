@@ -109,3 +109,18 @@ Adaptive Contrast Adaptive Sharpening (`cas`) on short side:
 ```powershell
 node --test channels/pawverse/download.test.mjs channels/pawverse/edit.test.mjs channels/pawverse/pipeline.test.mjs channels/pawverse/release.test.mjs
 ```
+
+## Timed camera controls
+
+Flow generates the finished cuts and camera movement inside each 10-second clip.
+Use four beats per clip by default. Reset the clock at zero for B. For example:
+
+```json
+{"start":5,"transition":"Cut on his glance","camera":"Over-the-shoulder insert, rack focus to the receipt","action":"The receipt slides out of the bag","sound":"Paper rustle, music stops"}
+```
+
+Each beat ends at the next start or the end of the clip. Keep intervals near 2–3 seconds.
+Tailor every beat to the story, then compile and inspect both prompts in flow-queue.json.
+Use A's final frame as B's opening before the first move. Review actual cuts in Flow.
+Local stitching does not synthesize camera moves or guarantee generated cut timing.
+Existing edit manifests are preserved. Check for old overlays or zooms before reuse.

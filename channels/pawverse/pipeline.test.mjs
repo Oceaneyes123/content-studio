@@ -44,8 +44,23 @@ test('initEpisode and compileEpisode build Omni 1.2 360p flow queue and starter 
     }
     assert.ok(setup.references.length > 0);
     assert.deepEqual(continuation.references, []);
-    assert.match(continuation.prompt, /^Animate the supplied start frame/);
-    assert.match(continuation.prompt, /Lock the camera/);
+    assert.match(continuation.prompt, /^Match the supplied start frame/);
+    assert.match(continuation.prompt, /listed camera moves/);
+    assert.doesNotMatch(continuation.prompt, /Lock the camera|No cuts/);
+    const edit = JSON.parse(await readFile(compiled.editPath));
+    for (const [i, shot] of queue.shots.entries()) {
+      assert.deepEqual(edit.clips[i], { file: shot.outputFile, in: 0 });
+      assert.equal(edit.hook, undefined);
+      const beats = init.starter.shots[i].beats;
+      assert.equal(beats.length, 4);
+      for (const [index, beat] of beats.entries()) {
+        const end = beats[index + 1]?.start ?? 10;
+        assert.ok(end - beat.start >= 2 && end - beat.start <= 3);
+        assert.ok(shot.prompt.includes(`${beat.start}–${end}s: ${beat.transition}.`));
+        assert.ok(shot.prompt.includes(beat.camera));
+        assert.ok(shot.prompt.includes(beat.sound));
+      }
+    }
     assert.match(continuation.prompt, /furniture, background, lighting and props/);
     assert.doesNotMatch(continuation.prompt, /handheld|sunbeams|Setting:|Camera:/);
     assert.ok(continuation.prompt.includes(init.starter.shots[1].action));
@@ -94,6 +109,7 @@ test('paired GPU export preserves last frame, cut order and 600 frames', {
   await withTempDir(async dir => {
     const { starter, shotsPath } = await initEpisode(dir, 'test');
     delete starter.downloadResolution;
+    for (const shot of starter.shots) delete shot.beats;
     await writeFile(shotsPath, JSON.stringify(starter));
     const { queue } = await compileEpisode(dir);
     const [a, b] = queue.shots.map(s => join(dir, s.outputFile));

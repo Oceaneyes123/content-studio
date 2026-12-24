@@ -20,7 +20,15 @@ For an A/B check, use the same excerpt, reference, seed, sampling settings, and 
 
 ## Prepare pronunciation
 
-- Keep `SCRIPT.md` as the approved wording and subtitle spelling. Use an episode-local `tts-input.txt` when the synthesis text needs pronunciation hints.
+Both Bakit Nga Ba channels and future Tagalog projects use the [shared stress dictionary](tagalog-stress.json). From the studio root, prepare a fresh TTS input inside the voice take folder.
+
+```powershell
+$episode = 'productions/bnb-3d/my-episode'
+python -X utf8 -m voice.tagalog_stress "$episode/SCRIPT.md" "$episode/jesse-take/tts-input.txt"
+```
+
+- Review the pronunciations printed by the command and choose the correct sense in the generated copy. Existing marks are preserved. Use `tts-input.txt` for synthesis and `SCRIPT.md` for alignment and captions.
+- To extend the dictionary, give the plain word a source and either `apply` for a selective default or `review` for context-dependent readings. Verify derivatives separately. Keep take-specific phonetic spellings in the take copy.
 - Add tuldik selectively. Use **bútas** for a hole and **butás** for having a hole. Use **mantikà** for cooking oil. Avoid middle-syllable acute marks on common *malumay* words that VoxCPM2 already pronounces cleanly (such as `kalaban` or `nagutom`), since internal accents can shift stress to the last syllable; if a marked word sounds over- or mis-stressed, test removing the mark first. Keep stress marks and phonetic spellings in the TTS copy. [Butas](https://diksiyonaryo.ph/search/butas) · [Mantika](https://diksiyonaryo.ph/search/mantika) · [Tagalog scripting guide](../skills/scriptwriting/educational/tagalog-guide.md#tuldik-for-tts)
 - Read the full sentence aloud before testing. Check names, final glottal stops, and shifts between Tagalog and English in context. If a word still comes out wrong, change one pronunciation cue and audition that sentence again.
 
@@ -31,7 +39,7 @@ Run from the Content Studio root with Python 3.12+ and an authenticated Colab CL
 ```powershell
 $episode = 'productions/bakit-nga-ba/my-episode'
 $take = Join-Path $episode 'jesse-take'
-$script = Join-Path $episode 'tts-input.txt' # Use SCRIPT.md if no TTS edits are needed.
+$script = Join-Path $take 'tts-input.txt' # Prepare and review this copy before rendering.
 $profile = 'voice/voice-profiles/bakit-nga-ba/jesse.json'
 $session = 'bnb-my-episode-jesse'
 $renderArgs = @(

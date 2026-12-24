@@ -1,0 +1,62 @@
+[
+  {
+    "id": "hook",
+    "text": "Akala mo ba tinitipid ka lang ng mga fast-food kaya halos puro yelo ang baso ng softdrinks mo?"
+  },
+  {
+    "id": "empty",
+    "text": "Kasi kung walang yelo iyan mula umpisa, malamang ay mas matamis at mas mabilis mawalan ng sipa ang iniinom mo."
+  },
+  {
+    "id": "title",
+    "text": "Alamin natin kung bakit nga ba halos puno ng yelo ang softdrinks sa fast-food."
+  },
+  {
+    "id": "doubt",
+    "text": "Unahin natin ang hinala ng maraming kumakain."
+  },
+  {
+    "id": "sip",
+    "text": "Kapag humigop ka nang ilang beses sa straw, kalansing agad ng yelo ang maririnig mo bago pa mangalahati ang burger mo."
+  },
+  {
+    "id": "cost",
+    "text": "Ang akala tuloy natin, sinasadya itong punuin ng yelo para kumonti ang mailagay na softdrinks at lumaki ang kita ng tindahan."
+  },
+  {
+    "id": "machine",
+    "text": "Pero may dahilan sa likod niyan, ang fountain calibration at temperature control."
+  },
+  {
+    "id": "mix",
+    "text": "Hindi kasi de-boteng softdrinks ang ibinubuhos diyan kundi pinaghalong concentrated syrup at tubig na may bula mula sa fountain machine."
+  },
+  {
+    "id": "melt",
+    "text": "Karaniwang naka-adjust ang timpla ng makinang iyan para sa bahagyang natutunaw na yelo,"
+  },
+  {
+    "id": "coffee",
+    "text": "parang iced coffee na matapang para hindi agad tumabang."
+  },
+  {
+    "id": "cold",
+    "text": "Bukod doon, mas matagal nakukulong ang bula at sipa ng inumin kapag malamig ito."
+  },
+  {
+    "id": "warm",
+    "text": "Kapag kulang sa lamig, mas mabilis itong sumingaw hanggang maging lasang matamis na tubig na lang."
+  },
+  {
+    "id": "tradeoff",
+    "text": "Totoo namang nakakabawas din ito nang kaunti sa gastos sa bawat baso, pero ito rin ang nagpapanatiling presko sa inumin mo."
+  },
+  {
+    "id": "resolve",
+    "text": "Kaya hindi lang basta pantipid, kundi kombinasyon din ng timpla at lamig ang dahilan kung bakit halos puno ng yelo ang baso mo."
+  },
+  {
+    "id": "loop",
+    "text": "Pero aminin mo,"
+  }
+]

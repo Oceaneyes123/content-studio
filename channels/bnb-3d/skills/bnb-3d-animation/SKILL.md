@@ -1,11 +1,23 @@
 ---
 name: bnb-3d-animation
-description: Direct fully modeled Bakit Nga Ba 3D characters, sets and camera movement.
+description: Start Bakit Nga Ba 3D episodes, animate characters and camera, and render captioned cuts with synchronized music and Foley.
 ---
 
 Use [Bakery](../../animation/src/videos/bakery/bakery.js) for a working example of frame-driven animation. Keep the original Bakit Nga Ba project independent.
 
-- For narrated episodes, use the shared Tagalog workflow, audition an explicit voice and review alignment against the final WAV. Convert seconds to frames in Remotion.
+## Start an episode
+
+1. Copy the [scene board](assets/BOARD.md) into `productions/bnb-3d/<number-slug>/BOARD.md`. Start with a visible consequence, give the lead one recurring prop, and show the mechanism through an action or comparison. Keep the supplied script and its closing line intact.
+2. For a narrated cut, use the [channel voice workflow](../../README.md#default-narrator) and the [shared Tagalog stress dictionary](../../../../voice/README.md#prepare-pronunciation). Start from the selected narration WAV and reviewed alignment. Use the exact WAV duration and choose shot starts at audible phrase onsets.
+3. Create the matching `animation/src/videos/<number-slug>/` folder and add `cast.json` before opening Remotion. Prepare appearances, then build a representative rig and shot. Copy the [Remotion composition starter](assets/Episode.jsx) and the [original caption component](../../../bakit-nga-ba/animation/src/engine/compose/Subtitles.tsx) alongside your `film.js`. Export `createFilm(canvas, starts)` from the film and return a rig with `draw(seconds)` and `dispose()`. Use the shot starts to choose the scene and pose deterministically. For asynchronously loaded textures, use the render delay pattern in the [softdrinks episode](../../animation/src/videos/05-bakit-maraming-yelo/Episode.jsx).
+4. Register the composition at 1080 × 1920 and 30 fps in `animation/src/index.jsx`. Set `component={Episode}` and `calculateMetadata={calculateEpisodeMetadata}`. Pass the measured `starts`, `seconds`, and public audio path in render props.
+5. Board the music and key sounds with the shots. After timed blocking, mark visible contacts in seconds and follow the [score, Foley, and embedding workflow](references/AUDIO.md). For a delivered cut that calls for sound, render the voice, score, and Foley together in the final MP4 and verify that mix in playback.
+6. When the cut calls for captions, pass reviewed `captionWords` to the starter. Follow the [original-page caption style](references/CAPTIONS.md) and reserve space for it in the shot design.
+
+The [softdrinks film](../../animation/src/videos/05-bakit-maraming-yelo/film.js) is a reference for cutting between a character using a prop and a 3D mechanism demonstration. Use the [appearance review](#episode-appearance-review) for named characters and the audio reference for the final soundtrack.
+
+## Direct the animation
+
 - Build rounded characters with distinctive hair, expressive brows and visible grips. Stage the action in a recognizable Filipino location with foreground props and background activity.
 - Leave cheek blush off by default. Omit it for male characters and enable it only for selected female characters. Vary hair, brows, posture and gestures across the cast.
 - Plan what leads the eye, where the camera lands and when the evidence must be readable. Study the sauce pass at 0–8.3 s in reference/ref-2.mp4 and the sign-to-serving pan at 41.4–41.8 s in reference/ref-1.mp4.

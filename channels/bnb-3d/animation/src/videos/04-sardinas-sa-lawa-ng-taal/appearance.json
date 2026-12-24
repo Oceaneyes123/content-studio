@@ -1,0 +1,58 @@
+{
+  "episode": "04-sardinas-sa-lawa-ng-taal",
+  "cast": [
+    {
+      "id": "mara",
+      "hair": 12,
+      "style": "Chin-length bob",
+      "accessory": null
+    },
+    {
+      "id": "lola",
+      "hair": 14,
+      "style": "Loose waves",
+      "accessory": null
+    },
+    {
+      "id": "vendor",
+      "hair": 11,
+      "style": "Layered bob",
+      "accessory": null
+    }
+  ],
+  "input": [
+    {
+      "id": "mara",
+      "styles": [
+        12,
+        13,
+        14,
+        15,
+        17
+      ],
+      "accessories": [
+        "Hair clips",
+        "Scrunchie"
+      ]
+    },
+    {
+      "id": "lola",
+      "styles": [
+        14,
+        15,
+        16
+      ],
+      "accessory": null
+    },
+    {
+      "id": "vendor",
+      "styles": [
+        11,
+        14,
+        15,
+        16
+      ],
+      "accessory": null
+    }
+  ]
+}
