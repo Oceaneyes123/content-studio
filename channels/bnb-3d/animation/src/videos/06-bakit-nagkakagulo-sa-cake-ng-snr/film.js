@@ -7,19 +7,6 @@ const {lerp, smoothstep} = THREE.MathUtils;
 const tau = Math.PI * 2;
 const up = new THREE.Vector3(0, 1, 0);
 const sphere = new THREE.SphereGeometry(1, 18, 14);
-const bpm = 118 / 60; // Sync visual energy & character bounce to music groove
-
-function easeOutCubic(x) {
-  const t = Math.max(0, Math.min(1, x));
-  return 1 - Math.pow(1 - t, 3);
-}
-
-function backOut(x) {
-  const t = Math.max(0, Math.min(1, x));
-  const c1 = 1.70158;
-  return 1 + (c1 + 1) * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
-}
-
 const navy = '#16324f';
 const gold = '#f5be48';
 const cream = '#fff1d6';
@@ -97,73 +84,137 @@ function setLighting(scene, bg, keyColor = '#fff0d6', rimColor = '#a9e2ff') {
   return scene;
 }
 
+function drawLogo(ctx, logo, x, y, width, height) {
+  const scale = Math.min(width / logo.width, height / logo.height);
+  const w = logo.width * scale;
+  const h = logo.height * scale;
+  ctx.drawImage(logo, x + (width - w) / 2, y + (height - h) / 2, w, h);
+}
+
+function ringSponge() {
+  const profile = [
+    [0.163, 0.05], [0.165, 0.12], [0.168, 0.23], [0.153, 0.32],
+    [0.180, 0.355], [0.224, 0.375], [0.292, 0.382], [0.343, 0.358],
+    [0.374, 0.315], [0.391, 0.238], [0.385, 0.132], [0.363, 0.05],
+    [0.163, 0.05],
+  ].map(([r, y]) => new THREE.Vector2(r, y));
+  const geometry = new THREE.LatheGeometry(profile.reverse(), 64);
+  const vertices = geometry.getAttribute('position');
+  const colors = [];
+  const base = new THREE.Color();
+  for (let i = 0; i < vertices.count; i++) {
+    const x = vertices.getX(i), y = vertices.getY(i), z = vertices.getZ(i);
+    const roughness = Math.sin(91 * x + 55 * y) * Math.cos(76 * z - 67 * y);
+    const crumb = Math.sin(57 * x + 38 * z + 63 * y) * 0.08 + roughness * 0.1;
+    const crust = y > 0.25 ? 1 : 0.68;
+    base.set('#603926').multiplyScalar(crust + crumb);
+    colors.push(base.r, base.g, base.b);
+    vertices.setXYZ(i, x * (1 + roughness * 0.021), y + roughness * 0.009, z * (1 + roughness * 0.021));
+  }
+  geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+  geometry.computeVertexNormals();
+  return geometry;
+}
+
+const spongeGeometry = ringSponge();
+const spongeSurface = material('#ffffff', {vertexColors: true, roughness: 0.93});
+const chipGeometry = new THREE.DodecahedronGeometry(1);
+const chipSurfaces = [material('#35241f'), material('#4b2d22'), material('#e9b774')];
+
+function chocolateRing(parent) {
+  mesh(parent, spongeGeometry, spongeSurface);
+  const transform = new THREE.Object3D();
+  chipSurfaces.forEach((surface, shade) => {
+    const count = shade === 2 ? 14 : 20;
+    const chips = new THREE.InstancedMesh(chipGeometry, surface, count);
+    for (let i = 0; i < count; i++) {
+      const seed = i + 23 * shade;
+      const angle = seed * 2.39996;
+      const radius = 0.185 + 0.179 * (0.5 + 0.5 * Math.sin(seed * 56.39));
+      const size = 0.012 + 0.012 * (0.5 + 0.5 * Math.sin(seed * 23.71));
+      const height = 0.383 - (radius - 0.27) ** 2 * 3.1;
+      transform.position.set(Math.cos(angle) * radius, height, Math.sin(angle) * radius);
+      transform.rotation.set(seed * 0.62, angle, seed * 1.13);
+      transform.scale.set(size, size * 0.65, size * 0.78);
+      transform.updateMatrix();
+      chips.setMatrixAt(i, transform.matrix);
+    }
+    parent.add(chips);
+  });
+}
+
+// The official product reference has a dark ring sponge and three colors of chips.
 // Reusable giant party cake inside a clear plastic dome lid
-function cake(parent, {scale = 1, flavor = 'choco', dome = true} = {}) {
+function cake(parent, {scale = 1, flavor = 'choco', dome = true, ringCake = true, logo} = {}) {
   const root = group(parent);
   root.scale.setScalar(scale);
 
   // Gold/black base tray
   cylinder(root, material('#1c2735', {roughness: 0.45}), 0.46, 0.49, 0.045, 0, 0.022, 0);
-  ring(root, material(gold, {roughness: 0.35, metalness: 0.3}), 0.465, 0.012, 0, 0.045, 0);
+  ring(root, material(ringCake ? '#20242a' : gold, {roughness: 0.35, metalness: 0.3}), 0.465, 0.012, 0, 0.045, 0);
 
-  // Cake body
-  const baseColor = flavor === 'choco' ? choco : flavor === 'berry' ? '#e88b98' : '#e6b877';
-  const topColor = flavor === 'choco' ? '#36190f' : flavor === 'berry' ? '#fff4f5' : '#f9e2b3';
-  cylinder(root, material(baseColor, {roughness: 0.62}), 0.38, 0.39, 0.25, 0, 0.17, 0);
-  cylinder(root, material(topColor, {roughness: 0.38}), 0.386, 0.386, 0.04, 0, 0.305, 0);
+  if (ringCake) {
+    chocolateRing(root);
+  } else {
+    // Cake body
+    const baseColor = flavor === 'choco' ? choco : flavor === 'berry' ? '#e88b98' : '#e6b877';
+    const topColor = flavor === 'choco' ? '#36190f' : flavor === 'berry' ? '#fff4f5' : '#f9e2b3';
+    cylinder(root, material(baseColor, {roughness: 0.62}), 0.38, 0.39, 0.25, 0, 0.17, 0);
+    cylinder(root, material(topColor, {roughness: 0.38}), 0.386, 0.386, 0.04, 0, 0.305, 0);
 
-  // Cream rosettes + cherries around top
-  const swirl = material(flavor === 'choco' ? icing : '#fffaf0', {roughness: 0.55});
-  const berry = material(flavor === 'berry' ? '#c92a3c' : '#d63e4a', {roughness: 0.28});
-  for (let i = 0; i < 8; i++) {
-    const a = (i / 8) * tau;
-    const rx = Math.sin(a) * 0.29;
-    const rz = Math.cos(a) * 0.29;
-    oval(root, swirl, 0.062, 0.052, 0.062, rx, 0.34, rz);
-    if (i % 2 === 0) {
-      oval(root, berry, 0.036, 0.036, 0.036, rx, 0.385, rz);
+    // Cream rosettes + cherries around top
+    const swirl = material(flavor === 'choco' ? icing : '#fffaf0', {roughness: 0.55});
+    const berry = material(flavor === 'berry' ? '#c92a3c' : '#d63e4a', {roughness: 0.28});
+    for (let i = 0; i < 8; i++) {
+      const a = (i / 8) * tau;
+      const rx = Math.sin(a) * 0.29;
+      const rz = Math.cos(a) * 0.29;
+      oval(root, swirl, 0.062, 0.052, 0.062, rx, 0.34, rz);
+      if (i % 2 === 0) {
+        oval(root, berry, 0.036, 0.036, 0.036, rx, 0.385, rz);
+      }
     }
-  }
-  oval(root, swirl, 0.085, 0.055, 0.085, 0, 0.345, 0);
-  oval(root, berry, 0.042, 0.042, 0.042, 0, 0.395, 0);
+    oval(root, swirl, 0.085, 0.055, 0.085, 0, 0.345, 0);
+    oval(root, berry, 0.042, 0.042, 0.042, 0, 0.395, 0);
 
-  // Subtle ganache/icing drip accents tucked smoothly under top rim
-  for (let i = 0; i < 12; i++) {
-    const a = (i / 12) * tau + 0.12;
-    const h = 0.04 + (i % 3) * 0.022;
-    oval(root, material(topColor, {roughness: 0.3}), 0.026, h, 0.018,
-      Math.sin(a) * 0.382, 0.295 - h * 0.7, Math.cos(a) * 0.382);
+    // Subtle ganache/icing drip accents tucked smoothly under top rim
+    for (let i = 0; i < 12; i++) {
+      const a = (i / 12) * tau + 0.12;
+      const h = 0.04 + (i % 3) * 0.022;
+      oval(root, material(topColor, {roughness: 0.3}), 0.026, h, 0.018,
+        Math.sin(a) * 0.382, 0.295 - h * 0.7, Math.cos(a) * 0.382);
+    }
+
   }
 
   // Clear plastic dome lid
   if (dome) {
-    const clear = material('#e9f8ff', {transparent: true, opacity: 0.26, roughness: 0.14, metalness: 0.1, side: THREE.DoubleSide});
+    const clear = material('#e9f8ff', {transparent: true, opacity: ringCake ? 0.16 : 0.26, roughness: 0.14, metalness: 0.1, side: THREE.DoubleSide});
     const lid = cylinder(root, clear, 0.425, 0.455, 0.39, 0, 0.25, 0, true);
     lid.renderOrder = 3;
     const top = mesh(root, new THREE.CylinderGeometry(0.39, 0.425, 0.05, 32), clear, 0, 0.465, 0);
     top.renderOrder = 3;
     ring(root, material('#ffffff', {transparent: true, opacity: 0.55, roughness: 0.18}), 0.422, 0.008, 0, 0.445, 0);
-    // Label sticker on dome side
-    printed(root, 0.34, 0.13, 0, 0.21, 0.446, (ctx, w, h) => {
-      ctx.fillStyle = '#fff9eb';
-      ctx.fillRect(0, 0, w, h);
-      ctx.strokeStyle = cherry;
-      ctx.lineWidth = 10;
-      ctx.strokeRect(10, 10, w - 20, h - 20);
-      ctx.fillStyle = navy;
-      ctx.textAlign = 'center';
-      ctx.font = '900 72px Arial';
-      ctx.fillText('FAMILY CAKE', w / 2, h * 0.65);
-    }, false);
+    if (logo) {
+      printed(root, 0.31, 0.10, 0, 0.139, 0.455, (ctx, w, h) => {
+        ctx.fillStyle = '#fff9eb';
+        ctx.fillRect(0, 0, w, h);
+        drawLogo(ctx, logo, 30, 17, w * 0.28, h - 34);
+        ctx.fillStyle = navy;
+        ctx.font = 'bold 54px Arial';
+        ctx.fillText('TRIPLE CHOCO', w * 0.35, h * 0.44);
+        ctx.fillText('RING CAKE', w * 0.35, h * 0.72);
+      }, false);
+    }
   }
   return root;
 }
 
 // Stylized warehouse shopping cart
-function shoppingCart(parent, {filled = 0} = {}) {
+function shoppingCart(parent, {filled = 0, color = cherry, logo} = {}) {
   const root = group(parent);
   const metal = material('#b4c3cf', {metalness: 0.52, roughness: 0.35});
-  const handleMat = material(cherry, {roughness: 0.45});
+  const handleMat = material(color, {roughness: 0.45});
   const wheelMat = material('#28323d', {roughness: 0.6});
 
   // Basket frame with crisp stylized metal rails (no messy triangulated wireframe)
@@ -202,13 +253,13 @@ function shoppingCart(parent, {filled = 0} = {}) {
 
   // Stacked cake domes inside cart
   const positions = [
-    [0, 0.54, 0.14, 'choco'],
-    [0, 0.54, -0.22, 'berry'],
-    [0, 0.94, 0.02, 'choco'],
+    [0, 0.53, 0.24, 'choco'],
+    [0, 0.53, -0.24, 'berry'],
+    [0, 0.77, 0.24, 'choco'],
   ];
   for (let i = 0; i < Math.min(filled, positions.length); i++) {
     const [x, y, z, flavor] = positions[i];
-    const c = cake(root, {scale: 0.62, flavor, dome: true});
+    const c = cake(root, {scale: 0.48, flavor, dome: true, logo});
     c.position.set(x, y, z);
   }
   return root;
@@ -226,10 +277,12 @@ function character(parent, {
   const white = material('#fffaf0');
 
   // Legs + shoes
-  for (const side of [-1, 1]) {
-    cylinder(root, pants, 0.135, 0.115, 0.55, side * 0.17, 0.31, 0);
-    oval(root, material('#2a2a36'), 0.14, 0.08, 0.21, side * 0.17, 0.075, 0.06);
-  }
+  const legs = [-1, 1].map(side => {
+    const leg = group(root, side * 0.17, 0.58, 0);
+    cylinder(leg, pants, 0.135, 0.115, 0.55, 0, -0.27, 0);
+    oval(leg, material('#2a2a36'), 0.14, 0.08, 0.21, 0, -0.505, 0.06);
+    return leg;
+  });
   // Torso
   oval(root, shirt, 0.49, 0.58, 0.29, 0, 0.91, 0);
   ring(root, material(shirtColor).clone(), 0.19, 0.04, 0, 1.38, 0.03);
@@ -280,9 +333,8 @@ function character(parent, {
   return {
     root,
     head,
-    pose(t, {mood = 'calm', lookYaw = 0, lookPitch = 0, leftTarget, rightTarget, elbowLift = 0, bounce = 0, bobPhase = 0} = {}) {
-      const hop = Math.abs(Math.sin(t * bpm * Math.PI + bobPhase)) * bounce;
-      root.position.y = hop;
+    pose(t, {mood = 'calm', lookYaw = 0, lookPitch = 0, leftTarget, rightTarget, stride = 0, bobPhase = 0} = {}) {
+      legs.forEach((leg, i) => {leg.rotation.x = stride * Math.sin(t * 10 + i * Math.PI);});
       const sample = time => ({
         yaw: lookYaw + Math.sin(time * 2.1 + bobPhase) * 0.14,
         pitch: lookPitch + Math.sin(time * 3.1 + bobPhase) * 0.075,
@@ -308,9 +360,9 @@ function character(parent, {
           ? (leftTarget ?? new THREE.Vector3(-0.48, 0.62, 0.22))
           : (rightTarget ?? new THREE.Vector3(0.48, 0.62, 0.22));
         const elbow = new THREE.Vector3(
-          side * 0.56,
-          0.95 + elbowLift * 0.18,
-          Math.max(0.16, target.z * 0.55)
+          lerp(shoulder.x, target.x, 0.45) + side * 0.12,
+          lerp(shoulder.y, target.y, 0.55) - 0.15,
+          lerp(shoulder.z, target.z, 0.52)
         );
         limbBetween(sleeve, shoulder, elbow, 0.055);
         limbBetween(forearm, elbow, target, 0.04);
@@ -321,35 +373,65 @@ function character(parent, {
 }
 
 // Smartphone prop with custom canvas screen
-function phone(parent, mode = 'queue') {
+function phone(parent, mode, logo) {
   const root = group(parent);
   box(root, material('#1f2633', {roughness: 0.32}), 0.48, 0.88, 0.048, 0, 0, 0, 0.05);
   const screen = printed(root, 0.43, 0.81, 0, 0, 0.026, (ctx, w, h) => {
-    ctx.fillStyle = mode === 'fomo' ? '#2c1522' : '#122940';
+    const drawQueue = mode === 'dawn' || mode === 'long';
+    ctx.fillStyle = '#172739';
     ctx.fillRect(0, 0, w, h);
-    ctx.fillStyle = '#ffcf54';
-    ctx.fillRect(28, 34, w - 56, 56);
-    ctx.fillStyle = '#16324f';
-    ctx.font = '900 40px Arial';
-    ctx.textAlign = 'center';
-    ctx.fillText(mode === 'fomo' ? 'SOLD OUT!' : 'PILA 6AM', w / 2, 76);
+    ctx.fillStyle = '#fbe9ce';
+    ctx.font = 'bold 48px Arial';
+    ctx.fillText(drawQueue ? '6:00 AM' : 'BAKERY AISLE', 40, 96);
 
-    for (let i = 0; i < 4; i++) {
-      const y = 112 + i * 270;
-      ctx.fillStyle = i === 0 ? '#a6343e' : i === 1 ? '#29587a' : i === 2 ? '#73422b' : '#4a2b61';
-      ctx.fillRect(32, y, w - 64, 240);
-      ctx.fillStyle = '#fff5de';
-      ctx.font = '900 44px Arial';
-      ctx.fillText(mode === 'fomo'
-        ? (i === 0 ? 'UBOS NA!' : i === 1 ? 'LAST 1!' : i === 2 ? 'SOLD OUT' : 'PILA NA!')
-        : (i === 0 ? '120K VIEWS' : i === 1 ? '6AM PILA' : i === 2 ? 'TRENDING' : 'HABA!'), w / 2, y + 135);
+    if (drawQueue) {
+      ctx.fillStyle = mode === 'dawn' ? '#719cbb' : '#ac9bb0';
+      ctx.fillRect(28, 155, w - 56, 960);
+      ctx.fillStyle = '#304964';
+      ctx.fillRect(28, 360, w - 56, 220);
+      ctx.fillStyle = '#fff6e3';
+      ctx.fillRect(320, 380, 300, 120);
+      drawLogo(ctx, logo, 335, 389, 270, 102);
+      for (let i = 0; i < (mode === 'dawn' ? 5 : 8); i++) {
+        const x = mode === 'dawn' ? 540 - i * 92 : 635 - i * 70;
+        const y = 625 + i * 46;
+        ctx.fillStyle = ['#a75142', '#317c81', '#70516d'][i % 3];
+        ctx.fillRect(x - 27, y - 50, 54, 98);
+        ctx.fillStyle = '#dcab84';
+        ctx.beginPath();
+        ctx.arc(x, y - 80, 26, 0, tau);
+        ctx.fill();
+        ctx.strokeStyle = '#e0eef3';
+        ctx.lineWidth = 10;
+        ctx.strokeRect(x + 28, y + 2, 65, 46);
+      }
+    } else {
+      ctx.fillStyle = mode === 'empty-alt' ? '#627b91' : '#8ba1b5';
+      ctx.fillRect(28, 155, w - 56, 960);
+      ctx.fillStyle = '#223d58';
+      ctx.fillRect(28, 740, w - 56, 375);
+      ctx.fillStyle = '#e5dfd2';
+      ctx.fillRect(28, 710, w - 56, 55);
+      ctx.fillStyle = '#563528';
+      ctx.beginPath();
+      ctx.ellipse(mode === 'empty-alt' ? 525 : 235, 684, 105, 36, 0, 0, tau);
+      ctx.fill();
+      ctx.strokeStyle = '#e2f5ff';
+      ctx.lineWidth = 12;
+      ctx.strokeRect(mode === 'empty-alt' ? 415 : 125, 570, 220, 140);
     }
+    ctx.fillStyle = '#fff1dc';
+    ctx.font = 'bold 68px Arial';
+    const label = mode === 'myth' ? 'Bagong recipe?' : mode === 'empty-alt' ? 'UBOS NA' : '';
+    if (label) ctx.fillText(label, 40, 1250);
+    ctx.fillStyle = '#eece83';
+    ctx.fillRect(290, h - 47, 188, 12);
   }, false);
   return {root, screen};
 }
 
 // Membership card prop
-function membershipCard(parent) {
+function membershipCard(parent, logo) {
   const root = group(parent);
   box(root, material(navy, {roughness: 0.28, metalness: 0.22}), 1.48, 0.92, 0.05, 0, 0, 0, 0.07);
   printed(root, 1.38, 0.82, 0, 0, 0.027, (ctx, w, h) => {
@@ -364,44 +446,53 @@ function membershipCard(parent) {
     ctx.font = '900 88px Arial';
     ctx.textAlign = 'left';
     ctx.fillText('MEMBER', 48, h * 0.64);
-    ctx.fillStyle = '#ffcf54';
-    ctx.font = '800 44px Arial';
-    ctx.fillText('CLUB CARD • SULIT', 48, h * 0.82);
+    ctx.fillStyle = '#fff6e3';
+    ctx.fillRect(w * 0.58, h * 0.54, w * 0.37, h * 0.39);
+    drawLogo(ctx, logo, w * 0.60, h * 0.56, w * 0.33, h * 0.35);
   }, false);
   return root;
 }
 
 // SET 1: Warehouse Club Bakery Aisle
-function buildWarehouse() {
+function buildWarehouse(logo) {
   const scene = setLighting(new THREE.Scene(), '#d7e4ef');
   // Floor
   box(scene, material('#c8cfd6', {roughness: 0.65}), 22, 0.16, 16, 0, -0.08, 0, 0);
   // Navy warehouse back wall
   box(scene, material('#1c3857'), 22, 9, 0.2, 0, 4.2, -3.4, 0);
+  for (const side of [-1, 1]) {
+    box(scene, material('#65819b'), 0.15, 5.2, 10, side * 5.83, 2.60, 1.5, 0);
+    for (const y of [0.35, 0.98, 1.61, 2.24]) {
+      box(scene, material('#b75f39'), 0.70, 0.07, 6.1, side * 5.47, y, 0.10);
+      for (let i = 0; i < 9; i++) {
+        const carton = material(['#ddae71', '#a37c58', '#edc991'][i % 3]);
+        box(scene, carton, 0.49, 0.35, 0.52, side * 5.44, y + 0.21, -2.59 + i * 0.67);
+      }
+    }
+  }
   // Vertical warehouse steel beams
   for (const x of [-4.6, -1.8, 1.8, 4.6]) {
     box(scene, material('#d9682f'), 0.22, 8.2, 0.22, x, 4.0, -3.1, 0.02);
   }
-  // Overhead signage banner (cleanly framed below the HTML title overlay margin)
-  printed(scene, 4.4, 0.92, 0, 2.95, -3.02, (ctx, w, h) => {
-    ctx.fillStyle = '#122942';
+  // Branded bakery wayfinding sign.
+  printed(scene, 3.60, 0.97, 0, 2.95, -3.02, (ctx, w, h) => {
+    ctx.fillStyle = '#fff9ef';
     ctx.fillRect(0, 0, w, h);
-    ctx.strokeStyle = '#ffcf54';
-    ctx.lineWidth = 14;
-    ctx.strokeRect(12, 12, w - 24, h - 24);
-    ctx.fillStyle = '#fff5dc';
-    ctx.font = '900 84px Arial';
+    drawLogo(ctx, logo, w * 0.045, h * 0.10, w * 0.39, h * 0.80);
+    ctx.fillStyle = navy;
+    ctx.fillRect(w * 0.50, 0, w * 0.50, h);
+    ctx.fillStyle = '#fff9ef';
+    ctx.font = 'bold 72px Arial';
     ctx.textAlign = 'center';
-    ctx.fillText('S&R BAKERY', w / 2, h * 0.66);
+    ctx.fillText('BAKERY', w * 0.75, h * 0.63);
   }, false);
 
   // Festive chasing string lights across top
-  const bulbs = [];
   for (let i = -6; i <= 6; i++) {
     const x = i * 0.82;
     const y = 2.48 - Math.cos(i * 0.26) * 0.22;
     const bMat = material('#ffe499', {emissive: '#ffb84d', emissiveIntensity: 1.25});
-    bulbs.push({mesh: oval(scene, bMat, 0.056, 0.072, 0.056, x, y, -1.8), mat: bMat});
+    oval(scene, bMat, 0.056, 0.072, 0.056, x, y, -1.8);
   }
 
   // Chilled bakery display counter (single crisp level so characters' hands + faces stay unobstructed)
@@ -416,22 +507,22 @@ function buildWarehouse() {
 
   // 6 Giant cake slots across the clean single counter (2 rows staggered cleanly in depth)
   const shelfCakes = [];
-  const flavors = ['choco', 'berry', 'vanilla', 'choco', 'berry', 'vanilla'];
+  const flavors = ['berry', 'choco', 'vanilla', 'choco', 'berry', 'vanilla'];
   for (let i = 0; i < 6; i++) {
     const col = i < 4 ? i : i - 4;
     const x = i < 4 ? -1.44 + col * 0.96 : (col === 0 ? -0.96 : 0.96);
     const z = i < 4 ? 0.14 : -0.24;
-    const c = cake(counter, {scale: 0.68, flavor: flavors[i], dome: true});
+    const c = cake(counter, {scale: 0.68, flavor: flavors[i], dome: true, logo});
     c.position.set(x, 0.89, z);
     shelfCakes.push(c);
   }
 
   // Shopping carts flanking the display in foreground
-  const cartFull = shoppingCart(scene, {filled: 3});
+  const cartFull = shoppingCart(scene, {filled: 3, logo});
   cartFull.position.set(-1.68, 0, 1.52);
   cartFull.rotation.y = 0.58;
 
-  const cartSide = shoppingCart(scene, {filled: 2});
+  const cartSide = shoppingCart(scene, {filled: 1, logo});
   cartSide.position.set(1.72, 0, 1.58);
   cartSide.rotation.y = -0.62;
 
@@ -451,17 +542,16 @@ function buildWarehouse() {
   for (const sx of [-0.55, 0.55]) {
     box(rack, material('#a4b4c2'), 0.06, 2.4, 0.06, sx, 1.2, 0, 0.01);
   }
-  const rackCakes = [];
   for (let r = 0; r < 3; r++) {
     box(rack, material('#cfd9e0'), 1.15, 0.05, 0.72, 0, 0.75 + r * 0.62, 0, 0.01);
+    if (r === 1) continue;
     for (let k = 0; k < 2; k++) {
       const c = cake(rack, {scale: 0.55, flavor: (r + k) % 2 ? 'berry' : 'choco', dome: false});
       c.position.set(-0.26 + k * 0.52, 0.78 + r * 0.62, 0);
-      rackCakes.push(c);
     }
   }
 
-  return {scene, bulbs, shelfCakes, rackCakes, cartFull, cartSide, bea, shopper1, shopper2, baker, bakerGroup};
+  return {scene, counter, shelfCakes, cartFull, cartSide, bea, shopper1, shopper2, baker, bakerGroup};
 }
 
 // SET 2: Quiet Local Neighborhood Bakery (`compare`)
@@ -485,483 +575,521 @@ function buildLocalBakery() {
   // Calm wooden counter + neat pastries & cakes
   box(scene, material(warmWood), 4.8, 0.9, 1.25, 0, 0.45, -0.2, 0.05);
   box(scene, material('#fff4e3'), 4.9, 0.08, 1.32, 0, 0.92, -0.2, 0.03);
-  const items = [];
   for (let i = 0; i < 4; i++) {
-    const c = cake(scene, {scale: 0.56, flavor: i % 2 ? 'vanilla' : 'choco', dome: false});
+    const c = cake(scene, {scale: 0.56, flavor: i % 2 ? 'vanilla' : 'choco', dome: false, ringCake: false});
     c.position.set(-1.35 + i * 0.9, 0.96, -0.18);
-    items.push(c);
   }
   const clerk = character(scene, {id: 'baker', shirtColor: '#f7f1e3', pantsColor: '#5c4335', skinColor: skinWarm, x: 0.1, z: -1.1});
-  return {scene, items, clerk};
+  const customer = character(scene, {id: 'shopper2', shirtColor: '#405e84', blush: true});
+  box(scene, material('#b9e5ed', {transparent: true, opacity: 0.12, depthWrite: false}),
+    4.5, 0.43, 0.025, 0, 1.2, 0.41);
+  return {scene, clerk, customer};
 }
 
-// SET 3: Morning Queue / Social Media / Join Line (`social`, `scroll`, `join`)
-function buildQueue() {
-  const scene = setLighting(new THREE.Scene(), '#c8def2', '#fff3dc', '#a9dcff');
-  box(scene, material('#bfc6cf'), 18, 0.15, 16, 0, -0.075, 0, 0);
-  box(scene, material('#203d5e'), 18, 8.5, 0.25, 0, 4.1, -3.5, 0);
-  printed(scene, 4.2, 0.95, 0, 3.2, -3.32, (ctx, w, h) => {
-    ctx.fillStyle = '#cf3642';
+
+function paperList(parent) {
+  return printed(parent, 0.28, 0.40, 0, 0, 0, (ctx, w, h) => {
+    ctx.fillStyle = '#fff7da';
     ctx.fillRect(0, 0, w, h);
-    ctx.fillStyle = '#ffffff';
-    ctx.font = '900 84px Arial';
-    ctx.textAlign = 'center';
-    ctx.fillText('ENTRANCE', w / 2, h * 0.66);
-  }, false);
-
-  const shopper1 = character(scene, {id: 'shopper1', shirtColor: '#2b7a78', x: -0.95, z: -0.45});
-  const shopper2 = character(scene, {id: 'shopper2', shirtColor: '#6d4c7d', blush: true, x: 0.2, z: -0.9});
-  const bea = character(scene, {id: 'bea', shirtColor: '#de5b4c', blush: true, x: 0.1, z: 1.05});
-  const emptyCart = shoppingCart(scene, {filled: 0});
-  emptyCart.position.set(0.1, 0, 1.9);
-
-  const phoneQueue = phone(scene, 'queue');
-  phoneQueue.root.position.set(0.88, 1.48, 1.38);
-  const phoneFomo = phone(scene, 'fomo');
-  phoneFomo.root.position.set(0.68, 1.25, 1.72);
-  phoneFomo.root.scale.setScalar(0.88);
-
-  return {scene, shopper1, shopper2, bea, emptyCart, phoneQueue, phoneFomo};
-}
-
-// SET 4: Studio Comparison & Mechanism (`myth`, `truth`, `size`, `compare_size`, `card`)
-function buildStudio() {
-  const scene = setLighting(new THREE.Scene(), '#1d3c57', '#fff2d6', '#98e2ff');
-  box(scene, material('#18334a'), 24, 0.16, 18, 0, -0.08, 0, 0);
-  box(scene, material('#224666'), 24, 11, 0.2, 0, 5.2, -3.2, 0);
-
-  // Center hero pedestal
-  const centerGroup = group(scene);
-  cylinder(centerGroup, material('#d7e6ed'), 0.92, 1.02, 0.26, 0, 0.13, 0);
-  const heroCake = cake(centerGroup, {scale: 1.38, flavor: 'choco', dome: true});
-  heroCake.position.set(0, 0.26, 0);
-
-  // Myth floating tags with crisp labels
-  const mythTags = group(centerGroup);
-  const tag1 = group(mythTags, -0.58, 1.48, 0.35);
-  tag1.scale.setScalar(0.84);
-  box(tag1, material('#9c2c38'), 0.94, 0.30, 0.08, 0, 0, 0, 0.05);
-  printed(tag1, 0.84, 0.22, 0, 0, 0.045, (ctx, w, h) => {
-    ctx.fillStyle = '#fff5de';
-    ctx.font = '900 112px Arial';
-    ctx.textAlign = 'center';
-    ctx.fillText('SECRET?', w / 2, h * 0.74);
-  });
-  const tag2 = group(mythTags, 0.58, 1.42, 0.35);
-  tag2.scale.setScalar(0.84);
-  box(tag2, material('#b86e18'), 0.88, 0.30, 0.08, 0, 0, 0, 0.05);
-  printed(tag2, 0.78, 0.22, 0, 0, 0.045, (ctx, w, h) => {
-    ctx.fillStyle = '#fff5de';
-    ctx.font = '900 112px Arial';
-    ctx.textAlign = 'center';
-    ctx.fillText('PROMO?', w / 2, h * 0.74);
-  });
-
-  // 3 Pillars for `truth`
-  const pillarsGroup = group(scene);
-  const pillarColors = ['#1e5b78', '#b36b19', '#a6343e'];
-  const pillarLabels = ['SUKAT', 'CARD', 'FOMO'];
-  const pillars = [0, 1, 2].map(i => {
-    const p = group(pillarsGroup, -1.25 + i * 1.25, 0, 0);
-    const col = box(p, material(pillarColors[i]), 0.92, 1.85, 0.56, 0, 0.92, 0, 0.08);
-    printed(p, 0.82, 0.42, 0, 1.15, 0.3, (ctx, w, h) => {
-      ctx.fillStyle = '#fff5dc';
-      ctx.font = '900 100px Arial';
-      ctx.textAlign = 'center';
-      ctx.fillText(pillarLabels[i], w / 2, h * 0.72);
+    ctx.fillStyle = navy;
+    ctx.font = 'bold 116px Arial';
+    ctx.fillText('LISTAHAN', 76, 207);
+    ctx.font = '100px Arial';
+    ['Plato', 'Inumin', 'Tinapay'].forEach((item, i) => {
+      ctx.strokeStyle = navy;
+      ctx.lineWidth = 13;
+      ctx.strokeRect(80, 334 + i * 195, 62, 62);
+      ctx.fillText(item, 188, 399 + i * 195);
     });
-    return {root: p, col};
-  });
-
-  // Side-by-side comparison (`compare_size`) sized cleanly for 9:16 portrait
-  const compareGroup = group(scene);
-  cylinder(compareGroup, material('#d7e6ed'), 0.62, 0.68, 0.22, -0.68, 0.11, 0);
-  const bigCake = cake(compareGroup, {scale: 0.96, flavor: 'choco', dome: true});
-  bigCake.position.set(-0.68, 0.22, 0);
-
-  cylinder(compareGroup, material('#ecd7bf'), 0.64, 0.7, 0.22, 0.68, 0.11, 0);
-  const smallCakes = [0, 1, 2].map(i => {
-    const a = (i / 3) * tau + 0.35;
-    const sc = cake(compareGroup, {scale: 0.41, flavor: i === 1 ? 'berry' : 'vanilla', dome: false});
-    sc.position.set(0.68 + Math.cos(a) * 0.29, 0.22, Math.sin(a) * 0.26);
-    return sc;
-  });
-
-  // Membership card shot (`card`) — clean unobstructed portrait layout
-  const cardGroup = group(scene);
-  const cardObj = membershipCard(cardGroup);
-  cardObj.position.set(0, 0.85, 0.42);
-  cardObj.scale.setScalar(0.92);
-  const cardBea = character(cardGroup, {id: 'bea', shirtColor: '#de5b4c', blush: true, x: 0, z: -0.45});
-  cardBea.root.rotation.y = 0;
-  const sulitMeter = group(cardGroup, 0, 0.18, 0.45);
-  box(sulitMeter, material('#2c445c'), 1.55, 0.28, 0.28, 0, 0.14, 0, 0.08);
-  const sulitFill = box(sulitMeter, material(gold), 1.44, 0.18, 0.3, -0.72, 0.14, 0.02, 0.05);
-  printed(sulitMeter, 0.75, 0.2, 0, 0.14, 0.18, (ctx, w, h) => {
-    ctx.fillStyle = '#fff5dc';
-    ctx.font = '900 120px Arial';
-    ctx.textAlign = 'center';
-    ctx.fillText('SULIT!', w / 2, h * 0.78);
-  });
-
-  // Rising sparkle particles flanking left/right edges (clear of Bea's face and MEMBER card!)
-  const sparkles = Array.from({length: 8}, (_, i) => {
-    const side = i % 2 === 0 ? -1 : 1;
-    const x = side * (0.95 + (i % 4) * 0.08);
-    const sp = box(cardGroup, material(i % 2 ? '#ffe47a' : '#7ef9ff', {emissive: i % 2 ? '#ffb84d' : '#38bdf8', emissiveIntensity: 0.9}),
-      0.085, 0.085, 0.085, x, 0.3, 0.25, 0.015);
-    return sp;
-  });
-
-  return {scene, centerGroup, heroCake, mythTags, tag1, tag2, pillarsGroup, pillars,
-    compareGroup, bigCake, smallCakes, cardGroup, cardObj, cardBea, sulitFill, sparkles};
+  }, false);
 }
 
-// Multi-waypoint continuous camera paths: [camX, camY, camZ, lookX, lookY, lookZ]
-// Every shot sweeps through 3–4 distinct positions/subjects non-stop (no dead holds or stops!)
-const cameras = {
-  hook: [
-    [-2.15, 2.35, 6.95, -1.45, 1.05, 1.15],  // sweeping past overflowing left cart
-    [-0.75, 2.02, 5.15, -0.35, 1.35, 0.05],  // diving toward shopper1 + cakes
-    [0.95, 1.88, 4.95, 0.25, 1.28, -0.15],   // banking past Bea's grab
-    [1.95, 2.28, 6.45, 0.85, 1.18, 0.65],    // whipping past right cart out
-  ],
-  compare: [
-    [-2.35, 2.35, 6.85, -1.05, 1.22, -0.35], // fast pan from left pastry end
-    [-0.35, 1.85, 5.35, 0.12, 1.48, -0.65],  // pushing past counter to waving clerk
-    [1.65, 2.05, 5.95, 0.65, 1.28, -0.35],   // sweeping across calm empty counter
-    [2.45, 2.55, 7.15, 0.0, 1.65, -0.8],     // pulling out showing zero queue
-  ],
-  title: [
-    [-2.45, 1.45, 7.85, -0.5, 1.15, 0.35],   // low hero fly-in left
-    [-0.65, 2.15, 6.25, 0.0, 1.68, -0.35],   // soaring up past cakes toward sign
-    [1.15, 2.65, 6.75, 0.25, 1.78, -0.55],   // swinging right high
-    [2.25, 2.22, 7.45, -0.1, 1.55, -0.25],   // whip-out across full aisle
-  ],
-  handaan: [
-    [-2.95, 2.95, 8.15, -1.25, 1.45, -0.35], // high crane sweep from left beams
-    [-0.85, 2.05, 5.95, -0.15, 1.38, -0.25], // diving down across festive lights
-    [1.35, 1.88, 5.85, 0.65, 1.32, -0.15],   // tracking right across shoppers
-    [2.85, 2.75, 7.75, 0.35, 1.58, -0.45],   // climbing out right
-  ],
-  carts: [
-    [-2.25, 1.65, 5.45, -1.55, 0.85, 1.35],  // tight whip past left full cart
-    [-0.65, 2.15, 4.75, -0.25, 1.05, 0.35],  // flying across cake domes
-    [1.25, 1.75, 4.65, 0.95, 1.15, 0.15],    // cutting right to grabbing hands
-    [2.35, 1.68, 5.65, 1.55, 0.88, 1.35],    // tracking past right stacked cart
-  ],
-  social: [
-    [2.75, 2.35, 6.95, 0.45, 1.38, 0.15],    // swoop from far right queue
-    [0.85, 1.85, 4.85, 0.55, 1.42, 0.95],    // rapid push onto phone feed
-    [-1.45, 2.08, 5.65, -0.55, 1.48, -0.35], // whipping past shoppers in line
-    [-2.15, 2.45, 6.75, 0.15, 1.35, 0.35],   // pulling back around the line
-  ],
-  myth: [
-    [-2.65, 2.25, 6.05, 0.0, 1.05, 0.0],     // fast arc left
-    [-0.45, 1.55, 4.65, 0.0, 0.95, 0.0],     // low dive straight at cake
-    [1.45, 1.98, 5.35, 0.0, 1.08, 0.0],      // whipping up right to falling tags
-    [2.55, 2.42, 6.45, 0.0, 0.95, 0.0],      // orbiting wide out
-  ],
-  truth: [
-    [-2.85, 2.55, 7.65, -1.25, 1.05, 0.0],   // sweeping directly past PILLAR 1 (SUKAT)
-    [-0.45, 1.72, 6.15, 0.0, 1.12, 0.0],     // rushing across PILLAR 2 (CARD)
-    [1.95, 2.05, 6.35, 1.25, 1.08, 0.0],     // sweeping past PILLAR 3 (FOMO)
-    [0.0, 2.45, 7.95, 0.0, 1.15, 0.0],       // pulling fast to show all 3 pillars
-  ],
-  size: [
-    [-2.45, 1.35, 5.25, 0.0, 0.85, 0.0],     // low dramatic hero circle left
-    [-0.35, 1.95, 4.15, 0.0, 0.95, 0.0],     // soaring right over frosting rosettes
-    [1.75, 1.48, 4.45, 0.0, 0.88, 0.0],      // wrapping tight around dome sticker
-    [2.15, 2.15, 5.55, 0.0, 0.92, 0.0],      // climbing away
-  ],
-  compare_size: [
-    [-1.95, 1.95, 5.15, -0.72, 0.65, 0.0],   // locking fast onto GIANT cake
-    [-0.45, 2.55, 5.95, 0.0, 0.62, 0.0],     // crane sweep up over center
-    [1.55, 1.88, 4.95, 0.72, 0.58, 0.0],     // diving straight onto 3 small cakes
-    [0.15, 2.28, 6.45, 0.0, 0.6, 0.0],       // snapping out wide to compare both
-  ],
-  card: [
-    [-2.35, 2.15, 6.25, -0.25, 1.15, 0.25],  // sweeping left across MEMBER card
-    [-0.35, 1.65, 4.85, 0.0, 1.08, 0.35],    // fast push into SULIT! gold bar
-    [1.45, 2.18, 5.35, 0.05, 1.55, -0.25],   // banking up to Bea's happy face
-    [2.25, 2.45, 6.55, 0.0, 1.25, 0.15],     // pulling out sweeping right
-  ],
-  fomo: [
-    [-2.15, 2.45, 6.25, -0.65, 1.22, 0.1],   // fast track across emptying shelf
-    [-0.15, 1.72, 4.35, -0.35, 1.22, 0.2],   // punching straight at last cake
-    [1.45, 2.02, 4.95, 0.35, 1.48, -0.35],   // whipping up to shocked Bea/shopper2
-    [-1.15, 2.25, 5.55, -0.25, 1.25, 0.05],  // circling back across spotlight
-  ],
-  daily: [
-    [-1.85, 2.25, 2.85, -0.45, 1.45, -2.05], // sweeping in onto baker's face
-    [-0.15, 1.85, 2.15, 0.35, 1.38, -2.15],  // pushing briskly across glass toward rack
-    [1.55, 2.15, 2.55, 0.85, 1.35, -2.25],   // tracking along finite cake trays
-    [0.35, 2.45, 3.25, 0.2, 1.42, -2.1],     // pulling back wide across window
-  ],
-  scroll: [
-    [-1.65, 2.22, 5.95, 0.05, 1.52, 1.0],    // rushing past shocked left profile
-    [0.65, 1.75, 4.15, 0.65, 1.32, 1.65],    // whip-zoom directly onto SOLD OUT phone
-    [1.75, 1.98, 4.95, 0.22, 1.58, 1.05],    // swinging right to Bea's wide eyes
-    [-0.55, 2.38, 6.25, 0.18, 1.35, 1.35],   // banking back up to empty cart + phone
-  ],
-  join: [
-    [2.35, 2.48, 6.95, 0.15, 1.15, 1.35],    // chasing right alongside empty cart
-    [0.55, 1.78, 5.25, 0.08, 1.28, 0.65],    // flying down beside Bea rolling forward
-    [-1.55, 2.15, 5.85, -0.15, 1.35, -0.25], // whipping past queue shoppers
-    [0.95, 2.45, 6.65, 0.05, 1.25, 0.15],    // soaring out behind queue
-  ],
-  resolve: [
-    [-2.55, 2.65, 7.65, -0.85, 1.42, -0.15], // sweeping hero drone left
-    [-0.45, 1.88, 5.85, 0.0, 1.32, 0.15],    // diving low across remaining cakes
-    [1.85, 2.12, 6.15, 0.45, 1.45, -0.25],   // swinging right across smiling cast
-    [0.25, 2.55, 7.45, 0.0, 1.52, -0.15],    // climbing fast center-right
-  ],
-  loop: [
-    [-1.25, 2.18, 5.65, -0.35, 1.32, 0.15],  // sweeping right into opening match
-    [-2.15, 2.35, 6.95, -1.45, 1.05, 1.15],  // exact seamless match to hook[0]!
-  ],
-};
+function cakeSlice(parent) {
+  const slice = group(parent);
+  mesh(slice, new THREE.CylinderGeometry(0.15, 0.15, 0.12, 3), material(choco), 0, 0.067, 0);
+  mesh(slice, new THREE.CylinderGeometry(0.152, 0.152, 0.016, 3), material('#71402c'), 0, 0.124, 0);
+  oval(slice, material(icing), 0.045, 0.025, 0.045, 0, 0.153, -0.05);
+  return slice;
+}
 
-export function createFilm(canvas) {
+function buildHandaan() {
+  const scene = setLighting(new THREE.Scene(), '#b56f46', '#ffe2b4', '#ffd0a5');
+  box(scene, material('#bb865e'), 10, 0.1, 10, 0, -0.06, 0);
+  box(scene, material('#e8ae7c'), 10, 4, 0.12, 0, 1.8, -2.8);
+  box(scene, material(warmWood), 2.22, 0.12, 2.68, 0, 0.79, 0, 0.07);
+  box(scene, material('#bd5a47'), 0.53, 0.017, 2.66, 0, 0.857, 0, 0.005);
+  for (const x of [-0.83, 0.83]) {
+    for (const z of [-1, 1]) box(scene, material(warmWood), 0.11, 0.75, 0.11, x, 0.38, z);
+  }
+  const positions = [[-0.70, 0.51], [0.70, -0.16], [-0.70, -0.56], [0.70, 0.91]];
+  const slices = positions.map(([x, z]) => {
+    cylinder(scene, material(cream), 0.246, 0.208, 0.04, x, 0.881, z);
+    ring(scene, material('#4a887e'), 0.225, 0.009, x, 0.903, z);
+    return cakeSlice(scene);
+  });
+  const centerpiece = cake(scene, {scale: 1.12, dome: false});
+  centerpiece.position.set(0, 0.868, 0);
+  const boxes = group(scene);
+  for (const [x, z] of [[0, -0.73], [0, 0.02], [0, 0.78]]) {
+    const carton = group(boxes, x, 0.865, z);
+    const cardboard = material('#f3d1a4');
+    box(carton, cardboard, 0.56, 0.044, 0.53, 0, 0.022, 0);
+    box(carton, cardboard, 0.56, 0.14, 0.035, 0, 0.087, 0.249);
+    for (const side of [-1, 1]) box(carton, cardboard, 0.026, 0.14, 0.53, side * 0.269, 0.087, 0);
+    box(carton, cardboard, 0.56, 0.42, 0.028, 0, 0.23, -0.249).rotation.x = -0.34;
+    const smallCake = cake(carton, {scale: 0.43, dome: false, ringCake: false});
+    smallCake.position.y = 0.044;
+  }
+  return {scene, positions, slices, centerpiece, boxes};
+}
+
+const reachView = [-0.42, 2.25, 5.95, -0.40, 1.36, 0.25];
+const reachEnd = [-0.83, 2.34, 5.38, -0.40, 1.35, 0.25];
+
+const aisleCamera = [
+  [11.08, [1.05, 2.26, 5.72, 0.30, 1.42, 0.40]],
+  [13.70, [0.06, 2.40, 6.18, -0.42, 1.38, 0.65]],
+  [15.22, [-1.62, 2.33, 5.94, -1.34, 1.32, 1.25]],
+  [17.55, [-2.04, 2.23, 5.38, -1.25, 1.22, 1.29]],
+  [18.70, [-1.64, 2.23, 5.48, -0.84, 1.22, 1.21]],
+  [20.62, [-0.14, 2.31, 5.88, 0.47, 1.24, 1.13]],
+  [23.76, [1.76, 2.25, 5.52, 1.13, 1.19, 1.11]],
+];
+
+const queueCamera = [
+  [63.18, [0.89, 2.13, 3.05, 0.15, 1.57, 1.05]],
+  [67.05, [0.65, 2.11, 3.32, -0.03, 1.49, 1.21]],
+  [67.97, [-0.89, 3.26, 3.19, -0.49, 1.35, 1.24]],
+  [68.98, [-3.23, 2.72, 2.06, -0.66, 1.22, 1.80]],
+  [71.75, [-4.20, 2.29, 2.00, -0.53, 1.17, 2.05]],
+  [74.25, [-3.82, 2.18, 0.94, -0.69, 1.29, 1.50]],
+  [76.25, [-2.48, 2.21, 2.60, -0.53, 1.27, 0.98]],
+  [78.10, [-1.54, 2.80, 4.10, -0.38, 1.33, 0.51]],
+  [79.56, reachView],
+];
+const tableView = [0.45, 4.38, 2.96, 0, 0.90, 0.08];
+
+const vec = (x, y, z) => new THREE.Vector3(x, y, z);
+const beat = (t, from, to) => smoothstep(t, from, to);
+
+export function createFilm(canvas, logo) {
   const renderer = new THREE.WebGLRenderer({canvas, antialias: true, preserveDrawingBuffer: true});
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.04;
-  const camera = new THREE.PerspectiveCamera(44, canvas.width / canvas.height, 0.05, 85);
+  const camera = new THREE.PerspectiveCamera(45, canvas.width / canvas.height, 0.05, 85);
+  const w = buildWarehouse(logo);
+  const bakery = buildLocalBakery();
+  const table = buildHandaan();
 
-  const warehouse = buildWarehouse();
-  const localBakery = buildLocalBakery();
-  const queue = buildQueue();
-  const studio = buildStudio();
+  const beaCart = shoppingCart(w.scene, {color: '#237aba'});
+  const groceryPlates = group(beaCart, 0, 0.525, 0.12);
+  for (let i = 0; i < 5; i++) {
+    cylinder(groceryPlates, material(cream), 0.19, 0.16, 0.024, 0, 0.012 + i * 0.023, 0);
+  }
+  ring(groceryPlates, material(teal), 0.17, 0.009, 0, 0.116, 0);
+  const plateSign = printed(w.scene, 0.86, 0.19, -1.55, 1.05, 0.95, (ctx, width, height) => {
+    ctx.fillStyle = '#f6d889';
+    ctx.fillRect(0, 0, width, height);
+    ctx.fillStyle = navy;
+    ctx.font = 'bold 106px Arial';
+    ctx.textAlign = 'center';
+    ctx.fillText('PARTY PLATES', width / 2, height * 0.71);
+  }, false);
+  const shelfLabel = printed(w.scene, 0.62, 0.14, -0.47, 0.79, 0.95, (ctx, width, height) => {
+    ctx.fillStyle = cream;
+    ctx.fillRect(0, 0, width, height);
+    drawLogo(ctx, logo, 26, 17, width * 0.23, height - 34);
+    ctx.fillStyle = navy;
+    ctx.font = 'bold 52px Arial';
+    ctx.fillText('TRIPLE CHOCO RING CAKE', width * 0.29, height * 0.68);
+  }, false);
+  const card = membershipCard(w.scene, logo);
+  card.scale.setScalar(0.215);
+  const list = paperList(w.scene);
+  const phones = Object.fromEntries(['dawn', 'long', 'myth', 'empty', 'empty-alt']
+    .map(mode => [mode, phone(w.scene, mode, logo).root]));
+  for (const screen of Object.values(phones)) screen.scale.setScalar(0.87);
 
-  // Prebuild smooth non-stop Catmull-Rom splines for position & lookAt per shot
-  const cameraPaths = Object.fromEntries(
-    Object.entries(cameras).map(([id, pts]) => {
-      const posCurve = new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(p[0], p[1], p[2])), false, 'catmullrom', 0.65);
-      const lookCurve = new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(p[3], p[4], p[5])), false, 'catmullrom', 0.65);
-      return [id, {posCurve, lookCurve}];
-    })
-  );
+  const tray = group(w.scene);
+  box(tray, material('#cdd8df', {metalness: 0.35}), 1.04, 0.035, 0.57, 0, 0, 0);
+  for (const x of [-0.24, 0.24]) {
+    cake(tray, {scale: 0.52, dome: false}).position.set(x, 0.018, 0);
+  }
+  const passingCake = cake(w.scene, {scale: 0.48, logo});
+  const lastCake = w.shelfCakes[1];
+  const shelfSlots = w.shelfCakes.map(c => c.position.clone());
+  const cast = [w.bea, w.shopper1, w.shopper2];
 
-  function setCamera(shot, p, globalTime) {
-    const {posCurve, lookCurve} = cameraPaths[shot];
-    // Constant, brisk non-stop momentum along the full spline with a quick subtle whip acceleration at cuts!
-    const t = Math.max(0, Math.min(1, p));
-    const pos = posCurve.getPointAt(t);
-    const look = lookCurve.getPointAt(t);
-    const vel = posCurve.getTangentAt(t);
+  function aim(from, to = from, amount = 0) {
+    const coords = from.map((value, i) => lerp(value, to[i], amount));
+    camera.position.set(...coords.slice(0, 3));
+    camera.lookAt(...coords.slice(3));
+  }
 
-    // Subtle energetic continuous handheld float on top of rapid dolly/orbit travel
-    const floatX = Math.sin(globalTime * 4.2) * 0.055;
-    const floatY = Math.cos(globalTime * 5.1) * 0.038;
-    const urgent = ['hook', 'carts', 'fomo', 'scroll', 'join'].includes(shot);
+  function cameraTrack(keys) {
+    return {
+      keys,
+      eye: new THREE.CatmullRomCurve3(keys.map(([, v]) => vec(...v.slice(0, 3)))),
+      target: new THREE.CatmullRomCurve3(keys.map(([, v]) => vec(...v.slice(3)))),
+    };
+  }
 
-    camera.position.set(pos.x + floatX, pos.y + floatY, pos.z);
-    // Dynamic FOV breathing for exhilarating speed sensation (41°–49°)
-    camera.fov = (urgent ? 47.5 : 44.5) + Math.sin(t * Math.PI * 2) * 3.0 + Math.abs(vel.z) * 2.0;
-    camera.updateProjectionMatrix();
-    camera.lookAt(look.x, look.y, look.z);
+  const aisleTrack = cameraTrack(aisleCamera);
+  const queueTrack = cameraTrack(queueCamera);
 
-    // Physical FPV-style banking roll proportional to lateral camera velocity!
-    const bank = THREE.MathUtils.clamp(-vel.x * (urgent ? 0.085 : 0.055), -0.075, 0.075);
-    camera.rotation.z += bank + Math.sin(globalTime * 3.8) * 0.01;
+  function follow(track, time) {
+    const {keys, eye, target} = track;
+    const segment = Math.max(0, keys.findLastIndex(([start]) => time >= start));
+    const next = Math.min(segment + 1, keys.length - 1);
+    const unit = next === segment ? 0 : THREE.MathUtils.clamp(
+      (time - keys[segment][0]) / (keys[next][0] - keys[segment][0]), 0, 1,
+    );
+    const p = (segment + unit) / (keys.length - 1);
+    camera.position.copy(eye.getPoint(p));
+    camera.lookAt(target.getPoint(p));
+  }
+
+  function hand(actor, position) {
+    actor.root.updateWorldMatrix(true, false);
+    return actor.root.worldToLocal(position.clone());
+  }
+
+  function stage(actor, x, z, yaw = 0) {
+    actor.root.position.set(x, 0, z);
+    actor.root.rotation.y = yaw;
+  }
+
+  function pushCart(actor, cart, t, stride = 0, expression = {}) {
+    cart.updateWorldMatrix(true, false);
+    actor.pose(t, {
+      stride,
+      leftTarget: hand(actor, cart.localToWorld(vec(-0.28, 1.08, -0.56))),
+      rightTarget: hand(actor, cart.localToWorld(vec(0.28, 1.08, -0.56))),
+      ...expression,
+    });
+  }
+
+  function reach(t) {
+    const grip = beat(t, 2.46, 3.16);
+    const beaPull = beat(t, 3.18, 3.54);
+    const resist = beat(t, 3.64, 4.15);
+    const counterPull = beat(t, 4.23, 4.83);
+    const tug = -0.22 * beaPull + 0.41 * resist - 0.28 * counterPull;
+    stage(w.bea, -1.33 + 0.06 * grip + Math.min(0, tug) * 0.55, -0.37, 0.58);
+    stage(w.shopper1, 0.42 - 0.04 * grip + Math.max(0, tug) * 0.55, -0.35, -0.60);
+    w.shopper2.root.visible = false;
+    w.cartFull.visible = false;
+    w.cartSide.visible = false;
+    beaCart.position.set(-1.57, 0, 1.38);
+    beaCart.rotation.y = 0.22;
+    w.shelfCakes.forEach(c => {c.visible = c === lastCake;});
+    lastCake.position.x = -0.48 + tug;
+    lastCake.position.z = 0.14 - 0.04 * grip;
+    const rim = lastCake.getWorldPosition(vec());
+    w.bea.pose(t, {
+      mood: grip > 0.99 ? 'surprised' : 'curious', lookPitch: 0.23, lookYaw: 0.20,
+      leftTarget: hand(w.bea, vec(-1.58, 0.96, 0.25)),
+      rightTarget: hand(w.bea, vec(-1.27, 1.05, 0.10).lerp(vec(rim.x - 0.36, 0.95, rim.z), grip)),
+    });
+    w.shopper1.pose(t, {
+      mood: grip > 0.99 ? 'surprised' : 'curious', lookPitch: 0.24, lookYaw: -0.24,
+      leftTarget: hand(w.shopper1, vec(0.38, 1.05, 0.10).lerp(vec(rim.x + 0.36, 0.95, rim.z), grip)),
+      rightTarget: hand(w.shopper1, vec(0.70, 0.96, 0.25)),
+    });
+  }
+
+  function resetWarehouse(t) {
+    w.shelfCakes.forEach((c, i) => {
+      c.visible = true;
+      c.position.copy(shelfSlots[i]);
+    });
+    w.bakerGroup.visible = false;
+    for (const prop of [passingCake, tray, plateSign, card, list, ...Object.values(phones)]) prop.visible = false;
+    for (const actor of cast) actor.root.visible = true;
+    stage(w.bea, -1.08, -0.54, 0.30);
+    stage(w.shopper1, 0.63, -0.55, -0.12);
+    stage(w.shopper2, 1.58, -0.33, -0.55);
+    cast.forEach(actor => actor.pose(t, {mood: 'curious'}));
+    w.cartFull.visible = true;
+    w.cartSide.visible = true;
+    w.cartFull.position.set(-1.68, 0, 1.52);
+    w.cartFull.rotation.y = 0.58;
+    w.cartSide.position.set(1.72, 0, 1.58);
+    w.cartSide.rotation.y = -0.62;
+    beaCart.visible = true;
+    beaCart.position.set(-1.37, 0, 1.38);
+    beaCart.rotation.y = 0;
+    groceryPlates.visible = true;
+    groceryPlates.position.set(0, 0.525, 0.12);
+    shelfLabel.visible = false;
+  }
+
+  function displayPickup(actor, cakeProp, t, from, to, start, finish, lift) {
+    const progress = beat(t, start, finish);
+    cakeProp.visible = true;
+    cakeProp.position.copy(from).lerp(to, progress);
+    cakeProp.position.y += Math.sin(progress * Math.PI) * lift;
+    const grip = cakeProp.position.clone().add(vec(0.24, 0.07, 0));
+    actor.pose(t, {mood: 'curious', lookPitch: 0.24, rightTarget: hand(actor, grip)});
+  }
+
+  function showPhone(shot, t) {
+    const swiped = beat(t, 0.72, 1.02);
+    const secondSwipe = beat(t, 2.25, 2.52);
+    const lowered = shot === 'social' ? 0 : shot === 'myth' ? beat(t, 4.22, 4.85) : beat(t, 4.52, 5.33);
+    const mode = shot === 'social' ? (t < 0.86 ? 'dawn' : 'long')
+      : shot === 'myth' ? (t < 2.53 ? 'long' : 'myth')
+        : t < 0.86 ? 'long' : t < 2.38 ? 'empty' : 'empty-alt';
+    const device = phones[mode];
+    device.visible = lowered < 1;
+    device.position.set(0.11, lerp(1.59, 0.86, lowered), 1.01);
+    device.rotation.set(-0.62 * lowered, 0,
+      0.10 * Math.sin(Math.PI * swiped) + 0.10 * Math.sin(Math.PI * secondSwipe));
+    shelfLabel.visible = shot === 'myth';
+
+    stage(w.bea, -0.43, 1.66, Math.PI - 0.30);
+    w.bea.pose(t, {
+      lookPitch: lerp(0.32, 0.06, lowered),
+      leftTarget: hand(w.bea, device.position.clone().add(vec(-0.16, -0.23, -0.01))),
+      rightTarget: hand(w.bea, device.position.clone().add(vec(0.21, -0.27 + 0.14 * Math.sin(Math.PI * swiped), 0.04))),
+    });
+    beaCart.visible = false;
+    w.cartFull.visible = false;
+    w.cartSide.visible = shot !== 'social';
+    w.shelfCakes.forEach((c, i) => {c.visible = shot !== 'scroll' || i === 1;});
+    aim([0.91, 2.11, 3.06, 0.08, 1.51, 0.99],
+      [0.92, 2.25, 3.85, -0.10, 1.26, 0.46], lowered);
+  }
+
+  function drawWarehouse(shot, t, p, time) {
+    resetWarehouse(t);
+
+    switch (shot) {
+      case 'hook':
+      case 'loop': {
+        const time = shot === 'loop' ? 0 : t;
+        reach(time);
+        aim(reachView, reachEnd, beat(time, 0, 6.20));
+        break;
+      }
+      case 'title':
+      case 'handaan':
+      case 'carts': {
+        const walk = beat(time, 13.90, 17.38);
+        const place = beat(time, 17.40, 17.83);
+        stage(w.bea, lerp(-2.96, -1.63, walk), 1.64, 1.42);
+        beaCart.position.set(w.bea.root.position.x + 0.82, 0, 1.74);
+        beaCart.rotation.y = 1.42;
+        plateSign.visible = true;
+        groceryPlates.visible = time >= 16.77;
+        groceryPlates.position.y = lerp(1.17, 0.525, place);
+        const platesPosition = groceryPlates.getWorldPosition(vec()).add(vec(0, 0.09, 0.19));
+        const placing = time >= 16.77 && time < 18.34;
+        pushCart(w.bea, beaCart, time, 0.29 * Math.sin(Math.PI * walk), {
+          ...(placing ? {rightTarget: hand(w.bea, platesPosition.lerp(
+            vec(beaCart.position.x - 0.57, 1.08, 1.98), beat(time, 17.92, 18.34),
+          ))} : {}),
+          lookYaw: -0.42 * place,
+        });
+        w.cartFull.position.set(lerp(-3.61, 0.29, beat(time, 18.62, 20.10)), 0, 2.48);
+        w.cartSide.position.set(1.30, 0, 1.64);
+        w.cartSide.rotation.y = 0;
+        stage(w.shopper2, 1.76, 1.10, -0.63);
+        w.shelfCakes[3].visible = time < 20.98;
+        const from = w.shelfCakes[3].getWorldPosition(vec());
+        const to = vec(1.30, 0.53, 1.40);
+        if (time >= 20.98) {
+          displayPickup(w.shopper2, passingCake, time, from, to, 20.98, 22.06, 0.34);
+          if (time > 22.24) w.shopper2.pose(time, {lookPitch: 0.28});
+        }
+        follow(aisleTrack, time);
+        break;
+      }
+      case 'social':
+      case 'myth':
+        showPhone(shot, t);
+        break;
+      case 'truth': {
+        w.bakerGroup.visible = true;
+        stage(w.baker, -0.43, 1.02, 0.40);
+        w.shelfCakes[4].visible = w.shelfCakes[5].visible = false;
+        const set = beat(t, 1.12, 1.88);
+        tray.visible = true;
+        tray.position.set(0.19, lerp(1.10, 0.92, set), lerp(-0.72, -0.04, set));
+        w.baker.pose(t, {lookPitch: 0.16, rightTarget: hand(w.baker,
+          tray.position.clone().add(vec(-0.49, 0.04, 0)).lerp(vec(-0.19, 0.75, -0.58), beat(t, 2.05, 2.62)))});
+        stage(w.shopper1, 0.72, 1.26, Math.PI);
+        stage(w.shopper2, 1.84 - 0.48 * beat(t, 3.42, 4.3), 1.93, -2.28);
+        w.shelfCakes[2].visible = t < 2.76;
+        if (t >= 2.76) {
+          const from = w.shelfCakes[2].getWorldPosition(vec());
+          displayPickup(w.shopper1, passingCake, t, from, vec(0.60, 1.10, 0.93), 2.76, 3.46, 0.16);
+        }
+        aim([-1.14, 2.35, 4.7, 0.20, 1.18, 0.23], [1.82, 2.35, 5.25, 0.73, 1.18, 0.94], beat(t, 2.2, 4.75));
+        break;
+      }
+      case 'card': {
+        const raise = beat(t, 0.14, 0.72);
+        const turn = beat(t, 3.94, 5.38);
+        stage(w.bea, -0.36 + 0.30 * turn, 0.95, -0.08 - 0.94 * turn);
+        beaCart.position.set(-0.31 - 0.62 * turn, 0, 1.80 - 0.22 * turn);
+        beaCart.rotation.y = -0.1 - 0.94 * turn;
+        card.visible = list.visible = true;
+        card.position.set(-0.58 - 0.06 * turn, lerp(0.97, 1.33, raise) - 0.34 * turn, 1.35 - 0.19 * turn);
+        card.rotation.set(-0.15, -0.12 - 0.47 * turn, -0.09);
+        list.position.copy(card.position).add(vec(0.36, -0.015, -0.018));
+        list.rotation.copy(card.rotation);
+        list.rotation.z = 0.12;
+        pushCart(w.bea, beaCart, t, 0.31 * Math.sin(Math.PI * turn), {
+          leftTarget: hand(w.bea, card.position.clone().add(vec(-0.10, -0.08, -0.01))),
+          rightTarget: hand(w.bea, list.position.clone().add(vec(0.11, -0.12, -0.01))),
+          lookYaw: -0.45 * turn,
+          lookPitch: 0.29 * (1 - turn),
+        });
+        w.cartFull.visible = false;
+        aim([-0.67, 1.95, 3.57, -0.33, 1.38, 1.20],
+          [-1.65, 2.11, 4.35, -0.35, 1.27, 1.29], turn);
+        break;
+      }
+      case 'fomo': {
+        stage(w.bea, -1.27, -0.26, 0.26);
+        stage(w.shopper1, 0.55, 1.20, Math.PI);
+        w.shelfCakes.forEach((c, i) => {c.visible = i === 1 || (i === 2 && t < 0.60);});
+        if (t >= 0.60) {
+          displayPickup(w.shopper1, passingCake, t, w.shelfCakes[2].getWorldPosition(vec()),
+            vec(0.72, 1.04, 1.16), 0.60, 1.42, 0.16);
+          w.shopper1.root.position.x += 0.73 * beat(t, 1.49, 2.32);
+          passingCake.position.x += 0.73 * beat(t, 1.49, 2.32);
+        }
+        w.bea.pose(t, {mood: t > 2.02 ? 'surprised' : 'curious', lookYaw: 0.30, lookPitch: 0.20});
+        aim([0.13, 2.05, 4.94, -0.37, 1.19, 0.25], [-0.90, 2.16, 4.34, -0.63, 1.34, 0.20], beat(t, 1.65, 2.58));
+        break;
+      }
+      case 'daily': {
+        w.bakerGroup.visible = true;
+        beaCart.visible = w.cartFull.visible = w.cartSide.visible = false;
+        tray.visible = true;
+        tray.position.set(0.85, 1.412, lerp(-1.38, -2.25, beat(t, 0.60, 1.53)));
+        stage(w.baker, -0.62, 0, 0.90);
+        w.baker.pose(t, {lookYaw: 0.29, lookPitch: 0.16,
+          rightTarget: hand(w.baker, tray.position.clone().add(vec(-0.48, 0.03, 0.16)))});
+        w.bea.root.visible = false;
+        aim([-1.17, 2.25, 1.05, 0.28, 1.43, -2.09], [0.05, 2.23, 0.63, 0.66, 1.42, -2.12], beat(t, 0.45, 2.7));
+        break;
+      }
+      case 'scroll':
+      case 'join':
+      case 'resolve': {
+        if (time < 67.61) {
+          showPhone('scroll', time - 63.18);
+          follow(queueTrack, time);
+          break;
+        }
+        const pocket = beat(time, 67.61, 69.85);
+        const join = beat(time, 69.50, 72.04);
+        const advance = beat(time, 72.69, 75.20);
+        const clearAisle = beat(time, 76.77, 79.07);
+        stage(w.bea, lerp(-0.43, -0.95, pocket) + 0.13 * join - 0.96 * clearAisle,
+          1.66 + 1.13 * pocket - 0.67 * advance - 0.21 * clearAisle,
+          Math.PI - 0.30 - 0.31 * pocket + 0.61 * join + 0.61 * clearAisle);
+        beaCart.visible = true;
+        beaCart.position.copy(w.bea.root.localToWorld(vec(0, 0, 0.84)));
+        beaCart.rotation.y = w.bea.root.rotation.y;
+        w.cartFull.visible = false;
+        stage(w.shopper1, -0.18 + 0.96 * clearAisle, 1.46 - 0.25 * advance, Math.PI - 0.54 * clearAisle);
+        w.cartSide.position.copy(w.shopper1.root.localToWorld(vec(0, 0, 0.84)));
+        w.cartSide.rotation.y = w.shopper1.root.rotation.y;
+        pushCart(w.shopper1, w.cartSide, time, 0.19 * Math.sin(Math.PI * advance));
+
+        stage(w.shopper2, 1.37, lerp(2.56, 1.76, beat(time, 76.16, 78.33)), -2.78);
+        const reader = phones['empty-alt'];
+        const phoneDown = beat(time, 76.16, 77.12);
+        reader.visible = time >= 74.55 && phoneDown < 1;
+        reader.position.set(1.09, lerp(1.58, 0.83, phoneDown), w.shopper2.root.position.z - 0.21);
+        reader.rotation.set(-0.15, 0.62, 0);
+        w.shopper2.pose(time, {lookPitch: 0.20 * (1 - phoneDown),
+          rightTarget: reader.visible ? hand(w.shopper2, reader.position.clone().add(vec(0, -0.18, 0))) : undefined});
+
+        const firstPhone = phones['empty-alt'];
+        if (time < 68.73) {
+          firstPhone.visible = true;
+          firstPhone.position.set(-0.40 + 0.48 * (1 - pocket), lerp(1.56, 0.87, pocket), lerp(1.01, 2.12, pocket));
+          firstPhone.rotation.set(-0.62 * pocket, 0, 0);
+        }
+        const fold = beat(time, 74.46, 75.08);
+        list.visible = (time >= 68.73 && time < 69.91) || (time >= 73.85 && fold < 1);
+        card.visible = time >= 73.85 && fold < 1;
+        card.position.set(w.bea.root.position.x - 0.26, lerp(1.32, 0.91, fold), w.bea.root.position.z - 0.34);
+        card.rotation.set(0.10, -0.95, -0.10);
+        list.position.copy(card.position).add(vec(lerp(0.23, 0.03, fold), 0.025, 0.08));
+        list.rotation.copy(card.rotation);
+        const handProps = time < 68.73 ? {
+          leftTarget: hand(w.bea, firstPhone.position.clone().add(vec(-0.15, -0.20, 0))),
+        } : list.visible ? {
+          leftTarget: hand(w.bea, list.position.clone().add(vec(0.08, -0.08, 0))),
+          ...(card.visible ? {rightTarget: hand(w.bea, card.position.clone().add(vec(-0.08, -0.06, 0)))} : {}),
+        } : {};
+        pushCart(w.bea, beaCart, time,
+          0.28 * (Math.sin(Math.PI * join) + Math.sin(Math.PI * advance) + Math.sin(Math.PI * clearAisle)), handProps);
+        w.shelfCakes.forEach((c, i) => {c.visible = i === 1;});
+
+        follow(queueTrack, time);
+        break;
+      }
+    }
+    renderer.render(w.scene, camera);
   }
 
   return {
-    draw(shot, t, duration, globalTime = t) {
-      const p = Math.min(1, t / Math.max(0.05, duration));
-      setCamera(shot, p, globalTime);
-
-      if (['hook', 'title', 'handaan', 'carts', 'fomo', 'daily', 'resolve', 'loop'].includes(shot)) {
-        const w = warehouse;
-        // Chasing festive holiday string lights (preserve oval base scale!)
-        w.bulbs.forEach((b, i) => {
-          const on = Math.sin(globalTime * 7.5 + i * 0.9) > 0;
-          b.mat.emissiveIntensity = on ? 2.1 : 0.4;
-          const k = on ? 1.18 : 0.88;
-          b.mesh.scale.set(0.056 * k, 0.072 * k, 0.056 * k);
-        });
-        // Scarcity animation + pulsing spotlight cake in `fomo`
-        w.shelfCakes.forEach((c, i) => {
-          if (shot === 'fomo') {
-            c.visible = i === 1 || i > Math.floor(p * 6.2);
-            const pulse = i === 1 ? 0.68 * (1 + Math.abs(Math.sin(t * 9.0)) * 0.14) : 0.68;
-            c.scale.setScalar(pulse);
-            c.rotation.y = i === 1 ? t * 2.2 : 0;
-          } else if (shot === 'resolve') {
-            c.visible = i < 3;
-            c.scale.setScalar(0.68 * (1 + Math.sin(t * 5 + i) * 0.06));
-            c.rotation.y = t * 1.1 + i;
-          } else if (shot === 'hook' || shot === 'loop') {
-            c.visible = i < 4;
-            c.scale.setScalar(0.68 * (1 + Math.sin(t * 4.2 + i) * 0.04));
-            c.rotation.y = Math.sin(t * 2 + i) * 0.16;
-          } else {
-            c.visible = true;
-            c.scale.setScalar(0.68);
-            c.rotation.y = Math.sin(t * 1.8 + i) * 0.12;
-          }
-        });
-        // Keep warehouse crowd clear of the bakery-window rack during `daily`, and hide baker otherwise
-        w.bea.root.visible = shot !== 'daily';
-        w.shopper1.root.visible = shot !== 'daily';
-        w.shopper2.root.visible = shot !== 'daily';
-        w.bakerGroup.visible = shot === 'daily';
-        w.rackCakes.forEach((c, i) => {
-          c.visible = shot !== 'daily' || i < Math.max(1, Math.round(6 - p * 4.5));
-          c.rotation.y = t * 0.9;
-        });
-
-        const reachWaveL = Math.sin(t * 6.2) * 0.14;
-        const reachWaveR = Math.cos(t * 6.2) * 0.14;
-        const exciting = ['hook', 'carts', 'fomo', 'title', 'resolve'].includes(shot);
-        w.bea.pose(t, {
-          mood: shot === 'fomo' ? 'surprised' : shot === 'resolve' || shot === 'loop' || shot === 'title' ? 'happy' : 'curious',
-          lookYaw: shot === 'loop' ? 0 : Math.sin(t * 2.4) * 0.25,
-          leftTarget: new THREE.Vector3(-0.34, 1.06 + (exciting ? Math.max(0, reachWaveL) : 0.04), 0.58 + (exciting ? 0.08 : 0)),
-          rightTarget: new THREE.Vector3(0.34, 1.06 + (exciting ? Math.max(0, reachWaveR) : 0.04), 0.58 + (exciting ? 0.08 : 0)),
-          elbowLift: exciting ? 0.38 : 0.1,
-          bounce: exciting ? 0.095 : 0.045,
-          bobPhase: 0,
-        });
-        w.shopper1.pose(t, {
-          mood: 'curious',
-          leftTarget: new THREE.Vector3(-0.42, 0.98 + reachWaveR * 0.6, 0.5),
-          rightTarget: new THREE.Vector3(0.45, 1.15 + Math.abs(reachWaveL), 0.58),
-          bounce: 0.08,
-          bobPhase: 1.1,
-        });
-        w.shopper2.pose(t, {
-          mood: 'surprised',
-          leftTarget: new THREE.Vector3(-0.45, 1.14 + Math.abs(reachWaveR), 0.56),
-          rightTarget: new THREE.Vector3(0.42, 0.98 + reachWaveL * 0.6, 0.5),
-          bounce: 0.09,
-          bobPhase: 2.2,
-        });
-        w.baker.pose(t, {
-          mood: 'happy',
-          leftTarget: new THREE.Vector3(0.35 + Math.sin(t * 4.5) * 0.16, 1.12, 0.42),
-          rightTarget: new THREE.Vector3(0.68 + Math.sin(t * 4.5) * 0.16, 1.12, 0.42),
-          bounce: 0.06,
-          bobPhase: 0.5,
-        });
-        // Lively rolling carts
-        w.cartFull.position.z = shot === 'carts' ? lerp(1.78, 1.24, easeOutCubic(p)) : 1.52 + Math.sin(t * 2.2) * 0.06;
-        w.cartSide.position.z = shot === 'carts' ? lerp(1.86, 1.32, easeOutCubic(p)) : 1.58 + Math.cos(t * 2.2) * 0.06;
-        w.cartFull.rotation.y = 0.58 + (shot === 'carts' ? Math.sin(t * 6.5) * 0.08 : 0);
-        w.cartSide.rotation.y = -0.62 + (shot === 'carts' ? Math.cos(t * 6.5) * 0.08 : 0);
-        renderer.render(w.scene, camera);
-        return;
-      }
-
+    draw(shot, t, duration, time) {
+      const p = Math.min(1, t / duration);
       if (shot === 'compare') {
-        localBakery.items.forEach((c, i) => {
-          c.rotation.y = t * 1.1 + i;
+        const walk = beat(t, 0.15, 2.56);
+        stage(bakery.customer, lerp(1.75, 0.60, walk), lerp(2.14, 1.08, walk), -2.6);
+        bakery.customer.pose(t, {stride: 0.35 * Math.sin(Math.PI * walk),
+          leftTarget: vec(-0.32, lerp(0.72, 1.05, beat(t, 2.64, 3.22)), 0.35)});
+        bakery.clerk.pose(t, {mood: 'happy', lookYaw: 0.21});
+        aim([-0.81, 1.97, 4.7, -0.53, 1.11, -0.18], [1.08, 2.20, 5.9, 0.22, 1.17, 0.39], beat(t, 0.16, 2.75));
+        renderer.render(bakery.scene, camera);
+      } else if (shot === 'size' && t < 1.15) {
+        resetWarehouse(t);
+        w.bea.pose(t, {lookPitch: lerp(0.08, 0.40, beat(t, 0.15, 0.88)), lookYaw: 0.26});
+        aim([-1.1, 2.00, 3.87, -0.72, 1.48, 0.38], [-1.08, 1.95, 2.82, -0.56, 1.08, 0.61], beat(t, 0.29, 1.10));
+        renderer.render(w.scene, camera);
+      } else if (shot === 'size' || shot === 'compare_size') {
+        const smallBoxes = shot === 'compare_size' && t >= 6.98;
+        table.centerpiece.visible = !smallBoxes;
+        table.boxes.visible = smallBoxes;
+        table.slices.forEach((slice, i) => {
+          const [x, z] = table.positions[i];
+          const start = [0.83, 1.62, 2.43, 3.14][i];
+          const travel = shot === 'compare_size' ? beat(t, start, start + 0.36) : 0;
+          slice.visible = travel > 0;
+          slice.position.set(lerp(x * 0.39, x, travel), lerp(1.11, 0.91, travel) + 0.22 * Math.sin(Math.PI * travel), lerp(z * 0.39, z, travel));
         });
-        localBakery.clerk.pose(t, {
-          mood: 'happy',
-          lookYaw: Math.sin(t * 1.9) * 0.22,
-          leftTarget: new THREE.Vector3(-0.46, 0.92, 0.35),
-          rightTarget: new THREE.Vector3(0.48, 1.48 + Math.sin(t * 6.5) * 0.12, 0.32),
-          bounce: 0.05,
-        });
-        renderer.render(localBakery.scene, camera);
-        return;
+        if (shot === 'size') {
+          aim([-0.30, 2.24, 3.13, 0, 0.98, 0.15], tableView, beat(t, 1.15, 3.18));
+        } else {
+          aim(tableView);
+        }
+        renderer.render(table.scene, camera);
+      } else {
+        drawWarehouse(shot, t, p, time);
       }
-
-      if (['social', 'scroll', 'join'].includes(shot)) {
-        const q = queue;
-        q.phoneQueue.root.visible = shot === 'social';
-        q.phoneFomo.root.visible = shot === 'scroll';
-        q.phoneQueue.root.rotation.y = -0.35 + Math.sin(t * 3.8) * 0.18;
-        q.phoneQueue.root.position.y = 1.48 + Math.sin(t * 5.2) * 0.08;
-        const phoneShake = shot === 'scroll' ? Math.sin(t * 18) * 0.03 * p : 0;
-        q.phoneFomo.root.rotation.y = -0.22 + Math.sin(t * 4.5) * 0.14;
-        q.phoneFomo.root.position.y = 1.25 + Math.sin(t * 6.5) * 0.08;
-        q.phoneFomo.root.position.x = 0.68 + phoneShake;
-
-        q.shopper1.pose(t, {mood: 'curious', bounce: 0.065, bobPhase: 0.4});
-        q.shopper2.pose(t, {
-          mood: 'happy',
-          rightTarget: new THREE.Vector3(0.32, 1.45 + Math.sin(t * 5) * 0.08, 0.4),
-          bounce: 0.07,
-          bobPhase: 1.4,
-        });
-        q.bea.root.position.z = shot === 'join' ? lerp(1.65, 0.05, easeOutCubic(p)) : 1.05;
-        q.emptyCart.position.z = q.bea.root.position.z + 0.85;
-        q.emptyCart.rotation.z = shot === 'join' ? Math.sin(t * 9) * 0.025 : 0;
-        q.bea.pose(t, {
-          mood: shot === 'scroll' ? 'surprised' : shot === 'join' ? 'curious' : 'happy',
-          lookYaw: shot === 'scroll' ? 0.34 : Math.sin(t * 2.2) * 0.18,
-          lookPitch: shot === 'scroll' ? 0.08 + Math.sin(t * 7) * 0.04 : 0,
-          leftTarget: new THREE.Vector3(-0.34, 1.08, shot === 'join' ? 0.52 : 0.32),
-          rightTarget: new THREE.Vector3(0.34, 1.08, shot === 'join' ? 0.52 : 0.32),
-          bounce: shot === 'join' ? 0.11 : shot === 'scroll' ? 0.085 : 0.05,
-        });
-        renderer.render(q.scene, camera);
-        return;
-      }
-
-      // Studio shots with crisp backOut pop-ins & lively spins
-      const s = studio;
-      s.centerGroup.visible = shot === 'myth' || shot === 'size';
-      s.mythTags.visible = shot === 'myth';
-      s.pillarsGroup.visible = shot === 'truth';
-      s.compareGroup.visible = shot === 'compare_size';
-      s.cardGroup.visible = shot === 'card';
-
-      if (shot === 'myth' || shot === 'size') {
-        s.heroCake.rotation.y = t * 1.45;
-        s.heroCake.position.y = shot === 'size' ? lerp(0.22, 0.58, backOut(p * 1.5)) : 0.26 + Math.sin(t * 4.5) * 0.06;
-        s.heroCake.scale.setScalar(shot === 'size' ? 1.38 * (0.85 + 0.15 * backOut(p * 1.8)) : 1.38);
-        const drop = smoothstep(p, 0.58, 0.96);
-        s.tag1.position.y = 1.48 - drop * 0.92 + Math.sin(t * 6.5) * 0.06;
-        s.tag2.position.y = 1.42 - drop * 0.98 + Math.cos(t * 6.5) * 0.06;
-        s.tag1.rotation.z = Math.sin(t * 9) * 0.11 - drop * 0.42;
-        s.tag2.rotation.z = -Math.sin(t * 9) * 0.11 + drop * 0.42;
-      }
-      if (shot === 'truth') {
-        s.pillars.forEach(({root}, i) => {
-          const rise = backOut((p - i * 0.14) / 0.34);
-          root.position.y = lerp(-1.85, 0, rise);
-          root.rotation.y = Math.sin(t * 3.0 + i) * 0.09;
-        });
-      }
-      if (shot === 'compare_size') {
-        s.bigCake.rotation.y = t * 1.15;
-        s.bigCake.position.y = 0.22 + Math.abs(Math.sin(t * 4.2)) * 0.08;
-        s.smallCakes.forEach((c, i) => {
-          c.rotation.y = -t * 1.6 + i;
-          c.position.y = 0.22 + Math.abs(Math.sin(t * 5.2 + i * 1.2)) * 0.06;
-        });
-      }
-      if (shot === 'card') {
-        const pop = backOut(p * 2.2);
-        s.cardObj.scale.setScalar(0.92 * pop);
-        s.cardObj.rotation.y = Math.sin(t * 3.6) * 0.28;
-        s.cardObj.rotation.z = Math.cos(t * 2.8) * 0.06;
-        s.cardObj.position.y = 0.85 + Math.sin(t * 4.8) * 0.06;
-        const fill = easeOutCubic(Math.min(1, p * 1.25));
-        s.sulitFill.scale.x = Math.max(0.05, fill);
-        s.sulitFill.position.x = -0.72 + fill * 0.72;
-        s.sparkles.forEach((sp, i) => {
-          const phase = (t * 1.2 + i * 0.23) % 1;
-          sp.position.y = 0.25 + phase * 1.95;
-          sp.rotation.set(t * 4 + i, t * 3, 0);
-          sp.scale.setScalar(Math.sin(phase * Math.PI) * 1.15);
-          sp.visible = fill > 0.25;
-        });
-        s.cardBea.pose(t, {
-          mood: 'happy',
-          lookYaw: Math.sin(t * 2.2) * 0.22,
-          leftTarget: new THREE.Vector3(-0.48, 1.25 + Math.sin(t * 5) * 0.1, 0.45),
-          rightTarget: new THREE.Vector3(0.48, 1.15 + Math.cos(t * 5) * 0.1, 0.4),
-          bounce: 0.085,
-        });
-      }
-      renderer.render(s.scene, camera);
     },
     dispose() {
+      const disposal = new Set();
+      for (const scene of [w.scene, bakery.scene, table.scene]) {
+        scene.traverse(object => {
+          if (object.geometry && ![sphere, spongeGeometry, chipGeometry].includes(object.geometry)) disposal.add(object.geometry);
+          if (object.material) {
+            if (object.material.map) disposal.add(object.material.map);
+            if (object.material !== spongeSurface && !chipSurfaces.includes(object.material)) disposal.add(object.material);
+          }
+        });
+      }
+      disposal.forEach(resource => resource.dispose());
       renderer.dispose();
     },
   };
