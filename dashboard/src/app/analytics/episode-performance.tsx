@@ -6,6 +6,9 @@ import { reviewCheckpoints } from "@/server/analytics/episode-review";
 import type { episodeAnalytics } from "@/server/analytics/runtime";
 import { linkEpisode, loadEpisodeMetrics, loadEpisodeRetention, unlinkEpisode } from "./episode-actions";
 import { value, watchHours } from "./reports";
+import { SceneManifestForm } from "./scene-manifest-form";
+import { SceneInspector, type SceneState } from "./scene-inspector";
+import { removeSceneMap } from "./episode-actions";
 
 type ProductionData = Awaited<ReturnType<typeof episodeAnalytics.production>>;
 type Video = NonNullable<ProductionData["video"]>;
@@ -23,8 +26,11 @@ export function EpisodePublishing({ productionId, data }: { productionId: string
         <Field name="story" label="Story name" value={data.assignment?.story} required />
         <Field name="sequence" label="Episode number" type="number" value={data.assignment?.sequence} required />
       </div>
+      {data.video?.productionLink?.sceneMap && <><input type="hidden" name="mapId" value={data.video.productionLink.sceneMap.id} /><p><label><input type="checkbox" name="removeMap" /> If changing videos, delete the existing confirmed map and its local notes.</label></p></>}
     </StudioForm>
-    {data.video && <StudioForm action={unlinkEpisode.bind(null, productionId)} label="Unlink video" variant="secondary" />}
+    {data.video && <><StudioForm action={unlinkEpisode.bind(null, productionId)} label="Unlink video" variant="secondary">{data.video.productionLink?.sceneMap && <><input type="hidden" name="mapId" value={data.video.productionLink.sceneMap.id} /><label><input type="checkbox" name="removeMap" required /> Delete the confirmed scene map and its local notes when unlinking.</label></>}</StudioForm>
+      <h3>Published-cut scene map</h3><p>Upload the exact final edit. Estimated drafts do not establish published timing.</p><SceneManifestForm productionId={productionId} videoId={data.video.videoId} mapId={data.video.productionLink?.sceneMap?.id ?? null} />
+      {data.video.productionLink?.sceneMap && <StudioForm action={removeSceneMap.bind(null, productionId, data.video.productionLink.sceneMap.id)} label="Remove scene map" variant="danger"><label><input type="checkbox" name="removeConfirmed" required /> Delete the confirmed scene map and all its local notes.</label></StudioForm>}</>}
   </Section>;
 }
 
@@ -47,7 +53,7 @@ function timeLabel(seconds: number) {
   return Math.floor(rounded / 60) + ":" + String(rounded % 60).padStart(2, "0");
 }
 
-function Retention({ video, latest }: { video: Video; latest: string | null }) {
+function Retention({ video, latest, inspectHref }: { video: Video; latest: string | null; inspectHref: (ratio: number) => string }) {
   const duration = video.durationSeconds;
   const saved = retentionSchema.safeParse(video.analysis?.retention).data;
   const { points, opening } = duration && saved ? timedSamples(saved.samples, duration) : { points: [], opening: null };
@@ -81,7 +87,7 @@ function Retention({ video, latest }: { video: Video; latest: string | null }) {
             <table><thead><tr><th scope="col">Playback timestamp</th><th scope="col">Watch ratio</th></tr></thead>
               <tbody>{points.map((point) => <tr key={point.elapsedRatio}>
                 <th scope="row"><a href={playback(point.seconds)}>≈ {timeLabel(point.seconds)}</a>{point === opening && " · Nearest 30s"}</th>
-                <td>{value(point.watchRatio * 100)}%</td>
+                <td>{value(point.watchRatio * 100)}% · <Link href={inspectHref(point.elapsedRatio)}>Inspect scene</Link></td>
               </tr>)}</tbody></table>
           </div>
         </details>
@@ -102,14 +108,14 @@ function Retention({ video, latest }: { video: Video; latest: string | null }) {
         </dl>
         <div className="actions">
           <a className="analytics-link" href={playback(point.seconds)}>Open playback at {timeLabel(point.seconds)}</a>
-          <Link className="analytics-link" href={`/analytics/episodes/${video.videoId}#${evidenceId}`}>View source samples</Link>
+          <Link className="analytics-link" href={`/analytics/episodes/${video.videoId}#${evidenceId}`}>View source samples</Link><Link className="analytics-link" href={inspectHref(point.elapsedRatio)}>Inspect scene</Link>
         </div>
       </article>)}</div>
     </>}
   </Section>}</>;
 }
 
-export function EpisodePerformance({ video, latest, peers }: { video: Video; latest: string | null; peers?: Video[] }) {
+export function EpisodePerformance({ video, latest, peers, scene, ratio, timestamp, route }: { video: Video; latest: string | null; peers?: Video[]; scene: SceneState; ratio?: string; timestamp?: string; route: string }) {
   const group = video.productionLink?.production.episode;
   return <>
     <Section title="Publication performance">
@@ -142,6 +148,6 @@ export function EpisodePerformance({ video, latest, peers }: { video: Video; lat
             })}</tbody></table>
         </div>}
     </Section>}
-    <Retention video={video} latest={latest} />
+    <Retention video={video} latest={latest} inspectHref={(ratio) => `${route}${route.includes("?") ? "&" : "?"}sceneRatio=${encodeURIComponent(ratio)}#scene-inspector`} /><SceneInspector state={scene} ratio={ratio} timestamp={timestamp} productionId={video.productionLink?.productionId ?? null} videoId={video.videoId} duration={video.durationSeconds} retention={video.analysis?.retention} route={route} />
   </>;
 }

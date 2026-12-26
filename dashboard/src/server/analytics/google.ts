@@ -47,6 +47,7 @@ export const messages = {
   videoLinked: "This video is already linked to a production. Unlink it there before assigning it again.",
   episodeSlot: "This story already has an episode with that sequence number.",
   episodeInput: "Enter an 11-character YouTube video ID, a story name and a positive episode number.",
+  sceneMapConfirmation: "This change removes the confirmed scene map and its notes. Review and confirm the removal first.",
   productionChannel: "Episode linking is available for Unwritten Stories YouTube productions.",
   failed: "Analytics could not complete the request. Check local database and credential storage access, then retry.",
   connected: "YouTube connected.",

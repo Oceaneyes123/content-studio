@@ -1,0 +1,14 @@
+"use client";
+import { useId, useState } from "react";
+import { StudioForm } from "@/components/form";
+import { publishedTimelineSchema, type PublishedTimeline } from "@/server/analytics/scene-timeline";
+import { confirmSceneMap } from "./episode-actions";
+export function SceneManifestForm({ productionId, videoId, mapId }: { productionId: string; videoId: string; mapId: string | null }) {
+  const id = useId(); const [timeline, setTimeline] = useState<PublishedTimeline | null>(null); const [error, setError] = useState("");
+  async function readFile(file: File | undefined) { setTimeline(null); setError(""); if (!file) return; if (file.size > 800000) { setError("Choose a manifest smaller than 800 KB."); return; } try { const data = publishedTimelineSchema.safeParse(JSON.parse(await file.text())); if (!data.success || data.data.productionId !== productionId || data.data.videoId !== videoId) { setError("This file is invalid or does not match the linked production and video."); return; } setTimeline(data.data); } catch { setError("Choose a valid published-cut JSON manifest."); } }
+  return <div className="scene-manifest"><label htmlFor={id}>Published-cut manifest (JSON)</label>{" "}<input id={id} type="file" accept=".json,application/json" onChange={(event) => void readFile(event.target.files?.[0])} />{error && <p role="alert" className="form-error">{error}</p>}
+    {timeline && <><h3>Preview this cut</h3><p>Video {timeline.videoId} · Revision {timeline.revision} · {timeline.durationSeconds} seconds · {timeline.shots.length} shots</p><p>Timing revision {timeline.source.timingRevision} · Camera revision {timeline.source.cameraRevision}{timeline.source.scriptRevision && ` · Script revision ${timeline.source.scriptRevision}`}{timeline.source.audioRevision && ` · Audio revision ${timeline.source.audioRevision}`}{timeline.source.alignmentRevision && ` · Alignment revision ${timeline.source.alignmentRevision}`}</p>
+      <details><summary>Review all shot timings and content</summary><ol>{timeline.shots.map((shot) => <li key={shot.id}>{shot.start}–{shot.end}s · {shot.sceneLabel ?? shot.sceneId} · {shot.id}{shot.text && <> · Spoken text: {shot.text}</>}{shot.camera && <> · Camera: {shot.camera.recipe}{shot.camera.set && ` · Set: ${shot.camera.set}`}{shot.camera.reason && ` · ${shot.camera.reason}`}</>}</li>)}</ol></details>
+      <StudioForm action={confirmSceneMap.bind(null, productionId)} label={mapId ? "Replace confirmed cut" : "Confirm published cut"}><input type="hidden" name="manifest" value={JSON.stringify(timeline)} /><input type="hidden" name="mapId" value={mapId ?? ""} /><label><input type="checkbox" name="confirmed" required /> I reviewed this manifest and confirm it describes the exact published edit, including shot timing and camera setup.</label>{mapId && <p><label><input type="checkbox" name="replaceConfirmed" required /> Replacing the cut deletes its existing local notes.</label></p>}</StudioForm></>}
+  </div>;
+}

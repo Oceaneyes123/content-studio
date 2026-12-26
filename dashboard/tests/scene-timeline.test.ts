@@ -1,0 +1,8 @@
+import { describe, expect, it } from "vitest";
+import { publishedTimelineSchema, resolveRetentionInterval, resolveShotAt, validateMapping } from "../src/server/analytics/scene-timeline";
+const timeline = { schemaVersion: 1, productionId: "p1", videoId: "episode0001", revision: "r1", timingBasis: "published-cut", durationSeconds: 100, source: { timingRevision: "t1", cameraRevision: "c1" }, shots: [{ id: "a", sceneId: "one", start: 0, end: 29.5 }, { id: "b", sceneId: "two", start: 29.5, end: 100 }] };
+describe("published timeline", () => {
+  it("resolves intersecting half-open buckets and cut boundaries", () => { const data = publishedTimelineSchema.parse(timeline); expect(resolveRetentionInterval(0.3,100,data.shots)?.shots.map(s => s.id)).toEqual(["a","b"]); expect(resolveShotAt(29.5,data.shots,100)?.id).toBe("b"); expect(resolveShotAt(100,data.shots,100)?.id).toBe("b"); });
+  it("rejects estimated, overlapping, stale and malformed mappings", () => { expect(publishedTimelineSchema.safeParse({...timeline,timingBasis:"estimated"}).success).toBe(false); expect(publishedTimelineSchema.safeParse({...timeline,shots:[timeline.shots[0],{...timeline.shots[1],start:29}]}).success).toBe(false); const data=publishedTimelineSchema.parse(timeline); expect(validateMapping(data,"p1",{videoId:"episode0001",durationSeconds:102,privacyStatus:"public"})).toBe(false); expect(resolveRetentionInterval(0.305,100,data.shots)).toBeNull(); });
+  it("does not invent coverage in a gap", () => { const shots=[{id:"a",sceneId:"s",start:0,end:29},{id:"b",sceneId:"s",start:30,end:100}]; expect(resolveRetentionInterval(.3,100,shots)?.shots).toEqual([]); expect(resolveShotAt(29.5,shots,100)).toBeNull(); expect(resolveShotAt(30,shots,100)?.id).toBe("b"); });
+});

@@ -45,7 +45,7 @@ export function watchLink(videoId: string, seconds?: number) {
 }
 
 type Access = ReturnType<typeof analyticsService>;
-const include = { analysis: true, productionLink: { include: { production: { include: { episode: true } } } } } as const;
+const include = { analysis: true, productionLink: { include: { sceneMap: { select: { id: true } }, production: { include: { episode: true } } } } } as const;
 type DisplayVideo = Prisma.YouTubeVideoGetPayload<{ include: typeof include }>;
 const keyFor = (videoId: string) => ({ connectionId: unwrittenStories, videoId });
 
@@ -114,7 +114,7 @@ export function episodeService(db: PrismaClient, access: Access) {
       const video = link ? await findVideo(link.videoId) : null;
       return { assignment, video, latest: connection?.reportEnd ?? null, peers: video ? await peers(video) : [] };
     },
-    async link(config: GoogleConfig, productionId: string, raw: unknown) {
+    async link(config: GoogleConfig, productionId: string, raw: unknown, removal?: { expectedMapId: string; confirmed: boolean }) {
       const result = episodeInput.safeParse(raw);
       if (!result.success) throw new AnalyticsError("episodeInput");
       const { videoId, story, sequence } = result.data;
@@ -135,21 +135,29 @@ export function episodeService(db: PrismaClient, access: Access) {
             where: { channelId_storyKey_sequence: { channelId: unwrittenStories, storyKey, sequence } },
           });
           if (sameSlot && sameSlot.productionId !== productionId) throw new AnalyticsError("episodeSlot");
+          const priorLink = await tx.youTubeProductionLink.findUnique({ where: { productionId }, include: { sceneMap: true } });
+          if (priorLink && (priorLink.connectionId !== key.connectionId || priorLink.videoId !== key.videoId) && priorLink.sceneMap && (!removal?.confirmed || removal.expectedMapId !== priorLink.sceneMap.id)) throw new AnalyticsError("sceneMapConfirmation");
+          const previous = await tx.youTubeVideo.findUnique({ where: { connectionId_videoId: key } });
+          if (!previous) throw new AnalyticsError("staleConnection");
           const video = await tx.youTubeVideo.update({ where: { connectionId_videoId: key }, data: confirmed });
-          if (cached.publishedAt.getTime() !== video.publishedAt.getTime() ||
-              cached.durationSeconds !== video.durationSeconds || cached.privacyStatus !== video.privacyStatus) {
+          if (previous.publishedAt.getTime() !== video.publishedAt.getTime() || previous.durationSeconds !== video.durationSeconds || previous.privacyStatus !== video.privacyStatus) {
             await tx.youTubeEpisodeAnalysis.deleteMany({ where: key });
+            await tx.episodeSceneMap.deleteMany({ where: key });
           }
           await tx.productionEpisode.upsert({
             where: { productionId }, create: { productionId, ...assignment }, update: assignment,
           });
+          if (priorLink && (priorLink.connectionId !== key.connectionId || priorLink.videoId !== key.videoId)) await tx.episodeSceneMap.deleteMany({ where: { productionId } });
           await tx.youTubeProductionLink.upsert({ where: { productionId }, create: { productionId, ...key }, update: key });
           await tx.activityLog.create({ data: { entity: "production", entityId: productionId, message: "Saved YouTube episode link" } });
         });
       });
     },
-    async unlink(productionId: string) {
+    async unlink(productionId: string, removal?: { expectedMapId: string; confirmed: boolean }) {
       await db.$transaction(async (tx) => {
+        const map = await tx.episodeSceneMap.findUnique({ where: { productionId } });
+        if (map && (!removal?.confirmed || removal.expectedMapId !== map.id)) throw new AnalyticsError("sceneMapConfirmation");
+        if (!map && removal) throw new AnalyticsError("staleConnection");
         const removed = await tx.youTubeProductionLink.deleteMany({ where: { productionId } });
         if (removed.count) await tx.activityLog.create({
           data: { entity: "production", entityId: productionId, message: "Unlinked YouTube episode" },

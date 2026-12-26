@@ -117,6 +117,7 @@ export async function collectHistory(db: PrismaClient, connection: AnalyticsConn
         if (previous && (previous.publishedAt.getTime() !== video.publishedAt.getTime() ||
             previous.durationSeconds !== video.durationSeconds || previous.privacyStatus !== video.privacyStatus)) {
           await tx.youTubeEpisodeAnalysis.deleteMany({ where: key });
+          await tx.episodeSceneMap.deleteMany({ where: key });
         }
         await tx.youTubeVideo.upsert({
           where: { connectionId_videoId: key }, create: { ...key, ...video },

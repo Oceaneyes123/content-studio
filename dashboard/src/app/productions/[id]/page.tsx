@@ -10,6 +10,7 @@ import { db } from "@/server/db";
 import { param, productionFormOptions, type Params } from "@/server/queries";
 import { EpisodePerformance, EpisodePublishing } from "@/app/analytics/episode-performance";
 import { eligibleProduction } from "@/server/analytics/episodes";
+import { readSceneState } from "@/app/analytics/scene-inspector";
 import { episodeAnalytics } from "@/server/analytics/runtime";
 
 const parent = { href: "/productions", label: "Productions" };
@@ -57,6 +58,7 @@ export default async function ProductionPage({ params, searchParams }: { params:
   const tab = availableTabs.find(([key]) => key === tabParam) ?? tabs[0];
   const episode = eligibleProduction(production) && (tab[0] === "publishing" || tab[0] === "performance")
     ? await episodeAnalytics.production(id) : null;
+  const scene = tab[0] === "performance" && episode?.video ? await readSceneState(id) : { review: null, error: false };
   const current = currentStage(production.stages);
   const [[channels, formats], activity] = await Promise.all([
     editing || tab[0] === "brief" ? productionFormOptions() : [[], []],
@@ -95,7 +97,7 @@ export default async function ProductionPage({ params, searchParams }: { params:
       </Section>}
       {tab[0] === "publishing" && episode && <EpisodePublishing productionId={id} data={episode} />}
       {tab[0] === "performance" && (episode?.video
-        ? <EpisodePerformance video={episode.video} latest={episode.latest} peers={episode.peers} />
+        ? <EpisodePerformance video={episode.video} latest={episode.latest} peers={episode.peers} scene={scene} ratio={param(query, "sceneRatio") || undefined} timestamp={param(query, "sceneTime") || undefined} route={`/productions/${id}?tab=performance`} />
         : <Empty title="No linked video" detail="Link an upload in Publishing to see performance." />)}
     </>}
   </>;
