@@ -123,10 +123,39 @@ model YouTubeProductionLink {
   connectionId String
   videoId      String
   video        YouTubeVideo @relation(fields: [connectionId, videoId], references: [connectionId, videoId], onDelete: Cascade)
+  sceneMap     EpisodeSceneMap?
 
   @@unique([connectionId, videoId])
 }
 
+model EpisodeSceneMap {
+  id              String @id @default(cuid())
+  productionId    String @unique
+  link            YouTubeProductionLink @relation(fields: [productionId], references: [productionId], onDelete: Cascade)
+  connectionId    String
+  videoId         String
+  revision        String
+  digest          String
+  durationSeconds Float
+  publishedAt     DateTime
+  privacyStatus   String
+  manifest        Json
+  confirmedAt     DateTime @default(now())
+  notes           EpisodeSceneNote[]
+}
+model EpisodeSceneNote {
+  id           String @id @default(cuid())
+  mapId        String
+  map          EpisodeSceneMap @relation(fields: [mapId], references: [id], onDelete: Cascade)
+  shotId       String
+  elapsedRatio Float
+  sourceStart  String
+  sourceEnd    String
+  body         String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  @@index([mapId])
+}
 model ProductionEpisode {
   productionId String @id
   production   Production @relation(fields: [productionId], references: [id], onDelete: Cascade)
