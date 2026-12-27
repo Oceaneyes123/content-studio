@@ -1,0 +1,62 @@
+{
+  "episode": "07-bakit-paborito-ng-grocery-ang-buy-one-take-one",
+  "cast": [
+    {
+      "id": "marco",
+      "hair": 4,
+      "style": "Spiky hair",
+      "accessory": null
+    },
+    {
+      "id": "clerk",
+      "hair": 22,
+      "style": "Receding hairline",
+      "accessory": "Uniform cap"
+    },
+    {
+      "id": "shopper2",
+      "hair": 16,
+      "style": "Low ponytail",
+      "accessory": "Scrunchie"
+    }
+  ],
+  "input": [
+    {
+      "id": "marco",
+      "styles": [
+        4,
+        5,
+        7,
+        8,
+        10
+      ],
+      "accessory": null
+    },
+    {
+      "id": "clerk",
+      "styles": [
+        1,
+        3,
+        22
+      ],
+      "accessory": "Uniform cap"
+    },
+    {
+      "id": "shopper2",
+      "styles": [
+        11,
+        14,
+        15,
+        16,
+        17,
+        19,
+        20
+      ],
+      "accessories": [
+        "Hair clips",
+        "Ribbon",
+        "Scrunchie"
+      ]
+    }
+  ]
+}

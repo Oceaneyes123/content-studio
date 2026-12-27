@@ -1,6 +1,6 @@
 ---
 name: unwritten-stories
-description: Guide a new or existing Unwritten Stories episode from English mystery scriptwriting through narration, timing, visual direction, storyboarding, HyperFrames, sound and independent quality review. Use for guided production, handoffs, resuming an episode or deciding what comes next. For an isolated craft task, use the corresponding specialist directly.
+description: Plan an AI production week, review YouTube performance or guide an Unwritten Stories episode from English mystery scriptwriting through narration, timing, visual direction, storyboarding, HyperFrames, sound and independent quality review. Use for scheduling, handoffs, resuming an episode or deciding what comes next. For an isolated craft task, use the corresponding specialist directly.
 ---
 
 # Unwritten Stories
@@ -17,6 +17,16 @@ Follow the [channel workflow](../../../channels/unwritten-stories/README.md) and
 For numbered episodes, resolve the existing folder by its numeric prefix and read IDEA.md when present. Treat its hook, rank, runtime and ending as proposals. Carry its open question into development and check for a later approved script before making changes.
 
 For idea research, ranking, packaging or plot development, follow the [pitch and story tests](../../../skills/scriptwriting/storytelling/unwritten-stories-scriptwriting/reference.md). For a thumbnail alone, use [visual direction](../../../channels/unwritten-stories/skills/unwritten-stories-visual-direction/SKILL.md) with the actual episode and the requested title. Flag mismatches and ground the image in confirmed story facts.
+
+## Plan a YouTube production week
+
+- Default to standalone animated mysteries where ordinary people face an impossible situation and must choose what to do. Group pitches by the decision they invite. Space out similar reveals, even when the settings differ. Keep the emotional payoff honest in the packaging.
+- For backlog reviews, check the latest script, timing and export before relying on a pitch or schedule. Give a release order and a separate development priority. For each story identify the strongest beat to keep, the main risk and the smallest useful change. Flag re-recording or render costs. A local export alone cannot confirm publication.
+- Write one prediction per release covering who will click, what they expect to see and why they will stay through the first minute. Compare similar uploads at equal ages by traffic source. Separate exposure, clicks and retention. When evidence is sparse, keep the conclusion open. Competitor hits alone cannot justify a genre or cadence change.
+- For a channel plan, inspect the backlog and latest comparable story results. Use the [pitch guide](../../../skills/scriptwriting/storytelling/unwritten-stories-scriptwriting/reference.md) to rank audience appeal separately from production readiness. Keep a consistent audience across the batch. Vary the setting, clue and explanation. State one question each release will test.
+- Base throughput on AI work and available compute. Separate pitches, scripts, approved audio, review cuts, verified exports and published videos. Estimate from measured production, correction and render times. When unknown, time a representative scene and label the schedule provisional. Never extrapolate a render benchmark to the entire production cycle.
+- For a first week without throughput data, try three spaced release slots and one reserve. Adjust to measured results and the requested cadence. Prepare the next title, thumbnail and script during render waits. Bank finished extras, move delayed slots and preserve approval and QA steps. Keep routine work with AI. Planning alone authorizes no production or publication.
+- For post-release analysis use the [quality review guidance](../../../channels/unwritten-stories/skills/unwritten-stories-quality-review/SKILL.md). Carry one evidence-backed change or explicitly untested hypothesis into the next brief. Keep planning and analytics separate from spoken narration.
 
 ## Guide the episode
 

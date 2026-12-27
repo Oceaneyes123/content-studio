@@ -20,8 +20,10 @@ import {saranggola} from './videos/01-saranggola-preview/film';
 import {TawilisPreview,previewFrames} from './videos/04-sardinas-sa-lawa-ng-taal/Episode';
 import {FastFoodIce,calculateIceMetadata,defaultProps,episodeFrames} from './videos/05-bakit-maraming-yelo/Episode';
 import {SnrCake,calculateSnrCakeMetadata,defaultProps as snrDefaultProps,episodeFrames as snrFrames} from './videos/06-bakit-nagkakagulo-sa-cake-ng-snr/Episode';
+import {BuyOneTakeOne,calculateBuyOneTakeOneMetadata,defaultProps as b1t1DefaultProps,episodeFrames as b1t1Frames} from './videos/07-bakit-paborito-ng-grocery-ang-buy-one-take-one/Episode';
 function Saranggola(){return <Shot create={saranggola}/>;}
 registerRoot(()=> <>
+ <Composition id="BuyOneTakeOne" component={BuyOneTakeOne} width={1080} height={1920} fps={30} durationInFrames={b1t1Frames} defaultProps={b1t1DefaultProps} calculateMetadata={calculateBuyOneTakeOneMetadata}/>
  <Composition id="SnrCake" component={SnrCake} width={1080} height={1920} fps={30} durationInFrames={snrFrames} defaultProps={snrDefaultProps} calculateMetadata={calculateSnrCakeMetadata}/>
  <Composition id="FastFoodIce" component={FastFoodIce} width={1080} height={1920} fps={30} durationInFrames={episodeFrames} defaultProps={defaultProps} calculateMetadata={calculateIceMetadata}/>
  <Composition id="TawilisPreview" component={TawilisPreview} width={1080} height={1920} fps={30} durationInFrames={previewFrames}/>

@@ -21,6 +21,8 @@ For a story clue, plan matching baseline and payoff views. Draw the witness’s 
 
 Check the first payment, clue or other hero prop at 320 × 180 in the opening before extending the look. Build readable surface detail, thickness, grip and release into close shots. Stage rooms with foreground edges, action at mid-depth and a recognizable background landmark. Let practical light affect nearby surfaces. Reuse geometry and reset transforms when seeking back from later shots.
 
+When developing a full YouTube package, sketch two distinct ways to show the same contradiction before detailed animation. Try a matched comparison and a reaction with the clue visible. Keep the low-poly identity, separate the clue from the background with light and scale, and let the title supply context the image lacks. Record what remains recognizable at phone size and which version was actually published when known.
+
 ## Production handoff
 
 Read the field guide above. Copy the [worksheet](template.md) into the episode notes for production work. See [The Return Slot](example.md) for the expected depth. Use only the relevant sections for a targeted revision.

@@ -6,6 +6,8 @@ Episode ___ · revision ___ · owner ___ · input revisions and paths ___ · req
 
 - IDEA.md open question / proposed answer / remaining uncertainty ___
 - Title variants / thumbnail comparison / story fact each promises / opening action and time ___
+- Intended viewer / reason to click / reason to stay through one minute / one prediction to check after release ___
+- Viewer’s two options and cost / proof by 10s / test by 30s / changed options by 60s / estimated or measured times ___
 - What distinguishes this episode from recent stories / hardest action to stage ___
 - Plausible competing explanation / test that separates it / why the obvious exit fails ___
 - Earliest viewer inference / character recognition / action proving the answer / limits of proof ___

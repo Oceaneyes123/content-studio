@@ -5,6 +5,11 @@ description: Build deterministic HyperFrames, Three.js and GSAP performances fro
 
 # Unwritten Stories — hyperframes animation
 
+## Preview before rendering
+
+- Do **not** render the video (MP4 or final export) unless the user explicitly asks to render it.
+- Only show the preview using the **HyperFrames player**.
+
 Follow hyperframes-core, hyperframes-animation and hyperframes-audio. Keep index.html responsible for the timed root, one paused GSAP timeline and framework-managed tracks. Pin vendors locally. Import createLowPolyActor from the [channel character engine](../../characters/README.md) by default. Keep worlds.js, choreography.js, appearance overrides, reactions, foot placement and cues in the episode. Bundle the shared rig directly. Avoid copying it into the episode. Use channel shared helpers selectively. Evaluate all layers from absolute seconds on every seek. Seed variation. Never integrate state from the preceding frame.
 
 Block root and balance first. Turn before walking. Drive stride from travelled distance with planted supports, toe release, heel landing and pelvis transfer. Shorten cautious steps, quicken frightened ones and let exhausted weight settle. Ease seated transitions through support changes. Stage strong silhouettes and test anticipation, acceleration, curved paths, overlap and follow-through. Apply weighted acting, gaze and breath before solving constrained limbs last. Aim each hand at its own world anchor on a shared prop. Check reach warnings and elbow clearance. Animate doors around hinges and drawers on rails. Preserve grips while speaking. Validate walk and turn paths against furniture and prop bounds so characters route cleanly around obstacles without clipping.

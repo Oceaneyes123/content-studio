@@ -1,0 +1,66 @@
+[
+  {
+    "id": "hook",
+    "text": "Akala mo ba pareho lang ang buy one take one at fifty percent off kaya mas mapagbigay lang ang tingin mo sa grocery?"
+  },
+  {
+    "id": "shelf_slow",
+    "text": "Kasi kung ginawa nilang kalahati lang ang presyo ng isa, mas mabagal mauubos ang stock nila sa istante."
+  },
+  {
+    "id": "title",
+    "text": "Alamin natin kung bakit nga ba mas paborito ng grocery ang buy one take one."
+  },
+  {
+    "id": "items",
+    "text": "Unahin natin ang napapansin mo tuwing namimili ka ng shampoo, sabon, o kape."
+  },
+  {
+    "id": "grab_two",
+    "text": "Kahit isang piraso lang sana ang kailangan mo, bigla kang napapakuha ng dalawa dahil libre daw ang pangalawa."
+  },
+  {
+    "id": "myth",
+    "text": "Ang akala tuloy ng marami, malaking lugi ito sa tindahan para lang mapasaya ang mga suki."
+  },
+  {
+    "id": "truth",
+    "text": "Pero ang totoo, tatlong diskarte sa negosyo ang nasa likod niyan."
+  },
+  {
+    "id": "anchor_title",
+    "text": "Una, ang price anchoring."
+  },
+  {
+    "id": "anchor_50",
+    "text": "Kapag ginawa kasing fifty percent off ang isang produkto, nasasanay ang utak mong mura lang talaga ang tunay na halaga nito, kaya nagiging mahirap itong ibalik sa dating presyo."
+  },
+  {
+    "id": "anchor_b1t1",
+    "text": "Sa buy one take one, buo pa rin ang presyo sa isip mo."
+  },
+  {
+    "id": "stock_title",
+    "text": "Pangalawa, mas mabilis magbawas ng stock."
+  },
+  {
+    "id": "stock_expiry",
+    "text": "Kapag gusto nilang ilabas ang mabagal mabentang paninda o iyong malapit na ang expiration date, dalawang piraso agad ang nabebenta sa bawat bili mo."
+  },
+  {
+    "id": "benta_cash",
+    "text": "At pangatlo, napapanatili nila ang mas mataas na benta sa isang bagsakan,"
+  },
+  {
+    "id": "pantry_block",
+    "text": "habang pinipigilan kang bumili ng kalabang brand dahil marami ka nang reserba sa bahay."
+  },
+  {
+    "id": "resolve",
+    "text": "Kaya hindi lang basta pagiging galante, kundi proteksyon sa presyo at benta ang totoong dahilan ng promo na iyan."
+  },
+  {
+    "id": "loop",
+    "text": "Pero aminin mo,"
+  }
+]

@@ -19,6 +19,8 @@ In the animatic, flag stretches of roughly a minute where the viewer’s belief,
 
 During narrated conversations, give the character a task that changes with the dialogue. Show the decision through an interrupted action, such as stopping short of boarding a bus. For repeated routines, establish one view and vary a meaningful detail before breaking the pattern. Keep proof shots still enough to compare and preserve silence where a reaction is the payoff.
 
+For long-form YouTube stories, preview the first 30 seconds against measured narration before extending the board. Mark the first disturbance, visible or audible proof, personal consequence and next development with shot IDs and seconds. At phone size, check that viewers can compare the key details without reading tiny UI. Use a physical response, sound or changed state to advance the question after the first reveal. Flag gaps in approved narration for review.
+
 ## Production handoff
 
 Read the field guide above. Copy the [worksheet](template.md) into the episode notes for production work. See [The Return Slot](example.md) for the expected depth. Use only the relevant sections for a targeted revision.

@@ -1,0 +1,5 @@
+[
+  {"id": "marco", "styles": [4, 5, 7, 8, 10], "accessory": null},
+  {"id": "clerk", "styles": [1, 3, 22], "accessory": "Uniform cap"},
+  {"id": "shopper2", "styles": [11, 14, 15, 16, 17, 19, 20], "accessories": ["Hair clips", "Ribbon", "Scrunchie"]}
+]

@@ -363,7 +363,7 @@ function stageArtShot(n,view,p,u){
 
 function captionGeometry(text){ctx.font="bold 19px 'DejaVu Sans', Arial, sans-serif";let lines=[],line="";for(let w of text.split(" ")){let nx=(line?line+" ":"")+w;if(ctx.measureText(nx).width>555&&line){lines.push(line);line=w}else line=nx}if(line)lines.push(line);let widest=Math.max(...lines.map(l=>ctx.measureText(l).width)),pw=Math.min(602,Math.max(150,widest+36)),ph=lines.length*23+12,px=(W-pw)/2,py=H-14-ph;return{lines,widest,pw,ph,px,py}}
 const storyActing=createStoryActing({groups,actors,props:{ed,bd,photo,missedBody,missedCard,memo,clockCard,clock16,clock17,fuse,movingBox,breadBox,hallMat,food},box,tex,card,person,quoteWords});
-let showCaptions=true;
+let showCaptions=false;
 function seek(time){tNow=clamp(time,0,tl.duration-.00001);shot=pick(tNow,tl.shots);let u=(tNow-shot.start)/(shot.end-shot.start),p=(1-Math.cos(Math.PI*u))/2,s=shot.first,n=Number(shot.id.slice(1)),act=shot.act,world=shot.world,day=shot.day;
 hide();hallMat.position.x=1.24;groups[world].visible=true;sc.background.set(day?0x4f493f:0x182734);sc.fog.color.copy(sc.background);hemi.intensity=day?1.35:.80;key.intensity=day?1.8:1.05;key.color.set(day?0xffd4a7:0xb5d3ed);rim.intensity=day?.90:1.35;bedLamp.intensity=day?.35:4.8;erWindowLight.intensity=day?4.1:3.2;if(world==="memory"){hemi.intensity=1.1;key.color.set(0xf5ca95)}ed.rotation.y=bd.rotation.y=0;clockCard.material.map=clock17;fuse.rotation.x=0;hallMat.visible=s>=338&&s<384;photo.visible=s>=601;missedBody.visible=missedCard.visible=act==="phone";food.bread.visible=food.soup.visible=s>=974;movingBox.visible=breadBox.visible=false;let view,insert=false;
 if(world==="hall"){
