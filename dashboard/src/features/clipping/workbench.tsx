@@ -1,6 +1,6 @@
 "use client";
 
-import { startTransition, useActionState, useRef, useState } from "react";
+import { startTransition, useActionState, useEffect, useRef, useState } from "react";
 import { CheckCircle2, LoaderCircle, Lock, ShieldAlert } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -33,6 +33,7 @@ export type WorkbenchClipData = {
   endMs: number;
   segmentsJson: unknown;
   framingMode: string;
+  detectedCenterX: number | null;
   manualCropX: number;
   captionTemplate: string;
   captionOverrides: Record<string, string>;
@@ -46,12 +47,15 @@ export type WorkbenchClipData = {
   humanMeaningVerified: boolean;
   previewVideoPath: string;
   exportVideoPath: string;
+  exportRevision: number;
+  watermarkExists: boolean;
   status: string;
   revision: number;
   campaign: {
     id: string;
     name: string;
     status: string;
+    expiresAt: string | null;
     briefConfirmedAt: string | null;
     minDurationMs: number;
     maxDurationMs: number;
@@ -74,6 +78,11 @@ export function ClipWorkbench({
 }) {
   const sourceVideoRef = useRef<HTMLVideoElement>(null);
   const previewVideoRef = useRef<HTMLVideoElement>(null);
+  const sessionStartRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    sessionStartRef.current = Date.now();
+  }, []);
 
   const [title, setTitle] = useState(clip.title);
   const [startMs, setStartMs] = useState(clip.startMs);
@@ -109,6 +118,11 @@ export function ClipWorkbench({
 
   const parsedSegments = parseSegments(clip.segmentsJson, startMs, endMs);
   const activeSegments = parsedSegments.length > 1 ? parsedSegments : [{ inMs: startMs, outMs: endMs }];
+  const overlayCenterX =
+    framingMode === "AUTO_ACTIVE_SPEAKER" && clip.detectedCenterX !== null
+      ? clip.detectedCenterX
+      : manualCropX;
+
   const compliance = evaluateClipCompliance({
     segments: activeSegments,
     suggestedCaption,
@@ -116,10 +130,12 @@ export function ClipWorkbench({
     disclosureText,
     hookBannerText,
     humanMeaningVerified,
+    watermarkExists: clip.watermarkExists,
     campaign: clip.campaign
       ? {
           ...clip.campaign,
           briefConfirmedAt: clip.campaign.briefConfirmedAt ? new Date(clip.campaign.briefConfirmedAt) : null,
+          expiresAt: clip.campaign.expiresAt ? new Date(clip.campaign.expiresAt) : null,
         }
       : null,
   });
@@ -144,7 +160,7 @@ export function ClipWorkbench({
               <div
                 className="clipping-crop-box"
                 aria-hidden
-                style={{ left: `${Math.max(0, Math.min(68, manualCropX * 100 - 15.8))}%` }}
+                style={{ left: `${Math.max(0, Math.min(68, overlayCenterX * 100 - 15.8))}%` }}
               />
             )}
           </div>
@@ -185,12 +201,17 @@ export function ClipWorkbench({
           onSubmit={(event) => {
             event.preventDefault();
             const data = new FormData(event.currentTarget);
+            const now = Date.now();
+            const started = sessionStartRef.current ?? now;
+            const elapsedSec = Math.max(0, Math.min(3600, Math.round((now - started) / 1000)));
+            sessionStartRef.current = now;
+            data.set("elapsedSeconds", String(elapsedSec));
             data.set("renderPreview", renderPreviewFlag);
             startTransition(() => saveSubmit(data));
           }}
         >
           <input type="hidden" name="captionOverridesJson" value={JSON.stringify(overrides)} />
-          <input type="hidden" name="segmentsJson" value={JSON.stringify([{ inMs: startMs, outMs: endMs }])} />
+          <input type="hidden" name="segmentsJson" value={JSON.stringify(activeSegments)} />
 
           <fieldset disabled={saving} aria-busy={saving}>
             <div className="form-grid">
@@ -301,7 +322,9 @@ export function ClipWorkbench({
             <div className="clipping-word-chips">
               {words.map((w) => {
                 const key = String(w.index);
-                const text = overrides[key] ?? w.word;
+                const hasOverride = Object.prototype.hasOwnProperty.call(overrides, key);
+                const text = hasOverride ? overrides[key] : w.word;
+                const isRemoved = hasOverride && text.trim() === "";
                 const isEditing = editingWordIdx === w.index;
                 return isEditing ? (
                   <input
@@ -319,12 +342,12 @@ export function ClipWorkbench({
                   <button
                     key={w.index}
                     type="button"
-                    className={`clipping-word-chip ${overrides[key] ? "edited" : ""}`}
-                    title={`${formatMs(w.startMs)} – ${formatMs(w.endMs)}`}
+                    className={`clipping-word-chip ${hasOverride ? "edited" : ""} ${isRemoved ? "removed" : ""}`}
+                    title={`${formatMs(w.startMs)} – ${formatMs(w.endMs)}${isRemoved ? " (removed from captions — double-click to restore)" : ""}`}
                     onClick={() => seekBoth(w.startMs)}
                     onDoubleClick={() => setEditingWordIdx(w.index)}
                   >
-                    {text}
+                    {isRemoved ? `[removed: ${w.word}]` : text}
                   </button>
                 );
               })}
@@ -364,7 +387,7 @@ export function ClipWorkbench({
             <div className="notice" style={{ marginTop: 12 }}>
               <strong className="form-success">1080×1920 Export Ready</strong>
               <div className="actions" style={{ marginTop: 8 }}>
-                <a className="button secondary" href={`/api/clipping/media/export/${clip.id}`} download>
+                <a className="button secondary" href={`/api/clipping/media/export/${clip.id}?r=${clip.exportRevision}`} download>
                   Download MP4
                 </a>
                 <form action={subSubmit}>

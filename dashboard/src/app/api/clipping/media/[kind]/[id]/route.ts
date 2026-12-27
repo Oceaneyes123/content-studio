@@ -60,6 +60,11 @@ export async function GET(
 
   if (!rangeHeader) {
     const nodeStream = createReadStream(safePath);
+    const cleanup = () => {
+      if (!nodeStream.destroyed) nodeStream.destroy();
+    };
+    request.signal.addEventListener("abort", cleanup, { once: true });
+    nodeStream.once("close", () => request.signal.removeEventListener("abort", cleanup));
     return new NextResponse(Readable.toWeb(nodeStream) as ReadableStream, {
       status: 200,
       headers: {
@@ -91,6 +96,11 @@ export async function GET(
 
   const chunkSize = end - start + 1;
   const nodeStream = createReadStream(safePath, { start, end });
+  const cleanup = () => {
+    if (!nodeStream.destroyed) nodeStream.destroy();
+  };
+  request.signal.addEventListener("abort", cleanup, { once: true });
+  nodeStream.once("close", () => request.signal.removeEventListener("abort", cleanup));
   return new NextResponse(Readable.toWeb(nodeStream) as ReadableStream, {
     status: 206,
     headers: {

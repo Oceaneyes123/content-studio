@@ -379,6 +379,7 @@ input[type=checkbox] { accent-color: var(--accent); width: 15px; height: 15px; }
 .clipping-word-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; max-height: 220px; overflow: auto; padding: 6px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
 .clipping-word-chip { border: 1px solid var(--line); background: var(--canvas); color: var(--text); border-radius: 4px; padding: 3px 7px; font-size: 12px; }
 .clipping-word-chip.edited { border-color: var(--accent); color: var(--accent); }
+.clipping-word-chip.removed { border-color: var(--danger); color: var(--danger); text-decoration: line-through; opacity: .75; }
 .clipping-word-input { width: 105px; border: 1px solid var(--accent); background: var(--lift); color: var(--text); border-radius: 4px; padding: 2px 6px; font-size: 12px; }
 @media (max-width: 900px) {
   .clipping-campaign-layout, .clipping-monitors, .clipping-edit-grid { grid-template-columns: minmax(0, 1fr); }

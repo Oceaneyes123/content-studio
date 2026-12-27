@@ -8,9 +8,12 @@ export const fits = {
   'Red bandana': allBreeds.filter(id => id !== 12),
   'Blue bandana': allBreeds.filter(id => id !== 12),
   'Bow tie': allBreeds,
-  'Bell collar': [2, 3, 4, 5, ...catBreeds],
+  'Bell collar': [2, 3, 4, 5, 13, 14, 15, ...catBreeds],
   'Wool scarf': allBreeds,
   'Raincoat': dogBreeds,
+  'Knit sweater': dogBreeds,
+  'Vet cone': allBreeds,
+  'Tiny backpack': dogBreeds.filter(id => id !== 14),
 };
 
 function mat(color, roughness = 0.65, metalness = 0.05) {
@@ -73,13 +76,44 @@ export function makeAccessory(name, breedId) {
     cape.position.set(0, -0.14, -0.34);
     cape.material.side = THREE.DoubleSide;
     group.add(cape);
+  } else if (name === 'Knit sweater') {
+    const sweaterMat = mat(0x8a3f52, 0.94);
+    const cuffMat = mat(0xe8d9c5, 0.92);
+    const tube = new THREE.Mesh(new THREE.CylinderGeometry(0.335, 0.335, 0.48, 18), sweaterMat);
+    tube.rotation.x = Math.PI / 2;
+    tube.position.set(0, -0.16, -0.32);
+    const collar = new THREE.Mesh(new THREE.TorusGeometry(0.26, 0.05, 10, 22), cuffMat);
+    collar.rotation.x = Math.PI / 2 + 0.32;
+    group.add(tube, collar);
+  } else if (name === 'Vet cone') {
+    const coneMat = new THREE.MeshStandardMaterial({
+      color: 0xe6f2fa,
+      roughness: 0.25,
+      transparent: true,
+      opacity: 0.58,
+      side: THREE.DoubleSide,
+    });
+    const cone = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.24, 0.42, 22, 1, true), coneMat);
+    cone.rotation.x = Math.PI / 2 - 0.28;
+    cone.position.set(0, 0.14, 0.14);
+    group.add(cone);
+  } else if (name === 'Tiny backpack') {
+    const packMat = mat(0x3a6b5c, 0.75);
+    const strapMat = mat(0x283631, 0.7);
+    const pack = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.24, 0.28), packMat);
+    pack.position.set(0, 0.12, -0.34);
+    const flap = new THREE.Mesh(new THREE.BoxGeometry(0.33, 0.06, 0.29), mat(0xd49a4a, 0.7));
+    flap.position.set(0, 0.22, -0.34);
+    const strap = new THREE.Mesh(new THREE.TorusGeometry(0.26, 0.028, 8, 20), strapMat);
+    strap.rotation.x = Math.PI / 2 + 0.35;
+    group.add(pack, flap, strap);
   }
 
   return group;
 }
 
-export function makeLook(accessory, breedId) {
-  const pet = makePet(breedId);
+export function makeLook(accessory, breedId, options = {}) {
+  const pet = makePet(breedId, options);
   if (accessory !== null) {
     const anchor = pet.getObjectByName('NeckAnchor');
     anchor.add(makeAccessory(accessory, breedId));

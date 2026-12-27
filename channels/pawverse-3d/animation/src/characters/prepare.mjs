@@ -5,16 +5,18 @@ import {breeds, catalog, catBreeds, dogBreeds} from './pets/catalog.js';
 import {fits} from './pets/accessories.js';
 
 // Alternate silhouettes across episodes. Species pools filter automatically.
-const standard = [1, 7, 2, 8, 4, 9, 3, 10, 6, 11, 5, 12];
+const standard = [1, 7, 2, 13, 8, 4, 14, 9, 3, 15, 10, 6, 16, 11, 5, 17, 12, 18];
 const everyday = ['Collar & tag', 'Red bandana', 'Blue bandana', 'Bow tie', 'Bell collar', 'Wool scarf'];
+const ages = ['puppy', 'adult', 'senior'];
 const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const read = path => JSON.parse(readFileSync(path, 'utf8').replace(/^\uFEFF/, ''));
 
-function validateLook({breed, species, accessory}) {
+function validateLook({breed, species, accessory, age = 'adult'}) {
   if (!Number.isInteger(breed) || !Object.hasOwn(catalog, breed) ||
     (species && breeds[breed].species !== species) ||
+    !ages.includes(age) ||
     (accessory !== null && (!Object.hasOwn(fits, accessory) || !fits[accessory].includes(breed)))) {
-    throw new Error('Invalid breed, species mismatch, or incompatible accessory: ' + breed + ' / ' + accessory);
+    throw new Error('Invalid breed, species mismatch, age, or incompatible accessory: ' + breed + ' / ' + accessory);
   }
 }
 
@@ -31,6 +33,7 @@ export function selectCast(episode, cast, history) {
       identity,
       species,
       breed,
+      age,
       accessory,
       breeds: pool,
       accessories = everyday,
@@ -40,10 +43,11 @@ export function selectCast(episode, cast, history) {
     };
     if (typeof id !== 'string' || !slug.test(id) || ids.has(id)) fail('Invalid or duplicate id');
     ids.add(id);
-    if (Object.keys(pet).some(k => !['id', 'identity', 'species', 'breed', 'accessory', 'breeds', 'accessories'].includes(k))) {
+    if (Object.keys(pet).some(k => !['id', 'identity', 'species', 'breed', 'age', 'accessory', 'breeds', 'accessories'].includes(k))) {
       fail('Unknown cast field');
     }
     if (species !== undefined && species !== 'dog' && species !== 'cat') fail('Invalid species');
+    if (age !== undefined && !ages.includes(age)) fail('Invalid age');
     if (identity !== undefined) {
       if (typeof identity !== 'string' || !slug.test(identity) || recurring.has(identity)) fail('Invalid or duplicate identity');
       recurring.add(identity);
@@ -66,9 +70,10 @@ export function selectCast(episode, cast, history) {
     if (known && species && breeds[known.breed].species !== species) fail('Returning identity species mismatch');
 
     const required = accessory !== undefined ? accessory : known && fixed === known.breed ? known.accessory : undefined;
+    const resolvedAge = age ?? known?.age;
     const choices = (fixed === undefined ? candidatePool : [fixed]).filter(n => !required || fits[required].includes(n));
     if (!choices.length) fail('No compatible breed for ' + required);
-    return {id, identity, species, choices, required, accessories};
+    return {id, identity, species, age: resolvedAge, choices, required, accessories};
   });
 
   // Reserve explicit and returning looks before choosing new ones.
@@ -76,7 +81,7 @@ export function selectCast(episode, cast, history) {
   const worn = new Set(result.map(p => p.required).filter(Boolean));
   const recent = leads.slice(-5);
 
-  const output = result.map(({id, identity, species, choices, required, accessories}, index) => {
+  const output = result.map(({id, identity, age, choices, required, accessories}, index) => {
     const pool = choices.filter(n => !used.has(n));
     const options = pool.length ? pool : choices;
     const last = n => (index === 0 ? leads : previous).findLastIndex(p => p.breed === n);
@@ -109,6 +114,7 @@ export function selectCast(episode, cast, history) {
     const accessory = required === undefined ? pick ?? null : required;
     if (accessory) worn.add(accessory);
     const look = {id, identity, species: breeds[breed].species, breed, name: catalog[breed], accessory};
+    if (age !== undefined) look.age = age;
     validateLook(look);
     return look;
   });

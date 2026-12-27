@@ -91,7 +91,10 @@ Required JSON shape:
   "confidenceNotes": string
 }`;
 
-async function callJsonLlm(systemPrompt: string, userPrompt: string): Promise<string> {
+export async function callJsonLlmWithMeta(
+  systemPrompt: string,
+  userPrompt: string,
+): Promise<{ text: string; provider: LlmProvider; model: string }> {
   const { provider, model, apiKey } = await resolveLlmConfig();
   if (provider !== "ollama" && !apiKey) {
     throw new LlmConfigError(
@@ -100,7 +103,7 @@ async function callJsonLlm(systemPrompt: string, userPrompt: string): Promise<st
   }
 
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 30_000);
+  const timeout = setTimeout(() => controller.abort(), 45_000);
   try {
     if (provider === "gemini") {
       const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey!)}`;
@@ -116,7 +119,7 @@ async function callJsonLlm(systemPrompt: string, userPrompt: string): Promise<st
       });
       if (!res.ok) throw new LlmConfigError(`Gemini request failed (${res.status}). Check your API key and model name.`);
       const data = await res.json();
-      return String(data?.candidates?.[0]?.content?.parts?.[0]?.text ?? "");
+      return { text: String(data?.candidates?.[0]?.content?.parts?.[0]?.text ?? ""), provider, model };
     }
 
     if (provider === "openai") {
@@ -136,7 +139,7 @@ async function callJsonLlm(systemPrompt: string, userPrompt: string): Promise<st
       });
       if (!res.ok) throw new LlmConfigError(`OpenAI request failed (${res.status}). Check your API key and model name.`);
       const data = await res.json();
-      return String(data?.choices?.[0]?.message?.content ?? "");
+      return { text: String(data?.choices?.[0]?.message?.content ?? ""), provider, model };
     }
 
     if (provider === "anthropic") {
@@ -150,7 +153,7 @@ async function callJsonLlm(systemPrompt: string, userPrompt: string): Promise<st
         },
         body: JSON.stringify({
           model,
-          max_tokens: 1500,
+          max_tokens: 2000,
           temperature: 0.1,
           system: systemPrompt,
           messages: [{ role: "user", content: userPrompt }],
@@ -158,7 +161,7 @@ async function callJsonLlm(systemPrompt: string, userPrompt: string): Promise<st
       });
       if (!res.ok) throw new LlmConfigError(`Anthropic request failed (${res.status}). Check your API key and model name.`);
       const data = await res.json();
-      return String(data?.content?.[0]?.text ?? "");
+      return { text: String(data?.content?.[0]?.text ?? ""), provider, model };
     }
 
     const base = (process.env.OLLAMA_BASE_URL || "http://127.0.0.1:11434").replace(/\/$/, "");
@@ -178,10 +181,14 @@ async function callJsonLlm(systemPrompt: string, userPrompt: string): Promise<st
     });
     if (!res.ok) throw new LlmConfigError(`Ollama request failed (${res.status}). Verify Ollama is running locally.`);
     const data = await res.json();
-    return String(data?.message?.content ?? "");
+    return { text: String(data?.message?.content ?? ""), provider, model };
   } finally {
     clearTimeout(timeout);
   }
+}
+
+async function callJsonLlm(systemPrompt: string, userPrompt: string): Promise<string> {
+  return (await callJsonLlmWithMeta(systemPrompt, userPrompt)).text;
 }
 
 export async function extractCampaignBriefWithLlm(rawBriefText: string): Promise<ExtractedBrief> {

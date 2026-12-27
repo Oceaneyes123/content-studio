@@ -1,11 +1,11 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Check, Play, X } from "lucide-react";
+import { ArrowDown, ArrowUp, Check, Play, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { REJECTION_TAGS, formatDurationSeconds, formatMs } from "@/domain/clipping";
-import { triageCandidateAction } from "@/server/clipping/actions";
+import { reorderCandidateAction, triageCandidateAction } from "@/server/clipping/actions";
 
 export type TriageCandidate = {
   id: string;
@@ -40,41 +40,73 @@ export function CandidateTriage({
   initialCandidates: TriageCandidate[];
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [candidates, setCandidates] = useState(initialCandidates);
+  const autoStopSecRef = useRef<number | null>(null);
+  const sessionStartRef = useRef<number | null>(null);
+  const [trims, setTrims] = useState<Record<string, { startMs: number; endMs: number }>>({});
+  const [localRejected, setLocalRejected] = useState<Record<string, string>>({});
   const [activeId, setActiveId] = useState<string | null>(initialCandidates[0]?.id ?? null);
   const [busyId, setBusyId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [rejectTagById, setRejectTagById] = useState<Record<string, string>>({});
+
+  useEffect(() => {
+    sessionStartRef.current = Date.now();
+  }, []);
+
+  const candidates = initialCandidates.map((c) => {
+    const t = trims[c.id];
+    const rej = localRejected[c.id];
+    return {
+      ...c,
+      startMs: t?.startMs ?? c.startMs,
+      endMs: t?.endMs ?? c.endMs,
+      status: rej !== undefined ? "REJECTED" : c.status,
+      rejectionReason: rej !== undefined ? rej : c.rejectionReason,
+    };
+  });
 
   function previewSlice(cand: TriageCandidate) {
     setActiveId(cand.id);
     const vid = videoRef.current;
     if (!vid) return;
     const pre = Math.max(0, (cand.startMs - 2000) / 1000);
+    autoStopSecRef.current = (cand.endMs + 1000) / 1000;
     vid.currentTime = pre;
     void vid.play().catch(() => {});
   }
 
+  function handleTimeUpdate() {
+    const vid = videoRef.current;
+    const stopAt = autoStopSecRef.current;
+    if (vid && stopAt !== null && vid.currentTime >= stopAt) {
+      vid.pause();
+      autoStopSecRef.current = null;
+    }
+  }
+
   function nudge(id: string, field: "startMs" | "endMs", deltaMs: number) {
-    setCandidates((prev) =>
-      prev.map((c) => {
-        if (c.id !== id) return c;
-        const nextStart = field === "startMs" ? Math.max(0, c.startMs + deltaMs) : c.startMs;
-        const nextEnd = field === "endMs" ? Math.max(nextStart + 2000, c.endMs + deltaMs) : Math.max(nextStart + 2000, c.endMs);
-        return { ...c, startMs: nextStart, endMs: nextEnd };
-      }),
-    );
+    const base = candidates.find((c) => c.id === id);
+    if (!base) return;
+    const nextStart = field === "startMs" ? Math.max(0, base.startMs + deltaMs) : base.startMs;
+    const nextEnd = field === "endMs" ? Math.max(nextStart + 2000, base.endMs + deltaMs) : Math.max(nextStart + 2000, base.endMs);
+    setTrims((prev) => ({ ...prev, [id]: { startMs: nextStart, endMs: nextEnd } }));
   }
 
   async function act(cand: TriageCandidate, action: "APPROVE" | "REJECT") {
     setBusyId(cand.id);
     setError(null);
+    const now = Date.now();
+    const startAt = sessionStartRef.current ?? now;
+    const elapsedSec = Math.max(0, Math.min(3600, Math.round((now - startAt) / 1000)));
+    sessionStartRef.current = now;
+    const reason = rejectTagById[cand.id] ?? REJECTION_TAGS[0];
     const res = await triageCandidateAction({
       candidateId: cand.id,
       action,
       startMs: cand.startMs,
       endMs: cand.endMs,
-      rejectionReason: rejectTagById[cand.id] ?? REJECTION_TAGS[0],
+      rejectionReason: reason,
+      triageSeconds: elapsedSec,
     });
     setBusyId(null);
     if (res?.error) {
@@ -82,10 +114,16 @@ export function CandidateTriage({
       return;
     }
     if (action === "REJECT") {
-      setCandidates((prev) =>
-        prev.map((c) => (c.id === cand.id ? { ...c, status: "REJECTED", rejectionReason: rejectTagById[cand.id] ?? REJECTION_TAGS[0] } : c)),
-      );
+      setLocalRejected((prev) => ({ ...prev, [cand.id]: reason }));
     }
+  }
+
+  async function reorder(candId: string, direction: "UP" | "DOWN") {
+    setBusyId(candId);
+    setError(null);
+    const res = await reorderCandidateAction(sourceId, candId, direction);
+    setBusyId(null);
+    if (res?.error) setError(res.error);
   }
 
   const activeCand = candidates.find((c) => c.id === activeId);
@@ -98,11 +136,12 @@ export function CandidateTriage({
           controls
           preload="metadata"
           src={`/api/clipping/media/source/${sourceId}`}
+          onTimeUpdate={handleTimeUpdate}
           className="clipping-source-video"
         />
         {activeCand && (
           <p className="muted" style={{ marginTop: 6 }}>
-            Auditioning <strong>#{activeCand.rankOrder}</strong> ({formatMs(activeCand.startMs)} – {formatMs(activeCand.endMs)} · {formatDurationSeconds(activeCand.endMs - activeCand.startMs)}) — HTTP 206 byte-range stream
+            Auditioning <strong>#{activeCand.rankOrder}</strong> ({formatMs(activeCand.startMs)} – {formatMs(activeCand.endMs)} · {formatDurationSeconds(activeCand.endMs - activeCand.startMs)}) — HTTP 206 byte-range stream (auto-pauses at end+1s)
           </p>
         )}
       </div>
@@ -121,12 +160,20 @@ export function CandidateTriage({
             </tr>
           </thead>
           <tbody>
-            {candidates.map((cand) => {
+            {candidates.map((cand, index) => {
               const breakdown = `Hook ${cand.scoreHook} · Clarity ${cand.scoreClarity} · Emotion ${cand.scoreEmotion} · Payoff ${cand.scorePayoff} · Pacing ${cand.scorePacing} · Fresh ${cand.scoreFreshness} · Fit ${cand.scoreRelevance}`;
               return (
                 <tr key={cand.id} className={cand.id === activeId ? "clipping-row-active" : undefined}>
                   <td>
                     <strong>#{cand.rankOrder}</strong>
+                    <div className="clipping-nudge">
+                      <button type="button" disabled={index === 0 || busyId === cand.id} onClick={() => reorder(cand.id, "UP")} title="Move up">
+                        <ArrowUp size={11} aria-hidden />
+                      </button>
+                      <button type="button" disabled={index === candidates.length - 1 || busyId === cand.id} onClick={() => reorder(cand.id, "DOWN")} title="Move down">
+                        <ArrowDown size={11} aria-hidden />
+                      </button>
+                    </div>
                     {cand.overlapGroupId && (
                       <small className="priority-high" title={`Max IoU overlap ${(cand.maxOverlapIou * 100).toFixed(0)}%`}>
                         Group {cand.overlapGroupId}

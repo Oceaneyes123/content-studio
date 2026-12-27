@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 import { notFound } from "next/navigation";
 import { Heading } from "@/components/ui";
 import { ClipWorkbench, type WorkbenchWord } from "@/features/clipping/workbench";
+import { assertContainedFile, getAllowedSourceRoots } from "@/server/clipping/paths";
 import { db } from "@/server/db";
 
 export default async function ClipDetailPage({ params }: { params: Promise<{ id: string }> }) {
@@ -25,6 +26,31 @@ export default async function ClipDetailPage({ params }: { params: Promise<{ id:
       );
     } catch {
       words = [];
+    }
+  }
+
+  let detectedCenterX: number | null = null;
+  if (clip.framingDataPath) {
+    try {
+      const framing = JSON.parse(await readFile(clip.framingDataPath, "utf8")) as {
+        shots?: { centerXNorm?: number }[];
+      };
+      const firstCx = framing.shots?.[0]?.centerXNorm;
+      if (typeof firstCx === "number" && Number.isFinite(firstCx)) detectedCenterX = firstCx;
+    } catch {
+      detectedCenterX = null;
+    }
+  }
+
+  let watermarkExists = false;
+  const wmPath = clip.campaign?.watermarkAssetPath?.trim() ?? "";
+  if (wmPath) {
+    try {
+      const roots = await getAllowedSourceRoots();
+      await assertContainedFile(wmPath, roots);
+      watermarkExists = true;
+    } catch {
+      watermarkExists = false;
     }
   }
 
@@ -57,6 +83,7 @@ export default async function ClipDetailPage({ params }: { params: Promise<{ id:
           endMs: clip.endMs,
           segmentsJson: clip.segmentsJson,
           framingMode: clip.framingMode,
+          detectedCenterX,
           manualCropX,
           captionTemplate: clip.captionTemplate,
           captionOverrides,
@@ -70,6 +97,8 @@ export default async function ClipDetailPage({ params }: { params: Promise<{ id:
           humanMeaningVerified: clip.humanMeaningVerified,
           previewVideoPath: clip.previewVideoPath,
           exportVideoPath: clip.exportVideoPath,
+          exportRevision: clip.exportRevision,
+          watermarkExists,
           status: clip.status,
           revision: clip.revision,
           campaign: clip.campaign
@@ -77,6 +106,7 @@ export default async function ClipDetailPage({ params }: { params: Promise<{ id:
                 id: clip.campaign.id,
                 name: clip.campaign.name,
                 status: clip.campaign.status,
+                expiresAt: clip.campaign.expiresAt?.toISOString() ?? null,
                 briefConfirmedAt: clip.campaign.briefConfirmedAt?.toISOString() ?? null,
                 minDurationMs: clip.campaign.minDurationMs,
                 maxDurationMs: clip.campaign.maxDurationMs,

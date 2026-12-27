@@ -6,11 +6,13 @@ import {
   heartbeatClipJob,
   verifyWorkerBearerToken,
 } from "@/server/clipping/jobs";
+import { callJsonLlmWithMeta, LlmConfigError } from "@/server/clipping/llm";
 import {
   workerClaimSchema,
   workerCompleteSchema,
   workerFailSchema,
   workerHeartbeatSchema,
+  workerLlmSchema,
 } from "@/server/clipping/validation";
 
 export async function POST(
@@ -59,6 +61,18 @@ export async function POST(
     const res = await failClipJob(parsed.data);
     if (!res) return NextResponse.json({ error: "Lease expired or job already finalized." }, { status: 409 });
     return NextResponse.json(res);
+  }
+
+  if (action === "llm") {
+    const parsed = workerLlmSchema.safeParse(body);
+    if (!parsed.success) return NextResponse.json({ error: parsed.error.issues[0]?.message ?? "Invalid LLM request." }, { status: 400 });
+    try {
+      const llmRes = await callJsonLlmWithMeta(parsed.data.systemPrompt, parsed.data.userPrompt);
+      return NextResponse.json(llmRes);
+    } catch (error) {
+      const msg = error instanceof LlmConfigError ? error.message : "LLM request failed.";
+      return NextResponse.json({ error: msg }, { status: 502 });
+    }
   }
 
   return NextResponse.json({ error: "Unknown worker action." }, { status: 404 });

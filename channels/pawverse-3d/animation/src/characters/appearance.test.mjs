@@ -6,7 +6,8 @@ import {join} from 'node:path';
 import {Group} from 'three';
 import {selectCast, prepare} from './prepare.mjs';
 import {applyPetAppearance} from './appearance.js';
-import {breeds} from './pets/catalog.js';
+import {breeds, dogBreeds} from './pets/catalog.js';
+import {applyDogPose, emotionList, poseList} from './pets/acting.js';
 
 test('five-lead window, species filtering, accessory rotation and stable reruns', () => {
   const history = [];
@@ -26,28 +27,61 @@ test('five-lead window, species filtering, accessory rotation and stable reruns'
   assert.ok(history.some(p => p.cast[0].accessory));
 });
 
-test('returning pets, restricted fits, manual overrides and Three.js attachment', () => {
-  const first = selectCast('01', [{id: 'barnaby', identity: 'barnaby-dog', species: 'dog', accessory: 'Raincoat'}], []);
+test('returning pets, restricted fits, age presets, overrides and Three.js attachment', () => {
+  const first = selectCast('01', [{id: 'barnaby', identity: 'barnaby-dog', species: 'dog', age: 'senior', accessory: 'Raincoat'}], []);
   const sheet = selectCast('02', [
-    {id: 'pup', species: 'dog', breeds: [1, 2, 3]},
+    {id: 'pup', species: 'dog', age: 'puppy', breeds: [1, 2, 13], accessory: 'Knit sweater'},
     {id: 'old-friend', identity: 'barnaby-dog'},
     {id: 'kitten', species: 'cat', breed: 12, accessory: null},
   ], [first]);
 
   assert.equal(sheet.cast[1].breed, first.cast[0].breed);
   assert.equal(sheet.cast[1].accessory, 'Raincoat');
+  assert.equal(sheet.cast[1].age, 'senior');
   assert.notEqual(sheet.cast[0].breed, sheet.cast[1].breed);
 
   const stage = new Group();
   const built = applyPetAppearance(stage, sheet, 'old-friend');
   assert.ok(built.getObjectByName('Accessory'));
+  assert.ok(built.getObjectByName('SeniorFrost'));
+  assert.ok(built.getObjectByName('MouthAnchor'));
   assert.equal(stage.children.length, 1);
   assert.equal(applyPetAppearance(new Group(), sheet, 'kitten').name, 'Scottish Fold');
 
   assert.throws(() => applyPetAppearance(stage, sheet, 'unknown'));
   assert.throws(() => selectCast('03', [{id: 'cat', species: 'cat', accessory: 'Raincoat'}], []));
+  assert.throws(() => selectCast('03', [{id: 'chi', species: 'dog', breed: 14, accessory: 'Tiny backpack'}], []));
   assert.throws(() => selectCast('03', [{id: 'cat', species: 'cat', breed: 1}], []));
+  assert.throws(() => selectCast('03', [{id: 'bad-age', age: 'ancient'}], []));
   assert.throws(() => selectCast('03', [{id: 'dup'}, {id: 'dup'}], []));
+});
+
+test('all 12 dog breeds build with articulated joints, mouth anchor, and seek-safe poses', () => {
+  assert.equal(dogBreeds.length, 12);
+  for (const breed of dogBreeds) {
+    const model = applyPetAppearance(new Group(), {cast: [{id: 'dog', breed, accessory: 'Vet cone'}]}, 'dog');
+    for (const part of ['Body', 'Head', 'MouthAnchor', 'EarLeft', 'EarRight', 'LegFL', 'LegFR', 'LegBL', 'LegBR', 'Tail', 'EyelidLeft', 'EyelidRight']) {
+      assert.ok(model.getObjectByName(part), `${breeds[breed].name} missing ${part}`);
+    }
+    for (const pose of poseList) {
+      for (const emotion of emotionList) {
+        applyDogPose(model, {pose, emotion, head: {yaw: 0.25, pitch: -0.1}, blink: 0.4}, 1.25);
+        const snap = [
+          model.getObjectByName('Body').rotation.x,
+          model.getObjectByName('Head').rotation.y,
+          model.getObjectByName('Tail').rotation.y,
+        ];
+        assert.ok(snap.every(Number.isFinite));
+        applyDogPose(model, {pose: 'stand', emotion: 'neutral'}, 0);
+        applyDogPose(model, {pose, emotion, head: {yaw: 0.25, pitch: -0.1}, blink: 0.4}, 1.25);
+        assert.deepEqual([
+          model.getObjectByName('Body').rotation.x,
+          model.getObjectByName('Head').rotation.y,
+          model.getObjectByName('Tail').rotation.y,
+        ], snap);
+      }
+    }
+  }
 });
 
 test('numbered episodes persist to renderer and production, refuse stale cast', t => {

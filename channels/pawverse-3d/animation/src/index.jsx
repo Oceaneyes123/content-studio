@@ -1,6 +1,7 @@
 import React, {useLayoutEffect, useRef} from 'react';
 import {Composition, registerRoot, useCurrentFrame, useVideoConfig} from 'remotion';
 import {porchRain} from './videos/00-porch-rain-preview/film';
+import {DogLineupPreview, lineupFrames} from './videos/01-dog-lineup-preview/Episode';
 
 function Shot({create = porchRain}) {
   const ref = useRef(null);
@@ -26,6 +27,14 @@ function PorchRainPreview() {
 
 registerRoot(() => (
   <>
+    <Composition
+      id="DogLineupPreview"
+      component={DogLineupPreview}
+      width={1080}
+      height={1920}
+      fps={30}
+      durationInFrames={lineupFrames}
+    />
     <Composition
       id="PorchRainPreview"
       component={PorchRainPreview}

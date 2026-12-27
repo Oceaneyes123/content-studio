@@ -4,7 +4,7 @@ import { activity } from "../commands";
 import { databasePath } from "../database-path";
 import { db } from "../db";
 import { clippingSecretVault } from "../vault";
-import { resolveClippingMediaRoot } from "./paths";
+import { getAllowedSourceRoots, resolveClippingMediaRoot } from "./paths";
 
 const LEASE_DURATION_MS = 120_000;
 
@@ -103,7 +103,10 @@ export async function enqueueClipJob(
 }
 
 export async function claimNextClipJob(workerId: string, now = new Date()) {
-  const mediaRoot = await resolveClippingMediaRoot();
+  const [mediaRoot, allowedSourceRoots] = await Promise.all([
+    resolveClippingMediaRoot(),
+    getAllowedSourceRoots(),
+  ]);
   return db.$transaction(async (tx) => {
     const candidate = await tx.clipJob.findFirst({
       where: {
@@ -168,6 +171,7 @@ export async function claimNextClipJob(workerId: string, now = new Date()) {
       leaseId,
       leaseUntil: leaseUntil.toISOString(),
       mediaRoot,
+      allowedSourceRoots,
     };
   });
 }
@@ -177,6 +181,7 @@ export async function heartbeatClipJob(input: {
   leaseId: string;
   progressPct: number;
   stageLabel: string;
+  logPath?: string;
 }, now = new Date()) {
   const leaseUntil = new Date(now.getTime() + LEASE_DURATION_MS);
   const updated = await db.clipJob.updateMany({
@@ -190,6 +195,7 @@ export async function heartbeatClipJob(input: {
       leaseUntil,
       progressPct: Math.max(0, Math.min(100, input.progressPct)),
       stageLabel: input.stageLabel.slice(0, 200),
+      ...(input.logPath ? { logPath: input.logPath.slice(0, 500) } : {}),
     },
   });
   return updated.count > 0 ? { ok: true, leaseUntil: leaseUntil.toISOString() } : null;
@@ -207,6 +213,7 @@ export async function completeClipJob(input: {
   jobId: string;
   leaseId: string;
   result: Record<string, unknown>;
+  logPath?: string;
 }, now = new Date()) {
   return db.$transaction(async (tx) => {
     const job = await tx.clipJob.findFirst({
@@ -214,28 +221,59 @@ export async function completeClipJob(input: {
     });
     if (!job) return null;
 
-    await tx.clipJob.update({
-      where: { id: job.id },
-      data: {
-        status: "SUCCEEDED",
-        progressPct: 100,
-        stageLabel: "Completed",
-        result: input.result as Prisma.InputJsonValue,
-        leaseId: null,
-        leaseUntil: null,
-        finishedAt: now,
-        errorSanitized: null,
-      },
-    });
-
     const payload = (job.payload && typeof job.payload === "object" ? job.payload : {}) as Record<string, unknown>;
     const r = input.result;
+    const fallbackWarning = asString(r.fallbackWarning);
 
     if (job.type === "INGEST_PROBE" && job.entityType === "source") {
+      const realHash = asString(r.fileSha256);
+      const source = await tx.clippingSource.findUniqueOrThrow({ where: { id: job.entityId } });
+      if (realHash) {
+        const duplicate = await tx.clippingSource.findFirst({
+          where: {
+            id: { not: source.id },
+            fileSha256: realHash,
+            defaultCampaignId: source.defaultCampaignId,
+          },
+          select: { id: true, title: true },
+        });
+        if (duplicate) {
+          await tx.clipJob.update({
+            where: { id: job.id },
+            data: {
+              status: "FAILED",
+              progressPct: 100,
+              stageLabel: "Duplicate source detected",
+              errorSanitized: `Duplicate file (matches “${duplicate.title}” for the same campaign). Open the existing source instead.`,
+              leaseId: null,
+              leaseUntil: null,
+              finishedAt: now,
+              ...(input.logPath ? { logPath: input.logPath.slice(0, 500) } : {}),
+            },
+          });
+          await activity(tx, "clippingSource", source.id, `Skipped duplicate source “${source.title}” (matches “${duplicate.title}”)`);
+          return { ok: true, jobId: job.id, duplicateOf: duplicate.id };
+        }
+      }
+
+      await tx.clipJob.update({
+        where: { id: job.id },
+        data: {
+          status: "SUCCEEDED",
+          progressPct: 100,
+          stageLabel: "Completed",
+          result: input.result as Prisma.InputJsonValue,
+          leaseId: null,
+          leaseUntil: null,
+          finishedAt: now,
+          errorSanitized: null,
+          ...(input.logPath ? { logPath: input.logPath.slice(0, 500) } : {}),
+        },
+      });
       await tx.clippingSource.update({
         where: { id: job.entityId },
         data: {
-          fileSha256: asString(r.fileSha256) || undefined,
+          fileSha256: realHash || undefined,
           fileSizeBytes: BigInt(Math.max(0, Math.round(asNumber(r.fileSizeBytes)))),
           durationMs: Math.round(asNumber(r.durationMs)),
           width: Math.round(asNumber(r.width)),
@@ -254,7 +292,25 @@ export async function completeClipJob(input: {
           campaignId: asString(payload.campaignId) || null,
         },
       });
-    } else if (job.type === "EXTRACT_TRANSCRIBE" && job.entityType === "source") {
+      return { ok: true, jobId: job.id };
+    }
+
+    await tx.clipJob.update({
+      where: { id: job.id },
+      data: {
+        status: "SUCCEEDED",
+        progressPct: 100,
+        stageLabel: fallbackWarning ? "Completed (heuristic fallback)" : "Completed",
+        result: input.result as Prisma.InputJsonValue,
+        leaseId: null,
+        leaseUntil: null,
+        finishedAt: now,
+        errorSanitized: fallbackWarning ? sanitizeWorkerError(fallbackWarning) : null,
+        ...(input.logPath ? { logPath: input.logPath.slice(0, 500) } : {}),
+      },
+    });
+
+    if (job.type === "EXTRACT_TRANSCRIBE" && job.entityType === "source") {
       const source = await tx.clippingSource.findUniqueOrThrow({ where: { id: job.entityId } });
       const latest = await tx.clippingTranscript.findFirst({
         where: { sourceId: source.id },
@@ -355,7 +411,12 @@ export async function completeClipJob(input: {
             },
           });
         }
-        await activity(tx, "clippingSource", source.id, `Ranked ${rank - 1} clip candidates for “${source.title}”`);
+        await activity(
+          tx,
+          "clippingSource",
+          source.id,
+          `Ranked ${rank - 1} clip candidates for “${source.title}”${fallbackWarning ? " (heuristic fallback)" : ""}`,
+        );
       }
     } else if (job.type === "ANALYZE_SCENES_FACES" && job.entityType === "clip") {
       const clip = await tx.clipProject.update({
@@ -429,6 +490,7 @@ export async function failClipJob(input: {
   errorCode: string;
   message: string;
   retryable: boolean;
+  logPath?: string;
 }, now = new Date()) {
   const sanitized = sanitizeWorkerError(`${input.errorCode}: ${input.message}`);
   return db.$transaction(async (tx) => {
@@ -450,6 +512,7 @@ export async function failClipJob(input: {
           nextEligibleAt,
           stageLabel: `Retrying (${job.attempt}/${job.maxAttempts})`,
           errorSanitized: sanitized,
+          ...(input.logPath ? { logPath: input.logPath.slice(0, 500) } : {}),
         },
       });
       return { ok: true, status: "QUEUED", nextEligibleAt: nextEligibleAt.toISOString() };
@@ -464,6 +527,7 @@ export async function failClipJob(input: {
         finishedAt: now,
         stageLabel: "Failed",
         errorSanitized: sanitized,
+        ...(input.logPath ? { logPath: input.logPath.slice(0, 500) } : {}),
       },
     });
     return { ok: true, status: "FAILED" };

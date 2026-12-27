@@ -156,12 +156,14 @@ export const workerHeartbeatSchema = z.object({
   leaseId: str(120).min(1),
   progressPct: z.coerce.number().int().min(0).max(100).default(0),
   stageLabel: str(200).default(""),
+  logPath: str(500).default(""),
 });
 
 export const workerCompleteSchema = z.object({
   jobId: str(120).min(1),
   leaseId: str(120).min(1),
   result: z.record(z.string(), z.unknown()).default({}),
+  logPath: str(500).default(""),
 });
 
 export const workerFailSchema = z.object({
@@ -170,6 +172,12 @@ export const workerFailSchema = z.object({
   errorCode: str(80).default("WORKER_ERROR"),
   message: str(1000).default("Worker job failed."),
   retryable: z.boolean().default(false),
+  logPath: str(500).default(""),
+});
+
+export const workerLlmSchema = z.object({
+  systemPrompt: str(8000).min(1),
+  userPrompt: str(120_000).min(1),
 });
 
 export const submissionCreateSchema = z.object({
@@ -217,4 +225,5 @@ export const clipEditsSchema = z.object({
   manualCropX: z.coerce.number().min(0).max(1).optional(),
   captionOverridesJson: z.string().max(100_000).optional(),
   segmentsJson: z.string().max(50_000).optional(),
+  elapsedSeconds: z.coerce.number().int().min(0).max(3600).default(0),
 });

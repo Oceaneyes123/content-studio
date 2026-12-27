@@ -3,6 +3,7 @@ import { StudioForm } from "@/components/form";
 import { Empty, Heading, Section } from "@/components/ui";
 import { JOB_STATUS_LABELS, JOB_TYPE_LABELS, formatDurationSeconds } from "@/domain/clipping";
 import { CandidateTriage } from "@/features/clipping/candidate-triage";
+import { JobPoller } from "@/features/clipping/job-poller";
 import { requeueSourcePipelineAction } from "@/server/clipping/actions";
 import { db } from "@/server/db";
 
@@ -28,9 +29,11 @@ export default async function SourceDetailPage({ params }: { params: Promise<{ i
   });
 
   const activeTranscript = source.transcripts[0];
+  const hasActiveJobs = jobs.some((j) => ["QUEUED", "CLAIMED", "RUNNING"].includes(j.status));
 
   return (
     <>
+      <JobPoller active={hasActiveJobs} />
       <Heading
         title={source.title}
         parent={{ href: "/clipping/sources", label: "Sources & Candidates" }}

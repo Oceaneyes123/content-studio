@@ -70,7 +70,15 @@ def format_ass_time(ms: int) -> str:
 
 
 def escape_ass_text(text: str) -> str:
-    return text.replace("\\", "").replace("{", "(").replace("}", ")").replace("\n", " ").strip()
+    """Escape ASS override braces and backslashes without altering text into parentheses."""
+    return (
+        text.replace("\r", " ")
+        .replace("\n", " ")
+        .replace("\\", r"\ ")
+        .replace("{", r"\{")
+        .replace("}", r"\}")
+        .strip()
+    )
 
 
 def map_words_to_clip_time(

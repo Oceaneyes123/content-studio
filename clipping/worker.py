@@ -11,10 +11,11 @@ import threading
 import time
 import urllib.error
 import urllib.request
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from .config import doctor_report, ensure_dir, sanitize_log_text
+from .config import doctor_report, ensure_dir, is_within, sanitize_log_text
 from .framing import analyze_clip_framing
 from .highlights import recommend_candidates
 from .ingest import extract_audio_wav, probe_media, sha256_file
@@ -44,7 +45,14 @@ class WorkerClient:
     def claim(self, capabilities: list[str]) -> dict[str, Any]:
         return self._post("claim", {"workerId": self.worker_id, "capabilities": capabilities})
 
-    def heartbeat(self, job_id: str, lease_id: str, progress_pct: int, stage_label: str) -> None:
+    def heartbeat(
+        self,
+        job_id: str,
+        lease_id: str,
+        progress_pct: int,
+        stage_label: str,
+        log_path: str = "",
+    ) -> None:
         try:
             self._post(
                 "heartbeat",
@@ -53,16 +61,25 @@ class WorkerClient:
                     "leaseId": lease_id,
                     "progressPct": max(0, min(100, int(progress_pct))),
                     "stageLabel": stage_label[:200],
+                    "logPath": log_path[:500],
                 },
                 timeout=10,
             )
         except Exception:
             pass
 
-    def complete(self, job_id: str, lease_id: str, result: dict[str, Any]) -> None:
-        self._post("complete", {"jobId": job_id, "leaseId": lease_id, "result": result})
+    def complete(self, job_id: str, lease_id: str, result: dict[str, Any], log_path: str = "") -> None:
+        self._post("complete", {"jobId": job_id, "leaseId": lease_id, "result": result, "logPath": log_path[:500]})
 
-    def fail(self, job_id: str, lease_id: str, error_code: str, message: str, retryable: bool) -> None:
+    def fail(
+        self,
+        job_id: str,
+        lease_id: str,
+        error_code: str,
+        message: str,
+        retryable: bool,
+        log_path: str = "",
+    ) -> None:
         try:
             self._post(
                 "fail",
@@ -72,23 +89,52 @@ class WorkerClient:
                     "errorCode": error_code,
                     "message": sanitize_log_text(message)[:900],
                     "retryable": retryable,
+                    "logPath": log_path[:500],
                 },
             )
         except Exception:
             pass
 
+    def call_llm(self, system_prompt: str, user_prompt: str) -> tuple[str, str, str]:
+        res = self._post(
+            "llm",
+            {"systemPrompt": system_prompt, "userPrompt": user_prompt},
+            timeout=60,
+        )
+        return str(res.get("text", "")), str(res.get("provider", "server")), str(res.get("model", "configured"))
+
+
+def _assert_allowed(file_path: str | Path, allowed_roots: list[Path], label: str) -> Path:
+    target = Path(file_path)
+    if not any(is_within(root, target) for root in allowed_roots):
+        raise RuntimeError(f"{label} is outside allowed Clipping Studio roots.")
+    return target
+
+
+def _append_job_log(log_file: Path, message: str) -> None:
+    try:
+        ensure_dir(log_file.parent)
+        stamp = datetime.now(timezone.utc).isoformat()
+        with open(log_file, "a", encoding="utf-8") as fh:
+            fh.write(f"[{stamp}] {sanitize_log_text(message)}\n")
+    except Exception:
+        pass
+
 
 def _execute_job(
     job: dict[str, Any],
     media_root: Path,
+    allowed_roots: list[Path],
     progress: Any,
+    llm_proxy_fn: Any | None = None,
 ) -> dict[str, Any]:
     job_type = job["type"]
     entity_id = job["entityId"]
     payload = job.get("payload") or {}
+    roots = [media_root, *allowed_roots]
 
     if job_type == "INGEST_PROBE":
-        src = Path(payload["localFilePath"])
+        src = _assert_allowed(payload["localFilePath"], roots, "Source video")
         progress(15, "Probing video metadata")
         meta = probe_media(src)
         progress(55, "Computing source SHA-256")
@@ -96,7 +142,7 @@ def _execute_job(
         return {**meta, "fileSha256": file_hash}
 
     if job_type == "EXTRACT_TRANSCRIBE":
-        src = Path(payload["localFilePath"])
+        src = _assert_allowed(payload["localFilePath"], roots, "Source video")
         src_dir = ensure_dir(media_root / "sources" / entity_id)
         wav_path = src_dir / "audio_16k.wav"
         progress(5, "Extracting 16 kHz mono WAV")
@@ -110,38 +156,53 @@ def _execute_job(
         return {**ext, **asr}
 
     if job_type == "RECOMMEND_CANDIDATES":
+        words_path = _assert_allowed(payload["wordsJsonPath"], roots, "Transcript JSON")
+        wav_raw = payload.get("audioWavPath")
+        wav_path = _assert_allowed(wav_raw, roots, "Audio WAV") if wav_raw else None
         progress(15, "Chunking transcript & scoring hooks")
         return recommend_candidates(
-            payload["wordsJsonPath"],
-            audio_wav_path=payload.get("audioWavPath") or None,
+            words_path,
+            audio_wav_path=wav_path,
             campaign_rules=payload.get("campaignRules") or None,
+            llm_proxy_fn=llm_proxy_fn,
         )
 
     if job_type == "ANALYZE_SCENES_FACES":
+        src = _assert_allowed(payload["sourceVideoPath"], roots, "Source video")
+        words_raw = payload.get("wordsJsonPath")
+        words_path = _assert_allowed(words_raw, roots, "Transcript JSON") if words_raw else None
         clip_dir = ensure_dir(media_root / "clips" / entity_id)
         framing_json = clip_dir / "framing.json"
         progress(15, "Detecting shot cuts & active speaker")
         return analyze_clip_framing(
-            payload["sourceVideoPath"],
+            src,
             framing_json,
             int(payload["startMs"]),
             int(payload["endMs"]),
-            words_json_path=payload.get("wordsJsonPath") or None,
+            words_json_path=words_path,
         )
 
     if job_type in ("RENDER_PREVIEW", "RENDER_FINAL"):
         is_preview = job_type == "RENDER_PREVIEW"
+        src = _assert_allowed(payload["sourceVideoPath"], roots, "Source video")
+        words_raw = payload.get("wordsJsonPath")
+        words_path = _assert_allowed(words_raw, roots, "Transcript JSON") if words_raw else None
+        framing_raw = payload.get("framingDataPath")
+        framing_path = _assert_allowed(framing_raw, roots, "Framing JSON") if framing_raw else None
+        wm_raw = payload.get("watermarkAssetPath")
+        wm_path = _assert_allowed(wm_raw, roots, "Watermark asset") if wm_raw else None
+
         clip_dir = ensure_dir(media_root / "clips" / entity_id)
         rev = int(payload.get("revision") or 1)
         out_file = clip_dir / (f"preview-r{rev}.mp4" if is_preview else f"export-r{rev}.mp4")
         progress(20, "Rendering 540p proxy" if is_preview else "Rendering 1080×1920 final MP4")
         return render_clip(
-            payload["sourceVideoPath"],
+            src,
             out_file,
             int(payload["startMs"]),
             int(payload["endMs"]),
-            words_json_path=payload.get("wordsJsonPath") or None,
-            framing_data_path=payload.get("framingDataPath") or None,
+            words_json_path=words_path,
+            framing_data_path=framing_path,
             framing_mode=str(payload.get("framingMode") or "AUTO_ACTIVE_SPEAKER"),
             manual_framing_json=payload.get("manualFramingJson") or None,
             segments_json=payload.get("segmentsJson"),
@@ -150,6 +211,7 @@ def _execute_job(
             hook_banner_text=str(payload.get("hookBannerText") or ""),
             denoise_audio=bool(payload.get("denoiseAudio")),
             target_lufs=float(payload.get("targetLufs") or -14.0),
+            watermark_asset_path=wm_path,
             is_preview=is_preview,
         )
 
@@ -194,30 +256,40 @@ def run_worker(server_url: str, token: str, once: bool = False, poll_interval: f
         job_id = job["id"]
         lease_id = claimed["leaseId"]
         media_root = Path(claimed["mediaRoot"])
+        allowed_roots = [Path(p) for p in (claimed.get("allowedSourceRoots") or []) if isinstance(p, str) and p.strip()]
+        log_file = media_root / "logs" / f"job-{job_id}.log"
+        log_path_str = str(log_file.resolve())
         stop_hb = threading.Event()
         state = {"pct": 5, "label": f"Starting {job['type']}"}
 
         def progress(pct: int, label: str) -> None:
             state["pct"] = pct
             state["label"] = label
-            client.heartbeat(job_id, lease_id, pct, label)
+            _append_job_log(log_file, f"{pct}% {label}")
+            client.heartbeat(job_id, lease_id, pct, label, log_path=log_path_str)
 
         def hb_loop() -> None:
             while not stop_hb.wait(25.0):
-                client.heartbeat(job_id, lease_id, state["pct"], state["label"])
+                client.heartbeat(job_id, lease_id, state["pct"], state["label"], log_path=log_path_str)
 
         hb_thread = threading.Thread(target=hb_loop, daemon=True)
         hb_thread.start()
+        _append_job_log(log_file, f"Claimed {job['type']} attempt={job.get('attempt', 1)}")
         print(f"[clipping-worker] executing {job['type']} ({job_id})", flush=True)
         try:
-            result = _execute_job(job, media_root, progress)
-            client.complete(job_id, lease_id, result)
+            result = _execute_job(job, media_root, allowed_roots, progress, llm_proxy_fn=client.call_llm)
+            warning = result.get("fallbackWarning") if isinstance(result, dict) else None
+            if warning:
+                _append_job_log(log_file, f"WARNING: {warning}")
+            _append_job_log(log_file, f"Completed {job['type']}")
+            client.complete(job_id, lease_id, result, log_path=log_path_str)
             print(f"[clipping-worker] completed {job['type']} ({job_id})", flush=True)
         except Exception as exc:
             msg = sanitize_log_text(str(exc))
+            _append_job_log(log_file, f"FAILED {type(exc).__name__}: {msg}")
             print(f"[clipping-worker] failed {job['type']} ({job_id}): {msg}", flush=True)
             retryable = isinstance(exc, (TimeoutError, urllib.error.URLError, ConnectionError))
-            client.fail(job_id, lease_id, type(exc).__name__, msg, retryable=retryable)
+            client.fail(job_id, lease_id, type(exc).__name__, msg, retryable=retryable, log_path=log_path_str)
         finally:
             stop_hb.set()
             hb_thread.join(timeout=2.0)

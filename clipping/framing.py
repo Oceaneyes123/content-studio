@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
@@ -16,21 +17,31 @@ import numpy as np
 from .config import DEFAULT_YUNET_URL, YUNET_MODEL_PATH, ensure_dir
 from .ingest import probe_media
 
+YUNET_MODEL_SHA256 = "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4"
 
-def ensure_yunet_model(model_path: Path = YUNET_MODEL_PATH) -> Path | None:
+
+def _sha256_bytes(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def ensure_yunet_model(model_path: Path = YUNET_MODEL_PATH, timeout_seconds: int = 15) -> Path | None:
     if model_path.is_file() and model_path.stat().st_size > 100_000:
-        return model_path
+        if _sha256_bytes(model_path.read_bytes()) == YUNET_MODEL_SHA256:
+            return model_path
     try:
         ensure_dir(model_path.parent)
+        with urllib.request.urlopen(DEFAULT_YUNET_URL, timeout=timeout_seconds) as resp:
+            blob = resp.read()
+        if len(blob) <= 100_000:
+            return None
+        if _sha256_bytes(blob) != YUNET_MODEL_SHA256:
+            return None
         tmp = model_path.with_suffix(".onnx.tmp")
-        urllib.request.urlretrieve(DEFAULT_YUNET_URL, str(tmp))
-        if tmp.stat().st_size > 100_000:
-            os.replace(tmp, model_path)
-            return model_path
-        tmp.unlink(missing_ok=True)
+        tmp.write_bytes(blob)
+        os.replace(tmp, model_path)
+        return model_path
     except Exception:
-        pass
-    return None
+        return None
 
 
 def detect_shot_cuts(

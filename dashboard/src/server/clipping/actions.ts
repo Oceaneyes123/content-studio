@@ -63,6 +63,38 @@ export async function extractCampaignBriefAction(rawBriefText: string): Promise<
   }
 }
 
+function endOfDayInTimeZone(dateIso: string, timeZone: string): Date {
+  // Compute UTC timestamp corresponding to 23:59:59.999 in the configured IANA timeZone.
+  const [y, m, d] = dateIso.split("-").map(Number);
+  const roughUtc = new Date(Date.UTC(y, (m ?? 1) - 1, d ?? 1, 23, 59, 59, 999));
+  try {
+    const formatter = new Intl.DateTimeFormat("en-US", {
+      timeZone,
+      hour12: false,
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+    });
+    const parts = Object.fromEntries(formatter.formatToParts(roughUtc).map((p) => [p.type, p.value]));
+    const asLocalMs = Date.UTC(
+      Number(parts.year),
+      Number(parts.month) - 1,
+      Number(parts.day),
+      Number(parts.hour === "24" ? "0" : parts.hour),
+      Number(parts.minute),
+      Number(parts.second),
+      999,
+    );
+    const offsetMs = asLocalMs - roughUtc.getTime();
+    return new Date(roughUtc.getTime() - offsetMs);
+  } catch {
+    return roughUtc;
+  }
+}
+
 export async function saveCampaignAction(id: string | null, _prev: FormState, form: FormData): Promise<FormState> {
   return runTx(async (tx) => {
     const platforms = form.getAll("targetPlatforms").map(String).filter((p) =>
@@ -77,6 +109,9 @@ export async function saveCampaignAction(id: string | null, _prev: FormState, fo
       allowBackgroundMusic: form.has("allowBackgroundMusic"),
       confirmBrief: form.has("confirmBrief"),
     });
+
+    const settings = await tx.settings.findUnique({ where: { id: "workspace" }, select: { timeZone: true } });
+    const tz = settings?.timeZone || "Asia/Manila";
 
     const confirmedAt = values.confirmBrief ? new Date() : null;
     const status = values.status === "ACTIVE" && !confirmedAt && !id ? "DRAFT" : values.status;
@@ -94,7 +129,7 @@ export async function saveCampaignAction(id: string | null, _prev: FormState, fo
       niche: values.niche,
       targetPlatforms: values.targetPlatforms.join(","),
       status,
-      expiresAt: values.expiresAt ? new Date(`${values.expiresAt}T23:59:59.000Z`) : null,
+      expiresAt: values.expiresAt ? endOfDayInTimeZone(values.expiresAt, tz) : null,
       rpmCents: values.rpmDollars,
       minPayoutCents: values.minPayoutDollars,
       maxPayoutPerClipCents: values.maxPayoutPerClipDollars,
@@ -194,13 +229,24 @@ export async function ingestSourceAction(_prev: FormState, form: FormData): Prom
     containedPath = await assertContainedFile(values.localFilePath, allowedRoots);
 
     return runTx(async (tx) => {
+      const campaignId = values.defaultCampaignId || null;
+      const existingByPath = await tx.clippingSource.findFirst({
+        where: {
+          localFilePath: containedPath,
+          defaultCampaignId: campaignId,
+        },
+        select: { id: true },
+      });
+      if (existingByPath) {
+        return `/clipping/sources/${existingByPath.id}`;
+      }
       const placeholderHash = `pending-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
       const source = await tx.clippingSource.create({
         data: {
           title: values.title,
           originType: values.originType,
           channelId: values.channelId || null,
-          defaultCampaignId: values.defaultCampaignId || null,
+          defaultCampaignId: campaignId,
           sourceUrl: values.sourceUrl,
           creatorAttribution: values.creatorAttribution,
           rightsAttested: true,
@@ -217,7 +263,7 @@ export async function ingestSourceAction(_prev: FormState, form: FormData): Prom
         payload: {
           localFilePath: containedPath,
           autoRecommend: values.autoRecommend,
-          campaignId: values.defaultCampaignId || null,
+          campaignId,
         },
       });
       await activity(tx, "clippingSource", source.id, `Ingested source “${source.title}” and queued probe/ASR`);
@@ -286,6 +332,7 @@ export async function triageCandidateAction(input: {
   startMs?: number;
   endMs?: number;
   rejectionReason?: string;
+  triageSeconds?: number;
 }): Promise<FormState> {
   return runTx(async (tx) => {
     const candidate = await tx.clipCandidate.findUniqueOrThrow({
@@ -294,11 +341,18 @@ export async function triageCandidateAction(input: {
     });
     const startMs = Math.max(0, Math.round(input.startMs ?? candidate.startMs));
     const endMs = Math.max(startMs + 2000, Math.round(input.endMs ?? candidate.endMs));
+    const addTriageSec = Math.max(0, Math.min(3600, Math.round(input.triageSeconds ?? 0)));
 
     if (input.action === "REJECT") {
       await tx.clipCandidate.update({
         where: { id: candidate.id },
-        data: { status: "REJECTED", startMs, endMs, rejectionReason: (input.rejectionReason ?? "").slice(0, 200) },
+        data: {
+          status: "REJECTED",
+          startMs,
+          endMs,
+          rejectionReason: (input.rejectionReason ?? "").slice(0, 200),
+          triageSeconds: { increment: addTriageSec },
+        },
       });
       await activity(tx, "clippingSource", candidate.sourceId, `Rejected candidate #${candidate.rankOrder} (${input.rejectionReason || "no reason"})`);
       return;
@@ -310,7 +364,12 @@ export async function triageCandidateAction(input: {
 
     await tx.clipCandidate.update({
       where: { id: candidate.id },
-      data: { status: "PROMOTED", startMs, endMs },
+      data: {
+        status: "PROMOTED",
+        startMs,
+        endMs,
+        triageSeconds: { increment: addTriageSec },
+      },
     });
 
     const title = candidate.suggestedTitle || candidate.hookExcerpt.slice(0, 72) || `Clip #${candidate.rankOrder}`;
@@ -351,6 +410,24 @@ export async function triageCandidateAction(input: {
   });
 }
 
+export async function reorderCandidateAction(sourceId: string, candidateId: string, direction: "UP" | "DOWN"): Promise<FormState> {
+  return runTx(async (tx) => {
+    const list = await tx.clipCandidate.findMany({
+      where: { sourceId },
+      orderBy: [{ rankOrder: "asc" }, { id: "asc" }],
+      select: { id: true, rankOrder: true },
+    });
+    const idx = list.findIndex((item) => item.id === candidateId);
+    if (idx < 0) throw new CommandError("Candidate not found.");
+    const swapIdx = direction === "UP" ? idx - 1 : idx + 1;
+    if (swapIdx < 0 || swapIdx >= list.length) return;
+    const current = list[idx];
+    const target = list[swapIdx];
+    await tx.clipCandidate.update({ where: { id: current.id }, data: { rankOrder: target.rankOrder } });
+    await tx.clipCandidate.update({ where: { id: target.id }, data: { rankOrder: current.rankOrder } });
+  }, "Candidate order updated.");
+}
+
 export async function saveClipEditsAction(clipId: string, _prev: FormState, form: FormData): Promise<FormState> {
   return runTx(async (tx) => {
     const existing = await tx.clipProject.findUniqueOrThrow({
@@ -388,9 +465,9 @@ export async function saveClipEditsAction(clipId: string, _prev: FormState, form
       ? { cropX: values.manualCropX }
       : existing.manualFramingJson ?? undefined;
 
+    const windowChanged = existing.startMs !== values.startMs || existing.endMs !== values.endMs;
     const timelineChanged =
-      existing.startMs !== values.startMs ||
-      existing.endMs !== values.endMs ||
+      windowChanged ||
       JSON.stringify(existing.segmentsJson) !== JSON.stringify(segments) ||
       existing.framingMode !== values.framingMode ||
       existing.captionTemplate !== values.captionTemplate ||
@@ -421,6 +498,8 @@ export async function saveClipEditsAction(clipId: string, _prev: FormState, form
         suggestedHashtags: values.suggestedHashtags,
         disclosureText: values.disclosureText,
         humanMeaningVerified: values.humanMeaningVerified,
+        framingDataPath: windowChanged ? "" : existing.framingDataPath,
+        activeEditSeconds: { increment: values.elapsedSeconds },
         revision: nextRevision,
         complianceApprovedAt: timelineChanged ? null : existing.complianceApprovedAt,
         status: renderPreview ? "PREVIEW_QUEUED" : existing.status,
@@ -429,41 +508,70 @@ export async function saveClipEditsAction(clipId: string, _prev: FormState, form
 
     if (renderPreview) {
       const transcript = await tx.clippingTranscript.findUnique({ where: { id: updated.transcriptVersionId } });
-      await enqueueClipJob(tx, {
-        type: "RENDER_PREVIEW",
-        entityType: "clip",
-        entityId: updated.id,
-        priority: 15,
-        idempotencyKey: `RENDER_PREVIEW:${updated.id}:r${nextRevision}:${Date.now()}`,
-        payload: {
-          sourceVideoPath: existing.source.localFilePath,
-          wordsJsonPath: transcript?.wordsJsonPath ?? "",
-          framingDataPath: updated.framingDataPath,
-          framingMode: updated.framingMode,
-          manualFramingJson: updated.manualFramingJson,
-          startMs: updated.startMs,
-          endMs: updated.endMs,
-          segmentsJson: updated.segmentsJson,
-          captionTemplate: updated.captionTemplate,
-          captionOverridesJson: updated.captionOverridesJson,
-          hookBannerText: updated.hookBannerText,
-          denoiseAudio: updated.denoiseAudio,
-          targetLufs: updated.targetLufs,
-          revision: nextRevision,
-        },
-      });
+      if (windowChanged || !updated.framingDataPath) {
+        await enqueueClipJob(tx, {
+          type: "ANALYZE_SCENES_FACES",
+          entityType: "clip",
+          entityId: updated.id,
+          priority: 15,
+          idempotencyKey: `ANALYZE_SCENES_FACES:${updated.id}:r${nextRevision}:${Date.now()}`,
+          payload: {
+            sourceVideoPath: existing.source.localFilePath,
+            wordsJsonPath: transcript?.wordsJsonPath ?? "",
+            startMs: updated.startMs,
+            endMs: updated.endMs,
+            enqueuePreview: true,
+          },
+        });
+      } else {
+        await enqueueClipJob(tx, {
+          type: "RENDER_PREVIEW",
+          entityType: "clip",
+          entityId: updated.id,
+          priority: 15,
+          idempotencyKey: `RENDER_PREVIEW:${updated.id}:r${nextRevision}:${Date.now()}`,
+          payload: {
+            sourceVideoPath: existing.source.localFilePath,
+            wordsJsonPath: transcript?.wordsJsonPath ?? "",
+            framingDataPath: updated.framingDataPath,
+            framingMode: updated.framingMode,
+            manualFramingJson: updated.manualFramingJson,
+            startMs: updated.startMs,
+            endMs: updated.endMs,
+            segmentsJson: updated.segmentsJson,
+            captionTemplate: updated.captionTemplate,
+            captionOverridesJson: updated.captionOverridesJson,
+            hookBannerText: updated.hookBannerText,
+            denoiseAudio: updated.denoiseAudio,
+            targetLufs: updated.targetLufs,
+            watermarkAssetPath: existing.campaign?.watermarkAssetPath ?? "",
+            revision: nextRevision,
+          },
+        });
+      }
     }
 
     await activity(tx, "clipProject", clipId, `Updated clip “${updated.title}” (rev ${nextRevision})`);
-  }, form.get("renderPreview") === "1" ? "Saved edits and queued 540p preview render." : "Clip edits saved.");
+  }, form.get("renderPreview") === "1" ? "Saved edits and queued preview render." : "Clip edits saved.");
 }
 
 export async function approveAndExportClipAction(clipId: string): Promise<FormState> {
+  const allowedRoots = await getAllowedSourceRoots();
   return runTx(async (tx) => {
     const clip = await tx.clipProject.findUniqueOrThrow({
       where: { id: clipId },
       include: { source: true, campaign: true },
     });
+    const wmPath = clip.campaign?.watermarkAssetPath?.trim() ?? "";
+    let watermarkExists = false;
+    if (wmPath) {
+      try {
+        await assertContainedFile(wmPath, allowedRoots);
+        watermarkExists = true;
+      } catch {
+        watermarkExists = false;
+      }
+    }
     const segments = parseSegments(clip.segmentsJson, clip.startMs, clip.endMs);
     const result = evaluateClipCompliance({
       segments,
@@ -472,6 +580,7 @@ export async function approveAndExportClipAction(clipId: string): Promise<FormSt
       disclosureText: clip.disclosureText,
       hookBannerText: clip.hookBannerText,
       humanMeaningVerified: clip.humanMeaningVerified,
+      watermarkExists,
       campaign: clip.campaign,
     });
     if (!result.passed) {

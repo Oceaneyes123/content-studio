@@ -37,16 +37,69 @@ def _normalize_segments(segments_json: Any, start_ms: int, end_ms: int) -> list[
     return [{"inMs": int(start_ms), "outMs": int(end_ms)}]
 
 
-def _choose_framing_center_x(
+def build_crop_x_expression(
+    src_w: int,
+    src_h: int,
+    crop_w: int,
     framing_data: dict[str, Any] | None,
     framing_mode: str,
     manual_framing: dict[str, Any] | None,
-) -> float:
+    max_breakpoints: int = 24,
+) -> str:
+    """Build a piecewise FFmpeg crop x expression respecting every shot cut and trajectory point."""
+    max_x = max(0, src_w - crop_w)
+
+    def cx_to_px(cx_norm: float) -> int:
+        px = int(round(max(0.0, min(1.0, cx_norm)) * src_w - crop_w / 2.0))
+        px = max(0, min(max_x, px))
+        return px - (px % 2)
+
     if framing_mode == "STATIC_MANUAL" and manual_framing and "cropX" in manual_framing:
-        return max(0.0, min(1.0, float(manual_framing["cropX"])))
-    if framing_data and framing_data.get("shots"):
-        return float(framing_data["shots"][0].get("centerXNorm", 0.5))
-    return 0.5
+        return str(cx_to_px(float(manual_framing["cropX"])))
+
+    shots = (framing_data or {}).get("shots") or []
+    if not shots:
+        return str(cx_to_px(0.5))
+
+    # Build ordered (end_sec, pixel_x) segments across all shots with hard resets at shot cuts.
+    intervals: list[tuple[float, int]] = []
+    for sh in shots:
+        s_end = max(0.0, float(sh.get("endRelMs", 0)) / 1000.0)
+        traj = sh.get("trajectory") or []
+        if len(traj) <= 1:
+            intervals.append((s_end, cx_to_px(float(sh.get("centerXNorm", 0.5)))))
+            continue
+        # Compress contiguous identical pixel x values within the shot.
+        shot_points: list[tuple[float, int]] = []
+        for idx, pt in enumerate(traj):
+            t_s = max(0.0, float(pt.get("relMs", 0)) / 1000.0)
+            px = cx_to_px(float(pt.get("cxNorm", sh.get("centerXNorm", 0.5))))
+            end_t = (
+                max(t_s + 0.05, float(traj[idx + 1].get("relMs", 0)) / 1000.0)
+                if idx + 1 < len(traj)
+                else max(t_s + 0.05, s_end)
+            )
+            if shot_points and shot_points[-1][1] == px:
+                shot_points[-1] = (end_t, px)
+            else:
+                shot_points.append((end_t, px))
+        intervals.extend(shot_points)
+
+    if not intervals:
+        return str(cx_to_px(0.5))
+
+    # Downsample if very long so FFmpeg expression depth stays shallow.
+    while len(intervals) > max_breakpoints:
+        step = 2
+        intervals = intervals[::step] if intervals[::step][-1] == intervals[-1] else [*intervals[::step], intervals[-1]]
+
+    if len(intervals) == 1:
+        return str(intervals[0][1])
+
+    expr = str(intervals[-1][1])
+    for end_sec, px in reversed(intervals[:-1]):
+        expr = f"if(lt(t\\,{end_sec:.3f})\\,{px}\\,{expr})"
+    return expr
 
 
 def build_video_filter(
@@ -58,13 +111,20 @@ def build_video_filter(
     framing_data: dict[str, Any] | None,
     manual_framing: dict[str, Any] | None,
     ass_filename: str | None = None,
-) -> str:
-    """Build deterministic FFmpeg video filtergraph for vertical output."""
+    has_watermark: bool = False,
+) -> tuple[str, bool]:
+    """Build deterministic FFmpeg video filtergraph. Returns (filter_str, uses_filter_complex)."""
     if framing_mode == "CENTER_CARD_16_9":
         bg = f"scale={out_w}:{out_h}:force_original_aspect_ratio=increase,crop={out_w}:{out_h},boxblur=20:5,eq=brightness=-0.22"
         fg = f"scale={out_w}:-2:flags=lanczos"
-        base = f"split[bg][fg];[bg]{bg}[bg2];[fg]{fg}[fg2];[bg2][fg2]overlay=(W-w)/2:(H-h)/2,setsar=1"
-        return f"{base},ass={ass_filename}" if ass_filename else base
+        base = f"[0:v]split[bg][fg];[bg]{bg}[bg2];[fg]{fg}[fg2];[bg2][fg2]overlay=(W-w)/2:(H-h)/2,setsar=1"
+        if ass_filename:
+            base += f",ass={ass_filename}"
+        if has_watermark:
+            base += "[vbase];[1:v]scale=w=min(iw\\,180):h=-1[wm];[vbase][wm]overlay=W-w-36:36[vout]"
+        else:
+            base += "[vout]"
+        return base, True
 
     if framing_mode == "SPLIT_TWO_SPEAKER":
         half_h = out_h // 2
@@ -80,19 +140,28 @@ def build_video_filter(
         tx, ty, tw, th = compute_crop_rect(src_w, src_h, top_cx, target_aspect)
         bx, by, bw, bh = compute_crop_rect(src_w, src_h, bot_cx, target_aspect)
         base = (
-            f"split[top][bot];"
+            f"[0:v]split[top][bot];"
             f"[top]crop={tw}:{th}:{tx}:{ty},scale={out_w}:{half_h}:flags=lanczos,setsar=1[t2];"
             f"[bot]crop={bw}:{bh}:{bx}:{by},scale={out_w}:{half_h}:flags=lanczos,setsar=1[b2];"
             f"[t2][b2]vstack=inputs=2"
         )
-        return f"{base},ass={ass_filename}" if ass_filename else base
+        if ass_filename:
+            base += f",ass={ass_filename}"
+        if has_watermark:
+            base += "[vbase];[1:v]scale=w=min(iw\\,180):h=-1[wm];[vbase][wm]overlay=W-w-36:36[vout]"
+        else:
+            base += "[vout]"
+        return base, True
 
-    center_x = _choose_framing_center_x(framing_data, framing_mode, manual_framing)
-    cx, cy, cw, ch = compute_crop_rect(src_w, src_h, center_x, out_w / float(max(1, out_h)))
-    parts = [f"crop={cw}:{ch}:{cx}:{cy}", f"scale={out_w}:{out_h}:flags=lanczos", "setsar=1"]
+    _, cy, cw, ch = compute_crop_rect(src_w, src_h, 0.5, out_w / float(max(1, out_h)))
+    x_expr = build_crop_x_expression(src_w, src_h, cw, framing_data, framing_mode, manual_framing)
+    parts = [f"crop={cw}:{ch}:'{x_expr}':{cy}", f"scale={out_w}:{out_h}:flags=lanczos", "setsar=1"]
     if ass_filename:
         parts.append(f"ass={ass_filename}")
-    return ",".join(parts)
+    if has_watermark:
+        chain = ",".join(parts)
+        return f"[0:v]{chain}[vbase];[1:v]scale=w=min(iw\\,180):h=-1[wm];[vbase][wm]overlay=W-w-36:36[vout]", True
+    return ",".join(parts), False
 
 
 def render_clip(
@@ -111,12 +180,20 @@ def render_clip(
     hook_banner_text: str = "",
     denoise_audio: bool = False,
     target_lufs: float = -14.0,
+    watermark_asset_path: str | Path | None = None,
     is_preview: bool = False,
     ffmpeg_bin: str = "ffmpeg",
 ) -> dict[str, Any]:
     src = Path(source_video_path)
     dst = Path(output_path)
     ensure_dir(dst.parent)
+
+    wm_path: Path | None = None
+    if watermark_asset_path and str(watermark_asset_path).strip():
+        candidate_wm = Path(watermark_asset_path)
+        if not candidate_wm.is_file():
+            raise RuntimeError(f"Configured watermark asset not found: {candidate_wm}")
+        wm_path = candidate_wm
 
     meta = probe_media(src)
     if not meta["hasVideo"]:
@@ -153,7 +230,9 @@ def render_clip(
             (tmp_dir / ass_name).write_text(ass_content, encoding="utf-8")
 
         # Step 1: Trim/concat segments to temp master with PCM audio for clean 2-pass loudnorm.
+        # Non-overlapping 8ms fade in/out prevents clicks WITHOUT shrinking audio duration or drifting captions.
         staged_path = tmp_dir / "staged.mkv"
+        has_audio = bool(meta["hasAudio"])
         if len(segments) == 1:
             s0 = segments[0]
             cmd_stage = [
@@ -176,28 +255,32 @@ def render_clip(
                 "16" if not is_preview else "24",
                 "-pix_fmt",
                 "yuv420p",
-                "-c:a",
-                "pcm_s16le",
-                "-ar",
-                "48000",
-                "-ac",
-                "2",
-                str(staged_path),
             ]
+            if has_audio:
+                cmd_stage += ["-c:a", "pcm_s16le", "-ar", "48000", "-ac", "2"]
+            else:
+                cmd_stage += ["-an"]
+            cmd_stage.append(str(staged_path))
         else:
             fc_parts: list[str] = []
             for idx, s in enumerate(segments):
                 t0 = s["inMs"] / 1000.0
                 t1 = s["outMs"] / 1000.0
+                seg_dur = max(0.02, t1 - t0)
+                fade_d = min(0.008, seg_dur / 4.0)
                 fc_parts.append(f"[0:v]trim=start={t0:.3f}:end={t1:.3f},setpts=PTS-STARTPTS[v{idx}]")
-                fc_parts.append(f"[0:a]atrim=start={t0:.3f}:end={t1:.3f},asetpts=PTS-STARTPTS[a{idx}]")
-            v_chain = "".join(f"[v{i}]" for i in range(len(segments)))
-            fc_parts.append(f"{v_chain}concat=n={len(segments)}:v=1:a=0[vout]")
-            prev_a = "[a0]"
-            for i in range(1, len(segments)):
-                next_a = f"[ac{i}]"
-                fc_parts.append(f"{prev_a}[a{i}]acrossfade=d=0.015:c1=tri:c2=tri{next_a}")
-                prev_a = next_a
+                if has_audio:
+                    fade_out_st = max(0.0, seg_dur - fade_d)
+                    fc_parts.append(
+                        f"[0:a]atrim=start={t0:.3f}:end={t1:.3f},asetpts=PTS-STARTPTS,"
+                        f"afade=t=in:st=0:d={fade_d:.4f},afade=t=out:st={fade_out_st:.4f}:d={fade_d:.4f}[a{idx}]"
+                    )
+            if has_audio:
+                interleaved = "".join(f"[v{i}][a{i}]" for i in range(len(segments)))
+                fc_parts.append(f"{interleaved}concat=n={len(segments)}:v=1:a=1[vout][aout]")
+            else:
+                v_chain = "".join(f"[v{i}]" for i in range(len(segments)))
+                fc_parts.append(f"{v_chain}concat=n={len(segments)}:v=1:a=0[vout]")
             cmd_stage = [
                 ffmpeg_bin,
                 "-y",
@@ -210,8 +293,12 @@ def render_clip(
                 ";".join(fc_parts),
                 "-map",
                 "[vout]",
-                "-map",
-                prev_a,
+            ]
+            if has_audio:
+                cmd_stage += ["-map", "[aout]", "-c:a", "pcm_s16le", "-ar", "48000", "-ac", "2"]
+            else:
+                cmd_stage += ["-an"]
+            cmd_stage += [
                 "-c:v",
                 "libx264",
                 "-preset",
@@ -220,12 +307,6 @@ def render_clip(
                 "16" if not is_preview else "24",
                 "-pix_fmt",
                 "yuv420p",
-                "-c:a",
-                "pcm_s16le",
-                "-ar",
-                "48000",
-                "-ac",
-                "2",
                 str(staged_path),
             ]
 
@@ -271,8 +352,8 @@ def render_clip(
                 except (KeyError, ValueError):
                     pass
 
-        # Step 3: Framing + ASS burn-in + final encode. Run with cwd=tmp_dir for Windows-safe ass= path.
-        v_filter = build_video_filter(
+        # Step 3: Framing + ASS burn-in + optional brand watermark + final encode. Run with cwd=tmp_dir for Windows-safe ass= path.
+        v_filter, uses_complex = build_video_filter(
             meta["width"],
             meta["height"],
             out_w,
@@ -281,9 +362,9 @@ def render_clip(
             framing_data,
             manual_framing_json,
             ass_name,
+            has_watermark=wm_path is not None,
         )
         final_tmp = tmp_dir / "final.mp4"
-        uses_complex = ";" in v_filter
 
         def run_encode(chosen_encoder: str) -> subprocess.CompletedProcess[str]:
             enc_args = (
@@ -301,11 +382,15 @@ def render_clip(
                 ]
             )
             cmd = [ffmpeg_bin, "-y", "-hide_banner", "-loglevel", "error", "-i", str(staged_path)]
+            if wm_path is not None:
+                cmd += ["-i", str(wm_path)]
             if uses_complex:
-                cmd += ["-filter_complex", v_filter]
+                cmd += ["-filter_complex", v_filter, "-map", "[vout]"]
+                if has_audio:
+                    cmd += ["-map", "0:a:0"]
             else:
                 cmd += ["-vf", v_filter]
-            if meta["hasAudio"]:
+            if has_audio:
                 cmd += ["-af", loudnorm_filter, "-c:a", "aac", "-b:a", "128k" if is_preview else "192k", "-ar", "48000"]
             else:
                 cmd += ["-an"]

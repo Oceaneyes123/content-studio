@@ -463,6 +463,7 @@ def recommend_candidates(
     audio_wav_path: str | Path | None = None,
     campaign_rules: dict[str, Any] | None = None,
     max_results: int = 20,
+    llm_proxy_fn: Any | None = None,
 ) -> dict[str, Any]:
     data = json.loads(Path(words_json_path).read_text(encoding="utf-8"))
     words = data.get("words", [])
@@ -477,6 +478,7 @@ def recommend_candidates(
     all_candidates: list[dict[str, Any]] = []
     used_provider = "heuristic"
     used_model = "local-v1"
+    fallback_warning: str | None = None
 
     try:
         for chunk in windows:
@@ -490,17 +492,23 @@ def recommend_candidates(
                 f"Select 5-8 strong standalone clips ({min_dur / 1000:.0f}s to {max_dur / 1000:.0f}s).\n\n"
                 + "\n".join(transcript_lines)
             )
-            raw_text, used_provider, used_model = _call_llm(SYSTEM_PROMPT, user_prompt)
+            if llm_proxy_fn is not None:
+                raw_text, used_provider, used_model = llm_proxy_fn(SYSTEM_PROMPT, user_prompt)
+            else:
+                raw_text, used_provider, used_model = _call_llm(SYSTEM_PROMPT, user_prompt)
             parsed = json.loads(_strip_json_fence(raw_text))
             items = parsed.get("candidates", []) if isinstance(parsed, dict) else []
             verified = verify_and_ground_candidates(items, chunk, words, min_dur, max_dur)
             all_candidates.extend(verified)
-    except (RuntimeError, urllib.error.URLError, json.JSONDecodeError, KeyError, IndexError):
+    except (RuntimeError, urllib.error.URLError, urllib.error.HTTPError, json.JSONDecodeError, KeyError, IndexError) as exc:
+        fallback_warning = f"LLM unavailable ({type(exc).__name__}: {str(exc)[:180]}); used local heuristic fallback."
         all_candidates = heuristic_candidates(utterances, words, min_dur, max_dur, max_results)
         used_provider = "heuristic"
         used_model = "local-fallback"
 
     if not all_candidates:
+        if not fallback_warning:
+            fallback_warning = "LLM returned no grounded candidates passing quote/duration verification; used local heuristic fallback."
         all_candidates = heuristic_candidates(utterances, words, min_dur, max_dur, max_results)
         used_provider = "heuristic"
         used_model = "local-fallback"
@@ -512,4 +520,5 @@ def recommend_candidates(
         "llmModel": used_model,
         "promptHash": prompt_hash,
         "utteranceCount": len(utterances),
+        "fallbackWarning": fallback_warning,
     }

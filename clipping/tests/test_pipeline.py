@@ -11,6 +11,7 @@ from clipping.captions_ass import (
     SAFE_MARGIN_R,
     SAFE_MARGIN_V,
     build_ass_content,
+    escape_ass_text,
     format_ass_time,
     group_caption_cards,
     map_words_to_clip_time,
@@ -23,12 +24,14 @@ from clipping.highlights import (
     compute_weighted_score,
     deduplicate_and_cluster,
     heuristic_candidates,
+    recommend_candidates,
     sliding_windows,
     verify_and_ground_candidates,
 )
 from clipping.ingest import extract_audio_wav, probe_media
-from clipping.render import render_clip
+from clipping.render import build_crop_x_expression, render_clip
 from clipping.transcribe import normalize_words
+from clipping.worker import _assert_allowed
 
 
 def test_normalize_words_monotonic_and_integer_ms() -> None:
@@ -239,3 +242,120 @@ def test_synthetic_ffmpeg_pipeline_end_to_end(tmp_path: Path) -> None:
     assert out_meta["hasAudio"] is True
     assert abs(out_meta["durationMs"] - 5000) < 400
     assert len(rendered["sha256"]) == 64
+
+
+def test_piecewise_crop_expression_covers_multiple_shots() -> None:
+    framing = {
+        "shots": [
+            {"startRelMs": 0, "endRelMs": 3000, "centerXNorm": 0.25, "trajectory": [{"relMs": 0, "cxNorm": 0.25}]},
+            {"startRelMs": 3000, "endRelMs": 6000, "centerXNorm": 0.75, "trajectory": [{"relMs": 3000, "cxNorm": 0.75}]},
+        ]
+    }
+    expr = build_crop_x_expression(1920, 1080, 608, framing, "AUTO_ACTIVE_SPEAKER", None)
+    assert "if(lt(t\\,3.000)\\," in expr
+    assert "176" in expr  # 0.25 * 1920 - 304 = 176
+    assert "1136" in expr  # 0.75 * 1920 - 304 = 1136
+
+
+def test_escape_ass_text_preserves_braces() -> None:
+    escaped = escape_ass_text("hello {world}")
+    assert "(" not in escaped
+    assert r"\{" in escaped and r"\}" in escaped
+
+
+def test_llm_proxy_fallback_warning_is_surfaced(tmp_path: Path) -> None:
+    words_file = tmp_path / "words.json"
+    words_file.write_text(
+        json.dumps(
+            {
+                "words": [
+                    {"index": i, "word": tok, "startMs": i * 600, "endMs": i * 600 + 450}
+                    for i, tok in enumerate(
+                        "Why do 90 percent of creators fail early? Here is the biggest mistake nobody talks about and how to fix it right now.".split()
+                    )
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    def broken_proxy(_sys: str, _usr: str) -> tuple[str, str, str]:
+        raise RuntimeError("DPAPI key missing")
+
+    res = recommend_candidates(words_file, llm_proxy_fn=broken_proxy)
+    assert res["llmProvider"] == "heuristic"
+    assert res["fallbackWarning"] is not None
+    assert "DPAPI key missing" in res["fallbackWarning"]
+
+
+def test_worker_assert_allowed_blocks_escape(tmp_path: Path) -> None:
+    allowed = tmp_path / "media"
+    allowed.mkdir()
+    outside = tmp_path / "secret.mp4"
+    outside.write_text("no")
+    try:
+        _assert_allowed(outside, [allowed], "Source video")
+        assert False, "Should have raised RuntimeError"
+    except RuntimeError:
+        pass
+
+
+def test_multisegment_watermark_and_no_audio_render(tmp_path: Path) -> None:
+    src = tmp_path / "src_audio.mp4"
+    wm = tmp_path / "wm.png"
+    src_silent = tmp_path / "src_silent.mp4"
+    subprocess.run(
+        [
+            "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
+            "-f", "lavfi", "-i", "testsrc2=size=1280x720:rate=25:duration=6",
+            "-f", "lavfi", "-i", "sine=frequency=440:duration=6",
+            "-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p",
+            "-c:a", "aac", "-shortest", str(src),
+        ],
+        check=True,
+        timeout=60,
+    )
+    subprocess.run(
+        [
+            "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
+            "-f", "lavfi", "-i", "color=c=red:s=80x80:d=1",
+            "-frames:v", "1", str(wm),
+        ],
+        check=True,
+        timeout=30,
+    )
+    subprocess.run(
+        [
+            "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
+            "-f", "lavfi", "-i", "testsrc2=size=1280x720:rate=25:duration=4",
+            "-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p",
+            "-an", str(src_silent),
+        ],
+        check=True,
+        timeout=30,
+    )
+
+    # Multi-segment with non-overlapping afade + watermark overlay.
+    out_multi = render_clip(
+        src,
+        tmp_path / "multi_wm.mp4",
+        0,
+        5000,
+        segments_json=[{"inMs": 0, "outMs": 2000}, {"inMs": 3000, "outMs": 5000}],
+        watermark_asset_path=wm,
+        is_preview=True,
+    )
+    assert out_multi["width"] == 540 and out_multi["height"] == 960
+    assert abs(out_multi["durationMs"] - 4000) < 250
+
+    # Video without audio track must render cleanly without [0:a]atrim crash.
+    out_silent = render_clip(
+        src_silent,
+        tmp_path / "silent_multi.mp4",
+        0,
+        3000,
+        segments_json=[{"inMs": 0, "outMs": 1200}, {"inMs": 2000, "outMs": 3200}],
+        is_preview=True,
+    )
+    assert out_silent["width"] == 540 and out_silent["height"] == 960
+    assert probe_media(out_silent["outputPath"])["hasAudio"] is False

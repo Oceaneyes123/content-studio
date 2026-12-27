@@ -1,0 +1,14 @@
+[
+  {"id": "golden", "species": "dog", "breed": 1, "age": "senior", "accessory": "Collar & tag"},
+  {"id": "corgi", "species": "dog", "breed": 2, "accessory": "Red bandana"},
+  {"id": "beagle", "species": "dog", "breed": 3, "accessory": "Wool scarf"},
+  {"id": "shiba", "species": "dog", "breed": 4, "accessory": "Blue bandana"},
+  {"id": "pug", "species": "dog", "breed": 5, "accessory": "Bow tie"},
+  {"id": "husky", "species": "dog", "breed": 6, "accessory": "Raincoat"},
+  {"id": "dachshund", "species": "dog", "breed": 13, "accessory": "Knit sweater"},
+  {"id": "chihuahua", "species": "dog", "breed": 14, "age": "puppy", "accessory": "Bell collar"},
+  {"id": "poodle", "species": "dog", "breed": 15, "accessory": "Bow tie"},
+  {"id": "shepherd", "species": "dog", "breed": 16, "accessory": "Tiny backpack"},
+  {"id": "rottweiler", "species": "dog", "breed": 17, "accessory": "Collar & tag"},
+  {"id": "stray", "species": "dog", "breed": 18, "accessory": null}
+]

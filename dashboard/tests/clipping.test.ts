@@ -11,7 +11,8 @@ import {
 } from "../src/domain/clipping";
 
 describe("Clipping Studio domain math & compliance", () => {
-  it("computes deterministic campaign priority ranking", () => {
+  it("computes deterministic campaign priority ranking and zeroes inactive/expired", () => {
+    const now = new Date("2026-12-27T12:00:00.000Z");
     const high = computeCampaignPriority({
       rpmCents: 300,
       totalBudgetCents: 100_000,
@@ -19,7 +20,28 @@ describe("Clipping Studio domain math & compliance", () => {
       geoFitScore: 1.0,
       submissionMode: "POST_THEN_SUBMIT",
       effortTier: 1,
-    });
+      status: "ACTIVE",
+      expiresAt: new Date("2027-01-15T00:00:00.000Z"),
+    }, now);
+    const expired = computeCampaignPriority({
+      rpmCents: 900,
+      totalBudgetCents: 100_000,
+      remainingBudgetCents: 90_000,
+      geoFitScore: 1.0,
+      submissionMode: "POST_THEN_SUBMIT",
+      effortTier: 1,
+      status: "ACTIVE",
+      expiresAt: new Date("2026-12-01T00:00:00.000Z"),
+    }, now);
+    const paused = computeCampaignPriority({
+      rpmCents: 900,
+      totalBudgetCents: 100_000,
+      remainingBudgetCents: 90_000,
+      geoFitScore: 1.0,
+      submissionMode: "POST_THEN_SUBMIT",
+      effortTier: 1,
+      status: "PAUSED",
+    }, now);
     const depletedHighFriction = computeCampaignPriority({
       rpmCents: 300,
       totalBudgetCents: 100_000,
@@ -27,8 +49,11 @@ describe("Clipping Studio domain math & compliance", () => {
       geoFitScore: 0.5,
       submissionMode: "DRAFT_APPROVAL_FIRST",
       effortTier: 3,
-    });
+      status: "ACTIVE",
+    }, now);
     expect(high.score).toBe(3.0);
+    expect(expired.score).toBe(0);
+    expect(paused.score).toBe(0);
     expect(depletedHighFriction.score).toBeLessThan(high.score * 0.2);
   });
 
@@ -57,18 +82,20 @@ describe("Clipping Studio domain math & compliance", () => {
     ).toEqual({ grossCents: 40_000, feeCents: 2_000, netCents: 38_000 });
   });
 
-  it("enforces hard campaign compliance gate", () => {
+  it("enforces hard campaign compliance gate with token boundaries and watermark existence", () => {
+    const now = new Date("2026-12-27T12:00:00.000Z");
     const campaign = {
       status: "ACTIVE",
+      expiresAt: new Date("2027-01-10T00:00:00.000Z"),
       briefConfirmedAt: null,
       minDurationMs: 15_000,
       maxDurationMs: 60_000,
       allowJumpCuts: false,
       allowOverlays: false,
       allowBackgroundMusic: false,
-      requiredHashtags: "#brand #clip",
-      requiredDisclosure: "#ad",
-      watermarkAssetPath: "",
+      requiredHashtags: "#ai #clip",
+      requiredDisclosure: "ad",
+      watermarkAssetPath: "E:\\clipping\\wm.png",
       submissionMode: "POST_THEN_SUBMIT",
     };
 
@@ -77,23 +104,43 @@ describe("Clipping Studio domain math & compliance", () => {
         { inMs: 0, outMs: 10_000 },
         { inMs: 15_000, outMs: 25_000 },
       ],
-      suggestedCaption: "Missing tags and disclosure",
+      suggestedCaption: "I had fresh #air #clipping", // partial matches must fail!
       suggestedHashtags: "",
       disclosureText: "",
       hookBannerText: "Illegal banner",
       humanMeaningVerified: false,
+      watermarkExists: false,
+      now,
       campaign,
     });
     expect(blocked.passed).toBe(false);
-    expect(blocked.blockers.length).toBeGreaterThanOrEqual(5);
+    expect(blocked.checks.find((c) => c.id === "hashtags")?.passed).toBe(false);
+    expect(blocked.checks.find((c) => c.id === "disclosure")?.passed).toBe(false);
+    expect(blocked.checks.find((c) => c.id === "watermark")?.passed).toBe(false);
+
+    const expiredBlocked = evaluateClipCompliance({
+      segments: [{ inMs: 0, outMs: 30_000 }],
+      suggestedCaption: "Great insight",
+      suggestedHashtags: "#ai #clip",
+      disclosureText: "ad",
+      hookBannerText: "",
+      humanMeaningVerified: true,
+      watermarkExists: true,
+      now,
+      campaign: { ...campaign, briefConfirmedAt: new Date(), expiresAt: new Date("2026-12-01T00:00:00.000Z") },
+    });
+    expect(expiredBlocked.passed).toBe(false);
+    expect(expiredBlocked.checks.find((c) => c.id === "campaign_active")?.passed).toBe(false);
 
     const passed = evaluateClipCompliance({
       segments: [{ inMs: 0, outMs: 30_000 }],
       suggestedCaption: "Great insight",
-      suggestedHashtags: "#brand #clip",
-      disclosureText: "#ad",
+      suggestedHashtags: "#ai #clip",
+      disclosureText: "ad",
       hookBannerText: "",
       humanMeaningVerified: true,
+      watermarkExists: true,
+      now,
       campaign: { ...campaign, briefConfirmedAt: new Date() },
     });
     expect(passed.passed).toBe(true);
@@ -217,5 +264,36 @@ describe("Clipping Studio path containment & SQLite job queue", () => {
       where: { entityId: source.id, type: "EXTRACT_TRANSCRIBE" },
     });
     expect(chained?.status).toBe("QUEUED");
+
+    // Duplicate realhash for defaultCampaignId = null must mark job FAILED cleanly instead of P2002 crash.
+    const dupSource = await db.clippingSource.create({
+      data: {
+        title: "Duplicate Stream",
+        rightsAttested: true,
+        rightsAttestedAt: new Date(),
+        localFilePath: join(allowedDir, "dup.mp4"),
+        fileSha256: "pending-dup",
+      },
+    });
+    await db.$transaction(async (tx) => {
+      await enqueueClipJob(tx, {
+        type: "INGEST_PROBE",
+        entityType: "source",
+        entityId: dupSource.id,
+        priority: 10,
+        payload: { localFilePath: dupSource.localFilePath, autoRecommend: false },
+      });
+    });
+    const dupClaim = await claimNextClipJob("worker-c", new Date(t0.getTime() + 30_000));
+    expect(dupClaim?.job.entityId).toBe(dupSource.id);
+    const dupRes = await completeClipJob({
+      jobId: dupClaim!.job.id,
+      leaseId: dupClaim!.leaseId,
+      result: { fileSha256: "realhash", durationMs: 60000, width: 1920, height: 1080, fps: 30 },
+    });
+    expect(dupRes?.duplicateOf).toBe(source.id);
+    const failedJob = await db.clipJob.findUniqueOrThrow({ where: { id: dupClaim!.job.id } });
+    expect(failedJob.status).toBe("FAILED");
+    expect(failedJob.errorSanitized).toContain("Duplicate file");
   });
 });

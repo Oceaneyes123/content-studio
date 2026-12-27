@@ -62,7 +62,7 @@ export function effortMultiplierForTier(tier: number): number {
   return 1.8;
 }
 
-export function computeCampaignPriority(input: CampaignRankInput): CampaignPriorityBreakdown {
+export function computeCampaignPriority(input: CampaignRankInput, now = new Date()): CampaignPriorityBreakdown {
   const rpmUsd = Math.max(0, input.rpmCents) / 100;
   let budgetRemainingPct: number | null = null;
   let budgetHealthFactor = 1.0;
@@ -76,6 +76,20 @@ export function computeCampaignPriority(input: CampaignRankInput): CampaignPrior
   const geoFitFactor = Math.max(0.25, Math.min(1.0, Number.isFinite(input.geoFitScore) ? input.geoFitScore : 1.0));
   const approvalFrictionFactor = input.submissionMode === "DRAFT_APPROVAL_FIRST" ? 0.8 : 1.0;
   const effortMultiplier = effortMultiplierForTier(input.effortTier);
+  const inactive = input.status !== undefined && input.status !== "ACTIVE";
+  const expiresAtDate = input.expiresAt ? new Date(input.expiresAt) : null;
+  const expired = Boolean(expiresAtDate && Number.isFinite(expiresAtDate.getTime()) && expiresAtDate.getTime() <= now.getTime());
+  if (inactive || expired) {
+    return {
+      score: 0,
+      rpmUsd,
+      budgetHealthFactor: expired ? 0 : budgetHealthFactor,
+      budgetRemainingPct: budgetRemainingPct === null ? null : Math.round(budgetRemainingPct * 10) / 10,
+      geoFitFactor,
+      approvalFrictionFactor,
+      effortMultiplier,
+    };
+  }
   const raw = (rpmUsd * budgetHealthFactor * geoFitFactor * approvalFrictionFactor) / effortMultiplier;
   return {
     score: Math.round(raw * 100) / 100,
@@ -188,6 +202,14 @@ export type ComplianceResult = {
   blockers: string[];
 };
 
+export function containsExactToken(haystack: string, token: string): boolean {
+  const target = token.trim().toLowerCase();
+  if (!target) return true;
+  const escaped = target.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const pattern = new RegExp(`(?:^|[\\s,.;:!?()\\[\\]"'])${escaped}(?=$|[\\s,.;:!?()\\[\\]"'])`, "i");
+  return pattern.test(haystack.toLowerCase());
+}
+
 export function evaluateClipCompliance(input: {
   segments: SegmentRange[];
   suggestedCaption: string;
@@ -195,8 +217,11 @@ export function evaluateClipCompliance(input: {
   disclosureText: string;
   hookBannerText: string;
   humanMeaningVerified: boolean;
+  watermarkExists?: boolean;
+  now?: Date;
   campaign: {
     status: string;
+    expiresAt?: Date | string | null;
     briefConfirmedAt: Date | null;
     minDurationMs: number;
     maxDurationMs: number;
@@ -210,7 +235,8 @@ export function evaluateClipCompliance(input: {
   } | null;
 }): ComplianceResult {
   const durationMs = totalSegmentsDurationMs(input.segments);
-  const copyBlob = `${input.suggestedCaption}\n${input.suggestedHashtags}\n${input.disclosureText}`.toLowerCase();
+  const copyBlob = `${input.suggestedCaption}\n${input.suggestedHashtags}\n${input.disclosureText}`;
+  const now = input.now ?? new Date();
   const checks: ComplianceCheckItem[] = [];
 
   if (!input.campaign) {
@@ -237,6 +263,21 @@ export function evaluateClipCompliance(input: {
       kind: "auto",
       passed: isConfirmed,
       detail: isConfirmed ? "Operator confirmed campaign rules." : "Confirm the campaign brief in Campaigns before exporting.",
+    });
+
+    const expiryDate = c.expiresAt ? new Date(c.expiresAt) : null;
+    const notExpired = !expiryDate || !Number.isFinite(expiryDate.getTime()) || expiryDate.getTime() > now.getTime();
+    const isActive = c.status === "ACTIVE" && notExpired;
+    checks.push({
+      id: "campaign_active",
+      label: "Campaign is active and unexpired",
+      kind: "auto",
+      passed: isActive,
+      detail: isActive
+        ? "Campaign is currently accepting submissions."
+        : !notExpired
+          ? `Campaign expired on ${expiryDate?.toISOString().slice(0, 10)}.`
+          : `Campaign status is ${c.status}. Activate it before exporting.`,
     });
 
     const minOk = durationMs >= c.minDurationMs;
@@ -276,7 +317,7 @@ export function evaluateClipCompliance(input: {
     });
 
     const requiredTags = splitTags(c.requiredHashtags);
-    const missingTags = requiredTags.filter((tag) => !copyBlob.includes(tag));
+    const missingTags = requiredTags.filter((tag) => !containsExactToken(copyBlob, tag));
     checks.push({
       id: "hashtags",
       label: "Required hashtags present",
@@ -287,8 +328,8 @@ export function evaluateClipCompliance(input: {
         : `Missing: ${missingTags.join(", ")}`,
     });
 
-    const disclosureReq = c.requiredDisclosure.trim().toLowerCase();
-    const disclosureOk = !disclosureReq || copyBlob.includes(disclosureReq);
+    const disclosureReq = c.requiredDisclosure.trim();
+    const disclosureOk = !disclosureReq || containsExactToken(copyBlob, disclosureReq);
     checks.push({
       id: "disclosure",
       label: "Sponsorship disclosure included",
@@ -296,16 +337,19 @@ export function evaluateClipCompliance(input: {
       passed: disclosureOk,
       detail: disclosureOk
         ? disclosureReq ? `Includes "${c.requiredDisclosure}".` : "No disclosure string required."
-        : `Include "${c.requiredDisclosure}" in disclosure or caption.`,
+        : `Include "${c.requiredDisclosure}" as a standalone token in disclosure or caption.`,
     });
 
     if (c.watermarkAssetPath.trim()) {
+      const wmOk = input.watermarkExists === true;
       checks.push({
         id: "watermark",
-        label: "Brand watermark asset configured",
+        label: "Brand watermark asset exists",
         kind: "auto",
-        passed: true,
-        detail: "Campaign watermark asset will be referenced on export.",
+        passed: wmOk,
+        detail: wmOk
+          ? "Watermark PNG verified and will be composited on export."
+          : "Configured watermark asset path was not found or is outside allowed directories.",
       });
     }
 
@@ -330,6 +374,14 @@ export function evaluateClipCompliance(input: {
 
   const blockers = checks.filter((item) => !item.passed).map((item) => `${item.label}: ${item.detail}`);
   return { passed: blockers.length === 0, checks, blockers };
+}
+
+export function durationBucketLabel(durationMs: number): string {
+  const sec = durationMs / 1000;
+  if (sec < 25) return "<25s";
+  if (sec < 45) return "25–45s";
+  if (sec < 60) return "45–60s";
+  return "60s+";
 }
 
 export function extractCampaignKeywords(text: string): string {
