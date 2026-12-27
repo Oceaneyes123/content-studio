@@ -33,14 +33,14 @@ function portraitTexture(graduation) {
       fill([[x-34,y-5],[x-22,y-39],[x+27,y-40],[x+41,y-8],[x+25,y+57],[x-18,y+58]],hex(skin));
       fill([[x-45,y+25],[x-35,y-35],[x-9,y-52],[x+33,y-48],[x+45,y+5],[x+19,y-18],[x-20,y-17]],"#332a32");
       ctx.fillStyle="#422e2d"; ctx.fillRect(x-17,y+6,7,5); ctx.fillRect(x+17,y+6,7,5);
-      if (!graduation && i===2) fill([[x-32,y+62],[x+26,y+69],[x+27,y+86],[x-29,y+84]],"#dfb43e");
+      if (!graduation && i===2) fill([[x-32,y+62],[x+26,y+69],[x+27,y+86],[x-29,y+84]],"#77a073");
       if (graduation && i===1) {
         fill([[x-59,y-42],[x-6,y-67],[x+56,y-44],[x+8,y-24]],"#303143");
         fill([[x+42,y-44],[x+48,y-44],[x+48,y+20],[x+43,y+20]],"#d3ae58");
       }
     });
     ctx.fillStyle="#423743"; ctx.font="600 42px Georgia"; ctx.textAlign="center";
-    ctx.fillText(graduation ? "Daniel & Rose" : "Marlowe Hotel  •  Staff",w/2,460);
+    ctx.fillText(graduation ? "Daniel & Rose" : "Bellweather Hotel  •  Staff",w/2,460);
   });
 }
 function photo(parent,x,y,z,graduation,w) {
@@ -73,7 +73,7 @@ export function lobby() {
   box(world,0x302d36,-.52,1.083,.18,4.00,.10,.84);
   for(let i=-6;i<=5;i++) box(world,0x755464,-.43+i*.307,.56,.548,.281,.89,.026);
   box(world,brass,-.52,.19,.562,3.76,.038,.018);
-  sign(world,["MARLOWE HOTEL"],{x:-.51,y:2.09,z:-2.435,w:2.66,h:.47,bg:"#4f4659",fg:"#f3d6a9",font:63});
+  sign(world,["BELLWEATHER HOTEL"],{x:-.51,y:2.09,z:-2.435,w:2.66,h:.47,bg:"#4f4659",fg:"#f3d6a9",font:63});
   box(world,0x353243,1.04,1.55,-2.28,1.35,.077,.43);
   const staffPhoto=photo(world,1.09,1.82,-2.13,false,.78);
   const grad=photo(world,.05,1.27,.30,true,.52);
@@ -82,7 +82,7 @@ export function lobby() {
   sign(tablet,["FRIDAY  •  A-184","ASSIGNMENT CANCELED"],{x:0,y:0,z:.034,w:.607,h:.40,bg:"#342737",fg:"#f8b9af",font:68});
   const paper=group(world,.18,1.29,.33);
   box(paper,0xddc9ac,0,0,0,.59,.39,.018);
-  sign(paper,["AGENCY CONFIRMATION","MARLOWE HOTEL  •  A-184","DANIEL  /  FRONT DESK"],{x:0,y:0,z:.011,w:.57,h:.369,font:56});
+  sign(paper,["AGENCY CONFIRMATION","BELLWEATHER HOTEL  •  A-184","DANIEL  /  FRONT DESK"],{x:0,y:0,z:.011,w:.57,h:.369,font:56});
   const badge=group(world,.22,1.18,.48);
   box(badge,brass,0,0,0,.26,.118,.023);
   sign(badge,["FRONT DESK"],{x:0,y:0,z:.013,w:.243,h:.101,bg:"#dec898",fg:"#3f3644",font:84});

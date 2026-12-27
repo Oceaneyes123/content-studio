@@ -33,12 +33,12 @@ export async function mount({ shots, draw, script = "./SCRIPT.reconstructed.md" 
     if (!count || !shot.title) throw new Error("Empty shot at " + i);
     const speech = {};
     if (shot.speakers) {
-      for (const [index, quote] of [...narration[i].matchAll(/“([^”]+)”/g)].entries()) {
+      for (const [index, quote] of [...narration[i].matchAll(/“([^”]+)”|"([^"]+)"/g)].entries()) {
         const name = shot.speakers[index];
         if (!name) continue;
         const offset = wordStart + words(narration[i].slice(0, quote.index)).length;
         speech[name] ??= [];
-        speech[name].push(...words(quote[1]).map((word, j) => ({
+        speech[name].push(...words(quote[1] ?? quote[2]).map((word, j) => ({
           word, start: (offset + j) * 60 / wpm, end: (offset + j + 1) * 60 / wpm,
         })));
       }

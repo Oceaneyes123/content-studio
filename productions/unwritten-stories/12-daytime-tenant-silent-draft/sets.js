@@ -97,7 +97,7 @@ export function rental() {
   box(laptop,0x354350,0,.103,-.189,.338,.209,.030).rotation.x=-.19;
   for(let i=0;i<4;i++) box(laptop,0xa6a899,0,.026,-.042-i*.026,.27,.008,.013);
   cylinder(laptop,0x303a47,.13,.04,-.085,.052,.052,.034,12);
-  sign(world,["PERSONAL"],{x:2.15,y:1.11,z:-.886,w:.39,h:.139,bg:"#6d665a",fg:"#f5e2b4",font:84});
+  sign(world,["LINENS"],{x:2.15,y:1.11,z:-.886,w:.39,h:.139,bg:"#6d665a",fg:"#f5e2b4",font:84});
   for(const h of [.64,2.56]) box(world,oak,2.00,h,-1.53,1.27,.056,.18);
   for(const x of [1.34,2.66]) box(world,oak,x,1.59,-1.52,.055,1.94,.18);
   box(world,0x719396,2.0,1.62,-1.62,1.29,1.86,.021);
@@ -118,16 +118,16 @@ export function rental() {
   const towel=group(world,.34,1.038,-1.30);
   for(let i=0;i<4;i++) box(towel,i%2?0x84938d:0xa3afa4,0,i*.015,0,.35-i*.024,.024,.21-i*.013);
   const papers=[
-    paper(world,{x:.38,y:1.13,z:.24,w:.59,h:.38,lines:["UNIT 3  •  LEASE RECEIPT","FULL MONTH","PAID TO COLIN"]}),
-    paper(world,{x:1.01,y:1.13,z:.24,w:.59,h:.38,lines:["UNIT 3  •  DAY USE","WEEKDAYS 8:45–4:15","PAID TO COLIN"],bg:"#e8d4a8",fg:"#665038"}),
+    paper(world,{x:.38,y:1.13,z:.24,w:.59,h:.38,lines:["UNIT 3  •  LEASE RECEIPT","SIX MONTHS","SIGNED BY LUKE"]}),
+    paper(world,{x:1.01,y:1.13,z:.24,w:.59,h:.38,lines:["UNIT 3  •  DAY USE","WEEKDAYS 8:00–4:00","SIGNED BY LUKE"],bg:"#e8d4a8",fg:"#665038"}),
     paper(world,{x:-1.55,y:1.23,z:-2.35,w:.62,h:.39,lines:["REFUND FORM","TENANT CANCELED MONDAY","SIGN HERE"],fg:"#70443f"}),
-    paper(world,{x:-1.07,y:1.22,z:-2.35,w:.62,h:.38,lines:["REFUND NOTE","UNIT 3 • DOUBLE BOOKING","COLIN"],fg:"#405a54"}),
+    paper(world,{x:-1.07,y:1.22,z:-2.35,w:.62,h:.38,lines:["REFUND NOTE","UNIT 3 • DOUBLE BOOKING","LUKE"],fg:"#405a54"}),
   ];
   const application=paper(world,{x:.56,y:1.19,z:.26,w:.69,h:.39,lines:["UNIT 3  •  APPLICATION","WAREHOUSE SHIFT","OUT BY 7:30 A.M."]});
   const mobile=phone(world,1.10,1.26,.29,.275);
-  sign(mobile.item,["UNIT 3","RENT PAID","8:45–4:15","COLIN"],{x:0,y:0,z:.038,w:mobile.w,h:mobile.h,bg:"#253f46",fg:"#e9ecd5",font:102});
+  sign(mobile.item,["UNIT 3","DAY USE","8:00–4:00","LUKE"],{x:0,y:0,z:.038,w:mobile.w,h:mobile.h,bg:"#253f46",fg:"#e9ecd5",font:102});
   const ownerPhone=phone(world,.35,1.28,.28,.30);
-  const callGraphic=sign(ownerPhone.item,["SPEAKER CALL","Colin"],{x:0,y:0,z:.038,w:ownerPhone.w,h:ownerPhone.h,bg:"#385459",fg:"#e3efd9",font:125});
+  const callGraphic=sign(ownerPhone.item,["SPEAKER CALL","Linda"],{x:0,y:0,z:.038,w:ownerPhone.w,h:ownerPhone.h,bg:"#385459",fg:"#e3efd9",font:125});
   const cameraGraphic=sign(ownerPhone.item,["CAMERA","◯"],{x:0,y:0,z:.038,w:ownerPhone.w,h:ownerPhone.h,bg:"#303c47",fg:"#dbe9e6",font:110});
   const pen=group(world,-.49,1.1,-2.77);
   cylinder(pen,0x304050,0,0,0,.012,.013,.151,8);
@@ -144,7 +144,7 @@ export function shiftStop() {
   box(world,0x374954,1.24,1.28,-1.78,2.18,2.57,.12);
   for(let i=0;i<11;i++) box(world,0x576e78,1.24,.14+i*.227,-1.707,2.19,.032,.025);
   for(const x of [.36,2.12]) box(world,0xddbb71,x,.561,-1.51,.079,1.10,.08);
-  const roster=paper(world,{x:-.80,y:1.64,z:-1.80,w:1.23,h:.63,lines:["FRIDAY  •  WAREHOUSE","MORNING SHIFT CANCELED"],bg:"#25404f",fg:"#f6d8a2",font:58});
+  const roster=paper(world,{x:-.80,y:1.64,z:-1.80,w:1.23,h:.63,lines:["TUESDAY  •  BOTTLING PLANT","SHIFT CANCELED"],bg:"#25404f",fg:"#f6d8a2",font:58});
   for(const x of [-2.66,3.20]) {
     box(world,0xb0966d,x,.29,-1.45,.74,.57,.60);
     box(world,0x8e7a5e,x+.29,.56,-1.35,.62,.53,.46);
