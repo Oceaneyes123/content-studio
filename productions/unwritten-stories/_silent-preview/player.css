@@ -1,0 +1,12 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #10141b; color: #eee; font: 14px system-ui; }
+body { min-height: 100dvh; display: grid; grid-template-rows: 1fr auto; }
+main { display: grid; align-items: center; min-width: 0; }
+canvas { width: 100%; height: calc(100dvh - 52px); object-fit: contain; display: block; }
+nav { min-height: 52px; display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: #1a222b; }
+#seek { flex: 1; min-width: 0; }
+#clock { font-variant-numeric: tabular-nums; min-width: 71px; }
+button { border: 1px solid #61717c; background: #263748; color: white; border-radius: 4px; padding: 6px 10px; }
+:focus-visible { outline: 2px solid #ffd792; outline-offset: 2px; }
+.composition nav { display: none; }
+.composition canvas { height: 100dvh; }
