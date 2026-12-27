@@ -48,7 +48,15 @@ export function Tabs({ items, current }: { items: { id: string; label: string; h
 }
 
 export type ActivityItem = { id: string; entity: string; entityId: string; message: string; createdAt: Date };
-const entityRoutes: Record<string, string> = { idea: "ideas", channel: "channels", engine: "engines", production: "productions" };
+const entityRoutes: Record<string, string> = {
+  idea: "ideas",
+  channel: "channels",
+  engine: "engines",
+  production: "productions",
+  clippingCampaign: "clipping/campaigns",
+  clippingSource: "clipping/sources",
+  clipProject: "clipping/clips",
+};
 
 export function ActivityList({ items }: { items: ActivityItem[] }) {
   if (!items.length) return <Empty title="No activity recorded" detail="Workspace changes appear here." />;

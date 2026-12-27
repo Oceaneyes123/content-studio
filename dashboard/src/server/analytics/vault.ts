@@ -1,8 +1,7 @@
-import { execFile } from "node:child_process";
-import { createHash } from "node:crypto";
-import { mkdir, readdir, readFile, rm, stat, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { z } from "zod";
+import { dbVaultNamespace, dpapiTransform, statIfPresent } from "../vault";
 import { AnalyticsError, channelIdentity } from "./google";
 
 export const pendingLifetime = 10 * 60_000;
@@ -24,37 +23,16 @@ export interface AnalyticsVault {
   clearExpiredPending(): Promise<void>;
 }
 
-async function statIfPresent(path: string) {
+async function protectData(operation: "Protect" | "Unprotect", input: string) {
   try {
-    return await stat(path);
-  } catch (error) {
-    if (error && typeof error === "object" && "code" in error && error.code === "ENOENT") return null;
-    throw error;
+    return await dpapiTransform(operation, input);
+  } catch {
+    throw new AnalyticsError("credentials");
   }
 }
 
-function protectData(operation: "Protect" | "Unprotect", input: string) {
-  return new Promise<string>((resolve, reject) => {
-    const shell = join(process.env.SystemRoot ?? "C:\\Windows", "System32", "WindowsPowerShell", "v1.0", "powershell.exe");
-    const script = [
-      "$ErrorActionPreference = 'Stop'",
-      "Add-Type -AssemblyName System.Security",
-      "$bytes = [Convert]::FromBase64String([Console]::In.ReadToEnd())",
-      `$result = [System.Security.Cryptography.ProtectedData]::${operation}($bytes, $null, 'CurrentUser')`,
-      "[Console]::Write([Convert]::ToBase64String($result))",
-    ].join("; ");
-    const child = execFile(shell, ["-NoProfile", "-NonInteractive", "-Command", script],
-      { windowsHide: true, timeout: 10000 }, (error, stdout) => {
-        if (error || !stdout) reject(new AnalyticsError("credentials"));
-        else resolve(stdout);
-      });
-    child.stdin?.on("error", () => reject(new AnalyticsError("credentials")));
-    child.stdin?.end(input);
-  });
-}
-
 export function windowsVault(databasePath: string): AnalyticsVault {
-  const namespace = createHash("sha256").update(databasePath.toLowerCase()).digest("hex");
+  const namespace = dbVaultNamespace(databasePath);
   function folder(kind: "active" | "pending") {
     if (process.platform !== "win32" || !process.env.LOCALAPPDATA) throw new AnalyticsError("credentials");
     return join(process.env.LOCALAPPDATA, "ContentStudio", "YouTube", namespace, kind);

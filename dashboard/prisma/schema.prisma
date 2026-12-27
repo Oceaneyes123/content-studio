@@ -67,6 +67,8 @@ model Channel {
   workflow          Workflow?         @relation(fields: [workflowId], references: [id], onDelete: SetNull)
   ideas             Idea[]
   productions       Production[]
+  clippingSources   ClippingSource[]
+  clipProjects      ClipProject[]
   analytics         AnalyticsConnection?
   createdAt         DateTime          @default(now())
   updatedAt         DateTime          @updatedAt
@@ -454,7 +456,333 @@ model ActivityLog {
 }
 
 model Settings {
-  id            String @id
-  workspacePath String @default("")
-  timeZone      String @default("Asia/Manila")
+  id                 String @id
+  workspacePath      String @default("")
+  timeZone           String @default("Asia/Manila")
+  clippingMediaRoot  String @default("")
+  defaultLlmProvider String @default("gemini")
+  defaultLlmModel    String @default("gemini-2.5-flash")
+}
+
+enum CampaignStatus {
+  DRAFT
+  ACTIVE
+  PAUSED
+  EXPIRED
+  EXHAUSTED
+}
+
+enum SubmissionWorkflowMode {
+  POST_THEN_SUBMIT
+  DRAFT_APPROVAL_FIRST
+  OWNED_REPURPOSE
+}
+
+enum SourceOriginType {
+  CAMPAIGN_AUTHORIZED
+  OWNED_CHANNEL
+}
+
+enum CandidateStatus {
+  SUGGESTED
+  APPROVED
+  REJECTED
+  PROMOTED
+}
+
+enum FramingMode {
+  AUTO_ACTIVE_SPEAKER
+  SPLIT_TWO_SPEAKER
+  STATIC_MANUAL
+  CENTER_CARD_16_9
+}
+
+enum ClipProjectStatus {
+  DRAFT
+  PREVIEW_QUEUED
+  PREVIEW_READY
+  COMPLIANCE_READY
+  EXPORT_QUEUED
+  EXPORTED
+  ARCHIVED
+}
+
+enum ClipApprovalStatus {
+  DRAFT_SUBMITTED
+  READY_TO_POST
+  POSTED_UNSUBMITTED
+  SUBMITTED_PENDING
+  APPROVED
+  REJECTED
+  SETTLED
+}
+
+enum ClipJobType {
+  INGEST_PROBE
+  EXTRACT_TRANSCRIBE
+  ANALYZE_SCENES_FACES
+  RECOMMEND_CANDIDATES
+  RENDER_PREVIEW
+  RENDER_FINAL
+}
+
+enum ClipJobStatus {
+  QUEUED
+  CLAIMED
+  RUNNING
+  SUCCEEDED
+  FAILED
+  CANCELLED
+}
+
+model ClippingCampaign {
+  id                    String                 @id @default(cuid())
+  name                  String
+  brand                 String
+  campaignUrl           String                 @default("")
+  niche                 String                 @default("")
+  targetPlatforms       String                 @default("TikTok,Instagram,YouTube")
+  status                CampaignStatus         @default(DRAFT)
+  expiresAt             DateTime?
+  rpmCents              Int                    @default(0)
+  minPayoutCents        Int                    @default(0)
+  maxPayoutPerClipCents Int?
+  totalBudgetCents      Int?
+  remainingBudgetCents  Int?
+  platformFeeBps        Int                    @default(0)
+  audienceCountries     String                 @default("")
+  eligibilityRules      String                 @default("")
+  minDurationMs         Int                    @default(15000)
+  maxDurationMs         Int                    @default(60000)
+  requiredHashtags      String                 @default("")
+  requiredDisclosure    String                 @default("#ad")
+  watermarkAssetPath    String                 @default("")
+  brandingNotes         String                 @default("")
+  allowJumpCuts         Boolean                @default(true)
+  allowZooms            Boolean                @default(true)
+  allowOverlays         Boolean                @default(true)
+  allowBackgroundMusic  Boolean                @default(false)
+  editingRestrictions   String                 @default("")
+  submissionMode        SubmissionWorkflowMode @default(POST_THEN_SUBMIT)
+  submitWindowMinutes   Int?
+  effortTier            Int                    @default(2)
+  geoFitScore           Float                  @default(1.0)
+  rawBriefText          String                 @default("")
+  briefConfirmedAt      DateTime?
+  candidates            ClipCandidate[]
+  clips                 ClipProject[]
+  submissions           ClipSubmission[]
+  createdAt             DateTime               @default(now())
+  updatedAt             DateTime               @updatedAt
+
+  @@index([status, expiresAt])
+}
+
+model ClippingSource {
+  id                 String               @id @default(cuid())
+  title              String
+  originType         SourceOriginType     @default(CAMPAIGN_AUTHORIZED)
+  channelId          String?
+  channel            Channel?             @relation(fields: [channelId], references: [id], onDelete: SetNull)
+  defaultCampaignId  String?
+  sourceUrl          String               @default("")
+  creatorAttribution String               @default("")
+  rightsAttested     Boolean              @default(false)
+  rightsAttestedAt   DateTime?
+  localFilePath      String
+  fileSha256         String
+  fileSizeBytes      BigInt               @default(0)
+  durationMs         Int                  @default(0)
+  width              Int                  @default(0)
+  height             Int                  @default(0)
+  fps                Float                @default(0)
+  audioWavPath       String               @default("")
+  audioSha256        String               @default("")
+  scenesJsonPath     String               @default("")
+  activeTranscriptId String?
+  transcripts        ClippingTranscript[]
+  candidates         ClipCandidate[]
+  clips              ClipProject[]
+  createdAt          DateTime             @default(now())
+  updatedAt          DateTime             @updatedAt
+
+  @@unique([fileSha256, defaultCampaignId])
+  @@index([createdAt])
+}
+
+model ClippingTranscript {
+  id               String          @id @default(cuid())
+  sourceId         String
+  source           ClippingSource  @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+  version          Int
+  audioSha256      String
+  asrModel         String
+  computeType      String
+  language         String
+  wordCount        Int
+  wordsJsonPath    String
+  segmentsJsonPath String
+  createdAt        DateTime        @default(now())
+  candidates       ClipCandidate[]
+
+  @@unique([sourceId, version])
+}
+
+model ClipCandidate {
+  id              String             @id @default(cuid())
+  sourceId        String
+  source          ClippingSource     @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+  transcriptId    String
+  transcript      ClippingTranscript @relation(fields: [transcriptId], references: [id], onDelete: Restrict)
+  campaignId      String?
+  campaign        ClippingCampaign?  @relation(fields: [campaignId], references: [id], onDelete: SetNull)
+  startMs         Int
+  endMs           Int
+  hookExcerpt     String
+  suggestedTitle  String             @default("")
+  hookCategory    String             @default("")
+  topicTag        String             @default("")
+  rationale       String
+  contextNote     String             @default("")
+  scoreOverall    Float
+  scoreHook       Float
+  scoreClarity    Float
+  scoreEmotion    Float
+  scorePayoff     Float
+  scorePacing     Float
+  scoreFreshness  Float
+  scoreRelevance  Float
+  overlapGroupId  String?
+  maxOverlapIou   Float              @default(0)
+  llmProvider     String
+  llmModel        String
+  promptHash      String
+  rankOrder       Int
+  status          CandidateStatus    @default(SUGGESTED)
+  rejectionReason String             @default("")
+  triageSeconds   Int                @default(0)
+  clipProject     ClipProject?
+  createdAt       DateTime           @default(now())
+  updatedAt       DateTime           @updatedAt
+
+  @@index([sourceId, status, rankOrder])
+  @@index([campaignId, scoreOverall])
+}
+
+model ClipProject {
+  id                   String            @id @default(cuid())
+  candidateId          String?           @unique
+  candidate            ClipCandidate?    @relation(fields: [candidateId], references: [id], onDelete: SetNull)
+  sourceId             String
+  source               ClippingSource    @relation(fields: [sourceId], references: [id], onDelete: Restrict)
+  campaignId           String?
+  campaign             ClippingCampaign? @relation(fields: [campaignId], references: [id], onDelete: SetNull)
+  targetChannelId      String?
+  targetChannel        Channel?          @relation(fields: [targetChannelId], references: [id], onDelete: SetNull)
+  transcriptVersionId  String
+  revision             Int               @default(1)
+  title                String
+  startMs              Int
+  endMs                Int
+  segmentsJson         Json
+  framingMode          FramingMode       @default(AUTO_ACTIVE_SPEAKER)
+  framingDataPath      String            @default("")
+  manualFramingJson    Json?
+  captionTemplate      String            @default("hormozi-pop")
+  captionOverridesJson Json?
+  hookBannerText       String            @default("")
+  denoiseAudio         Boolean           @default(false)
+  targetLufs           Float             @default(-14.0)
+  previewVideoPath     String            @default("")
+  previewRevision      Int               @default(0)
+  exportVideoPath      String            @default("")
+  exportSha256         String            @default("")
+  exportDurationMs     Int               @default(0)
+  exportRevision       Int               @default(0)
+  suggestedTitle       String            @default("")
+  suggestedCaption     String            @default("")
+  suggestedHashtags    String            @default("")
+  disclosureText       String            @default("#ad")
+  complianceSnapshot   Json?
+  humanMeaningVerified Boolean           @default(false)
+  complianceApprovedAt DateTime?
+  activeEditSeconds    Int               @default(0)
+  status               ClipProjectStatus @default(DRAFT)
+  submissions          ClipSubmission[]
+  createdAt            DateTime          @default(now())
+  updatedAt            DateTime          @updatedAt
+
+  @@index([status, updatedAt])
+  @@index([campaignId])
+}
+
+model ClipSubmission {
+  id                  String             @id @default(cuid())
+  clipProjectId       String
+  clipProject         ClipProject        @relation(fields: [clipProjectId], references: [id], onDelete: Restrict)
+  campaignId          String?
+  campaign            ClippingCampaign?  @relation(fields: [campaignId], references: [id], onDelete: SetNull)
+  exportRevision      Int
+  platform            String
+  accountHandle       String             @default("")
+  draftSubmittedAt    DateTime?
+  draftApprovedAt     DateTime?
+  postUrl             String             @default("")
+  postedAt            DateTime?
+  submitDeadlineAt    DateTime?
+  campaignSubmitUrl   String             @default("")
+  submittedAt         DateTime?
+  approvalStatus      ClipApprovalStatus @default(READY_TO_POST)
+  rejectionReason     String             @default("")
+  organicViews        BigInt             @default(0)
+  eligibleViews       BigInt             @default(0)
+  likes               BigInt             @default(0)
+  comments            BigInt             @default(0)
+  shares              BigInt             @default(0)
+  avgWatchSeconds     Float?
+  estimatedGrossCents Int                @default(0)
+  estimatedFeeCents   Int                @default(0)
+  settledPayoutCents  Int                @default(0)
+  settledFeeCents     Int                @default(0)
+  settledAt           DateTime?
+  payoutReference     String             @default("")
+  youtubeConnectionId String?
+  youtubeVideoId      String?
+  notes               String             @default("")
+  createdAt           DateTime           @default(now())
+  updatedAt           DateTime           @updatedAt
+
+  @@index([approvalStatus, submitDeadlineAt])
+  @@index([campaignId, approvalStatus])
+}
+
+model ClipJob {
+  id             String        @id @default(cuid())
+  type           ClipJobType
+  entityType     String
+  entityId       String
+  idempotencyKey String        @unique
+  inputHash      String
+  payload        Json
+  priority       Int           @default(50)
+  status         ClipJobStatus @default(QUEUED)
+  workerId       String?
+  leaseId        String?
+  leaseUntil     DateTime?
+  nextEligibleAt DateTime?
+  progressPct    Int           @default(0)
+  stageLabel     String        @default("")
+  attempt        Int           @default(0)
+  maxAttempts    Int           @default(3)
+  result         Json?
+  errorSanitized String?
+  logPath        String        @default("")
+  startedAt      DateTime?
+  finishedAt     DateTime?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  @@index([status, priority, createdAt])
+  @@index([status, leaseUntil])
+  @@index([entityType, entityId])
 }

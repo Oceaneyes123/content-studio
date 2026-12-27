@@ -1,0 +1,97 @@
+import { readFile } from "node:fs/promises";
+import { notFound } from "next/navigation";
+import { Heading } from "@/components/ui";
+import { ClipWorkbench, type WorkbenchWord } from "@/features/clipping/workbench";
+import { db } from "@/server/db";
+
+export default async function ClipDetailPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const clip = await db.clipProject.findUnique({
+    where: { id },
+    include: { source: true, campaign: true },
+  });
+  if (!clip) notFound();
+
+  const transcript = await db.clippingTranscript.findUnique({
+    where: { id: clip.transcriptVersionId },
+  });
+
+  let words: WorkbenchWord[] = [];
+  if (transcript?.wordsJsonPath) {
+    try {
+      const raw = JSON.parse(await readFile(transcript.wordsJsonPath, "utf8")) as { words?: WorkbenchWord[] };
+      words = (raw.words ?? []).filter(
+        (w) => w.endMs >= clip.startMs - 500 && w.startMs <= clip.endMs + 500,
+      );
+    } catch {
+      words = [];
+    }
+  }
+
+  const manualCropX =
+    clip.manualFramingJson &&
+    typeof clip.manualFramingJson === "object" &&
+    "cropX" in clip.manualFramingJson &&
+    typeof clip.manualFramingJson.cropX === "number"
+      ? clip.manualFramingJson.cropX
+      : 0.5;
+
+  const captionOverrides =
+    clip.captionOverridesJson && typeof clip.captionOverridesJson === "object" && !Array.isArray(clip.captionOverridesJson)
+      ? (clip.captionOverridesJson as Record<string, string>)
+      : {};
+
+  return (
+    <>
+      <Heading
+        title={clip.title}
+        parent={{ href: "/clipping/clips", label: "Review Queue" }}
+        description={`${clip.source.title} · Revision ${clip.revision} · Status: ${clip.status}`}
+      />
+      <ClipWorkbench
+        clip={{
+          id: clip.id,
+          sourceId: clip.sourceId,
+          title: clip.title,
+          startMs: clip.startMs,
+          endMs: clip.endMs,
+          segmentsJson: clip.segmentsJson,
+          framingMode: clip.framingMode,
+          manualCropX,
+          captionTemplate: clip.captionTemplate,
+          captionOverrides,
+          hookBannerText: clip.hookBannerText,
+          denoiseAudio: clip.denoiseAudio,
+          targetLufs: clip.targetLufs,
+          suggestedTitle: clip.suggestedTitle,
+          suggestedCaption: clip.suggestedCaption,
+          suggestedHashtags: clip.suggestedHashtags,
+          disclosureText: clip.disclosureText,
+          humanMeaningVerified: clip.humanMeaningVerified,
+          previewVideoPath: clip.previewVideoPath,
+          exportVideoPath: clip.exportVideoPath,
+          status: clip.status,
+          revision: clip.revision,
+          campaign: clip.campaign
+            ? {
+                id: clip.campaign.id,
+                name: clip.campaign.name,
+                status: clip.campaign.status,
+                briefConfirmedAt: clip.campaign.briefConfirmedAt?.toISOString() ?? null,
+                minDurationMs: clip.campaign.minDurationMs,
+                maxDurationMs: clip.campaign.maxDurationMs,
+                allowJumpCuts: clip.campaign.allowJumpCuts,
+                allowOverlays: clip.campaign.allowOverlays,
+                allowBackgroundMusic: clip.campaign.allowBackgroundMusic,
+                requiredHashtags: clip.campaign.requiredHashtags,
+                requiredDisclosure: clip.campaign.requiredDisclosure,
+                watermarkAssetPath: clip.campaign.watermarkAssetPath,
+                submissionMode: clip.campaign.submissionMode,
+              }
+            : null,
+        }}
+        words={words}
+      />
+    </>
+  );
+}

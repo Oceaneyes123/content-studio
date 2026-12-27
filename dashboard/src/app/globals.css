@@ -348,3 +348,38 @@ input[type=checkbox] { accent-color: var(--accent); width: 15px; height: 15px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; scroll-behavior: auto !important; }
 }
+
+.clipping-campaign-layout { display: grid; grid-template-columns: minmax(260px, .72fr) minmax(0, 1.28fr); gap: 22px; align-items: start; }
+.clipping-player-box { margin-bottom: 14px; }
+.clipping-source-video { width: 100%; max-width: 720px; border-radius: var(--radius); border: 1px solid var(--line); background: #000; display: block; }
+.clipping-row-active { background: var(--accent-soft); }
+.clipping-mono { font-family: ui-monospace, monospace; font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.clipping-nudge { display: flex; gap: 4px; margin-top: 5px; }
+.clipping-nudge button { border: 1px solid var(--line); background: var(--surface); color: var(--muted); border-radius: 4px; padding: 2px 5px; font-size: 11px; }
+.clipping-nudge button:hover { background: var(--hover); color: var(--text); }
+.clipping-monitors { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(220px, .55fr); gap: 16px; margin-bottom: 20px; align-items: start; }
+.clipping-monitor-card { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); padding: 10px; }
+.clipping-monitor-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; font-size: 12px; }
+.clipping-stage-16x9 { position: relative; aspect-ratio: 16 / 9; background: #000; border-radius: 5px; overflow: hidden; }
+.clipping-stage-16x9 video { width: 100%; height: 100%; object-fit: contain; display: block; }
+.clipping-crop-box { position: absolute; top: 0; bottom: 0; width: 31.6%; border: 2px solid var(--accent); background: rgba(199, 184, 255, .12); pointer-events: none; }
+.clipping-stage-9x16 { position: relative; aspect-ratio: 9 / 16; max-height: 440px; margin: 0 auto; background: #000; border-radius: 5px; overflow: hidden; }
+.clipping-stage-9x16 video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.clipping-preview-empty { height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 14px; color: var(--muted); gap: 6px; }
+.clipping-safe-zones { position: absolute; inset: 0; pointer-events: none; font-size: 10px; color: #fff; }
+.clipping-safe-zones .sz-right { position: absolute; top: 20%; right: 0; bottom: 23%; width: 15%; background: rgba(247, 166, 172, .22); border-left: 1px dashed var(--danger); display: grid; place-items: center; writing-mode: vertical-rl; }
+.clipping-safe-zones .sz-bottom { position: absolute; left: 0; right: 0; bottom: 0; height: 23%; background: rgba(247, 166, 172, .22); border-top: 1px dashed var(--danger); display: grid; place-items: center; }
+.clipping-edit-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(260px, .65fr); gap: 20px; align-items: start; }
+.clipping-compliance { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); padding: 14px; }
+.clipping-checks { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 9px; }
+.clipping-checks li { display: flex; align-items: flex-start; gap: 8px; font-size: 12px; }
+.clipping-checks li.ok svg { color: var(--success); flex: none; margin-top: 2px; }
+.clipping-checks li.fail svg { color: var(--danger); flex: none; margin-top: 2px; }
+.clipping-checks small { display: block; color: var(--muted); }
+.clipping-word-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; max-height: 220px; overflow: auto; padding: 6px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.clipping-word-chip { border: 1px solid var(--line); background: var(--canvas); color: var(--text); border-radius: 4px; padding: 3px 7px; font-size: 12px; }
+.clipping-word-chip.edited { border-color: var(--accent); color: var(--accent); }
+.clipping-word-input { width: 105px; border: 1px solid var(--accent); background: var(--lift); color: var(--text); border-radius: 4px; padding: 2px 6px; font-size: 12px; }
+@media (max-width: 900px) {
+  .clipping-campaign-layout, .clipping-monitors, .clipping-edit-grid { grid-template-columns: minmax(0, 1fr); }
+}

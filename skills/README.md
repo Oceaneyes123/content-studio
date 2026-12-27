@@ -15,6 +15,8 @@
 | [bakit-nga-ba-remotion-cartoon](../channels/bakit-nga-ba/skills/bakit-nga-ba-remotion-cartoon/SKILL.md) | Build Bakit Nga Ba vertical shorts with Remotion, Three.js, and the channel's templates. |
 | [bnb-3d-scriptwriting](scriptwriting/storytelling/bnb-3d-scriptwriting/SKILL.md) | Write third-person Tagalog stories with a character, an earned twist and a practical discovery. |
 | [bnb-3d-animation](../channels/bnb-3d/skills/bnb-3d-animation/SKILL.md) | Animate fully modeled characters and sets for Bakit Nga Ba 3D. |
+| [pawverse-3d-scriptwriting](scriptwriting/storytelling/pawverse-3d-scriptwriting/SKILL.md) | Write wholesome, emotional English stories about dogs and cats with a fair twist. |
+| [pawverse-3d-animation](../channels/pawverse-3d/skills/pawverse-3d-animation/SKILL.md) | Animate fully modeled dogs, cats and sets for Pawverse 3D. |
 
 Use the [shared scriptwriting guides](scriptwriting/README.md) to write narration. Channel skills contain animation-specific direction and resources. Discover workspace skills through `.agents/skills/`.
 

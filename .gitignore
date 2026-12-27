@@ -23,3 +23,10 @@ pawverse-flow-profile/
 # Local episode files and renderer mixes.
 /productions/
 /channels/**/public/**/mix*.wav
+
+# Clipping Studio private media, extracted audio, downloaded models, and local caches.
+*.wav
+!/voice/voice-profiles/**/*.wav
+/clipping-data/
+/clipping/models/*.onnx
+/clipping/models/*.onnx.tmp

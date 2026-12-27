@@ -1,0 +1,29 @@
+{
+  "episode": "00-porch-rain-preview",
+  "cast": [
+    {
+      "id": "barnaby",
+      "species": "dog",
+      "breed": 1,
+      "name": "Golden Retriever",
+      "accessory": "Collar & tag"
+    },
+    {
+      "id": "mochi",
+      "species": "cat",
+      "breed": 7,
+      "name": "Orange Tabby",
+      "accessory": "Red bandana"
+    }
+  ],
+  "input": [
+    {
+      "id": "barnaby",
+      "species": "dog"
+    },
+    {
+      "id": "mochi",
+      "species": "cat"
+    }
+  ]
+}

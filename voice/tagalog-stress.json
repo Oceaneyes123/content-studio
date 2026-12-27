@@ -51,6 +51,10 @@
     "apply": "matamís",
     "source": "https://diksiyonaryo.ph/search/matamis"
   },
+  "pagod": {
+    "review": {"pagód": "tired or fatigued", "págod": "fatigue or exhaustion"},
+    "source": "https://diksiyonaryo.ph/word/pagod"
+  },
   "puno": {
     "review": {"punô": "full or filled", "punò": "head, source, or tree"},
     "source": "https://diksiyonaryo.ph/search/puno"

@@ -1,0 +1,69 @@
+{
+  "episode": "08-bakit-may-tsokolate-sa-cashier",
+  "cast": [
+    {
+      "id": "mara",
+      "hair": 14,
+      "style": "Loose waves",
+      "accessory": null
+    },
+    {
+      "id": "lia",
+      "hair": 17,
+      "style": "Twin braids",
+      "accessory": "Ribbon"
+    },
+    {
+      "id": "cashier",
+      "hair": 2,
+      "style": "Side part",
+      "accessory": null
+    },
+    {
+      "id": "shopper",
+      "hair": 7,
+      "style": "Curtain bangs",
+      "accessory": null
+    }
+  ],
+  "input": [
+    {
+      "id": "mara",
+      "styles": [
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "accessory": null
+    },
+    {
+      "id": "lia",
+      "hair": 17,
+      "accessories": [
+        "Ribbon",
+        "Hair clips"
+      ]
+    },
+    {
+      "id": "cashier",
+      "styles": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "accessory": null
+    },
+    {
+      "id": "shopper",
+      "styles": [
+        7,
+        8,
+        10
+      ],
+      "accessory": null
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Activity, Archive, AudioLines, BookOpen, CalendarDays, ChartNoAxesColumn, ChevronDown, CircleCheck, Clapperboard, Cpu, Film, Inbox, Layers, ListTodo, Menu, Moon, PanelLeftClose, PanelLeftOpen, Plus, Search, Settings, Sun, X } from "lucide-react";
+import { Activity, Archive, AudioLines, BookOpen, CalendarDays, ChartNoAxesColumn, ChevronDown, CircleCheck, Clapperboard, Cpu, Film, Inbox, Layers, ListTodo, Menu, Moon, PanelLeftClose, PanelLeftOpen, Plus, Scissors, Search, Settings, Sun, X } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { SearchSuggestions } from "./search-suggestions";
@@ -11,6 +11,7 @@ import { useShellState } from "./shell-state";
 const workspace = [
   ["/", "Overview", Layers], ["/ideas", "Idea Inbox", Inbox], ["/productions", "Productions", Film],
   ["/analytics", "Analytics", ChartNoAxesColumn],
+  ["/clipping", "Clipping Studio", Scissors],
   ["/resources/approvals", "Approvals", CircleCheck, "P1"], ["/resources/calendar", "Publishing Calendar", CalendarDays, "P5"],
 ] as const;
 const resources = [
@@ -81,6 +82,8 @@ function WorkspaceShell({ channels, children }: ShellProps) {
   const currentLabel = current?.[1] ?? (pathname.startsWith("/channels") ? "Channels" : "Search");
   const shortcuts = [
     ["/ideas/new", "Capture idea"], ["/productions/new", "Create production"],
+    ["/clipping/campaigns/new", "New clipping campaign"], ["/clipping/sources/new", "Ingest source video"],
+    ["/clipping/clips", "Open clip review queue"], ["/clipping/submissions", "Log campaign payout"],
     ...workspace.map(([href, label]) => [href, label]), ...resources.map(([href, label]) => [href, label]),
     ...channels.map(({ id, name }) => [`/channels/${id}`, name]),
   ].filter(([, label]) => label.toLowerCase().includes(query.trim().toLowerCase())).slice(0, 12);

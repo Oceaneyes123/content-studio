@@ -1,0 +1,40 @@
+[
+  {
+    "id": "mara",
+    "styles": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "accessory": null
+  },
+  {
+    "id": "lia",
+    "hair": 17,
+    "accessories": [
+      "Ribbon",
+      "Hair clips"
+    ]
+  },
+  {
+    "id": "cashier",
+    "styles": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "accessory": null
+  },
+  {
+    "id": "shopper",
+    "styles": [
+      7,
+      8,
+      10
+    ],
+    "accessory": null
+  }
+]

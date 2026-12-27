@@ -1,0 +1,65 @@
+import { NextResponse, type NextRequest } from "next/server";
+import {
+  claimNextClipJob,
+  completeClipJob,
+  failClipJob,
+  heartbeatClipJob,
+  verifyWorkerBearerToken,
+} from "@/server/clipping/jobs";
+import {
+  workerClaimSchema,
+  workerCompleteSchema,
+  workerFailSchema,
+  workerHeartbeatSchema,
+} from "@/server/clipping/validation";
+
+export async function POST(
+  request: NextRequest,
+  context: { params: Promise<{ action: string }> },
+) {
+  const authorized = await verifyWorkerBearerToken(request.headers.get("authorization"));
+  if (!authorized) {
+    return NextResponse.json({ error: "Unauthorized worker token." }, { status: 401 });
+  }
+
+  const { action } = await context.params;
+  let body: unknown;
+  try {
+    body = await request.json();
+  } catch {
+    return NextResponse.json({ error: "Invalid JSON payload." }, { status: 400 });
+  }
+
+  if (action === "claim") {
+    const parsed = workerClaimSchema.safeParse(body);
+    if (!parsed.success) return NextResponse.json({ error: parsed.error.issues[0]?.message ?? "Invalid claim." }, { status: 400 });
+    const claimed = await claimNextClipJob(parsed.data.workerId);
+    return NextResponse.json(claimed ?? { job: null });
+  }
+
+  if (action === "heartbeat") {
+    const parsed = workerHeartbeatSchema.safeParse(body);
+    if (!parsed.success) return NextResponse.json({ error: parsed.error.issues[0]?.message ?? "Invalid heartbeat." }, { status: 400 });
+    const res = await heartbeatClipJob(parsed.data);
+    if (!res) return NextResponse.json({ error: "Lease expired or job not found." }, { status: 409 });
+    return NextResponse.json(res);
+  }
+
+  if (action === "complete") {
+    const parsed = workerCompleteSchema.safeParse(body);
+    if (!parsed.success) return NextResponse.json({ error: parsed.error.issues[0]?.message ?? "Invalid completion." }, { status: 400 });
+    const res = await completeClipJob(parsed.data);
+    if (!res) return NextResponse.json({ error: "Lease expired or job already finalized." }, { status: 409 });
+    return NextResponse.json(res);
+  }
+
+  if (action === "fail") {
+    const parsed = workerFailSchema.safeParse(body);
+    if (!parsed.success) return NextResponse.json({ error: parsed.error.issues[0]?.message ?? "Invalid failure report." }, { status: 400 });
+    const res = await failClipJob(parsed.data);
+    if (!res) return NextResponse.json({ error: "Lease expired or job already finalized." }, { status: 409 });
+    return NextResponse.json(res);
+  }
+
+  return NextResponse.json({ error: "Unknown worker action." }, { status: 404 });
+}
