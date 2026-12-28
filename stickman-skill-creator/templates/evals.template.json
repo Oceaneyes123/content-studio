@@ -1,0 +1,34 @@
+{
+  "skill": "<skill-name>",
+  "version": "0.1.0",
+  "reference_contact_sheet": "",
+  "cases": [
+    {
+      "id": "structure-and-contract",
+      "type": "static",
+      "description": "Skill documents engine-agnostic Three.js contract, FK rig, grounding, and visual spec.",
+      "must_contain": [
+        "createScene",
+        "renderAt",
+        "y = 0"
+      ],
+      "must_not_contain": [
+        "requestAnimationFrame"
+      ]
+    },
+    {
+      "id": "visual-preview-smoke",
+      "type": "render",
+      "description": "Reference scene renders cleanly in headless Playwright with zero console errors and non-blank frames.",
+      "scene": "sandbox/sample-stickman.js",
+      "width": 540,
+      "height": 960,
+      "times": [0.0, 0.75, 1.5, 2.25],
+      "presets": ["front", "three-quarter", "side", "shot"],
+      "assertions": {
+        "max_console_errors": 0,
+        "min_non_blank_ratio": 0.05
+      }
+    }
+  ]
+}

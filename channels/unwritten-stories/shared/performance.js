@@ -106,3 +106,38 @@ export function grip(hand, curl, point = false) {
 export function socket(object, x, y, z) {
   return object.localToWorld(V(x, y, z));
 }
+export function actorSeed(id, x = 0, z = 0) {
+  const key = `${id}|${Number(x).toFixed(3)}|${Number(z).toFixed(3)}`;
+  let hash = 2166136261;
+  for (let i = 0; i < key.length; i++) {
+    hash ^= key.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+  return (hash >>> 0) / 0x100000000;
+}
+export function gripSocket(
+  propMesh,
+  localPos,
+  normalOffset = 0,
+  wristEuler = null,
+  localNormal = V(0, 0, 1),
+) {
+  propMesh.updateMatrixWorld(true);
+  const pos = localPos instanceof T.Vector3 ? localPos.clone() : V(...localPos);
+  const norm = (
+    localNormal instanceof T.Vector3 ? localNormal.clone() : V(...localNormal)
+  ).normalize();
+  const worldQ = propMesh.getWorldQuaternion(new T.Quaternion());
+  const worldPos = propMesh.localToWorld(pos);
+  const worldNormal = norm.applyQuaternion(worldQ).normalize();
+  const position = worldPos.addScaledVector(worldNormal, normalOffset);
+  const quaternion = worldQ.clone();
+  if (wristEuler) {
+    const euler =
+      wristEuler instanceof T.Euler
+        ? wristEuler
+        : new T.Euler(...wristEuler);
+    quaternion.multiply(new T.Quaternion().setFromEuler(euler));
+  }
+  return { position, normal: worldNormal, quaternion };
+}

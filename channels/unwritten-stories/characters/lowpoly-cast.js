@@ -1,7 +1,8 @@
 import * as T from "three";
 import { CCDIKSolver } from "three/addons/animation/CCDIKSolver.js";
 import { presets } from "./presets.js";
-import { expressionAt } from "../shared/performance.js";
+import { expressionAt, actorSeed, gripSocket } from "../shared/performance.js";
+export { gripSocket };
 
 const V = (...a) => new T.Vector3(...a);
 
@@ -178,28 +179,54 @@ function buildLowPolyPortrait(headBone, kind, spec) {
     addBlock(faceRoot, CYL6_GEO, solidSkinMat, s * 0.086, -0.014, -0.004, 0.012, 0.042, 0.018, 0, 0, s * -0.14);
   }
 
-  // Eyes: clean dark faceted ovals/spheres (no eyelashes, no giant glassy circles).
+  // Eyes: recessed socket, pale sclera, dark iris/pupil, and persistent upper lid grazing iris.
+  const socketMat = makeMat(new T.Color(spec.skin).multiplyScalar(0.62).getHex(), 0.88, 0);
+  const scleraMat = makeMat(0xebe7df, 0.45, 0);
   const eyes = [-1, 1].map((s) => {
     const g = new T.Group();
-    g.position.set(s * 0.033, 0.004, 0.099);
+    g.position.set(s * 0.033, 0.004, 0.098);
     faceRoot.add(g);
-    const pupil = addBlock(g, OCTA_GEO, darkMat, 0, 0, 0, 0.010 * spec.eyeScale, 0.011 * spec.eyeScale, 0.006);
+    const socket = addBlock(
+      g,
+      BOX_GEO,
+      socketMat,
+      0,
+      0.001,
+      -0.003,
+      0.028 * spec.eyeScale,
+      0.022 * spec.eyeScale,
+      0.005,
+    );
+    socket.castShadow = false;
+    const sclera = addBlock(
+      g,
+      OCTA_GEO,
+      scleraMat,
+      0,
+      0,
+      -0.0005,
+      0.0135 * spec.eyeScale,
+      0.0105 * spec.eyeScale,
+      0.004,
+    );
+    sclera.castShadow = false;
+    const pupil = addBlock(g, OCTA_GEO, darkMat, 0, 0, 0.0025, 0.0085 * spec.eyeScale, 0.0095 * spec.eyeScale, 0.004);
     const lid = addBlock(
       g,
       BOX_GEO,
       solidSkinMat,
       0,
-      0.012,
-      0.003,
-      0.024 * spec.eyeScale,
+      0.009,
       0.004,
-      0.014,
+      0.026 * spec.eyeScale,
+      0.006,
+      0.012,
       0,
       0,
       0,
     );
-    lid.visible = false;
-    return { g, pupil, lid };
+    lid.visible = true;
+    return { g, socket, sclera, pupil, lid };
   });
 
   // Brows: clean faceted bars positioned above eyes.
@@ -310,27 +337,31 @@ function buildLowPolyPortrait(headBone, kind, spec) {
     }
   }
 
-  return (t, e, gaze, nod, cues) => {
+  return (t, e, gaze, nod, cues, stillness = 0) => {
     const {shock = 0, alarm = 0, relief = 0, extraBlink = 0, turn = 0, lookUp = 0} = cues;
+    const live = 1 - T.MathUtils.clamp(stillness, 0, 1);
     const blink = T.MathUtils.clamp(Math.max(e.blink, extraBlink), 0, 1);
-    const gx = T.MathUtils.clamp(0.35 * Math.sin(t * 1.51) + gaze + (kind === "guard" ? turn * 0.65 : 0), -1, 1);
+    const gx = T.MathUtils.clamp(0.35 * live * Math.sin(t * 1.51) + gaze + (kind === "guard" ? turn * 0.65 : 0), -1, 1);
     const up = kind === "ben" ? lookUp : -0.08 - nod * 0.2 + shock * 0.30;
     const brow = kind === "dad" ? 0.34 - relief * 0.58 : kind === "mom" ? -0.40 : 0.16 - 0.65 * shock - 0.42 * alarm;
-    const asym = 0.16 * Math.sin(t * 1.2) + 0.22 * turn;
+    const asym = 0.16 * live * Math.sin(t * 1.2) + 0.22 * turn;
     const jaw = Math.min(1, e.jaw * 1.25 + 0.22 * shock + 0.12 * alarm);
     const smile = 0.50 * relief - (kind === "mom" ? 0.28 : kind === "dad" ? 0.20 : 0.04);
 
     for (let i = 0; i < 2; i++) {
       const s = i === 0 ? -1 : 1;
-      const { pupil, lid } = eyes[i];
+      const { sclera, pupil, lid } = eyes[i];
       const open = 1 - blink;
+      sclera.visible = blink < 0.92;
+      sclera.scale.y = 0.0105 * spec.eyeScale * Math.max(0.12, open);
       pupil.visible = blink < 0.85;
-      pupil.scale.y = 0.0115 * spec.eyeScale * Math.max(0.15, open);
-      pupil.position.x = gx * 0.0055;
-      pupil.position.y = up * 0.004;
-      lid.visible = blink > 0.12;
-      lid.position.y = 0.012 - blink * 0.011;
-      lid.scale.y = 0.004 + blink * 0.018;
+      pupil.scale.y = 0.0095 * spec.eyeScale * Math.max(0.15, open);
+      pupil.position.x = gx * 0.0045;
+      pupil.position.y = up * 0.003;
+      // Persistent upper eyelid grazes top of iris at rest and closes smoothly on blink.
+      lid.visible = true;
+      lid.position.y = 0.009 - blink * 0.009 - 0.0015 * (1 - shock);
+      lid.scale.y = 0.006 + blink * 0.017;
 
       const b = brows[i];
       b.position.y = 0.028 - 0.010 * brow + 0.005 * asym * s;
@@ -641,9 +672,12 @@ function seedLimbChain(upperBone, lowerBone, upperLen, lowerLen, worldTarget, po
   lowerBone.rotation.set(isKnee ? bendAngle : -bendAngle, 0, 0);
 }
 
-export function createLowPolyActor(p, kind = "staff", x = 0, z = 0, angle = 0, { performanceAt, appearance, showIKHelper = false } = {}) {
+export function createLowPolyActor(p, kind = "staff", x = 0, z = 0, angle = 0, { id, performanceAt, appearance, showIKHelper = false } = {}) {
   if (!Object.hasOwn(presets, kind)) throw new RangeError("Unknown character preset: " + kind);
   const spec = { ...presets[kind], ...appearance };
+  const seed = actorSeed(id ?? kind, x, z);
+  const blinkInterval = 3.1 + seed * 1.5;
+  const blinkPhase = (seed * 7.31 % 1) * blinkInterval;
   const root = new T.Group();
   p.add(root);
 
@@ -955,19 +989,30 @@ export function createLowPolyActor(p, kind = "staff", x = 0, z = 0, angle = 0, {
       targets = [],
       sit = false,
       kneel = false,
+      stillness,
     } = {},
   ) {
+    const cues = performanceAt?.(t, kind) ?? {};
+    const still = T.MathUtils.clamp(stillness ?? cues.stillness ?? cues.still ?? 0, 0, 1);
+    const live = 1 - still;
     const e = expressionAt(t, {
       words,
-      blinks: [t - (t % 3.8) + (kind === "mom" ? 2.1 : 1.2)],
+      blinks: [t - ((t + blinkPhase) % blinkInterval) + blinkInterval * 0.5],
+      still,
     });
-    const cues = performanceAt?.(t, kind) ?? {};
-    performFace(t, e, gaze, nod, cues);
+    performFace(t, e, gaze, nod, cues, still);
     const turn = cues.headTurn ?? 0;
-    neckBone.rotation.set(nod * 0.57 + 0.017 * Math.sin(t * 2), gaze * 0.67 + turn * 0.44, 0.035 * Math.sin(t * 1.55));
-    hipsBone.position.y = footTargets ? height : walk ? 0.837 - 0.017 * Math.cos(walk * 13.66) : height;
-    chestBone.rotation.z = walk ? 0.031 * Math.sin(walk * 6.83) : 0;
-    chestBone.rotation.x = bend + 0.009 * Math.sin(t * 2.7);
+    neckBone.rotation.set(
+      nod * 0.57 + 0.017 * live * Math.sin(t * 2),
+      gaze * 0.67 + turn * 0.44,
+      0.035 * live * Math.sin(t * 1.55),
+    );
+    const walkBlend = T.MathUtils.smoothstep(Math.abs(walk), 0, 0.25);
+    hipsBone.position.y = footTargets
+      ? height
+      : T.MathUtils.lerp(height, 0.837 - 0.017 * Math.cos(walk * 13.66), walkBlend);
+    chestBone.rotation.z = walk ? 0.031 * walkBlend * Math.sin(walk * 6.83) : 0;
+    chestBone.rotation.x = bend + 0.009 * live * Math.sin(t * 2.7);
 
     // Sync trouser visibility if choreography hides legs (e.g., sleeper under duvet).
     trouserMesh.visible = legs[0].shoulder.visible && legs[1].shoulder.visible;
@@ -1048,5 +1093,6 @@ export function createLowPolyActor(p, kind = "staff", x = 0, z = 0, angle = 0, {
     legs,
     pose,
     ikSolver,
+    blinkSchedule: { interval: blinkInterval, phase: blinkPhase },
   };
 }

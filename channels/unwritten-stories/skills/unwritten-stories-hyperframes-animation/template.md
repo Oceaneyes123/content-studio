@@ -14,8 +14,9 @@ World and UI layers / audio routing / render commands ___
 |---|---|---|---|---|---|---|---|
 | ___ | ___ | ___ | ___ | ___ | ___ | ___ | ___ |
 
-- Prop ID / owner intervals / sockets / world transforms / contact tolerance ___
-- Camera path / focus / axis / transition duration / boundary samples ___
+- Prop ID / owner intervals / surface-normal grip sockets (normal offset, wrist tangent, UV clearance) / world transforms / contact tolerance / step-into-reach check ___
+- Camera path / motion tag (`LOCKED_EVIDENCE` | `SHOCK_HOLD` | `MOTIVATED_MOVE` | `SUBTLE_DRIFT`) / focus / axis / transition duration / boundary samples ___
+- Actor instance ID blink seed / `stillness` (`0..1`) intervals / walk-to-stand hip blend (`0.18–0.25s`) / reaction stagger (`0.12–0.25s`) ___
 - Seek order / expected state / observed difference ___
 - Preview and export frame pairs / opening and climax clips / check output ___
 

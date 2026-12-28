@@ -20,7 +20,7 @@ Spot sound during boarding. Lock event IDs before animation and finish the mix a
 
 Reuse a short clue ID in the existing ledger, shot list and relevant sound events. Carry the title question, ordinary state, changed detail, plausible misreading, decisive test and permitted reveal forward. Replace estimated times with measured seconds at boarding. Review the same clue in the encoded output. Keep these notes outside narration. If a pitch changes, recheck the promise against each proposed title and thumbnail. A packaging change alone calls for a factual and spoiler check against the existing cut.
 
-When channel analytics are supplied for review, compare similar uploads at similar ages and traffic sources. Separate impressions and CTR from early retention and later dips. Map a dip or replay to the exact scene and propose one change to test next time. Avoid inferring motive from a graph. Let the story earn its length through choices and consequences.
+When channel analytics are supplied for review, link the YouTube `videoId` to its `Production` (`YouTubeProductionLink`) and confirm its `EpisodeSceneMap` in `dashboard/` so retention curves map directly to shot IDs. Record Studio Impressions, CTR by traffic source (Browse vs. Suggested), `0:15` retention, and `0:30` retention at `24h`, `48h`, and `7d` alongside dashboard CSV exports before approving the next batch's packaging hypothesis. Compare similar uploads at similar ages and traffic sources. Separate impressions and CTR from early retention and later dips. Map a dip or replay to the exact scene and propose one change to test next time. Avoid inferring motive from a graph. Let the story earn its length through choices and consequences.
 
 ## Revision discipline
 

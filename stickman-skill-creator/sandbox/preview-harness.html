@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stickman 3D Preview Harness</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background: #0d0f14;
+      width: 100%;
+      height: 100%;
+    }
+    canvas {
+      display: block;
+    }
+    /* Optional deterministic HTML caption / banner overlay (hidden unless scene exports getCaptionAt) */
+    #caption-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      display: none;
+      z-index: 10;
+    }
+    #word-caption {
+      position: absolute;
+      left: 50%;
+      bottom: 18%;
+      transform: translateX(-50%) scale(1);
+      transform-origin: center center;
+      font-family: 'Fredoka', 'Baloo 2', 'Poppins', 'Segoe UI Black', 'Arial Black', sans-serif;
+      font-weight: 900;
+      font-size: 74px;
+      line-height: 1.05;
+      letter-spacing: 0.5px;
+      color: #FFFFFF;
+      text-align: center;
+      white-space: nowrap;
+      -webkit-text-stroke: 15px #1A102B;
+      paint-order: stroke fill;
+      filter: drop-shadow(0 7px 16px rgba(10, 5, 22, 0.65));
+      display: none;
+    }
+    #title-banner {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5.5% 4% 6.5%;
+      box-sizing: border-box;
+    }
+    #banner-title-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform-origin: center center;
+    }
+    #banner-title {
+      font-family: 'Fredoka', 'Baloo 2', 'Poppins', 'Segoe UI Black', 'Arial Black', sans-serif;
+      font-weight: 900;
+      font-size: 82px;
+      line-height: 0.94;
+      letter-spacing: 1px;
+      text-align: center;
+      text-transform: uppercase;
+      position: relative;
+      display: inline-block;
+      filter: drop-shadow(0 10px 22px rgba(10, 5, 22, 0.72));
+    }
+    #banner-title .stroke-layer {
+      color: #1A102B;
+      -webkit-text-stroke: 20px #1A102B;
+      paint-order: stroke fill;
+    }
+    #banner-title .fill-layer {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #FFE878 0%, #FFB732 48%, #FF7B24 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-stroke: 0;
+    }
+    #banner-subtitle {
+      font-family: 'Fredoka', 'Baloo 2', 'Poppins', 'Segoe UI Black', 'Arial Black', sans-serif;
+      font-weight: 900;
+      font-size: 32px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #1A102B;
+      background: linear-gradient(180deg, #FFE47A 0%, #FF9B2F 100%);
+      border: 6px solid #1A102B;
+      border-radius: 999px;
+      padding: 12px 34px;
+      box-shadow: 0 8px 20px rgba(10, 5, 22, 0.58), inset 0 3px 0 rgba(255, 255, 255, 0.55);
+      transform-origin: center center;
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/channels/unwritten-stories/node_modules/three/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="stage"></canvas>
+  <div id="caption-overlay">
+    <div id="word-caption"></div>
+    <div id="title-banner">
+      <div id="banner-title-wrap">
+        <div id="banner-title">
+          <span class="stroke-layer"></span>
+          <span class="fill-layer"></span>
+        </div>
+      </div>
+      <div id="banner-subtitle"></div>
+    </div>
+  </div>
+  <script type="module">
+    import * as THREE from 'three';
+
+    const params = new URLSearchParams(window.location.search);
+    const sceneUrl = params.get('scene') || '/stickman-skill-creator/sandbox/sample-stickman.js';
+    const width = Number(params.get('width') || 540);
+    const height = Number(params.get('height') || 960);
+
+    const canvas = document.getElementById('stage');
+    canvas.width = width;
+    canvas.height = height;
+
+    const renderer = new THREE.WebGLRenderer({
+      canvas,
+      antialias: true,
+      preserveDrawingBuffer: true,
+      powerPreference: 'high-performance',
+    });
+    renderer.setSize(width, height, false);
+    renderer.setPixelRatio(1);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+    const mod = await import(sceneUrl);
+    if (typeof mod.createScene !== 'function') {
+      throw new Error(`Scene module ${sceneUrl} must export createScene({ THREE, width, height })`);
+    }
+
+    const rig = mod.createScene({ THREE, width, height });
+
+    function measureCanvas() {
+      const gl = renderer.getContext();
+      const sampleW = Math.min(width, 160);
+      const sampleH = Math.min(height, 160);
+      const tmp = document.createElement('canvas');
+      tmp.width = sampleW;
+      tmp.height = sampleH;
+      const ctx = tmp.getContext('2d');
+      ctx.drawImage(canvas, 0, 0, sampleW, sampleH);
+      const data = ctx.getImageData(0, 0, sampleW, sampleH).data;
+
+      // Measure how many pixels differ noticeably from the top-left corner background pixel
+      const bgR = data[0], bgG = data[1], bgB = data[2];
+      let nonBg = 0;
+      let lumaSum = 0;
+      const total = sampleW * sampleH;
+      for (let i = 0; i < data.length; i += 4) {
+        const r = data[i], g = data[i + 1], b = data[i + 2];
+        lumaSum += 0.2126 * r + 0.7152 * g + 0.0722 * b;
+        const diff = Math.abs(r - bgR) + Math.abs(g - bgG) + Math.abs(b - bgB);
+        if (diff > 24) nonBg++;
+      }
+      return {
+        nonBlankRatio: Number((nonBg / total).toFixed(4)),
+        avgLuma: Number((lumaSum / total / 255).toFixed(4)),
+      };
+    }
+
+    const captionOverlay = document.getElementById('caption-overlay');
+    const wordCaptionEl = document.getElementById('word-caption');
+    const titleBannerEl = document.getElementById('title-banner');
+    const bannerTitleWrap = document.getElementById('banner-title-wrap');
+    const bannerStrokeEl = document.querySelector('#banner-title .stroke-layer');
+    const bannerFillEl = document.querySelector('#banner-title .fill-layer');
+    const bannerSubEl = document.getElementById('banner-subtitle');
+
+    function updateCaption(t) {
+      if (typeof rig.getCaptionAt !== 'function') {
+        captionOverlay.style.display = 'none';
+        return;
+      }
+      const cap = rig.getCaptionAt(t);
+      if (!cap) {
+        captionOverlay.style.display = 'none';
+        wordCaptionEl.style.display = 'none';
+        titleBannerEl.style.display = 'none';
+        return;
+      }
+      captionOverlay.style.display = 'block';
+      const scale = typeof cap.scale === 'number' ? cap.scale : 1;
+      if (cap.type === 'banner') {
+        wordCaptionEl.style.display = 'none';
+        titleBannerEl.style.display = 'flex';
+        const lines = String(cap.title || '').split('\n');
+        bannerStrokeEl.innerHTML = lines.map((l) => l.replace(/</g, '&lt;')).join('<br>');
+        bannerFillEl.innerHTML = lines.map((l) => l.replace(/</g, '&lt;')).join('<br>');
+        bannerTitleWrap.style.transform = `scale(${scale.toFixed(4)})`;
+        bannerSubEl.textContent = cap.subtitle || '';
+        bannerSubEl.style.display = cap.subtitle ? 'block' : 'none';
+        bannerSubEl.style.transform = `scale(${(cap.subtitleScale ?? scale).toFixed(4)})`;
+      } else {
+        titleBannerEl.style.display = 'none';
+        wordCaptionEl.style.display = 'block';
+        wordCaptionEl.textContent = cap.text || '';
+        const fontSize = Math.round(Math.min(width, height) * 0.106);
+        wordCaptionEl.style.fontSize = `${fontSize}px`;
+        wordCaptionEl.style.transform = `translateX(-50%) scale(${scale.toFixed(4)})`;
+      }
+    }
+
+    function renderAndMeasure(t = 0, cameraPreset = 'shot') {
+      rig.renderAt(t, { cameraPreset });
+      renderer.render(rig.scene, rig.camera);
+      updateCaption(t);
+      return measureCanvas();
+    }
+
+    // Initial frame
+    renderAndMeasure(0, 'three-quarter');
+
+    window.__stickmanPreview = {
+      ready: true,
+      meta: rig.meta || {},
+      renderAndMeasure,
+    };
+  </script>
+</body>
+</html>

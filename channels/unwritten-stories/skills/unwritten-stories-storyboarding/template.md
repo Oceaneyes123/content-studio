@@ -4,7 +4,8 @@ Episode ___ · revision ___ · owner ___ · input revisions and paths ___ · req
 
 ## Continuity bible
 
-- Opening promise / first visible or audible proof in seconds / clue ID and baseline, test, recognition and payoff shots / slow stretch and revision ___
+- Opening promise (`0:00–0:15` S01–S03 both halves of contradiction visible muted) / first visible or audible proof in seconds / clue ID and baseline, test, recognition and payoff shots / slow stretch and revision ___
+- Unified flat-insert budget ratio (`<= 20%` runtime, tabletop paper + UI screens combined; `max 2` consecutive; `>= 50%` staged with actor presence in depth) ___
 
 - Master / script hashes / duration / timing review ___
 - Style, silhouettes, wardrobe states, palette and light changes ___
@@ -17,15 +18,15 @@ Episode ___ · revision ___ · owner ___ · input revisions and paths ___ · req
 - Scene / beat / shot ID / picture [in,out) / word [first,end) / speech bounds ___
 - Exact line or silent action / knowledge change / clue ID if relevant / earliest reveal ___
 - Lens and size / foreground, subject, background / focus / safe areas ___
-- Camera start → path → finish / motivation / continuity into next shot ___
+- Camera start → path → finish / camera motion tag (`LOCKED_EVIDENCE` | `SHOCK_HOLD` | `MOTIVATED_MOVE` | `SUBTLE_DRIFT`) / motivation / continuity into next shot ___
 - Actor start → end / facing / gaze / emotion / support and contact ___
-- Prop state / environment movement / lighting and color / graphics ___
+- Prop state / text baseline angle (`±35°` viewer horizontal if readable) / environment movement / lighting and color / graphics ___
 - Dialogue carry / ambience / score / Foley event ID / transition ___
 - Pass condition / asset dependencies / complexity and proxy test ___
 
 ## Animatic review
 
-Version ___ · muted read ___ · audio-only read ___ · combined timing ___ · viewer interpretation ___ · changes and recheck ___
+Version ___ · muted read (S01–S03 contradiction visible) ___ · audio-only read ___ · combined timing ___ · insert budget ratio (%) ___ · viewer interpretation ___ · changes and recheck ___
 
 ## Review record
 

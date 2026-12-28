@@ -1,20 +1,23 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { Vector3, PerspectiveCamera, Box3, Group } from "three";
+import { Vector3, PerspectiveCamera, Box3, Group, Scene, Mesh, BoxGeometry, MeshBasicMaterial, Quaternion } from "three";
 import { evaluateCameraShots } from "./camera-director.js";
 import {
   verifySample,
   verifyCards,
   verifyShots,
   verifyTiming,
+  verifyMotionWindow,
 } from "./review.js";
 import { eventTimes } from "./events.js";
 import { stepAt } from "./blocking.js";
 import { reach } from "./interaction-ik.js";
 import { captions, srt } from "./captions.js";
 import { evaluateManifestPose } from "./story-manifest.js";
-import { visible } from "./framing.js";
+import { visible, projectBounds, verifySafeZones } from "./framing.js";
 import { blendLayers } from "./pose-blender.js";
+import { gripSocket, actorSeed } from "./performance.js";
+import { createLowPolyActor } from "../characters/lowpoly-cast.js";
 test("locked camera survives seeks including legacy impacts", () => {
   const c = new PerspectiveCamera(),
     shots = [{ start: 0, pos: [0, 0, 3], target: [0, 0, 0] }];
@@ -74,4 +77,93 @@ test("protect reveal, preserve subtitles and detect overflow", () => {
   assert(srt(cards).includes("00:00:02,000"));
   verifyCards(cards, words, 20, (x) => x.length);
   assert.throws(() => verifyCards(cards, words, 2, (x) => x.length));
+});
+test("projectBounds and verifySafeZones catch caption overlap", () => {
+  const cam = new PerspectiveCamera(45, 16 / 9, 0.1, 100);
+  cam.position.set(0, 0, 5);
+  cam.lookAt(0, 0, 0);
+  const propBox = new Box3(new Vector3(-0.5, -0.5, -0.1), new Vector3(0.5, 0.5, 0.1));
+  const rect = projectBounds(cam, propBox, { width: 1920, height: 1080 });
+  assert(rect.visible && rect.width > 0 && rect.height > 0);
+  const clearCaption = { x: 200, y: 900, width: 1520, height: 100 };
+  const overlappingCaption = { x: rect.x + 5, y: rect.y + 5, width: 100, height: 50 };
+  assert.equal(
+    verifySafeZones({
+      captionRect: clearCaption,
+      protectedRects: [{ ...rect, label: "hero prop" }],
+    }).ok,
+    true,
+  );
+  assert.throws(
+    () =>
+      verifySafeZones({
+        captionRect: overlappingCaption,
+        protectedRects: [{ ...rect, label: "hero prop" }],
+      }),
+    /hero prop/,
+  );
+});
+test("verifyMotionWindow enforces foot slip, hip pop and locked camera", () => {
+  const ok = verifyMotionWindow(
+    [
+      { time: 0, hipY: 0.88, cameraPos: [0, 1.5, 3], cameraTarget: [0, 1, 0], feet: [{ point: [0, 0, 0], support: true }] },
+      { time: 1 / 24, hipY: 0.875, cameraPos: [0, 1.5, 3], cameraTarget: [0, 1, 0], feet: [{ point: [0.004, 0, 0], support: true }] },
+    ],
+    { lockedCamera: true },
+  );
+  assert.equal(ok.ok, true);
+  assert.throws(
+    () =>
+      verifyMotionWindow([
+        { time: 0, feet: [{ point: [0, 0, 0], support: true }] },
+        { time: 1 / 24, feet: [{ point: [0.02, 0, 0], support: true }] },
+      ]),
+    /foot slip/i,
+  );
+  assert.throws(
+    () =>
+      verifyMotionWindow([
+        { time: 0, hipY: 0.88 },
+        { time: 1 / 24, hipY: 0.83 },
+      ]),
+    /hip pop/i,
+  );
+  assert.throws(
+    () =>
+      verifyMotionWindow(
+        [
+          { time: 0, cameraPos: [0, 1.5, 3] },
+          { time: 1 / 24, cameraPos: [0.01, 1.5, 3] },
+        ],
+        { lockedCamera: true },
+      ),
+    /camera drift/i,
+  );
+});
+test("gripSocket offsets along rotated prop surface normal", () => {
+  const prop = new Mesh(new BoxGeometry(0.2, 0.3, 0.01), new MeshBasicMaterial());
+  prop.position.set(1, 1, 0);
+  prop.rotation.y = Math.PI / 2; // local +Z normal now points along world +X
+  const sock = gripSocket(prop, [0, 0, 0.005], 0.02, [0, 0, 0.1]);
+  assert(Math.abs(sock.position.x - 1.025) < 1e-6);
+  assert(Math.abs(sock.position.y - 1.0) < 1e-6);
+  assert(sock.normal.distanceTo(new Vector3(1, 0, 0)) < 1e-6);
+  assert(sock.quaternion.angleTo(prop.getWorldQuaternion(new Quaternion())) > 0.09);
+});
+test("actor blink seeds differ by id/position and stillness attenuates idle sway", () => {
+  const scene = new Scene();
+  const a = createLowPolyActor(scene, "staff", 0, 0, 0, { id: "clerk-a" });
+  const b = createLowPolyActor(scene, "staff", 1, 0, 0, { id: "clerk-b" });
+  assert.notEqual(actorSeed("clerk-a", 0, 0), actorSeed("clerk-b", 1, 0));
+  assert.notEqual(a.blinkSchedule.interval, b.blinkSchedule.interval);
+  assert.notEqual(a.blinkSchedule.phase, b.blinkSchedule.phase);
+
+  a.pose(1.23, { stillness: 1 });
+  const faceQ1 = a.face.getWorldQuaternion(new Quaternion());
+  const chestX1 = a.chest.rotation.x;
+  a.pose(2.77, { stillness: 1 });
+  const faceQ2 = a.face.getWorldQuaternion(new Quaternion());
+  const chestX2 = a.chest.rotation.x;
+  assert(faceQ1.angleTo(faceQ2) < 1e-6);
+  assert(Math.abs(chestX1 - chestX2) < 1e-6);
 });

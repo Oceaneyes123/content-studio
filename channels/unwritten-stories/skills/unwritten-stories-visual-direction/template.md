@@ -4,7 +4,9 @@ Episode ___ · revision ___ · owner ___ · input revisions and paths ___ · req
 
 ## Look sheet
 
-- Title and image promise / phone-size first read / hidden answer / witness sightline versus camera ___
+- Title and image promise / front or three-quarter expressive face + anomaly (no rear-head/faceless crops) / `320×180` dark + light YouTube test (timestamp masked) / hidden answer / witness sightline versus camera ___
+- Clean-frame default check (no draft banners/headers/shot counters unless `?hud=1`) ___
+- `50mm+` eye check (recessed socket, visible sclera, persistent upper lid grazing iris, angled brow planes) / `>= 2-stop` key-to-fill contrast (`~3000K` key / `~7000K` fill/rim) ___
 
 - Question / motif / silhouette / reference paths with rights ___
 - Front, side, back, three-quarter / expressions / attachment landmarks ___
@@ -17,7 +19,7 @@ Episode ___ · revision ___ · owner ___ · input revisions and paths ___ · req
 
 ## Graphics package
 
-Surface and purpose ___ · hierarchy and exact copy ___ · font and license ___ · entrance, hold, exit ___ · caption mode and bounds ___ · end-card exclusions ___ · failed reference and corrected frame ___
+Surface and purpose ___ · hierarchy and exact copy ___ · font and license ___ · entrance, hold, exit ___ · caption mode, scale (`~64–73px` at `1920`, max 2 lines, `9%` baseline) and prop/face clearance ___ · end-card exclusions ___ · failed reference and corrected frame ___
 
 ## Review record
 

@@ -10,7 +10,9 @@ Sketch the set from above. Label units, north, camera side, door swing, travel l
 
 ## Turn beats into coverage
 
-For each beat decide who knows what, what the audience must notice first and which detail must stay unreadable. Board the decisive action before the establishing and reaction shots. Preserve the cause across cuts. Track occupied hands, object orientation and remaining travel. Draw start, contact and settle thumbnails for difficult actions.
+For each beat decide who knows what, what the audience must notice first and which detail must stay unreadable. Board the decisive action before the establishing and reaction shots. Ensure Shots `S01–S03` show both halves of the promised contradiction visually within `0:00–0:15` (one split-depth frame or one matched A/B cut) so the opening reads muted. Track tabletop paper props (certificates, guestbooks, ledgers, photos, plaques, floor mats) and phone/monitor UI screens under one **unified `<= 20%` flat-insert budget** (`max 2` consecutive flat inserts), staging at least `50%` of document/device beats with actor presence in depth (over-the-shoulder, three-quarter hand manipulation, or foreground silhouette + background reaction). Verify every readable prop insert keeps its text baseline within `±35°` of viewer horizontal. Preserve the cause across cuts. Track occupied hands, object orientation and remaining travel. Draw start, contact and settle thumbnails for difficult actions.
+
+Tag every shot with one camera motion mode (`LOCKED_EVIDENCE`, `SHOCK_HOLD`, `MOTIVATED_MOVE`, or `SUBTLE_DRIFT`) so downstream animation honors `0.0` drift on locked comparisons and shock holds without applying global handheld retrofits.
 
 | Editorial choice | Use | Continuity check |
 |---|---|---|

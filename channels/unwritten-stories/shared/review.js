@@ -76,3 +76,70 @@ export function verifyCards(cards, words, width, measure) {
     "Caption text mismatch",
   );
 }
+function dist3(a, b) {
+  const ax = Array.isArray(a) ? a[0] : a.x;
+  const ay = Array.isArray(a) ? a[1] : a.y;
+  const az = Array.isArray(a) ? a[2] : a.z;
+  const bx = Array.isArray(b) ? b[0] : b.x;
+  const by = Array.isArray(b) ? b[1] : b.y;
+  const bz = Array.isArray(b) ? b[2] : b.z;
+  return Math.hypot(ax - bx, ay - by, az - bz);
+}
+export function verifyMotionWindow(
+  samples,
+  {
+    maxFootSlipPerFrame = 0.01,
+    maxHipPopPerFrame = 0.03,
+    lockedCamera = false,
+    cameraTolerance = 1e-4,
+  } = {},
+) {
+  let maxFootSlip = 0;
+  let maxHipDelta = 0;
+  let maxCameraDrift = 0;
+  if (!samples.length) return { ok: true, maxFootSlip, maxHipDelta, maxCameraDrift };
+  const first = samples[0];
+  for (let i = 1; i < samples.length; i++) {
+    const prev = samples[i - 1];
+    const cur = samples[i];
+    if (prev.feet && cur.feet) {
+      for (let f = 0; f < Math.min(prev.feet.length, cur.feet.length); f++) {
+        if (prev.feet[f].support && cur.feet[f].support) {
+          const slip = dist3(prev.feet[f].point, cur.feet[f].point);
+          if (slip > maxFootSlip) maxFootSlip = slip;
+          requirePass(
+            slip <= maxFootSlipPerFrame,
+            `Planted foot slip ${slip.toFixed(4)} > ${maxFootSlipPerFrame}`,
+          );
+        }
+      }
+    }
+    if (prev.hipY != null && cur.hipY != null) {
+      const delta = Math.abs(cur.hipY - prev.hipY);
+      if (delta > maxHipDelta) maxHipDelta = delta;
+      requirePass(
+        delta <= maxHipPopPerFrame,
+        `Hip pop ${delta.toFixed(4)} > ${maxHipPopPerFrame}`,
+      );
+    }
+    if (lockedCamera) {
+      if (first.cameraPos && cur.cameraPos) {
+        const drift = dist3(first.cameraPos, cur.cameraPos);
+        if (drift > maxCameraDrift) maxCameraDrift = drift;
+        requirePass(
+          drift <= cameraTolerance,
+          `Locked camera drift ${drift.toFixed(5)} > ${cameraTolerance}`,
+        );
+      }
+      if (first.cameraTarget && cur.cameraTarget) {
+        const drift = dist3(first.cameraTarget, cur.cameraTarget);
+        if (drift > maxCameraDrift) maxCameraDrift = drift;
+        requirePass(
+          drift <= cameraTolerance,
+          `Locked camera target drift ${drift.toFixed(5)} > ${cameraTolerance}`,
+        );
+      }
+    }
+  }
+  return { ok: true, maxFootSlip, maxHipDelta, maxCameraDrift };
+}
