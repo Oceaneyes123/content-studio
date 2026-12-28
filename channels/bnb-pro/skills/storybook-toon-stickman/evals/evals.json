@@ -1,0 +1,128 @@
+{
+  "skill": "storybook-toon-stickman",
+  "version": "1.5.0",
+  "reference_contact_sheet": "stickman-skill-creator/artifacts/references/ref-video/contact_sheet.png",
+  "cases": [
+    {
+      "id": "structure-and-contract",
+      "type": "static",
+      "description": "Skill documents engine-agnostic Three.js contract, inverted-hull ink outlines, rim light, FK hierarchy, grounding, 8 expression presets, 3 environments/lighting moods, and caption typography.",
+      "must_contain": [
+        "createScene",
+        "renderAt",
+        "y = 0",
+        "BackSide",
+        "Fresnel",
+        "Makulay",
+        "Malambot ang Ilaw",
+        "sunset-fiesta",
+        "joyClosed",
+        "skeptical",
+        "determined",
+        "#6A28A8",
+        "#12131A"
+      ],
+      "must_not_contain": [
+        "Math.random() inside"
+      ]
+    },
+    {
+      "id": "visual-preview-vertical",
+      "type": "render",
+      "description": "Storybook village vertical slice renders cleanly at 720x1280 with zero console errors, rich non-blank framing, turnaround presets, and animated shot timeline.",
+      "scene": "sandbox/storybook-toon-stickman.js",
+      "width": 720,
+      "height": 1280,
+      "times": [0.0, 0.8, 1.6, 2.4],
+      "presets": ["front", "three-quarter", "side", "shot"],
+      "assertions": {
+        "max_console_errors": 0,
+        "min_non_blank_ratio": 0.25
+      }
+    },
+    {
+      "id": "expression-showcase-qa",
+      "type": "render",
+      "description": "All 8 close-up facial expression presets (neutral, happy, talk, wink, joyClosed, surprised, skeptical, determined) render cleanly with zero console errors and strong framing.",
+      "scene": "sandbox/storybook-expression-showcase.js",
+      "width": 720,
+      "height": 1280,
+      "times": [0, 1, 2, 3, 4, 5, 6, 7],
+      "presets": [],
+      "assertions": {
+        "max_console_errors": 0,
+        "min_non_blank_ratio": 0.30
+      }
+    },
+    {
+      "id": "environment-showcase-qa",
+      "type": "render",
+      "description": "All 3 storybook 3D environments (makulay-day, malambot-night, sunset-fiesta) render cleanly at hero medium and wide establishing angles with zero console errors.",
+      "scene": "sandbox/storybook-environment-showcase.js",
+      "width": 720,
+      "height": 1280,
+      "times": [0, 1, 2, 3, 4, 5],
+      "presets": [],
+      "assertions": {
+        "max_console_errors": 0,
+        "min_non_blank_ratio": 0.30
+      }
+    },
+    {
+      "id": "drone-camera-showcase-qa",
+      "type": "render",
+      "description": "Unbroken 12-second continuous drone take across the expanded Storybook Village valley renders cleanly with zero console errors and strong non-blank framing at every beat.",
+      "scene": "sandbox/storybook-drone-showcase.js",
+      "width": 720,
+      "height": 1280,
+      "times": [0, 1.5, 3, 4.5, 6, 7.5, 9, 11.5],
+      "presets": [],
+      "assertions": {
+        "max_console_errors": 0,
+        "min_non_blank_ratio": 0.30
+      }
+    },
+    {
+      "id": "materials-and-foliage-qa",
+      "type": "render",
+      "description": "Close-up PBR material contrast, branching oak/pine trees, curved grass, wildflowers, cottage/barrel/windmill craft, and living motion delta render cleanly with zero console errors.",
+      "scene": "sandbox/storybook-materials-showcase.js",
+      "width": 720,
+      "height": 1280,
+      "times": [0, 1, 2, 3, 4, 5],
+      "presets": [],
+      "assertions": {
+        "max_console_errors": 0,
+        "min_non_blank_ratio": 0.30
+      }
+    },
+    {
+      "id": "careers-cast-qa",
+      "type": "render",
+      "description": "All 6 career characters (chef, doctor, firefighter, engineer, police, astronaut) plus front and 3/4 group lineups render cleanly with zero console errors and strong non-blank framing.",
+      "scene": "sandbox/storybook-careers-showcase.js",
+      "width": 720,
+      "height": 1280,
+      "times": [0, 1, 2, 3, 4, 5, 6, 7],
+      "presets": [],
+      "assertions": {
+        "max_console_errors": 0,
+        "min_non_blank_ratio": 0.30
+      }
+    },
+    {
+      "id": "female-cast-qa",
+      "type": "render",
+      "description": "All 4 female-default career characters (teacher, scientist, pilot, artist), female villager with straw hat and ponytail, plus mixed-gender 6-cast lineup render cleanly with zero console errors.",
+      "scene": "sandbox/storybook-female-cast-showcase.js",
+      "width": 720,
+      "height": 1280,
+      "times": [0, 1, 2, 3, 4, 5],
+      "presets": [],
+      "assertions": {
+        "max_console_errors": 0,
+        "min_non_blank_ratio": 0.30
+      }
+    }
+  ]
+}

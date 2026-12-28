@@ -1,4 +1,64 @@
 {
+  "aso": {
+    "review": {"áso": "dog", "asó": "smoke"},
+    "source": "https://diksiyonaryo.ph/search/aso"
+  },
+  "baba": {
+    "review": {"babà": "chin or lack of height", "babâ": "descend or go down", "babá": "piggyback ride"},
+    "source": "https://diksiyonaryo.ph/search/baba"
+  },
+  "baga": {
+    "review": {"bagà": "lung", "bagá": "in other words (as in 'alalaong baga')", "bagâ": "breast tumor; variant of 'bulaga!'"},
+    "source": "https://diksiyonaryo.ph/search/baga"
+  },
+  "baka": {
+    "review": {"bakâ": "maybe or perhaps", "báka": "cow or cattle"},
+    "source": "https://diksiyonaryo.ph/search/baka"
+  },
+  "bala": {
+    "review": {"bála": "bullet", "balà": "threat", "balâ": "pretending to do something"},
+    "source": "https://diksiyonaryo.ph/search/bala"
+  },
+  "basa": {
+    "review": {"bása": "reading or read", "basâ": "wet"},
+    "source": "https://diksiyonaryo.ph/search/basa"
+  },
+  "bata": {
+    "review": {"batà": "child", "báta": "bathrobe", "batá": "endure or tolerate"},
+    "source": "https://diksiyonaryo.ph/search/bata"
+  },
+  "bato": {
+    "review": {"bató": "stone, rock, kidney, or hard", "batò": "game piece or token"},
+    "source": "https://diksiyonaryo.ph/search/bato"
+  },
+  "bawas": {
+    "review": {"báwas": "reduction or subtraction", "bawás": "reduced or diminished"},
+    "source": "https://diksiyonaryo.ph/search/bawas"
+  },
+  "bigas": {
+    "apply": "bigás",
+    "source": "https://diksiyonaryo.ph/search/bigas"
+  },
+  "bigat": {
+    "apply": "bigát",
+    "source": "https://diksiyonaryo.ph/search/bigat"
+  },
+  "bilis": {
+    "apply": "bilís",
+    "source": "https://diksiyonaryo.ph/search/bilis"
+  },
+  "buhay": {
+    "review": {"búhay": "life", "buháy": "alive or living"},
+    "source": "https://diksiyonaryo.ph/search/buhay"
+  },
+  "buhok": {
+    "apply": "buhók",
+    "source": "https://diksiyonaryo.ph/search/buhok"
+  },
+  "bukas": {
+    "review": {"búkas": "tomorrow", "bukás": "open"},
+    "source": "https://diksiyonaryo.ph/search/bukas"
+  },
   "buo": {
     "review": {"buô": "whole or complete", "buó": "turtle in some Philippine languages"},
     "source": "https://diksiyonaryo.ph/search/buo"
@@ -11,57 +71,281 @@
     "review": {"bútas": "a hole", "butás": "perforated or having a hole"},
     "source": "https://diksiyonaryo.ph/search/butas"
   },
-  "buhay": {
-    "review": {"búhay": "life", "buháy": "alive or living"},
-    "source": "https://diksiyonaryo.ph/search/buhay"
+  "buto": {
+    "review": {"butó": "bone or seed", "butò": "genitalia (anatomical)"},
+    "source": "https://diksiyonaryo.ph/search/buto"
+  },
+  "daan": {
+    "review": {"daán": "road, way, passing by, or hundred", "dáan": "old (regional)"},
+    "source": "https://diksiyonaryo.ph/search/daan"
+  },
+  "dugo": {
+    "apply": "dugô",
+    "source": "https://diksiyonaryo.ph/search/dugo"
   },
   "gastos": {
     "review": {"gástos": "expense"},
     "source": "https://diksiyonaryo.ph/search/gastos"
   },
+  "gawa": {
+    "apply": "gawâ",
+    "source": "https://diksiyonaryo.ph/search/gawa"
+  },
+  "gulat": {
+    "review": {"gúlat": "surprise or shock", "gulát": "surprised or shocked"},
+    "source": "https://diksiyonaryo.ph/search/gulat"
+  },
+  "higa": {
+    "apply": "higâ",
+    "source": "https://diksiyonaryo.ph/search/higa"
+  },
   "hilaw": {
     "apply": "hiláw",
     "source": "https://diksiyonaryo.ph/search/hilaw"
+  },
+  "hilo": {
+    "review": {"hílo": "dizziness", "hiló": "dizzy"},
+    "source": "https://diksiyonaryo.ph/search/hilo"
+  },
+  "huli": {
+    "review": {"hulí": "late, last, or back", "húli": "catch or captive"},
+    "source": "https://diksiyonaryo.ph/search/huli"
+  },
+  "isda": {
+    "apply": "isdâ",
+    "source": "https://diksiyonaryo.ph/search/isda"
+  },
+  "itim": {
+    "apply": "itím",
+    "source": "https://diksiyonaryo.ph/search/itim"
   },
   "kalansing": {
     "apply": "kalansíng",
     "source": "https://diksiyonaryo.ph/search/kalansing"
   },
+  "kaya": {
+    "review": {"kayâ": "maybe or particle of uncertainty", "káya": "ability or can afford"},
+    "source": "https://diksiyonaryo.ph/search/kaya"
+  },
   "kita": {
     "review": {"kíta": "earnings or visible", "kitá": "pronoun in phrases such as 'mahal kita'"},
     "source": "https://diksiyonaryo.ph/search/kita"
+  },
+  "laba": {
+    "review": {"labá": "laundry or washing clothes", "labâ": "growth or excessive interest"},
+    "source": "https://diksiyonaryo.ph/search/laba"
+  },
+  "labi": {
+    "review": {"labì": "lips or edge", "labí": "leftovers or remains"},
+    "source": "https://diksiyonaryo.ph/search/labi"
   },
   "lamig": {
     "apply": "lamíg",
     "source": "https://diksiyonaryo.ph/search/lamig"
   },
+  "luma": {
+    "review": {"lumà": "old or worn out", "lumá": "reduced in volume from pounding or chewing"},
+    "source": "https://diksiyonaryo.ph/search/luma"
+  },
+  "luto": {
+    "review": {"lutò": "cooking", "lutô": "cooked food", "lúto": "mourning"},
+    "source": "https://diksiyonaryo.ph/search/luto"
+  },
   "mabilis": {
     "apply": "mabilís",
     "source": "https://diksiyonaryo.ph/search/mabilis"
+  },
+  "madali": {
+    "apply": "madalî",
+    "source": "https://diksiyonaryo.ph/search/madali"
+  },
+  "malakas": {
+    "apply": "malakás",
+    "source": "https://diksiyonaryo.ph/search/malakas"
   },
   "malamig": {
     "apply": "malamíg",
     "source": "https://diksiyonaryo.ph/search/malamig"
   },
+  "malayo": {
+    "apply": "malayò",
+    "source": "https://diksiyonaryo.ph/search/malayo"
+  },
   "mantika": {
     "apply": "mantikà",
     "source": "https://diksiyonaryo.ph/search/mantika"
+  },
+  "masarap": {
+    "apply": "masaráp",
+    "source": "https://diksiyonaryo.ph/search/masarap"
+  },
+  "mataas": {
+    "apply": "mataás",
+    "source": "https://diksiyonaryo.ph/search/mataas"
+  },
+  "matagal": {
+    "apply": "matagál",
+    "source": "https://diksiyonaryo.ph/search/matagal"
   },
   "matamis": {
     "apply": "matamís",
     "source": "https://diksiyonaryo.ph/search/matamis"
   },
+  "matanda": {
+    "apply": "matandâ",
+    "source": "https://diksiyonaryo.ph/search/matanda"
+  },
+  "matigas": {
+    "apply": "matigás",
+    "source": "https://diksiyonaryo.ph/search/matigas"
+  },
+  "mukha": {
+    "apply": "mukhâ",
+    "source": "https://diksiyonaryo.ph/search/mukha"
+  },
+  "mura": {
+    "review": {"múra": "cheap or curse/scold", "murà": "unripe or young"},
+    "source": "https://diksiyonaryo.ph/search/mura"
+  },
+  "ngiti": {
+    "apply": "ngitî",
+    "source": "https://diksiyonaryo.ph/search/ngiti"
+  },
+  "paa": {
+    "apply": "paá",
+    "source": "https://diksiyonaryo.ph/search/paa"
+  },
   "pagod": {
     "review": {"pagód": "tired or fatigued", "págod": "fatigue or exhaustion"},
     "source": "https://diksiyonaryo.ph/word/pagod"
+  },
+  "pako": {
+    "review": {"pakò": "nail (metal fastener)", "pakô": "fern"},
+    "source": "https://diksiyonaryo.ph/search/pako"
+  },
+  "pala": {
+    "review": {"pála": "shovel", "palá": "unexpectedly (particle)", "palâ": "reward or punishment"},
+    "source": "https://diksiyonaryo.ph/search/pala"
+  },
+  "pasa": {
+    "review": {"pása": "pass or baby binder", "pasá": "passed (a test)", "pasâ": "bruise"},
+    "source": "https://diksiyonaryo.ph/search/pasa"
+  },
+  "paso": {
+    "review": {"pasò": "burn or scald", "pasó": "clay pot or expired", "páso": "pace or mountain pass"},
+    "source": "https://diksiyonaryo.ph/search/paso"
+  },
+  "pito": {
+    "review": {"píto": "whistle", "pitó": "seven"},
+    "source": "https://diksiyonaryo.ph/search/pito"
+  },
+  "pula": {
+    "review": {"pulá": "red", "pulà": "criticism or fault-finding"},
+    "source": "https://diksiyonaryo.ph/search/pula"
   },
   "puno": {
     "review": {"punô": "full or filled", "punò": "head, source, or tree"},
     "source": "https://diksiyonaryo.ph/search/puno"
   },
+  "puti": {
+    "review": {"putî": "white", "púti": "killing, harvesting, or picking flowers"},
+    "source": "https://diksiyonaryo.ph/search/puti"
+  },
+  "puto": {
+    "review": {"púto": "steamed rice cake", "putó": "youngest child (Waray)"},
+    "source": "https://diksiyonaryo.ph/search/puto"
+  },
+  "saka": {
+    "review": {"sakâ": "and also or later", "sáka": "farming or farm"},
+    "source": "https://diksiyonaryo.ph/search/saka"
+  },
+  "sakit": {
+    "review": {"sakít": "pain or illness", "sákit": "patient endurance or empathy"},
+    "source": "https://diksiyonaryo.ph/search/sakit"
+  },
+  "sala": {
+    "review": {"sála": "living room, sin, or missed shot", "salá": "loose weave", "salâ": "sprained or dislocated"},
+    "source": "https://diksiyonaryo.ph/search/sala"
+  },
+  "sarap": {
+    "apply": "saráp",
+    "source": "https://diksiyonaryo.ph/search/sarap"
+  },
+  "sariwa": {
+    "apply": "sariwà",
+    "source": "https://diksiyonaryo.ph/search/sariwa"
+  },
+  "sawa": {
+    "review": {"sawá": "python", "sawà": "fed up or tired of", "sawâ": "strongly unwilling"},
+    "source": "https://diksiyonaryo.ph/search/sawa"
+  },
+  "saya": {
+    "review": {"sáya": "skirt", "sayá": "joy or happiness"},
+    "source": "https://diksiyonaryo.ph/search/saya"
+  },
+  "sigaw": {
+    "apply": "sigáw",
+    "source": "https://diksiyonaryo.ph/search/sigaw"
+  },
+  "sila": {
+    "review": {"silá": "they or them", "silà": "sitting cross-legged or snatching food"},
+    "source": "https://diksiyonaryo.ph/search/sila"
+  },
+  "simot": {
+    "apply": "simót",
+    "source": "https://diksiyonaryo.ph/search/simot"
+  },
   "sipa": {
     "review": {"sipà": "kick or the game of sipa", "sípa": "chewing or gulping sound in Kapampangan", "sipâ": "prayer for a deceased relative during a novena"},
     "source": "https://diksiyonaryo.ph/search/sipa"
+  },
+  "sira": {
+    "review": {"sirâ": "broken or out of order", "sirà": "damage or decay"},
+    "source": "https://diksiyonaryo.ph/search/sira"
+  },
+  "suka": {
+    "review": {"sukà": "vinegar", "súka": "vomit"},
+    "source": "https://diksiyonaryo.ph/search/suka"
+  },
+  "sunog": {
+    "review": {"súnog": "fire (destructive)", "sunóg": "burned or burnt"},
+    "source": "https://diksiyonaryo.ph/search/sunog"
+  },
+  "taba": {
+    "review": {"tabâ": "fat or chubbiness", "tabà": "clearing trees for planting"},
+    "source": "https://diksiyonaryo.ph/search/taba"
+  },
+  "tabang": {
+    "apply": "tabáng",
+    "source": "https://diksiyonaryo.ph/search/tabang"
+  },
+  "tala": {
+    "review": {"talà": "star", "talâ": "note, record, or list", "tála": "herb, bird, or overflow"},
+    "source": "https://diksiyonaryo.ph/search/tala"
+  },
+  "tali": {
+    "review": {"talì": "string, rope, or tie", "talî": "calm or homebody", "talí": "silence"},
+    "source": "https://diksiyonaryo.ph/search/tali"
+  },
+  "tama": {
+    "apply": "tamà",
+    "source": "https://diksiyonaryo.ph/search/tama"
+  },
+  "tamis": {
+    "apply": "tamís",
+    "source": "https://diksiyonaryo.ph/search/tamis"
+  },
+  "tanda": {
+    "apply": "tandâ",
+    "source": "https://diksiyonaryo.ph/search/tanda"
+  },
+  "tasa": {
+    "review": {"tása": "cup or rate", "tasá": "sharpening (as a pencil)"},
+    "source": "https://diksiyonaryo.ph/search/tasa"
+  },
+  "tayo": {
+    "review": {"táyo": "we or us (inclusive)", "tayô": "standing posture or stance"},
+    "source": "https://diksiyonaryo.ph/search/tayo"
   },
   "tipid": {
     "apply": "tipíd",
@@ -75,9 +359,41 @@
     "review": {"túbo": "pipe", "tubó": "sugarcane", "tubò": "growth or profit"},
     "source": "https://diksiyonaryo.ph/search/tubo"
   },
+  "tumabang": {
+    "apply": "tumabáng",
+    "source": "https://diksiyonaryo.ph/search/tabang"
+  },
+  "tuwa": {
+    "apply": "tuwâ",
+    "source": "https://diksiyonaryo.ph/search/tuwa"
+  },
+  "tuyo": {
+    "review": {"tuyô": "dry or dried fish", "tuyò": "intentional (regional)"},
+    "source": "https://diksiyonaryo.ph/search/tuyo"
+  },
+  "ubo": {
+    "review": {"ubó": "cough", "ubò": "transplanting crops"},
+    "source": "https://diksiyonaryo.ph/search/ubo"
+  },
+  "ugat": {
+    "apply": "ugát",
+    "source": "https://diksiyonaryo.ph/search/ugat"
+  },
+  "ulan": {
+    "apply": "ulán",
+    "source": "https://diksiyonaryo.ph/search/ulan"
+  },
+  "upo": {
+    "review": {"upô": "sitting or seat", "úpo": "bottle gourd"},
+    "source": "https://diksiyonaryo.ph/search/upo"
+  },
   "wala": {
     "review": {"walâ": "absent, missing, or none", "walá": "left-handed in some Philippine languages", "walà": "open sea"},
     "source": "https://diksiyonaryo.ph/search/wala"
+  },
+  "wika": {
+    "apply": "wikà",
+    "source": "https://diksiyonaryo.ph/search/wika"
   },
   "yelo": {
     "review": {"yélo": "ice"},

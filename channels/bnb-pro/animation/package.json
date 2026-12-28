@@ -1,0 +1,16 @@
+{
+  "name": "bnb-pro",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio src/index.jsx --port=3095",
+    "still": "remotion still src/index.jsx StorybookPreview out/frame.png --gl=angle"
+  },
+  "dependencies": {
+    "three": "0.179.1",
+    "@remotion/cli": "4.0.548",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.548"
+  }
+}

@@ -197,10 +197,11 @@ function makeRadialFeatherAlpha(THREE, seed = 8812) {
   return tex;
 }
 
-function buildMarketStall(THREE, woodTex, awningColorA = 0xc93b3b, awningColorB = 0xf7eedc) {
+function buildMarketStall(THREE, matLib, awningColorA = 0xc93b3b, awningColorB = 0xf7eedc) {
   const g = new THREE.Group();
-  const woodMat = new THREE.MeshStandardMaterial({ map: woodTex, color: 0x6c4427, roughness: 0.82 });
-  const darkWoodMat = new THREE.MeshStandardMaterial({ color: 0x4b2e1a, roughness: 0.86 });
+  const woodMat = matLib.materials.weatheredWood;
+  const darkWoodMat = matLib.materials.darkTimber;
+  const ironMat = matLib.materials.brushedIron;
 
   // Counter base
   const counter = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.86, 1.05), woodMat);
@@ -214,7 +215,7 @@ function buildMarketStall(THREE, woodTex, awningColorA = 0xc93b3b, awningColorB 
   top.castShadow = true;
   g.add(top);
 
-  // Corner posts
+  // Corner posts + iron bracket bands
   for (const px of [-1.22, 1.22]) {
     for (const pz of [-0.46, 0.46]) {
       const h = pz > 0 ? 2.15 : 2.55;
@@ -222,66 +223,86 @@ function buildMarketStall(THREE, woodTex, awningColorA = 0xc93b3b, awningColorB 
       post.position.set(px, h / 2, pz);
       post.castShadow = true;
       g.add(post);
+      const collar = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.08, 0.14), ironMat);
+      collar.position.set(px, 0.94, pz);
+      g.add(collar);
     }
   }
 
-  // Striped fabric awning
+  // Striped woven-cloth fabric awning + fluttering front fringe!
   const stripeCount = 8;
   const sw = 2.95 / stripeCount;
+  const matA = matLib.makeWovenClothMaterial(awningColorA, { side: THREE.DoubleSide });
+  const matB = matLib.makeWovenClothMaterial(awningColorB, { side: THREE.DoubleSide });
+  const fringePivots = [];
   for (let i = 0; i < stripeCount; i++) {
-    const mat = new THREE.MeshStandardMaterial({
-      color: i % 2 === 0 ? awningColorA : awningColorB,
-      roughness: 0.72,
-      side: THREE.DoubleSide,
-    });
+    const mat = i % 2 === 0 ? matA : matB;
+    const x = -1.475 + sw * (i + 0.5);
     const strip = new THREE.Mesh(new THREE.BoxGeometry(sw, 0.04, 1.56), mat);
-    strip.position.set(-1.475 + sw * (i + 0.5), 2.38, 0.08);
+    strip.position.set(x, 2.38, 0.08);
     strip.rotation.x = 0.28;
     strip.castShadow = true;
     g.add(strip);
+
+    const fp = new THREE.Group();
+    fp.position.set(x, 2.15, 0.82);
+    const flap = new THREE.Mesh(new THREE.BoxGeometry(sw - 0.01, 0.22, 0.025), mat);
+    flap.position.y = -0.11;
+    fp.add(flap);
+    g.add(fp);
+    fringePivots.push({ pivot: fp, phase: i * 0.65 });
   }
 
-  // Produce baskets & fruit mounds on counter
-  const fruitColors = [0xe54b4b, 0xf2842d, 0xf4c430, 0x5ca638];
-  const crateMat = new THREE.MeshStandardMaterial({ color: 0x8f6237, roughness: 0.88 });
+  // Wooden crates with glossy shiny apples, oranges, lemons & pears!
+  const fruitColors = [0xd62828, 0xf27f21, 0xf4c430, 0x5ca638];
   for (let i = 0; i < 4; i++) {
     const bx = -0.88 + i * 0.58;
-    const crate = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.14, 0.42), crateMat);
+    const crate = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.14, 0.42), woodMat);
     crate.position.set(bx, 1.00, 0.08);
+    crate.castShadow = true;
     g.add(crate);
-    const fMat = new THREE.MeshStandardMaterial({ color: fruitColors[i], roughness: 0.48 });
+    const fMat = matLib.makeGlossyProduceMaterial(fruitColors[i], { roughness: 0.16 });
     for (let k = 0; k < 5; k++) {
-      const fruit = new THREE.Mesh(new THREE.SphereGeometry(0.085, 10, 8), fMat);
+      const fruit = new THREE.Mesh(new THREE.SphereGeometry(0.085, 14, 10), fMat);
       fruit.position.set(
         bx + ((k % 3) - 1) * 0.11,
         1.10 + (k >= 3 ? 0.07 : 0),
         0.04 + (k >= 3 ? 0.06 : -0.06)
       );
+      fruit.castShadow = true;
       g.add(fruit);
     }
   }
+  g.userData.fringePivots = fringePivots;
   return g;
 }
 
-function buildStoneWell(THREE, stoneTex, woodTex, roofTex) {
+function buildStoneWell(THREE, matLib) {
   const g = new THREE.Group();
-  const stoneMat = new THREE.MeshStandardMaterial({ map: stoneTex, roughness: 0.9 });
-  const woodMat = new THREE.MeshStandardMaterial({ map: woodTex, color: 0x59361f, roughness: 0.82 });
-  const roofMat = new THREE.MeshStandardMaterial({ map: roofTex, roughness: 0.72 });
-  const waterMat = new THREE.MeshStandardMaterial({ color: 0x2c94c8, roughness: 0.18, metalness: 0.15 });
+  const stoneMat = matLib.materials.roughStone;
+  const woodMat = matLib.materials.darkTimber;
+  const roofMat = matLib.materials.terracottaTile;
+  const ironMat = matLib.materials.brushedIron;
+  const brassMat = matLib.materials.polishedBrass;
+  const waterMat = new THREE.MeshStandardMaterial({
+    color: 0x248bc2,
+    roughness: 0.08,
+    metalness: 0.18,
+    envMapIntensity: 1.6,
+  });
 
-  const wall = new THREE.Mesh(new THREE.CylinderGeometry(0.86, 0.94, 0.78, 16), stoneMat);
+  const wall = new THREE.Mesh(new THREE.CylinderGeometry(0.86, 0.94, 0.78, 18), stoneMat);
   wall.position.y = 0.39;
   wall.castShadow = true;
   wall.receiveShadow = true;
   g.add(wall);
 
-  const rim = new THREE.Mesh(new THREE.TorusGeometry(0.84, 0.10, 8, 20), stoneMat);
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(0.84, 0.10, 10, 24), stoneMat);
   rim.rotation.x = Math.PI / 2;
   rim.position.y = 0.78;
   g.add(rim);
 
-  const water = new THREE.Mesh(new THREE.CircleGeometry(0.76, 16), waterMat);
+  const water = new THREE.Mesh(new THREE.CircleGeometry(0.76, 18), waterMat);
   water.rotation.x = -Math.PI / 2;
   water.position.y = 0.62;
   g.add(water);
@@ -292,10 +313,17 @@ function buildStoneWell(THREE, stoneTex, woodTex, roofTex) {
     post.castShadow = true;
     g.add(post);
   }
-  const spindle = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 1.55, 8), woodMat);
+  const spindle = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 1.55, 10), woodMat);
   spindle.rotation.z = Math.PI / 2;
   spindle.position.y = 1.66;
   g.add(spindle);
+  // Brushed iron crank handle
+  const crank = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.28, 0.04), ironMat);
+  crank.position.set(0.86, 1.54, 0);
+  const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.14, 8), brassMat);
+  handle.rotation.z = Math.PI / 2;
+  handle.position.set(0.93, 1.42, 0);
+  g.add(crank, handle);
 
   const roof = new THREE.Mesh(new THREE.ConeGeometry(1.28, 0.92, 4), roofMat);
   roof.rotation.y = Math.PI / 4;
@@ -306,10 +334,10 @@ function buildStoneWell(THREE, stoneTex, woodTex, roofTex) {
   return g;
 }
 
-function buildBench(THREE, woodTex) {
+function buildBench(THREE, matLib) {
   const g = new THREE.Group();
-  const woodMat = new THREE.MeshStandardMaterial({ map: woodTex, color: 0x7a4e2c, roughness: 0.8 });
-  const ironMat = new THREE.MeshStandardMaterial({ color: 0x2a2e3a, roughness: 0.5, metalness: 0.55 });
+  const woodMat = matLib.materials.weatheredWood;
+  const ironMat = matLib.materials.brushedIron;
   const seat = new THREE.Mesh(new THREE.BoxGeometry(1.45, 0.07, 0.44), woodMat);
   seat.position.y = 0.44;
   seat.castShadow = true;
@@ -337,7 +365,7 @@ export function createScene({ THREE, width, height }) {
   // Base sunlit Storybook Village (Zones 1 & 2)
   const env = createStorybookEnvironment(THREE, { preset: 'makulay-day' });
   scene.add(env.group);
-  const { textures } = env.builders;
+  const { textures, matLib } = env.builders;
 
   // Expanded Valley Group (seamless outer meadow + lower lane + Zone 3 village square)
   const valley = new THREE.Group();
@@ -428,21 +456,15 @@ export function createScene({ THREE, width, height }) {
     valley.add(pine);
   }
 
-  // Zone 3: Cobblestone Village Square Plaza (centered around z = +4.6)
-  const cobbleTex = makeCobblestoneTexture(THREE);
+  // Zone 3: Cobblestone Village Square Plaza with damp-crevice PBR contrast!
   const cobbleAlpha = makeRadialFeatherAlpha(THREE, 8812);
-  const plaza = new THREE.Mesh(
-    new THREE.CircleGeometry(4.45, 36),
-    new THREE.MeshStandardMaterial({
-      map: cobbleTex,
-      alphaMap: cobbleAlpha,
-      transparent: true,
-      roughness: 0.92,
-      polygonOffset: true,
-      polygonOffsetFactor: -1,
-      polygonOffsetUnits: -1,
-    })
-  );
+  const plazaMat = matLib.materials.cobblestone.clone();
+  plazaMat.alphaMap = cobbleAlpha;
+  plazaMat.transparent = true;
+  plazaMat.polygonOffset = true;
+  plazaMat.polygonOffsetFactor = -1;
+  plazaMat.polygonOffsetUnits = -1;
+  const plaza = new THREE.Mesh(new THREE.CircleGeometry(4.45, 36), plazaMat);
   plaza.rotation.x = -Math.PI / 2;
   plaza.scale.set(1.06, 0.94, 1);
   plaza.position.set(0.45, 0.015, 4.6);
@@ -466,8 +488,8 @@ export function createScene({ THREE, width, height }) {
   valley.add(sqCottageR);
   occluders.push(sqCottageR);
 
-  // Colorful market stall flanking lower-left square
-  const stall = buildMarketStall(THREE, textures.woodTex);
+  // Colorful market stall flanking lower-left square (woven cloth awning + glossy fruit!)
+  const stall = buildMarketStall(THREE, matLib);
   stall.name = 'village-market-stall';
   stall.position.set(-4.9, groundHeight(-4.9, 8.6) - 0.02, 8.6);
   stall.rotation.y = 0.72;
@@ -475,14 +497,14 @@ export function createScene({ THREE, width, height }) {
   occluders.push(stall);
 
   // Storybook stone well flanking right side of square
-  const well = buildStoneWell(THREE, textures.stoneTex, textures.woodTex, textures.roofTex);
+  const well = buildStoneWell(THREE, matLib);
   well.name = 'village-stone-well';
   well.position.set(5.3, groundHeight(5.3, 1.3) - 0.02, 1.3);
   valley.add(well);
   occluders.push(well);
 
   // Village wooden bench & clustered props
-  const bench = buildBench(THREE, textures.woodTex);
+  const bench = buildBench(THREE, matLib);
   bench.position.set(4.1, groundHeight(4.1, 7.6), 7.6);
   bench.rotation.y = -0.68;
   valley.add(bench);
@@ -696,6 +718,11 @@ export function createScene({ THREE, width, height }) {
   function renderAt(t = 0) {
     const clampedT = Math.max(0, Math.min(DURATION, Number(t) || 0));
     env.update(clampedT);
+    if (stall.userData.fringePivots) {
+      for (const fp of stall.userData.fringePivots) {
+        fp.pivot.rotation.x = Math.sin(clampedT * 3.1 + fp.phase) * 0.14;
+      }
+    }
 
     // Evaluate continuous drone camera first so hero face subtly tracks viewer in key beats
     const camState = applyCamera(camera, cameraTrack.camAt(clampedT));

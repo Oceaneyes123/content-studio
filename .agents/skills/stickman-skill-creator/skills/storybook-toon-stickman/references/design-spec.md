@@ -13,13 +13,13 @@ Source reference: `stickman-skill-creator/artifacts/ref-video.mp4` (`720x1280`, 
 | --- | --- | --- | --- |
 | Feet (ovals) | `0.00 – 0.03` | `0.062 L × 0.028 H × 0.036 W` | Angled outward `±18°`, flat sole resting at `y = 0` |
 | Legs (FK noodle) | `0.02 – 0.66` | radius `0.020`, stance `x = ±0.10` | Dramatic contrast vs. chunky torso; rounded knee spheres |
-| Torso (pill tunic) | `0.64 – 1.13` | height `0.49`, width `~0.34` | Rounded tapered `LatheGeometry` pill, not a thin stick |
-| Waist belt + buckle | `0.70 – 0.76` | buckle `0.088 × 0.072 × 0.024` | Dark leather wrap with protruding chunky gold square frame |
-| Neck / Collar scarf | `1.05 – 1.13` | radius `~0.165` | Warm orange-gold band cleanly bridging tunic and head |
-| Head (egg sphere) | `1.13 – 1.63` | base `r = 0.265`, scale `(1.06, 0.96, 0.94)` | Smooth porcelain cream with rosy blush cheeks |
-| Hat brim | `1.54 – 1.63` | outer `r ≈ 0.32`, tube `r = 0.044` | Thick rounded warm-brown rolled rim |
-| Hat crown | `1.61 – 1.85` | bottom `r = 0.28`, top `r = 0.26` | Rounded flat-top navy cylinder with cream horizontal band |
-| Arms (FK noodle) | shoulder `y = 1.06` | `upper = 0.22`, `lower = 0.21`, `r = 0.019` | Attach at `x = ±0.16`, tiny gold cuff ring before mitten hand |
+| Torso (shirt + pants waist) | `0.64 – 1.13` | height `0.49`, width `~0.34` | Rounded tapered `LatheGeometry` pill: regular crewneck shirt over dark denim/navy pants |
+| Waist belt + buckle | `0.76 – 0.80` | buckle `0.068 × 0.048 × 0.018` | Brown leather strap (`#3D2A20`) with modest brushed-brass hollow buckle (`#C8A24A`) |
+| Neck / Crewneck collar | `1.12 – 1.18` | collar `r ≈ 0.10`, neck `r ≈ 0.07` | Ribbed crewneck trim ring cradling short porcelain neck connector (`#F4EFEA`) |
+| Head (egg sphere) | `1.15 – 1.65` | base `r = 0.265`, scale `(1.06, 0.96, 0.94)` | Smooth porcelain cream with rosy blush cheeks |
+| Hat brim (`straw`, default) | `1.56 – 1.63` | outer `r ≈ 0.43`, scale `(1.06, 1.0, 0.99)` | Wide gently arched braided straw sun-hat brim lifting slightly at front/back |
+| Hat crown (`straw`, default) | `1.58 – 1.85` | base `r = 0.267`, height `0.26` | Rounded golden-wheat dome crown with crimson-red woven ribbon band (`#B8292F`) |
+| Arms (FK noodle) | shoulder `y = 1.06` | `upper = 0.22`, `lower = 0.21`, `r = 0.019` | Sculpted short shirt sleeves rotating cleanly with `shoulder`, emerging into thin dark stick arms |
 | Hands (mittens) | elbow + `0.21` | `r ≈ 0.038`, slight oval + thumb | Dark brown glossy-matte oval mittens |
 
 ### Silhouette Ratio Rule
@@ -41,16 +41,16 @@ Head (~27% of height) + Hat (~17%) + Chunky Tunic (~26%) dominate the upper fram
 | Mustache | `#4E2C1E` | Double-puff warm chocolate brown mustache |
 | Mouth Interior | `#3D151E` | Deep burgundy open smile cavity |
 | Tongue | `#D66A7A` | Soft rounded pink lower tongue |
-| Hat Crown | `#263248` | Navy flat-top rounded cylinder |
-| Hat Band | `#EAE4D3` | Cream horizontal crown stripe |
-| Hat Brim | `#6E3F24` | Thick warm-brown rolled brim |
-| Hat Brim Accent | `#D9A441` | Subtle gold trim ring between brim & crown |
-| Collar Scarf | `#E8961E` | Warm orange-gold wrap at tunic top |
-| Chest Lapel | `#F2ECE4` | Cream V-shaped upper tunic panel + dark center placket |
-| Gold Badge | `#D9A84E` | Small round left-chest button/badge |
-| Tunic Body | `#6A28A8` | Vibrant royal purple chunky pill body |
-| Waist Belt | `#2A1E24` | Dark leather belt strap |
-| Belt Buckle | `#E8B931` | Chunky gold square hollow buckle |
+| Straw Hat Base (`straw`, default) | `#E6C165` | Braided golden-wheat straw dome crown & wide arched brim (`#C6973E` grooves, `#F4DC90` highlights) |
+| Straw Hat Ribbon Band | `#B8292F` | Classic crimson-red woven cloth ribbon (`opts.hatBandColor` configurable) |
+| Boater Variant Crown / Band / Brim | `#263248` / `#EAE4D3` / `#6E3F24` | Optional `hat = 'boater'` navy/cream/brown hat (`#D9A441` gold trim) |
+| Shirt Body (`regular-shirt`, default) | `#3A7EC2` | Matte cotton crewneck t-shirt (`opts.shirtColor` configurable) |
+| Collar & Sleeve Cuff Trim | `#2F6AA6` | Slightly deeper ribbed crewneck collar ring & short-sleeve cuff trim |
+| Stitched Chest Pocket | `#326FAF` | Curved left-chest pocket panel with dashed topstitching |
+| Pants Waist (Lower Torso) | `#2A3950` | Classic dark denim/navy pants (~30% lower torso) with subtle topstitching |
+| Waist Belt (`regular-shirt`) | `#3D2A20` | Pebbled warm dark brown leather belt strap |
+| Belt Buckle (`regular-shirt`) | `#C8A24A` | Modest brushed-brass hollow frame buckle with center prong |
+| Explorer Tunic Variant (`explorer-tunic`) | `#6A28A8` | Optional purple tunic body (`#E8961E` scarf, `#F2ECE4` V-lapel, `#D9A84E` badge, `#E8B931` buckle) |
 | Stick Limbs & Feet | `#2C3042` | Ultra-thin dark navy-charcoal arms, legs, oval shoes |
 | Mitten Hands | `#4A2E1B` | Dark brown oval mitten hands |
 
@@ -142,7 +142,7 @@ function createRimMaterial(THREE, color = 0xffd27a, power = 2.6, strength = 0.65
 ```
 
 ## 5. Facial Rig & 8 Deterministic Expression Presets (`lib/expressions.js`)
-Project facial features radially onto the front surface of the egg head so they hug the curvature cleanly in `front`, `three-quarter`, and `side` views. Keep eye fills (`sclera`, `iris`, `pupil`, `catchlights`) unlit (`MeshBasicMaterial`) so strong rim/key lights never wash out an eyeball. Seat the boater hat tilted slightly back (`y = 0.178, rotX = -0.075`) and brows at pitch `0.395` for clean forehead clearance even when brows peak high.
+Project facial features radially onto the front surface of the egg head so they hug the curvature cleanly in `front`, `three-quarter`, and `side` views. Keep eye fills (`sclera`, `iris`, `pupil`, `catchlights`) unlit (`MeshBasicMaterial`) so strong rim/key lights never wash out an eyeball. Seat the straw hat tilted slightly back (`y = 0.168, rotX = -0.10`) and brows at pitch `0.395` for clean forehead clearance even when brows peak high.
 
 | Preset | Eyes | Brows | Mouth | Secondary Motion |
 | --- | --- | --- | --- | --- |
@@ -159,12 +159,41 @@ Project facial features radially onto the front surface of the egg head so they 
 - **Gaze Tracking:** `(lookX, lookY)` shifts iris/pupil/catchlights clamped strictly inside the sclera radius (`maxOffset = 0.0175`).
 - **Auto-Blink:** Periodic crisp `~0.14s` blink every `~3.1s` (automatically suppressed during `wink` and `joyClosed`, opt out with `autoBlink: false`).
 
-## 6. Costume Variants (Same Hero Rig)
-From `frame_005.png` crowd lineup:
-- **Explorer / Host (default):** Striped navy boater hat, purple tunic, orange scarf, cream V-lapel, gold badge.
+## 6. Costume & Hat Variants (Same Hero Rig)
+Pass `{ outfit, shirtColor, hat, hatBandColor }` to `createStorybookStickman(THREE, opts)`:
+- **Regular Shirt (`regular-shirt`, default):** Everyday matte cotton crewneck t-shirt (`#3A7EC2`, customizable via `opts.shirtColor`), ribbed deeper-blue collar trim (`#2F6AA6`) around a short porcelain neck connector, sculpted rotating short sleeves with dark inner hollows & folded cuffs, stitched left-chest pocket (`#326FAF`), double-stitched bottom hem lip, dark denim/navy pants waist (`#2A3950`), brown leather belt (`#3D2A20`), and modest brushed-brass buckle (`#C8A24A`).
+- **Explorer / Host (`explorer-tunic`, optional variant):** Purple tunic (`#6A28A8`), orange scarf (`#E8961E`), cream V-lapel, gold badge, dark leather belt, chunky polished-gold buckle, and gold wrist cuffs.
+- **Hat Presets:**
+  - `straw` (**default**): Wide-brimmed braided golden-wheat straw hat (`#E6C165`, `#C6973E` woven grooves, `#F4DC90` sunlit fiber highlights) with gently arched brim and crimson-red woven cloth ribbon band (`#B8292F`, configurable via `opts.hatBandColor`).
+  - `boater` (optional): Flat-top navy boater crown (`#263248`), cream stripe (`#EAE4D3`), warm brown rolled brim (`#6E3F24`), and gold trim ring (`#D9A441`).
+  - `none`: Hatless porcelain egg head.
 - **Chef:** Tall puffy white toque, white double-breasted jacket, dark neckerchief.
 - **Striped Pajama / Sailor:** Blue-and-white vertical striped tunic, matching flat cap.
 - **Knight / Action:** Hero tunic paired with stylized cel-shaded katana or battle axe (`frame_008.png`–`frame_010.png`).
+
+### Multi-Career Uniform & Accessory Catalog (`lib/careers.js`)
+Call `createCareerStickman(THREE, { career, materials, ...opts })` (`career` in `CAREER_NAMES`):
+
+| Career | Uniform (`wovenCloth` / Suit) | Headwear & Face | Accessories | Default Expr |
+| --- | --- | --- | --- | --- |
+| `villager` | Default `regular-shirt` blue crewneck + denim pants | Braided straw hat, crimson band, mustache | Stitched pocket, leather belt | `happy` |
+| `chef` | Double-breasted white chef jacket (`#F5F5F7`), twin button rows, white apron, crimson neckerchief (`#C93138`) | Tall puffy pleated white chef toque (`#FAFAFC`), mustache, amber eyes (`#C6822A`) | Brushed-iron frying pan (with sunny-side-up egg) & wooden spoon | `happy` |
+| `doctor` | Open white lab coat (`#F4F7FA`) over teal scrub shirt (`#1F8A8C`), pen pocket & ID badge | Gold-rimmed glasses (`polishedBrass`, open frames — zero glare) + head-mirror band, clean-shaven, teal eyes | Stethoscope around neck + wooden clipboard (`weatheredWood`) | `happy` |
+| `firefighter` | Matte navy-charcoal turnout coat (`#262B38`) with hi-vis yellow/silver reflective bands (`#E8DF38`) & storm flap clasps | Glossy red helmet (`#CC2929`, `r=0.24`), rear neck guard, gold front shield, mustache | Firefighter axe (`weatheredWood` handle, red poll, `brushedIron` blade) | `determined` |
+| `engineer` | Neon-orange hi-vis safety vest (`#F06E1B`) with silver stripes over blue work shirt (`#355C8C`), leather tool belt & pouches | Glossy yellow hard hat (`#F5C422`, `r=0.22`) with center crest rib & visor, clean-shaven | Brushed-iron wrench & rolled white blueprint scroll w/ ribbon | `wink` |
+| `police` | Navy uniform shirt (`#1F355E`), dark tie (`#141B2E`), gold chest shield badge, leather duty belt & buckle | Peaked navy cap with glossy black visor & gold front emblem, mustache | Walkie-talkie radio w/ `brushedIron` antenna & green LED | `skeptical` |
+| `astronaut` | Puffy white EVA suit (`#F0F3F8`), quilted seams, blue/red mission stripes, white space boots | Clear glossy bubble dome (`MeshPhysicalMaterial`, `opacity=0.22`, `depthWrite=false`), metallic neck ring, antenna, clean-shaven | Chest life-support control box, white/`brushedIron` jetpack & mission flag | `surprised` |
+| `teacher` *(female default)* | Burgundy knit cardigan (`#8C2D42`) over cream blouse w/ Peter Pan collar & pearl buttons, navy pleated `skirt` (`#243456`) | Chestnut `bun` w/ gold hair tie & wisps, lashes, gold-rimmed reading glasses | Wooden pointer, burgundy hardcover textbook & glossy red apple | `happy` |
+| `scientist` *(female default)* | White lab coat over ribbed lavender turtleneck (`#7B4FA3`), pen/highlighter pocket, atom lapel pin, slate pants | Auburn `ponytail` w/ scrunchie, lashes, clear cyan-frame lab safety goggles on forehead | Glowing emerald glass Erlenmeyer flask w/ rising bubbles | `surprised` |
+| `pilot` *(female default)* | Tailored navy captain jacket (`#1C2F54`), white shirt V-front, gold epaulettes, chest wings badge, crimson silk scarf | Espresso-black `bob`, lashes, peaked navy pilot cap w/ glossy black visor & gold wing emblem | Dark leather flight logbook w/ brass compass emblem | `wink` |
+| `artist` *(female default)* | Breton navy/cream striped shirt under paint-splattered denim smock & flared denim `skirt` (`#3E6294`) | Honey-blonde `pigtails` w/ crimson ties, lashes, tilted crimson French beret | Wooden paint palette w/ glossy paint dabs & teal-tipped paintbrush | `joyClosed` |
+
+### Reusable Female Character Styling Hooks (`createStorybookStickman`)
+All careers (and the default `villager`) accept these backwards-compatible options:
+- `gender`: `'male' | 'female'` (default `'male'`; `'female'` defaults to `showMustache: false`, `showLashes: true`, `hairStyle: 'ponytail'`, and slightly warmer rose blush).
+- `showLashes`: `true | false` — 3 crisp curved `#12131A` outer-upper lashes attached to each eye's open `scaleGroup` so they auto-hide during `wink` and `joyClosed` and squash smoothly on auto-blink.
+- `hairStyle`: `'none' | 'ponytail' | 'bob' | 'bun' | 'pigtails'` (plus `hairColor`, `hairAccentColor`) — sculpted smooth 3D hairstyles with `#12131A` ink outlines and warm Fresnel rim glow designed to clear hats, helmets, and caps.
+- `lowerStyle`: `'pants' | 'skirt'` (plus `skirtColor`) — flared pleated A-line skirt wrapped cleanly around waist above knees.
 
 ## 7. Three Signature Environment & Lighting Moods (`lib/environments.js`)
 
@@ -199,3 +228,33 @@ Match the bold viral Tagalog/English pop caption style from `frame_001.png`–`f
 - **Fill:** Crisp white (`#FFFFFF`) for active spoken word; warm orange-gold gradient (`#FFE26A -> #FF8A2B`) for headline banners.
 - **Stroke / Outer Bubble:** Thick dark indigo-navy outline (`#1A102B`, `8–12px` stroke order behind fill) + soft drop shadow (`0 6px 14px rgba(10, 5, 22, 0.55)`).
 - **Placement:** Center horizontal, lower third (`y ≈ 72%–78%` from top) for single-word pop captions; scale punch `0.85 -> 1.08 -> 1.0` over `0.12s` on word onset.
+
+## 10. PBR Material Contrast & Living World Micro-Motion (`lib/materials.js`, v1.3)
+
+Every surface uses seeded procedural `map`, `bumpMap`, and `roughnessMap` (`NoColorSpace`, `material.roughness = 1.0`) paired with a lightweight procedural equirectangular `scene.environment` (`createProceduralEnvMap`) so specular glints, metallic reflections, and matte absorption separate unmistakably.
+
+| Category | Token | Metalness | Roughness | Usage |
+| --- | --- | --- | --- | --- |
+| Rough / Matte Natural | `roughStone` | `0.00` | `0.86–0.96` | Cottage foundation, windmill base, stone well, mossy boulders, stepping stones |
+| Rough / Matte Natural | `cobblestone` | `0.00` | `0.58` damp / `0.84–0.95` tops | Village square plaza with damp mortar crevice sheen |
+| Rough / Matte Natural | `roughBark` | `0.00` | `0.88–0.96` | Deep furrowed oak/pine trunks, roots, limbs, firewood bark |
+| Rough / Matte Natural | `weatheredWood` / `darkTimber` | `0.00` | `0.84–0.95` | Fences, timber beams, rafters, barrel staves, market crates, bench planks |
+| Rough / Matte Natural | `matteStucco` | `0.00` | `0.88–0.96` | Half-timbered cottage upper walls, windmill tower |
+| Rough / Matte Natural | `braidedStraw` | `0.00` | `0.80–0.94` | Concentric braided golden-wheat coils on default wide-brimmed straw hat |
+| Semi-Matte / Painted | `terracottaTile` | `0.02` | `0.45–0.78` | Scalloped barrel-tile roofs (sun-warmed ridge sheen vs shadowed valley) |
+| Semi-Matte / Painted | `paintedWood` | `0.02` | `0.54–0.56` | Cottage shutters, doors, window frames |
+| Semi-Matte / Leather | `leather` | `0.04` | `0.40–0.54` | Hero waist belt strap, hat brim, mitten hands |
+| Cloth / Fabric | `wovenCloth` | `0.00` | `0.85–0.92` | Crosshatch weave on hero crewneck shirt (`regular-shirt`), explorer tunic variant, boater crown, windmill sails, market awning, banderitas, snowman scarf |
+| Metal | `brushedIron` | `0.88` | `0.22–0.38` | Barrel hoops, streetlamp posts, door/shutter hinge straps, windmill hub & blade clamps, well crank |
+| Metal | `polishedBrass` | `0.92` | `0.18–0.28` | Hero belt buckle, chest badge, hat trim, cuffs, doorknobs, lamp finials, windmill hub bolts & rivets |
+| Glossy / Glass | `glossyGlass` | `0.16` | `0.08` | Cottage window panes, streetlamp lantern panes (crisp specular + warm interior glow) |
+| Glossy / Ceramic | `glossyProduce` / `glazedTerracotta` | `0.04` | `0.16–0.24` | Shiny apples/oranges/pears in market crates, glazed terracotta doorway pots |
+| Satin Skin | `smoothPorcelain` | `0.02` | `0.34` | Hero egg head & matching eyelid hoods (clean satin contrast vs matte cloth tunic) |
+
+### Deterministic Ambient Micro-Motion (Pure Function of `t`)
+1. **Travelling Wind Wave:** Custom vertex sway shader (`onBeforeCompile`) on instanced curved 3-blade grass tufts (`780+` instances), curved-stem wildflowers (`240`), and lavender sprigs (`42`) driven by `uWindTime`.
+2. **Tree & Shrub Canopy Breeze Sway:** Independent phase-shifted `rotZ/rotX ±0.020–0.026 rad` across branching oak canopies, scalloped 6-tier pines, and foundation shrubs.
+3. **Cloth & Fabric Flutter:** Subtle breeze flutter on windmill woven-cloth sails, market awning fringe, fiesta *banderitas*, and snowman knit scarf tail.
+4. **Rising Chimney Smoke Puffs:** 6 soft translucent cream-white puffs per cottage chimney rising, drifting, expanding, and fading via pure modulo of `t`.
+5. **Warm Window & Lantern Flicker:** Subtle organic candle wave (`±7%`) on warm glowing window emissive intensities and point lights.
+6. **Living Particles:** 3 flapping-wing colorful butterflies tracing Lissajous paths over wildflowers + sunlit pollen (`makulay-day`), falling snow (`malambot-night`), rising golden embers (`sunset-fiesta`).

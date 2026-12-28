@@ -22,6 +22,7 @@ import {
   pathCenterX,
   mulberry32,
 } from '../skills/storybook-toon-stickman/lib/environments.js';
+import { createStorybookMaterialLibrary } from '../skills/storybook-toon-stickman/lib/materials.js';
 
 export {
   EXPRESSION_NAMES,
@@ -94,7 +95,7 @@ export function createRimMaterial(THREE, color = 0xffd27a, power = 2.6, strength
   });
 }
 
-function addWithFx(
+export function addWithFx(
   THREE,
   parent,
   geometry,
@@ -148,18 +149,248 @@ function makeHeadTexture(THREE) {
   return tex;
 }
 
-function makeBlushTexture(THREE) {
+function makeBlushTexture(THREE, warmer = false) {
   const s = 128;
   const canvas = document.createElement('canvas');
   canvas.width = s;
   canvas.height = s;
   const ctx = canvas.getContext('2d');
   const g = ctx.createRadialGradient(s / 2, s / 2, 4, s / 2, s / 2, s / 2);
-  g.addColorStop(0.0, 'rgba(232, 118, 122, 0.92)');
-  g.addColorStop(0.55, 'rgba(234, 146, 146, 0.45)');
-  g.addColorStop(1.0, 'rgba(234, 146, 146, 0.0)');
+  if (warmer) {
+    g.addColorStop(0.0, 'rgba(240, 108, 128, 0.96)');
+    g.addColorStop(0.55, 'rgba(242, 140, 152, 0.52)');
+    g.addColorStop(1.0, 'rgba(242, 140, 152, 0.0)');
+  } else {
+    g.addColorStop(0.0, 'rgba(232, 118, 122, 0.92)');
+    g.addColorStop(0.55, 'rgba(234, 146, 146, 0.45)');
+    g.addColorStop(1.0, 'rgba(234, 146, 146, 0.0)');
+  }
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, s, s);
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.needsUpdate = true;
+  return tex;
+}
+
+function shadeHexColor(THREE, hex, lightnessMult = 0.84, satMult = 1.02) {
+  const c = new THREE.Color(hex);
+  const hsl = { h: 0, s: 0, l: 0 };
+  c.getHSL(hsl);
+  c.setHSL(
+    hsl.h,
+    Math.max(0, Math.min(1, hsl.s * satMult)),
+    Math.max(0, Math.min(1, hsl.l * lightnessMult))
+  );
+  return `#${c.getHexString()}`;
+}
+
+function makeRibbedCollarBump(THREE) {
+  const w = 256;
+  const h = 64;
+  const canvas = document.createElement('canvas');
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#707070';
+  ctx.fillRect(0, 0, w, h);
+  for (let x = 0; x < w; x += 4) {
+    ctx.fillStyle = '#D8D8D8';
+    ctx.fillRect(x, 0, 2, h);
+    ctx.fillStyle = '#3A3A3A';
+    ctx.fillRect(x + 2, 0, 2, h);
+  }
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.NoColorSpace;
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(3, 1);
+  tex.needsUpdate = true;
+  return tex;
+}
+
+function makePocketTexture(THREE, shirtColor = '#3A7EC2') {
+  const s = 128;
+  const canvas = document.createElement('canvas');
+  canvas.width = s;
+  canvas.height = s;
+  const ctx = canvas.getContext('2d');
+
+  const pocketBase = shadeHexColor(THREE, shirtColor, 0.89, 1.02);
+  const pocketBand = shadeHexColor(THREE, shirtColor, 0.78, 1.04);
+  const stitch = shadeHexColor(THREE, shirtColor, 1.34, 0.70);
+
+  ctx.fillStyle = pocketBase;
+  ctx.fillRect(0, 0, s, s);
+
+  // Folded top pocket hem band
+  ctx.fillStyle = pocketBand;
+  ctx.fillRect(0, 0, s, 26);
+
+  // Subtle vertical cotton knit texture
+  ctx.fillStyle = 'rgba(255,255,255,0.035)';
+  for (let x = 0; x < s; x += 8) ctx.fillRect(x, 0, 2, s);
+
+  // Crisp stitched border & top hem double-stitch
+  ctx.strokeStyle = stitch;
+  ctx.lineWidth = 4;
+  ctx.setLineDash([8, 6]);
+  ctx.beginPath();
+  ctx.moveTo(8, 22);
+  ctx.lineTo(s - 8, 22);
+  ctx.stroke();
+
+  ctx.strokeRect(8, 8, s - 16, s - 16);
+  ctx.setLineDash([]);
+
+  // Crisp dark comic border outline along edges
+  ctx.strokeStyle = 'rgba(18, 19, 26, 0.62)';
+  ctx.lineWidth = 6;
+  ctx.strokeRect(3, 3, s - 6, s - 6);
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.needsUpdate = true;
+  return tex;
+}
+
+function makeRegularShirtTexture(THREE, shirtColor = '#3A7EC2') {
+  const w = 1024;
+  const h = 512;
+  const canvas = document.createElement('canvas');
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext('2d');
+  const rand = mulberry32(90210);
+
+  // Matches torsoGeo LatheGeometry UV: y = -0.025 (bottom, canvas y = h) .. 0.496 (top, canvas y = 0)
+  const yToCanvas = (y) => (1 - THREE.MathUtils.clamp((y + 0.025) / 0.521, 0, 1)) * h;
+  const waistY = yToCanvas(0.132);
+  const fx = w * 0.5;
+
+  const shirtTop = shadeHexColor(THREE, shirtColor, 1.12, 0.96);
+  const shirtMid = new THREE.Color(shirtColor).getStyle();
+  const shirtBot = shadeHexColor(THREE, shirtColor, 0.80, 1.04);
+  const collarTrim = shadeHexColor(THREE, shirtColor, 0.78, 1.06);
+  const stitch = shadeHexColor(THREE, shirtColor, 1.35, 0.70);
+
+  // Upper torso: everyday matte cotton crewneck t-shirt
+  const shirtGrad = ctx.createLinearGradient(0, 0, 0, waistY);
+  shirtGrad.addColorStop(0.0, shirtTop);
+  shirtGrad.addColorStop(0.55, shirtMid);
+  shirtGrad.addColorStop(1.0, shirtBot);
+  ctx.fillStyle = shirtGrad;
+  ctx.fillRect(0, 0, w, waistY + 6);
+
+  // Subtle cotton jersey knit vertical lines & organic speckle
+  for (let x = 0; x < w; x += 12) {
+    ctx.fillStyle = x % 24 === 0 ? 'rgba(255,255,255,0.028)' : 'rgba(0,0,0,0.022)';
+    ctx.fillRect(x, 0, 2, waistY);
+  }
+  for (let i = 0; i < 650; i++) {
+    const gx = rand() * w;
+    const gy = rand() * waistY;
+    ctx.fillStyle = rand() > 0.5 ? 'rgba(255,255,255,0.035)' : 'rgba(12,18,28,0.035)';
+    ctx.fillRect(gx, gy, 3, 2);
+  }
+
+  // Subtle side seams (u = 0.25 and u = 0.75)
+  ctx.strokeStyle = 'rgba(18, 28, 44, 0.22)';
+  ctx.lineWidth = 3;
+  for (const sx of [w * 0.25, w * 0.75]) {
+    ctx.beginPath();
+    ctx.moveTo(sx, 0);
+    ctx.lineTo(sx, waistY);
+    ctx.stroke();
+  }
+
+  // Gentle crewneck front collar shadow scoop (frames the 3D ribbed collar cleanly)
+  ctx.fillStyle = collarTrim;
+  ctx.beginPath();
+  ctx.ellipse(fx, yToCanvas(0.476), 148, 30, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(18, 19, 26, 0.30)';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.ellipse(fx, yToCanvas(0.476), 152, 33, 0, 0.12 * Math.PI, 0.88 * Math.PI);
+  ctx.stroke();
+
+  // Soft cast shadow on left chest beneath 3D pocket (matches pocketMesh theta = 0.415)
+  const px = fx + Math.round((0.415 / (Math.PI * 2)) * w);
+  const py = yToCanvas(0.306);
+  ctx.fillStyle = 'rgba(12, 22, 36, 0.20)';
+  ctx.beginPath();
+  ctx.roundRect(px - 33, py - 30, 70, 72, [2, 2, 10, 10]);
+  ctx.fill();
+
+  // Double-stitched bottom shirt hem seam sitting cleanly above the 3D hem lip
+  const hemY1 = yToCanvas(0.163);
+  const hemY2 = yToCanvas(0.153);
+  ctx.strokeStyle = stitch;
+  ctx.lineWidth = 2.6;
+  ctx.setLineDash([12, 7]);
+  ctx.beginPath();
+  ctx.moveTo(0, hemY1);
+  ctx.lineTo(w, hemY1);
+  ctx.moveTo(0, hemY2);
+  ctx.lineTo(w, hemY2);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Lower torso (~30%): classic dark denim/navy everyday pants (#2A3950)
+  const pantsGrad = ctx.createLinearGradient(0, waistY, 0, h);
+  pantsGrad.addColorStop(0.0, '#2F4059');
+  pantsGrad.addColorStop(0.45, '#2A3950');
+  pantsGrad.addColorStop(1.0, '#1D283A');
+  ctx.fillStyle = pantsGrad;
+  ctx.fillRect(0, waistY, w, h - waistY);
+
+  // Subtle diagonal denim twill texture
+  ctx.strokeStyle = 'rgba(255,255,255,0.032)';
+  ctx.lineWidth = 2;
+  for (let x = -h; x < w + h; x += 14) {
+    ctx.beginPath();
+    ctx.moveTo(x, waistY);
+    ctx.lineTo(x + (h - waistY) * 0.42, h);
+    ctx.stroke();
+  }
+
+  // Soft shadow lip directly beneath shirt hem / belt line
+  const waistShadow = ctx.createLinearGradient(0, waistY - 2, 0, waistY + 26);
+  waistShadow.addColorStop(0.0, 'rgba(10, 14, 22, 0.50)');
+  waistShadow.addColorStop(1.0, 'rgba(10, 14, 22, 0.0)');
+  ctx.fillStyle = waistShadow;
+  ctx.fillRect(0, waistY - 2, w, 28);
+
+  // Classic jeans topstitching (front fly J-curve + subtle curved hip pocket arcs)
+  ctx.strokeStyle = 'rgba(196, 162, 106, 0.52)';
+  ctx.lineWidth = 3;
+  ctx.setLineDash([7, 5]);
+  // Front fly seam
+  ctx.beginPath();
+  ctx.moveTo(fx, waistY + 18);
+  ctx.lineTo(fx, h - 18);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(fx + 14, waistY + 22);
+  ctx.lineTo(fx + 14, h - 54);
+  ctx.quadraticCurveTo(fx + 14, h - 38, fx, h - 34);
+  ctx.stroke();
+  // Front hip pocket openings
+  for (const s of [-1, 1]) {
+    ctx.beginPath();
+    ctx.moveTo(fx + s * 104, waistY + 22);
+    ctx.quadraticCurveTo(fx + s * 136, waistY + 56, fx + s * 176, waistY + 54);
+    ctx.stroke();
+  }
+  ctx.setLineDash([]);
+
+  // Subtle belt loops rising across the upper denim band
+  ctx.fillStyle = '#233045';
+  for (const lx of [fx - 130, fx + 130, w * 0.25, w * 0.75, 4]) {
+    ctx.fillRect(lx - 7, waistY - 2, 14, 34);
+  }
+
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.needsUpdate = true;
@@ -239,7 +470,7 @@ function makeTunicTexture(THREE) {
   return tex;
 }
 
-function makeIrisTexture(THREE) {
+function makeIrisTexture(THREE, baseColor = null) {
   const s = 256;
   const canvas = document.createElement('canvas');
   canvas.width = s;
@@ -248,14 +479,28 @@ function makeIrisTexture(THREE) {
   const cx = s / 2;
   const cy = s / 2;
 
-  ctx.fillStyle = '#0D5259';
+  let outerRing = '#0D5259';
+  let innerGlow = '#44DDD2';
+  let midColor = '#1FA3A3';
+  let rimColor = '#127078';
+  let deepEdge = '#0B3A40';
+
+  if (baseColor) {
+    midColor = new THREE.Color(baseColor).getStyle();
+    innerGlow = shadeHexColor(THREE, baseColor, 1.38, 0.95);
+    rimColor = shadeHexColor(THREE, baseColor, 0.72, 1.05);
+    outerRing = shadeHexColor(THREE, baseColor, 0.50, 1.06);
+    deepEdge = shadeHexColor(THREE, baseColor, 0.36, 1.08);
+  }
+
+  ctx.fillStyle = outerRing;
   ctx.fillRect(0, 0, s, s);
 
   const g = ctx.createRadialGradient(cx, cy, s * 0.14, cx, cy, s * 0.5);
-  g.addColorStop(0.0, '#44DDD2');
-  g.addColorStop(0.55, '#1FA3A3');
-  g.addColorStop(0.85, '#127078');
-  g.addColorStop(1.0, '#0B3A40');
+  g.addColorStop(0.0, innerGlow);
+  g.addColorStop(0.55, midColor);
+  g.addColorStop(0.85, rimColor);
+  g.addColorStop(1.0, deepEdge);
   ctx.fillStyle = g;
   ctx.beginPath();
   ctx.arc(cx, cy, s * 0.5, 0, Math.PI * 2);
@@ -271,68 +516,189 @@ function makeIrisTexture(THREE) {
 // Hero Character Rig ("Cartoon-PBR Hybrid Stickman")
 // ---------------------------------------------------------------------------
 
-export function createStorybookStickman(THREE) {
+export function createStorybookStickman(THREE, opts = {}) {
+  const gender = opts.gender === 'female' ? 'female' : 'male';
+  const isFemale = gender === 'female';
+  const {
+    outfit = 'regular-shirt',
+    shirtColor = '#3A7EC2',
+    hat = 'straw',
+    hatBandColor = '#B8292F',
+    showMustache = !isFemale,
+    showLashes = isFemale,
+    hairStyle = isFemale ? 'ponytail' : 'none',
+    hairColor = '#4E2C1E',
+    hairAccentColor = '#C93B4B',
+    lowerStyle = 'pants',
+    skirtColor = '#283858',
+    eyeColor = null,
+    materials = null,
+    torsoMatOverride = null,
+    sleeveColor = null,
+    sleeveCuffColor = null,
+    showPocket = true,
+    showBelt = true,
+    showCollar = true,
+    showSleeves = true,
+    handColor = null,
+    limbColor = null,
+    bootColor = null,
+    footScale = 1.0,
+    pantsColor = null,
+    beltColor = null,
+    buckleColor = null,
+  } = opts;
+  const isRegularShirt = outfit !== 'explorer-tunic';
+
   const rimMat = createRimMaterial(THREE, 0xffdc88, 2.15, 0.95);
   const hatRimMat = createRimMaterial(THREE, 0xffe59e, 2.05, 0.92);
+  const heroMatLib = materials || createStorybookMaterialLibrary(THREE, { preset: 'makulay-day', seed: 4099 });
 
   const headTex = makeHeadTexture(THREE);
-  const blushTex = makeBlushTexture(THREE);
-  const tunicTex = makeTunicTexture(THREE);
-  const irisTex = makeIrisTexture(THREE);
+  const blushTex = makeBlushTexture(THREE, isFemale);
+  const torsoTex = torsoMatOverride
+    ? null
+    : isRegularShirt
+      ? makeRegularShirtTexture(THREE, shirtColor)
+      : makeTunicTexture(THREE);
+  const irisTex = makeIrisTexture(THREE, eyeColor);
 
+  // Smooth satin porcelain head (clean contrast against matte woven cloth & shiny brass!)
   const headMat = new THREE.MeshStandardMaterial({
     map: headTex,
-    roughness: 0.48,
+    roughness: 0.34,
     metalness: 0.02,
     emissive: 0x2e231d,
-    emissiveIntensity: 0.22,
+    emissiveIntensity: 0.20,
+    envMapIntensity: 0.62,
   });
-  const tunicMat = new THREE.MeshStandardMaterial({
-    map: tunicTex,
-    roughness: 0.52,
-    metalness: 0.04,
+  // Matte cotton woven cloth torso (regular shirt + denim pants, or explorer tunic variant, or custom override)
+  const tunicMat = torsoMatOverride || new THREE.MeshStandardMaterial({
+    map: torsoTex,
+    bumpMap: heroMatLib.textures.wovenCloth.bumpMap,
+    bumpScale: isRegularShirt ? 0.013 : 0.015,
+    roughness: isRegularShirt ? 0.88 : 0.87,
+    metalness: 0.0,
+    envMapIntensity: 0.22,
   });
+  const activeSleeveHex = sleeveColor || shirtColor;
+  const collarHex = sleeveCuffColor || shadeHexColor(THREE, activeSleeveHex, 0.82, 1.04);
+  const sleeveMat = new THREE.MeshStandardMaterial({
+    color: activeSleeveHex,
+    bumpMap: heroMatLib.textures.wovenCloth.bumpMap,
+    bumpScale: 0.013,
+    roughness: 0.88,
+    metalness: 0.0,
+    envMapIntensity: 0.22,
+  });
+  const collarMat = isRegularShirt && showCollar
+    ? new THREE.MeshStandardMaterial({
+        color: collarHex,
+        bumpMap: makeRibbedCollarBump(THREE),
+        bumpScale: 0.016,
+        roughness: 0.90,
+        metalness: 0.0,
+        envMapIntensity: 0.20,
+      })
+    : null;
+  const sleeveCuffMat = isRegularShirt
+    ? new THREE.MeshStandardMaterial({
+        color: collarHex,
+        bumpMap: heroMatLib.textures.wovenCloth.bumpMap,
+        bumpScale: 0.014,
+        roughness: 0.89,
+        metalness: 0.0,
+        envMapIntensity: 0.20,
+      })
+    : null;
+  const pocketMat = isRegularShirt && showPocket
+    ? new THREE.MeshStandardMaterial({
+        map: makePocketTexture(THREE, shirtColor),
+        bumpMap: heroMatLib.textures.wovenCloth.bumpMap,
+        bumpScale: 0.013,
+        roughness: 0.88,
+        metalness: 0.0,
+        envMapIntensity: 0.22,
+        polygonOffset: true,
+        polygonOffsetFactor: -1,
+        polygonOffsetUnits: -1,
+      })
+    : null;
+  // Matte woven cloth boater crown & band
   const hatCrownMat = new THREE.MeshStandardMaterial({
     color: 0x263248,
-    roughness: 0.56,
-    metalness: 0.06,
+    bumpMap: heroMatLib.textures.wovenCloth.bumpMap,
+    bumpScale: 0.014,
+    roughness: 0.86,
+    metalness: 0.0,
+    envMapIntensity: 0.22,
   });
   const hatBandMat = new THREE.MeshStandardMaterial({
     color: 0xeae4d3,
-    roughness: 0.62,
-    metalness: 0.02,
+    bumpMap: heroMatLib.textures.wovenCloth.bumpMap,
+    bumpScale: 0.012,
+    roughness: 0.88,
+    metalness: 0.0,
+    envMapIntensity: 0.20,
   });
+  // Semi-gloss pebbled leather brim, belt & mittens
   const hatBrimMat = new THREE.MeshStandardMaterial({
     color: 0x6e3f24,
+    bumpMap: heroMatLib.textures.leather.bumpMap,
+    bumpScale: 0.012,
     roughness: 0.46,
-    metalness: 0.05,
-  });
-  const goldMat = new THREE.MeshStandardMaterial({
-    color: 0xe8b931,
-    roughness: 0.28,
-    metalness: 0.72,
-  });
-  const badgeMat = new THREE.MeshStandardMaterial({
-    color: 0xd9a84e,
-    roughness: 0.34,
-    metalness: 0.55,
-  });
-  const limbMat = new THREE.MeshStandardMaterial({
-    color: 0x414866,
-    roughness: 0.46,
-    metalness: 0.08,
-  });
-  const handMat = new THREE.MeshStandardMaterial({
-    color: 0x4a2e1b,
-    roughness: 0.48,
     metalness: 0.04,
+    envMapIntensity: 0.56,
+  });
+  const beltLeatherMat = new THREE.MeshStandardMaterial({
+    color: beltColor !== null ? beltColor : (isRegularShirt ? 0x3d2a20 : 0x2d1e24),
+    bumpMap: heroMatLib.textures.leather.bumpMap,
+    bumpScale: 0.014,
+    roughness: isRegularShirt ? 0.48 : 0.44,
+    metalness: 0.04,
+    envMapIntensity: 0.62,
+  });
+  // Brushed brass buckle for regular-shirt vs polished brass for explorer-tunic
+  const regularBuckleMat = new THREE.MeshStandardMaterial({
+    color: buckleColor !== null ? buckleColor : 0xc8a24a,
+    bumpMap: heroMatLib.textures.polishedBrass.bumpMap,
+    bumpScale: 0.008,
+    roughness: 0.28,
+    metalness: 0.86,
+    envMapIntensity: 1.32,
+  });
+  const goldMat = heroMatLib.materials.polishedBrass;
+  const badgeMat = heroMatLib.materials.polishedBrass;
+  // Crisp satin dark navy-charcoal stick limbs & leather-sheen shoes
+  const limbMat = new THREE.MeshStandardMaterial({
+    color: limbColor !== null ? limbColor : 0x3b425d,
+    roughness: 0.44,
+    metalness: limbColor !== null ? 0.06 : 0.14,
+    envMapIntensity: 0.52,
+  });
+  const bootMat = bootColor !== null
+    ? new THREE.MeshStandardMaterial({
+        color: bootColor,
+        roughness: 0.36,
+        metalness: 0.06,
+        envMapIntensity: 0.62,
+      })
+    : limbMat;
+  const handMat = new THREE.MeshStandardMaterial({
+    color: handColor !== null ? handColor : 0x4a2e1b,
+    bumpMap: heroMatLib.textures.leather.bumpMap,
+    bumpScale: 0.012,
+    roughness: 0.46,
+    metalness: 0.04,
+    envMapIntensity: 0.56,
   });
   const inkDarkMat = new THREE.MeshBasicMaterial({ color: 0x111318 });
   const browMat = new THREE.MeshBasicMaterial({ color: 0x1a1b22 });
   const mustacheMat = new THREE.MeshStandardMaterial({
     color: 0x4e2c1e,
-    roughness: 0.58,
-    metalness: 0.02,
+    roughness: 0.62,
+    metalness: 0.0,
+    envMapIntensity: 0.25,
   });
   // Zero glare / zero specular blowout on eyeballs!
   const scleraMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
@@ -342,10 +708,11 @@ export function createStorybookStickman(THREE) {
   // Lit porcelain matching the egg head shader response (zero unlit white sticker box!)
   const lidPorcelainMat = new THREE.MeshStandardMaterial({
     color: 0xf1ebe4,
-    roughness: 0.48,
+    roughness: 0.34,
     metalness: 0.02,
     emissive: 0x2e231d,
-    emissiveIntensity: 0.22,
+    emissiveIntensity: 0.20,
+    envMapIntensity: 0.62,
   });
   const mouthInMat = new THREE.MeshBasicMaterial({ color: 0x3d151e });
   const tongueMat = new THREE.MeshBasicMaterial({ color: 0xd66a7a });
@@ -398,23 +765,149 @@ export function createStorybookStickman(THREE) {
   torsoGeo.rotateY(Math.PI);
   addWithFx(THREE, spine, torsoGeo, tunicMat, { outlineWidth: 0.013, rimMat });
 
-  // Gold belt buckle
-  const buckleGroup = new THREE.Group();
-  buckleGroup.position.set(0, 0.092, 0.174);
-  addWithFx(THREE, buckleGroup, new THREE.BoxGeometry(0.09, 0.072, 0.02), goldMat, { outlineWidth: 0.004 });
-  buckleGroup.add(new THREE.Mesh(new THREE.BoxGeometry(0.048, 0.036, 0.024), inkDarkMat));
-  spine.add(buckleGroup);
+  if (isRegularShirt) {
+    if (showBelt) {
+      // Clean everyday leather belt sitting over the denim pants waist
+      const beltStrap = new THREE.Mesh(
+        new THREE.TorusGeometry(0.169, 0.0115, 10, 36),
+        beltLeatherMat
+      );
+      beltStrap.rotation.x = Math.PI / 2;
+      beltStrap.scale.set(1.0, 1.0, 1.55);
+      beltStrap.position.y = 0.118;
+      spine.add(beltStrap);
 
-  // Gold chest badge
-  const badgeMesh = addWithFx(
-    THREE,
-    spine,
-    new THREE.CylinderGeometry(0.025, 0.025, 0.012, 18),
-    badgeMat,
-    { outlineWidth: 0.003 }
-  );
-  badgeMesh.rotation.x = Math.PI / 2 + 0.06;
-  badgeMesh.position.set(0.068, 0.305, 0.168);
+      // Subtle raised shirt bottom hem lip overhanging the belt/pants top edge
+      const hemLip = addWithFx(
+        THREE,
+        spine,
+        new THREE.TorusGeometry(0.171, 0.007, 10, 38),
+        sleeveCuffMat,
+        { outlineWidth: 0.004, rimMat: null, castShadow: false }
+      );
+      hemLip.rotation.x = Math.PI / 2;
+      hemLip.position.y = 0.141;
+
+      // Modest brushed-brass belt buckle (#C8A24A) with leather center & prong pin
+      const buckleGroup = new THREE.Group();
+      buckleGroup.position.set(0, 0.118, 0.181);
+      addWithFx(THREE, buckleGroup, new THREE.BoxGeometry(0.068, 0.048, 0.018), regularBuckleMat, {
+        outlineWidth: 0.0035,
+      });
+      const innerStrap = new THREE.Mesh(new THREE.BoxGeometry(0.044, 0.028, 0.021), beltLeatherMat);
+      buckleGroup.add(innerStrap);
+      const prong = new THREE.Mesh(new THREE.BoxGeometry(0.007, 0.032, 0.023), regularBuckleMat);
+      prong.position.x = -0.004;
+      buckleGroup.add(prong);
+      spine.add(buckleGroup);
+    }
+
+    if (showPocket && pocketMat) {
+      // Curved stitched left chest pocket (character's left = viewer's right, +X)
+      const pocketArc = new THREE.CylinderGeometry(0.168, 0.1715, 0.068, 12, 1, true, 0.22, 0.39);
+      const pocketMesh = addWithFx(THREE, spine, pocketArc, pocketMat, {
+        outlineWidth: 0.0,
+        castShadow: false,
+        receiveShadow: true,
+      });
+      pocketMesh.position.y = 0.306;
+    }
+
+    if (showCollar && collarMat) {
+      // Clean ribbed crewneck collar ring sitting snugly at the shirt neckline
+      const collarGeo = new THREE.TorusGeometry(0.103, 0.023, 16, 36);
+      collarGeo.rotateX(Math.PI / 2);
+      collarGeo.scale(1.06, 0.90, 1.0);
+      const collarMesh = addWithFx(THREE, spine, collarGeo, collarMat, {
+        outlineWidth: 0.006,
+        rimMat,
+      });
+      collarMesh.position.set(0, 0.474, 0.015);
+      collarMesh.rotation.x = 0.20;
+    }
+  } else {
+    // Explorer tunic variant: semi-gloss pebbled leather waist belt strap
+    const beltStrap = new THREE.Mesh(
+      new THREE.TorusGeometry(0.168, 0.015, 10, 36),
+      beltLeatherMat
+    );
+    beltStrap.rotation.x = Math.PI / 2;
+    beltStrap.scale.set(1.02, 1.0, 1.45);
+    beltStrap.position.y = 0.094;
+    spine.add(beltStrap);
+
+    // Shiny polished brass belt buckle
+    const buckleGroup = new THREE.Group();
+    buckleGroup.position.set(0, 0.092, 0.176);
+    addWithFx(THREE, buckleGroup, new THREE.BoxGeometry(0.094, 0.074, 0.022), goldMat, {
+      outlineWidth: 0.004,
+    });
+    buckleGroup.add(new THREE.Mesh(new THREE.BoxGeometry(0.048, 0.036, 0.026), inkDarkMat));
+    spine.add(buckleGroup);
+
+    // Shiny polished brass chest badge
+    const badgeMesh = addWithFx(
+      THREE,
+      spine,
+      new THREE.CylinderGeometry(0.026, 0.026, 0.014, 22),
+      badgeMat,
+      { outlineWidth: 0.003 }
+    );
+    badgeMesh.rotation.x = Math.PI / 2 + 0.06;
+    badgeMesh.position.set(0.068, 0.305, 0.170);
+  }
+
+  // Optional flared pleated A-line skirt wrapped cleanly around the lower waist
+  if (lowerStyle === 'skirt') {
+    const skirtMat = new THREE.MeshStandardMaterial({
+      color: skirtColor,
+      bumpMap: heroMatLib.textures.wovenCloth.bumpMap,
+      bumpScale: 0.015,
+      roughness: 0.86,
+      metalness: 0.0,
+      side: THREE.DoubleSide,
+      envMapIntensity: 0.24,
+    });
+    const skirtPts = [
+      new THREE.Vector2(0.001, -0.145),
+      new THREE.Vector2(0.288, -0.142),
+      new THREE.Vector2(0.272, -0.075),
+      new THREE.Vector2(0.236, 0.005),
+      new THREE.Vector2(0.198, 0.082),
+      new THREE.Vector2(0.175, 0.132),
+      new THREE.Vector2(0.168, 0.142),
+    ];
+    const skirtGeo = new THREE.LatheGeometry(skirtPts, 48);
+    const sp = skirtGeo.attributes.position;
+    for (let i = 0; i < sp.count; i++) {
+      const vx = sp.getX(i);
+      const vy = sp.getY(i);
+      const vz = sp.getZ(i);
+      const r = Math.hypot(vx, vz);
+      if (r > 0.05) {
+        const ang = Math.atan2(vz, vx);
+        const flareAmt = THREE.MathUtils.clamp((0.14 - vy) / 0.28, 0, 1);
+        const pleat = Math.cos(ang * 12) * 0.011 * flareAmt;
+        const nr = r + pleat;
+        sp.setX(i, (vx / r) * nr);
+        sp.setZ(i, (vz / r) * nr);
+      }
+    }
+    sp.needsUpdate = true;
+    skirtGeo.computeVertexNormals();
+    addWithFx(THREE, spine, skirtGeo, skirtMat, { outlineWidth: 0.010, rimMat });
+
+    // Clean waist band ring at top of skirt
+    const skirtBand = addWithFx(
+      THREE,
+      spine,
+      new THREE.TorusGeometry(0.172, 0.010, 10, 38),
+      skirtMat,
+      { outlineWidth: 0.004 }
+    );
+    skirtBand.rotation.x = Math.PI / 2;
+    skirtBand.position.y = 0.134;
+  }
 
   const chest = new THREE.Group();
   chest.position.y = 0.375;
@@ -424,9 +917,19 @@ export function createStorybookStickman(THREE) {
   neck.position.y = 0.095;
   chest.add(neck);
 
+  if (isRegularShirt) {
+    // Short porcelain neck connector rising out of the crewneck collar into the head
+    const neckGeo = new THREE.CylinderGeometry(0.068, 0.073, 0.088, 22);
+    const neckMesh = addWithFx(THREE, neck, neckGeo, lidPorcelainMat, {
+      outlineWidth: 0.006,
+      rimMat: null,
+    });
+    neckMesh.position.y = 0.028;
+  }
+
   const headRadius = 0.265;
   const headGroup = new THREE.Group();
-  headGroup.position.y = 0.268;
+  headGroup.position.y = isRegularShirt ? 0.288 : 0.268;
   neck.add(headGroup);
 
   const headGeo = new THREE.SphereGeometry(headRadius, 36, 28);
@@ -496,6 +999,33 @@ export function createStorybookStickman(THREE) {
     const catchSmall = new THREE.Mesh(new THREE.CircleGeometry(0.005, 12), catchMat);
     catchSmall.position.set(0.010, -0.010, 0.004);
     irisPivot.add(catchSmall);
+
+    // Optional crisp cartoon eyelashes fanning cleanly off the outer upper rim
+    // Attached to scaleGroup so they auto-hide during wink / joyClosed and squash on blink!
+    if (showLashes) {
+      const lashDefs = [
+        { ang: 0.24, len: 0.032, curl: 0.010 },
+        { ang: 0.56, len: 0.036, curl: 0.012 },
+        { ang: 0.90, len: 0.028, curl: 0.009 },
+      ];
+      for (const ld of lashDefs) {
+        const a = side === 1 ? ld.ang : Math.PI - ld.ang;
+        const r0 = 0.064;
+        const r1 = r0 + ld.len;
+        const x0 = Math.cos(a) * r0;
+        const y0 = Math.sin(a) * r0;
+        const x1 = Math.cos(a) * r1 + side * 0.005;
+        const y1 = Math.sin(a) * r1 + ld.curl;
+        const xm = (x0 + x1) * 0.5 + side * 0.002;
+        const ym = (y0 + y1) * 0.5 - 0.002;
+        const lCurve = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(x0, y0, 0.003),
+          new THREE.Vector3(xm, ym, 0.0035),
+          new THREE.Vector3(x1, y1, 0.004),
+        ]);
+        scaleGroup.add(new THREE.Mesh(new THREE.TubeGeometry(lCurve, 6, 0.0058, 6, false), inkDarkMat));
+      }
+    }
 
     // True circular-chord upper eyelid hood strictly clipped inside r = 0.0685
     // Centered at (0, 0) so tilting keeps the entire lid locked cleanly inside the eye ring!
@@ -588,7 +1118,7 @@ export function createStorybookStickman(THREE) {
   const leftBrow = buildBrow(-1);
   const rightBrow = buildBrow(1);
 
-  // Double-Puff Brown Mustache
+  // Double-Puff Brown Mustache (toggleable via showMustache)
   const mustacheGroup = new THREE.Group();
   placeOnFace(mustacheGroup, 0, -0.19, 0.007);
   const puffGeo = new THREE.SphereGeometry(0.036, 18, 14);
@@ -599,6 +1129,7 @@ export function createStorybookStickman(THREE) {
   const rightPuff = addWithFx(THREE, mustacheGroup, puffGeo, mustacheMat, { outlineWidth: 0.0045 });
   rightPuff.position.set(0.040, 0.004, 0.01);
   rightPuff.rotation.z = -0.24;
+  mustacheGroup.visible = showMustache !== false;
   headGroup.add(mustacheGroup);
 
   // 5 Distinct Mouth Variants inside mouthPivot
@@ -690,49 +1221,224 @@ export function createStorybookStickman(THREE) {
     shout: shoutGroup,
   };
 
-  // Signature Striped Boater Hat (tilted back slightly for clean brow clearance!)
+  // Headgear (`straw` default, `boater` optional variant, `none` hatless)
   const hatGroup = new THREE.Group();
-  hatGroup.position.set(0, 0.178, -0.010);
-  hatGroup.rotation.x = -0.075;
   headGroup.add(hatGroup);
 
-  const brimGeo = new THREE.TorusGeometry(0.268, 0.049, 18, 42);
-  brimGeo.rotateX(Math.PI / 2);
-  brimGeo.scale(1.06, 0.88, 0.99);
-  const brimMesh = addWithFx(THREE, hatGroup, brimGeo, hatBrimMat, { outlineWidth: 0.013, rimMat: hatRimMat });
-  brimMesh.position.y = 0.012;
+  if (hat === 'straw') {
+    hatGroup.position.set(0, 0.168, -0.012);
+    hatGroup.rotation.x = -0.10;
 
-  const brimFill = new THREE.Mesh(new THREE.CylinderGeometry(0.275, 0.275, 0.052, 32), hatBrimMat);
-  brimFill.scale.set(1.04, 1, 0.96);
-  brimFill.position.y = 0.01;
-  hatGroup.add(brimFill);
+    const strawMat = heroMatLib.materials.braidedStraw;
+    const strawRibbonMat = heroMatLib.makeWovenClothMaterial(hatBandColor, { side: THREE.FrontSide });
 
-  const goldTrimGeo = new THREE.TorusGeometry(0.268, 0.010, 10, 40);
-  goldTrimGeo.rotateX(Math.PI / 2);
-  goldTrimGeo.scale(1.03, 1, 0.95);
-  const goldTrim = new THREE.Mesh(goldTrimGeo, goldMat);
-  goldTrim.position.y = 0.054;
-  hatGroup.add(goldTrim);
+    // Solid wide-brimmed gently arched straw hat brim (closed loop CCW in (r,y) -> outward normals!)
+    const brimPts = [
+      new THREE.Vector2(0.210, 0.016),
+      new THREE.Vector2(0.265, 0.008),
+      new THREE.Vector2(0.335, -0.004),
+      new THREE.Vector2(0.398, -0.016),
+      new THREE.Vector2(0.428, -0.018),
+      new THREE.Vector2(0.436, -0.009),
+      new THREE.Vector2(0.430, 0.004),
+      new THREE.Vector2(0.398, 0.008),
+      new THREE.Vector2(0.335, 0.018),
+      new THREE.Vector2(0.266, 0.028),
+      new THREE.Vector2(0.216, 0.032),
+    ];
+    const strawBrimGeo = new THREE.LatheGeometry(brimPts, 52);
+    const bPos = strawBrimGeo.attributes.position;
+    const bUV = strawBrimGeo.attributes.uv;
+    for (let i = 0; i < bPos.count; i++) {
+      const bx = bPos.getX(i);
+      const by = bPos.getY(i);
+      const bz = bPos.getZ(i);
+      const br = Math.hypot(bx, bz);
+      const theta = Math.atan2(bx, bz);
+      // Gentle classic straw-hat arch: lifts slightly in front/back for brow clearance, droops subtly at sides
+      const archFactor = THREE.MathUtils.clamp((br - 0.24) / 0.19, 0, 1);
+      bPos.setY(i, by + Math.cos(theta * 2) * 0.011 * archFactor * archFactor);
+      bUV.setY(i, THREE.MathUtils.clamp((br - 0.21) / 0.226, 0, 1));
+    }
+    bPos.needsUpdate = true;
+    bUV.needsUpdate = true;
+    strawBrimGeo.scale(1.06, 1.0, 0.99);
+    strawBrimGeo.computeVertexNormals();
+    addWithFx(THREE, hatGroup, strawBrimGeo, strawMat, { outlineWidth: 0.0125, rimMat: hatRimMat });
 
-  const crownPts = [
-    new THREE.Vector2(0.001, 0.0),
-    new THREE.Vector2(0.268, 0.0),
-    new THREE.Vector2(0.274, 0.03),
-    new THREE.Vector2(0.268, 0.165),
-    new THREE.Vector2(0.256, 0.205),
-    new THREE.Vector2(0.222, 0.222),
-    new THREE.Vector2(0.001, 0.226),
-  ];
-  const crownGeo = new THREE.LatheGeometry(crownPts, 40);
-  crownGeo.scale(1.04, 1.0, 0.96);
-  const crownMesh = addWithFx(THREE, hatGroup, crownGeo, hatCrownMat, { outlineWidth: 0.013, rimMat: hatRimMat });
-  crownMesh.position.y = 0.048;
+    // Rounded golden-wheat dome crown (ascending Y -> outward normals!)
+    const strawCrownPts = [
+      new THREE.Vector2(0.001, 0.012),
+      new THREE.Vector2(0.258, 0.014),
+      new THREE.Vector2(0.267, 0.034),
+      new THREE.Vector2(0.264, 0.092),
+      new THREE.Vector2(0.248, 0.152),
+      new THREE.Vector2(0.210, 0.205),
+      new THREE.Vector2(0.145, 0.242),
+      new THREE.Vector2(0.068, 0.259),
+      new THREE.Vector2(0.001, 0.264),
+    ];
+    const strawCrownGeo = new THREE.LatheGeometry(strawCrownPts, 48);
+    const cPos = strawCrownGeo.attributes.position;
+    const cUV = strawCrownGeo.attributes.uv;
+    for (let i = 0; i < cPos.count; i++) {
+      cUV.setY(i, THREE.MathUtils.clamp((cPos.getY(i) - 0.012) / 0.252, 0, 1));
+    }
+    cUV.needsUpdate = true;
+    strawCrownGeo.scale(1.06, 1.0, 0.96);
+    strawCrownGeo.computeVertexNormals();
+    addWithFx(THREE, hatGroup, strawCrownGeo, strawMat, { outlineWidth: 0.0125, rimMat: hatRimMat });
 
-  const bandGeo = new THREE.CylinderGeometry(0.272, 0.274, 0.036, 40, 1, true);
-  bandGeo.scale(1.04, 1, 0.96);
-  const bandMesh = new THREE.Mesh(bandGeo, hatBandMat);
-  bandMesh.position.y = 0.186;
-  hatGroup.add(bandMesh);
+    // Classic crimson-red woven cloth ribbon band (closed solid profile -> zero z-fighting, crisp outline)
+    const ribbonPts = [
+      new THREE.Vector2(0.258, 0.025),
+      new THREE.Vector2(0.273, 0.026),
+      new THREE.Vector2(0.275, 0.033),
+      new THREE.Vector2(0.273, 0.080),
+      new THREE.Vector2(0.270, 0.087),
+      new THREE.Vector2(0.255, 0.088),
+    ];
+    const ribbonGeo = new THREE.LatheGeometry(ribbonPts, 48);
+    ribbonGeo.scale(1.06, 1.0, 0.96);
+    ribbonGeo.computeVertexNormals();
+    addWithFx(THREE, hatGroup, ribbonGeo, strawRibbonMat, { outlineWidth: 0.005, rimMat: hatRimMat });
+  } else if (hat === 'boater') {
+    // Optional boater hat variant (tilted back slightly for clean brow clearance!)
+    hatGroup.position.set(0, 0.178, -0.010);
+    hatGroup.rotation.x = -0.075;
+
+    const brimGeo = new THREE.TorusGeometry(0.268, 0.049, 18, 42);
+    brimGeo.rotateX(Math.PI / 2);
+    brimGeo.scale(1.06, 0.88, 0.99);
+    const brimMesh = addWithFx(THREE, hatGroup, brimGeo, hatBrimMat, { outlineWidth: 0.013, rimMat: hatRimMat });
+    brimMesh.position.y = 0.012;
+
+    const brimFill = new THREE.Mesh(new THREE.CylinderGeometry(0.275, 0.275, 0.052, 32), hatBrimMat);
+    brimFill.scale.set(1.04, 1, 0.96);
+    brimFill.position.y = 0.01;
+    hatGroup.add(brimFill);
+
+    const goldTrimGeo = new THREE.TorusGeometry(0.268, 0.010, 10, 40);
+    goldTrimGeo.rotateX(Math.PI / 2);
+    goldTrimGeo.scale(1.03, 1, 0.95);
+    const goldTrim = new THREE.Mesh(goldTrimGeo, goldMat);
+    goldTrim.position.y = 0.054;
+    hatGroup.add(goldTrim);
+
+    const crownPts = [
+      new THREE.Vector2(0.001, 0.0),
+      new THREE.Vector2(0.268, 0.0),
+      new THREE.Vector2(0.274, 0.03),
+      new THREE.Vector2(0.268, 0.165),
+      new THREE.Vector2(0.256, 0.205),
+      new THREE.Vector2(0.222, 0.222),
+      new THREE.Vector2(0.001, 0.226),
+    ];
+    const crownGeo = new THREE.LatheGeometry(crownPts, 40);
+    crownGeo.scale(1.04, 1.0, 0.96);
+    const crownMesh = addWithFx(THREE, hatGroup, crownGeo, hatCrownMat, { outlineWidth: 0.013, rimMat: hatRimMat });
+    crownMesh.position.y = 0.048;
+
+    const bandGeo = new THREE.CylinderGeometry(0.272, 0.274, 0.036, 40, 1, true);
+    bandGeo.scale(1.04, 1, 0.96);
+    const bandMesh = new THREE.Mesh(bandGeo, hatBandMat);
+    bandMesh.position.y = 0.186;
+    hatGroup.add(bandMesh);
+  }
+
+  // Sculpted 3D Hairstyles (`ponytail`, `bob`, `bun`, `pigtails`, or `none`)
+  const hairGroup = new THREE.Group();
+  headGroup.add(hairGroup);
+  if (hairStyle && hairStyle !== 'none') {
+    const hairMat = new THREE.MeshStandardMaterial({
+      color: hairColor,
+      roughness: 0.46,
+      metalness: 0.06,
+      envMapIntensity: 0.56,
+    });
+    const hairTieMat = new THREE.MeshStandardMaterial({
+      color: hairAccentColor,
+      roughness: 0.56,
+      metalness: 0.02,
+      envMapIntensity: 0.35,
+    });
+
+    const addHairMesh = (geo, pos, rot = [0, 0, 0], scale = [1, 1, 1], outlineWidth = 0.009) => {
+      const m = addWithFx(THREE, hairGroup, geo, hairMat, { outlineWidth, rimMat });
+      m.position.set(...pos);
+      m.rotation.set(...rot);
+      m.scale.set(...scale);
+      return m;
+    };
+
+    // Snug rear/top scalp cap (sits cleanly beneath hats/caps!)
+    const crownCapGeo = new THREE.SphereGeometry(0.274, 32, 22, 0, Math.PI * 2, 0, Math.PI * 0.48);
+    crownCapGeo.scale(1.07, 0.96, 0.97);
+    addHairMesh(crownCapGeo, [0, 0.020, -0.026], [-0.46, 0, 0], [1, 1, 1], 0.0095);
+
+    // Subtle swept forehead bangs peeking neatly below hat brim & clearly above eyebrows
+    const bangL = new THREE.SphereGeometry(0.088, 16, 12);
+    addHairMesh(bangL, [-0.105, 0.145, 0.192], [0.22, -0.32, 0.34], [1.45, 0.62, 0.68], 0.0055);
+    const bangR = new THREE.SphereGeometry(0.082, 16, 12);
+    addHairMesh(bangR, [0.118, 0.148, 0.188], [0.22, 0.36, -0.40], [1.32, 0.58, 0.65], 0.0055);
+
+    if (hairStyle === 'ponytail') {
+      // Hair tie scrunchie tucked cleanly at nape/back right so ponytail peeks visibly behind hats!
+      const tie = addWithFx(THREE, hairGroup, new THREE.TorusGeometry(0.056, 0.020, 10, 20), hairTieMat, {
+        outlineWidth: 0.004,
+      });
+      tie.position.set(0.068, 0.012, -0.258);
+      tie.rotation.set(0.32, 0.42, 0);
+
+      // Sweeping plump S-curve ponytail visible from front, side, and 3/4 angles
+      const p1 = new THREE.SphereGeometry(0.095, 18, 14);
+      addHairMesh(p1, [0.125, -0.025, -0.268], [0.25, 0.38, -0.42], [1.05, 1.48, 0.92], 0.0085);
+      const p2 = new THREE.SphereGeometry(0.082, 18, 14);
+      addHairMesh(p2, [0.205, -0.148, -0.215], [0.20, 0.25, -0.52], [0.88, 1.42, 0.84], 0.008);
+      const pTip = new THREE.SphereGeometry(0.052, 14, 10);
+      addHairMesh(pTip, [0.255, -0.245, -0.165], [0, 0, -0.62], [0.75, 1.35, 0.72], 0.006);
+    } else if (hairStyle === 'bob') {
+      // Classic rounded cheek-framing bob curtains + smooth back nape volume
+      for (const s of [-1, 1]) {
+        const lock = new THREE.SphereGeometry(0.118, 20, 16);
+        addHairMesh(lock, [s * 0.246, -0.045, 0.008], [0.06, 0, s * 0.22], [0.72, 1.62, 1.18], 0.0085);
+        const curlTip = new THREE.SphereGeometry(0.082, 16, 12);
+        addHairMesh(curlTip, [s * 0.228, -0.175, 0.045], [0.12, 0, -s * 0.35], [0.86, 0.82, 1.12], 0.007);
+      }
+      const backBob = new THREE.SphereGeometry(0.188, 22, 16);
+      addHairMesh(backBob, [0, -0.055, -0.148], [0.12, 0, 0], [1.28, 1.12, 0.88], 0.009);
+    } else if (hairStyle === 'bun') {
+      // Elegant high-back top bun + neat ribbon scrunchie + soft temple wisps
+      const bun = new THREE.SphereGeometry(0.132, 22, 16);
+      addHairMesh(bun, [0, 0.238, -0.118], [0, 0, 0], [1.08, 0.96, 1.02], 0.009);
+
+      const bunTie = addWithFx(THREE, hairGroup, new THREE.TorusGeometry(0.086, 0.020, 10, 24), hairTieMat, {
+        outlineWidth: 0.004,
+      });
+      bunTie.position.set(0, 0.172, -0.105);
+      bunTie.rotation.x = Math.PI / 2 - 0.36;
+
+      for (const s of [-1, 1]) {
+        const wisp = new THREE.SphereGeometry(0.056, 14, 10);
+        addHairMesh(wisp, [s * 0.256, 0.012, 0.065], [0.10, 0, s * 0.28], [0.58, 1.42, 0.72], 0.005);
+      }
+    } else if (hairStyle === 'pigtails') {
+      // Twin bouncy side pigtails + bright hair-tie scrunchies peeking beneath hats/berets!
+      for (const s of [-1, 1]) {
+        const tie = addWithFx(THREE, hairGroup, new THREE.TorusGeometry(0.052, 0.018, 10, 20), hairTieMat, {
+          outlineWidth: 0.004,
+        });
+        tie.position.set(s * 0.278, -0.025, -0.032);
+        tie.rotation.y = Math.PI / 2;
+        tie.rotation.z = s * 0.28;
+
+        const puff1 = new THREE.SphereGeometry(0.092, 18, 14);
+        addHairMesh(puff1, [s * 0.335, -0.088, -0.032], [0, 0, s * 0.38], [0.92, 1.28, 0.92], 0.0085);
+        const puff2 = new THREE.SphereGeometry(0.072, 16, 12);
+        addHairMesh(puff2, [s * 0.372, -0.195, -0.020], [0, 0, s * 0.22], [0.82, 1.18, 0.84], 0.007);
+      }
+    }
+  }
 
   // Ultra-Thin Flexible FK Noodle Limbs
   const limbRadius = 0.0195;
@@ -750,6 +1456,39 @@ export function createStorybookStickman(THREE) {
     shoulder.position.set(side * 0.158, 0.01, 0);
     chest.add(shoulder);
 
+    if (isRegularShirt && showSleeves) {
+      // Sculpted rounded short sleeve rotating smoothly with the shoulder pivot (ascending Y -> outward normals!)
+      const sleevePts = [
+        new THREE.Vector2(0.001, -0.112),
+        new THREE.Vector2(0.048, -0.112),
+        new THREE.Vector2(0.059, -0.108),
+        new THREE.Vector2(0.061, -0.096),
+        new THREE.Vector2(0.058, -0.055),
+        new THREE.Vector2(0.060, 0.000),
+        new THREE.Vector2(0.055, 0.026),
+        new THREE.Vector2(0.036, 0.052),
+        new THREE.Vector2(0.001, 0.060),
+      ];
+      const sleeveGeo = new THREE.LatheGeometry(sleevePts, 28);
+      addWithFx(THREE, shoulder, sleeveGeo, sleeveMat, { outlineWidth: 0.0075, rimMat });
+
+      const sleeveCuff = addWithFx(
+        THREE,
+        shoulder,
+        new THREE.TorusGeometry(0.058, 0.0085, 10, 28),
+        sleeveCuffMat,
+        { outlineWidth: 0.004, rimMat: null }
+      );
+      sleeveCuff.rotation.x = Math.PI / 2;
+      sleeveCuff.position.y = -0.102;
+
+      // Dark inner hollow disc so thin FK stick arm emerges cleanly from sleeve opening
+      const hollow = new THREE.Mesh(new THREE.CircleGeometry(0.049, 22), inkDarkMat);
+      hollow.rotation.x = Math.PI / 2;
+      hollow.position.y = -0.113;
+      shoulder.add(hollow);
+    }
+
     const upperLen = 0.22;
     shoulder.add(new THREE.Mesh(new THREE.SphereGeometry(limbRadius * 1.05, 10, 10), limbMat));
     shoulder.add(makeLimbSegment(upperLen, limbRadius));
@@ -762,14 +1501,16 @@ export function createStorybookStickman(THREE) {
     const lowerLen = 0.21;
     elbow.add(makeLimbSegment(lowerLen, limbRadius * 0.95));
 
-    const cuff = addWithFx(
-      THREE,
-      elbow,
-      new THREE.CylinderGeometry(0.026, 0.024, 0.024, 14),
-      goldMat,
-      { outlineWidth: 0.004 }
-    );
-    cuff.position.y = -lowerLen + 0.015;
+    if (!isRegularShirt) {
+      const cuff = addWithFx(
+        THREE,
+        elbow,
+        new THREE.CylinderGeometry(0.026, 0.024, 0.024, 14),
+        goldMat,
+        { outlineWidth: 0.004 }
+      );
+      cuff.position.y = -lowerLen + 0.015;
+    }
 
     const handGroup = new THREE.Group();
     handGroup.position.y = -lowerLen - 0.022;
@@ -805,10 +1546,10 @@ export function createStorybookStickman(THREE) {
     footPivot.rotation.y = side * 0.28;
     knee.add(footPivot);
 
-    const footGeo = new THREE.CapsuleGeometry(0.019, 0.056, 8, 14);
+    const footGeo = new THREE.CapsuleGeometry(0.019 * footScale, 0.056 * footScale, 8, 14);
     footGeo.rotateX(Math.PI / 2);
     footGeo.scale(1.08, 0.82, 1.0);
-    const footMesh = addWithFx(THREE, footPivot, footGeo, limbMat, { outlineWidth: 0.0055 });
+    const footMesh = addWithFx(THREE, footPivot, footGeo, bootMat, { outlineWidth: 0.0055 });
     footMesh.position.y = footSoleY;
 
     return { hip, knee, footPivot };
@@ -844,6 +1585,11 @@ export function createStorybookStickman(THREE) {
 
   return {
     root,
+    gender,
+    hairStyle,
+    lowerStyle,
+    outfit: isRegularShirt ? 'regular-shirt' : 'explorer-tunic',
+    hat,
     hipHeight,
     face,
     setExpression,
@@ -851,6 +1597,10 @@ export function createStorybookStickman(THREE) {
     rimMat,
     hatRimMat,
     headMat,
+    matLib: heroMatLib,
+    inkDarkMat,
+    headRadius,
+    placeOnFace,
     joints: {
       hips,
       spine,
@@ -858,6 +1608,7 @@ export function createStorybookStickman(THREE) {
       neck,
       headGroup,
       hatGroup,
+      hairGroup,
       leftArm,
       rightArm,
       leftLeg,
@@ -961,9 +1712,10 @@ export function createScene({ THREE, width, height, envPreset = 'makulay-day' })
       return;
     }
 
-    const breath = Math.sin(t * 2.6) * 0.012;
+    const breath = Math.sin(t * 2.6) * 0.014;
     spine.rotation.z = Math.sin(t * 1.9) * 0.032;
     spine.rotation.x = 0.02 + breath * 0.5;
+    spine.scale.set(1.0 + breath * 0.8, 1.0 + breath * 0.45, 1.0 + breath * 1.1);
     hips.rotation.y = Math.sin(t * 1.35) * 0.07;
 
     if (t < 0.65) {

@@ -1,6 +1,6 @@
 {
   "skill": "storybook-toon-stickman",
-  "version": "1.2.0",
+  "version": "1.5.0",
   "reference_contact_sheet": "stickman-skill-creator/artifacts/references/ref-video/contact_sheet.png",
   "cases": [
     {
@@ -76,6 +76,48 @@
       "width": 720,
       "height": 1280,
       "times": [0, 1.5, 3, 4.5, 6, 7.5, 9, 11.5],
+      "presets": [],
+      "assertions": {
+        "max_console_errors": 0,
+        "min_non_blank_ratio": 0.30
+      }
+    },
+    {
+      "id": "materials-and-foliage-qa",
+      "type": "render",
+      "description": "Close-up PBR material contrast, branching oak/pine trees, curved grass, wildflowers, cottage/barrel/windmill craft, and living motion delta render cleanly with zero console errors.",
+      "scene": "sandbox/storybook-materials-showcase.js",
+      "width": 720,
+      "height": 1280,
+      "times": [0, 1, 2, 3, 4, 5],
+      "presets": [],
+      "assertions": {
+        "max_console_errors": 0,
+        "min_non_blank_ratio": 0.30
+      }
+    },
+    {
+      "id": "careers-cast-qa",
+      "type": "render",
+      "description": "All 6 career characters (chef, doctor, firefighter, engineer, police, astronaut) plus front and 3/4 group lineups render cleanly with zero console errors and strong non-blank framing.",
+      "scene": "sandbox/storybook-careers-showcase.js",
+      "width": 720,
+      "height": 1280,
+      "times": [0, 1, 2, 3, 4, 5, 6, 7],
+      "presets": [],
+      "assertions": {
+        "max_console_errors": 0,
+        "min_non_blank_ratio": 0.30
+      }
+    },
+    {
+      "id": "female-cast-qa",
+      "type": "render",
+      "description": "All 4 female-default career characters (teacher, scientist, pilot, artist), female villager with straw hat and ponytail, plus mixed-gender 6-cast lineup render cleanly with zero console errors.",
+      "scene": "sandbox/storybook-female-cast-showcase.js",
+      "width": 720,
+      "height": 1280,
+      "times": [0, 1, 2, 3, 4, 5],
       "presets": [],
       "assertions": {
         "max_console_errors": 0,

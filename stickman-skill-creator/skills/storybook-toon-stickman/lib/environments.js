@@ -1,12 +1,14 @@
 /**
- * Storybook Toon Stickman — Reusable 3D Environment Preset Library.
+ * Storybook Toon Stickman — Reusable 3D Environment Preset Library (v1.3 PBR Living World).
  * Exports 3 lush, deterministic, engine-agnostic Three.js worlds:
- *   1. `makulay-day`    — Sunlit storybook village with feathered path, cottages, windmill & wildflowers
+ *   1. `makulay-day`    — Sunlit storybook village with PBR cottages, branching oaks, curved grass, butterflies & smoke
  *   2. `malambot-night` — Cozy snowy fairy-lit village with moon, snow caps, icicles, snowman & falling snow
  *   3. `sunset-fiesta`  — Golden-hour village street with catenary banderitas, glowing streetlamps & embers
  *
- * Contract: createStorybookEnvironment(THREE, { preset }) -> { preset, group, lighting, update(t), applyToScene(scene, heroRig) }
+ * Contract: createStorybookEnvironment(THREE, { preset }) -> { preset, group, lighting, update(t), applyToScene(scene, heroRig), builders }
  */
+
+import { createStorybookMaterialLibrary } from './materials.js';
 
 export const ENVIRONMENT_PRESETS = ['makulay-day', 'malambot-night', 'sunset-fiesta'];
 
@@ -39,7 +41,7 @@ export function groundHeight(x, z) {
 }
 
 // ---------------------------------------------------------------------------
-// Procedural Canvas Textures (all deterministic / seeded)
+// Ground, Path & Sprite Textures (deterministic / seeded)
 // ---------------------------------------------------------------------------
 
 function makeGrassTexture(THREE, palette = 'day') {
@@ -63,7 +65,6 @@ function makeGrassTexture(THREE, palette = 'day') {
       ctx.arc(x, y, r, 0, Math.PI * 2);
       ctx.fill();
     }
-    // Crisp snow sparkle specks
     for (let i = 0; i < 240; i++) {
       ctx.fillStyle = 'rgba(255,255,255,0.65)';
       ctx.fillRect(rand() * s, rand() * s, 2.2, 2.2);
@@ -86,7 +87,7 @@ function makeGrassTexture(THREE, palette = 'day') {
       ctx.arc(x, y, r, 0, Math.PI * 2);
       ctx.fill();
     }
-    for (let i = 0; i < 1400; i++) {
+    for (let i = 0; i < 1500; i++) {
       const x = rand() * s;
       const y = rand() * s;
       ctx.strokeStyle = rand() > 0.48 ? '#8C8B38' : '#404820';
@@ -106,18 +107,18 @@ function makeGrassTexture(THREE, palette = 'day') {
       const pick = rand();
       ctx.fillStyle =
         pick < 0.34
-          ? 'rgba(54, 108, 32, 0.38)'
+          ? 'rgba(52, 104, 30, 0.40)'
           : pick < 0.70
-          ? 'rgba(98, 166, 54, 0.32)'
-          : 'rgba(136, 192, 70, 0.24)';
+          ? 'rgba(98, 166, 54, 0.34)'
+          : 'rgba(140, 196, 72, 0.26)';
       ctx.beginPath();
       ctx.arc(x, y, r, 0, Math.PI * 2);
       ctx.fill();
     }
-    for (let i = 0; i < 1700; i++) {
+    for (let i = 0; i < 1800; i++) {
       const x = rand() * s;
       const y = rand() * s;
-      ctx.strokeStyle = rand() > 0.45 ? '#6BB242' : '#316220';
+      ctx.strokeStyle = rand() > 0.45 ? '#6BB242' : '#2E5E1D';
       ctx.lineWidth = 1.6;
       ctx.beginPath();
       ctx.moveTo(x, y);
@@ -163,14 +164,14 @@ function makeDirtTexture(THREE, palette = 'day') {
     ctx.fill();
   }
 
-  for (let i = 0; i < 380; i++) {
+  for (let i = 0; i < 420; i++) {
     const x = rand() * s;
     const y = rand() * s;
-    const r = 1.2 + rand() * 3.4;
+    const r = 1.2 + rand() * 3.6;
     ctx.fillStyle =
       palette === 'night'
         ? rand() > 0.5 ? '#B8CBE4' : '#6A7B99'
-        : rand() > 0.5 ? '#967A5C' : '#E0CAA8';
+        : rand() > 0.5 ? '#8E7052' : '#E2CCA8';
     ctx.beginPath();
     ctx.arc(x, y, r, 0, Math.PI * 2);
     ctx.fill();
@@ -185,7 +186,6 @@ function makeDirtTexture(THREE, palette = 'day') {
   return tex;
 }
 
-/** Soft feathered alpha mask for organic dirt path edges (eliminates harsh geometric borders). */
 function makePathAlphaTexture(THREE) {
   const w = 256;
   const h = 512;
@@ -198,7 +198,6 @@ function makePathAlphaTexture(THREE) {
   ctx.fillStyle = '#000000';
   ctx.fillRect(0, 0, w, h);
 
-  // Horizontal soft feathered gradient
   const grad = ctx.createLinearGradient(0, 0, w, 0);
   grad.addColorStop(0.0, '#000000');
   grad.addColorStop(0.16, '#888888');
@@ -209,7 +208,6 @@ function makePathAlphaTexture(THREE) {
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, w, h);
 
-  // Subtle organic bumpy verge breakup
   for (let i = 0; i < 240; i++) {
     const side = rand() > 0.5 ? 1 : 0;
     const x = side ? w * (0.76 + rand() * 0.22) : w * (0.02 + rand() * 0.22);
@@ -225,150 +223,6 @@ function makePathAlphaTexture(THREE) {
   tex.wrapS = THREE.ClampToEdgeWrapping;
   tex.wrapT = THREE.RepeatWrapping;
   tex.repeat.set(1, 3.5);
-  tex.needsUpdate = true;
-  return tex;
-}
-
-function makeWoodPlankTexture(THREE, tint = '#6A4428') {
-  const s = 256;
-  const canvas = document.createElement('canvas');
-  canvas.width = s;
-  canvas.height = s;
-  const ctx = canvas.getContext('2d');
-  const rand = mulberry32(6611);
-
-  ctx.fillStyle = tint;
-  ctx.fillRect(0, 0, s, s);
-  for (let i = 0; i < 90; i++) {
-    const y = rand() * s;
-    ctx.strokeStyle = rand() > 0.5 ? 'rgba(38, 22, 10, 0.24)' : 'rgba(156, 110, 68, 0.16)';
-    ctx.lineWidth = 1 + rand() * 2.4;
-    ctx.beginPath();
-    ctx.moveTo(0, y);
-    ctx.bezierCurveTo(s * 0.33, y + (rand() - 0.5) * 8, s * 0.66, y + (rand() - 0.5) * 8, s, y);
-    ctx.stroke();
-  }
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.wrapS = THREE.RepeatWrapping;
-  tex.wrapT = THREE.RepeatWrapping;
-  tex.needsUpdate = true;
-  return tex;
-}
-
-function makeRoofTileTexture(THREE) {
-  const s = 512;
-  const canvas = document.createElement('canvas');
-  canvas.width = s;
-  canvas.height = s;
-  const ctx = canvas.getContext('2d');
-  const rand = mulberry32(3197);
-
-  ctx.fillStyle = '#B84B28';
-  ctx.fillRect(0, 0, s, s);
-
-  const cols = 12;
-  const rows = 10;
-  const cw = s / cols;
-  const rh = s / rows;
-
-  for (let r = 0; r < rows; r++) {
-    for (let c = 0; c < cols; c++) {
-      const x = c * cw + (r % 2 === 0 ? 0 : cw * 0.5 - cw);
-      const y = r * rh;
-      const tint = (rand() - 0.5) * 28;
-      const red = Math.min(255, Math.max(0, 202 + tint));
-      const grn = Math.min(255, Math.max(0, 90 + tint * 0.55));
-      const blu = Math.min(255, Math.max(0, 48 + tint * 0.35));
-
-      const g = ctx.createLinearGradient(x, y, x + cw, y);
-      g.addColorStop(0.0, `rgb(${red - 35}, ${grn - 18}, ${blu - 12})`);
-      g.addColorStop(0.38, `rgb(${Math.min(255, red + 22)}, ${Math.min(255, grn + 14)}, ${Math.min(255, blu + 8)})`);
-      g.addColorStop(0.8, `rgb(${red - 10}, ${grn - 6}, ${blu - 4})`);
-      g.addColorStop(1.0, `rgb(${red - 48}, ${grn - 24}, ${blu - 16})`);
-      ctx.fillStyle = g;
-      ctx.beginPath();
-      ctx.roundRect(x, y, cw, rh - 1, [0, 0, 12, 12]);
-      ctx.fill();
-
-      ctx.fillStyle = 'rgba(55, 18, 8, 0.42)';
-      ctx.beginPath();
-      ctx.arc(x + cw / 2, y + rh - 12, cw * 0.48, 0.1 * Math.PI, 0.9 * Math.PI);
-      ctx.strokeStyle = 'rgba(42, 14, 6, 0.5)';
-      ctx.lineWidth = 4;
-      ctx.stroke();
-    }
-  }
-
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.wrapS = THREE.RepeatWrapping;
-  tex.wrapT = THREE.RepeatWrapping;
-  tex.repeat.set(2.2, 1.5);
-  tex.needsUpdate = true;
-  return tex;
-}
-
-function makeStoneWallTexture(THREE) {
-  const s = 512;
-  const canvas = document.createElement('canvas');
-  canvas.width = s;
-  canvas.height = s;
-  const ctx = canvas.getContext('2d');
-  const rand = mulberry32(7731);
-
-  ctx.fillStyle = '#534E47';
-  ctx.fillRect(0, 0, s, s);
-
-  const rows = 8;
-  const rh = s / rows;
-  for (let r = 0; r < rows; r++) {
-    let x = r % 2 === 0 ? 0 : -28;
-    while (x < s) {
-      const w = 48 + rand() * 54;
-      const shade = 114 + (rand() - 0.5) * 44;
-      const warm = (rand() - 0.4) * 18;
-      ctx.fillStyle = `rgb(${shade + warm}, ${shade + warm * 0.45}, ${shade - warm * 0.2})`;
-      ctx.beginPath();
-      ctx.roundRect(x + 3, r * rh + 3, w - 6, rh - 6, 8);
-      ctx.fill();
-      // Subtle top stone highlight
-      ctx.fillStyle = 'rgba(255, 248, 234, 0.12)';
-      ctx.fillRect(x + 6, r * rh + 5, w - 12, 4);
-      x += w;
-    }
-  }
-
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.wrapS = THREE.RepeatWrapping;
-  tex.wrapT = THREE.RepeatWrapping;
-  tex.repeat.set(2, 1);
-  tex.needsUpdate = true;
-  return tex;
-}
-
-function makeStuccoTexture(THREE, base = '#EFE5D1') {
-  const s = 256;
-  const canvas = document.createElement('canvas');
-  canvas.width = s;
-  canvas.height = s;
-  const ctx = canvas.getContext('2d');
-  const rand = mulberry32(1909);
-
-  ctx.fillStyle = base;
-  ctx.fillRect(0, 0, s, s);
-  for (let i = 0; i < 420; i++) {
-    const x = rand() * s;
-    const y = rand() * s;
-    const r = 3 + rand() * 14;
-    ctx.fillStyle = rand() > 0.5 ? 'rgba(182, 166, 140, 0.18)' : 'rgba(255, 250, 240, 0.20)';
-    ctx.beginPath();
-    ctx.arc(x, y, r, 0, Math.PI * 2);
-    ctx.fill();
-  }
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.colorSpace = THREE.SRGBColorSpace;
   tex.needsUpdate = true;
   return tex;
 }
@@ -393,7 +247,144 @@ function makeGlowSpriteTexture(THREE, innerHex = '#FFE6A8', midHex = '#FFAE42') 
 }
 
 // ---------------------------------------------------------------------------
-// Sky Domes
+// Organic Displaced Geometry Helpers
+// ---------------------------------------------------------------------------
+
+/** Build a plush, smooth-shaded bumpy foliage cluster (never a plain sphere or flat-faceted icosahedron). */
+function createOrganicLeafClusterGeo(THREE, radius, seed = 1, flattenY = 0.80, detail = 2) {
+  const segW = detail >= 2 ? 18 : 12;
+  const segH = detail >= 2 ? 14 : 10;
+  const geo = new THREE.SphereGeometry(radius, segW, segH);
+  const pos = geo.attributes.position;
+  for (let i = 0; i < pos.count; i++) {
+    const vx = pos.getX(i);
+    const vy = pos.getY(i);
+    const vz = pos.getZ(i);
+    const len = Math.hypot(vx, vy, vz) || 1;
+    const nx = vx / len;
+    const ny = vy / len;
+    const nz = vz / len;
+    const lump =
+      1.0 +
+      0.16 * Math.sin(nx * 4.5 + seed * 1.7) * Math.cos(nz * 4.2 - seed * 0.9) +
+      0.10 * Math.sin(ny * 5.2 + nx * 3.1 + seed * 2.3) +
+      0.05 * Math.cos(nz * 6.8 - ny * 4.0 + seed);
+    const bottomFlat = ny < -0.25 ? 0.88 : 1.0;
+    pos.setXYZ(i, vx * lump, vy * lump * flattenY * bottomFlat, vz * lump);
+  }
+  geo.computeVertexNormals();
+  return geo;
+}
+
+/** Build a scalloped, drooping pine branch whorl (never a plain smooth cone). */
+function createPineWhorlGeo(THREE, radius, height, lobes = 9, seed = 1) {
+  const geo = new THREE.ConeGeometry(radius, height, lobes * 4, 4, false);
+  const pos = geo.attributes.position;
+  for (let i = 0; i < pos.count; i++) {
+    const vx = pos.getX(i);
+    const vy = pos.getY(i);
+    const vz = pos.getZ(i);
+    const hNorm = Math.max(0, Math.min(1, (vy + height * 0.5) / height)); // 0 bottom, 1 tip
+    const ang = Math.atan2(vz, vx);
+    const r = Math.hypot(vx, vz);
+    if (r > 0.001) {
+      const scallop = 0.80 + 0.24 * Math.pow(Math.abs(Math.cos(ang * lobes * 0.5 + seed)), 0.72);
+      const flare = 1.0 + (1.0 - hNorm) * 0.14;
+      const newR = r * scallop * flare;
+      const droop = -(1.0 - hNorm) * 0.12 * height * (scallop - 0.75);
+      pos.setXYZ(i, Math.cos(ang) * newR, vy + droop, Math.sin(ang) * newR);
+    }
+  }
+  geo.computeVertexNormals();
+  return geo;
+}
+
+/** Build a curved, tapering 3-blade grass tuft geometry with vertex color root-to-tip gradient. */
+function createCurvedGrassTuftGeo(THREE) {
+  const positions = [];
+  const uvs = [];
+  const colors = [];
+  const indices = [];
+
+  const bladeConfigs = [
+    { yaw: 0.0, lean: 0.095, h: 0.25, w: 0.032, ox: -0.015, oz: 0.0 },
+    { yaw: 2.15, lean: 0.112, h: 0.21, w: 0.029, ox: 0.015, oz: 0.010 },
+    { yaw: 4.25, lean: 0.102, h: 0.23, w: 0.030, ox: 0.0, oz: -0.015 },
+    { yaw: 1.05, lean: 0.072, h: 0.16, w: 0.025, ox: 0.008, oz: -0.008 },
+  ];
+
+  const segs = 3;
+  let vBase = 0;
+  for (const cfg of bladeConfigs) {
+    const cosY = Math.cos(cfg.yaw);
+    const sinY = Math.sin(cfg.yaw);
+    for (let s = 0; s <= segs; s++) {
+      const u = s / segs; // 0 root -> 1 tip
+      const halfW = cfg.w * (1.0 - u * 0.92);
+      const bend = u * u * cfg.lean;
+      const y = u * cfg.h - u * u * 0.024;
+      const shade = 0.56 + 0.54 * u; // Grounded dark AO at root -> bright sunlit tips
+
+      const lx = -halfW;
+      const rx = halfW;
+      // Rotate local blade into tuft space
+      const pLx = cfg.ox + lx * cosY + bend * sinY;
+      const pLz = cfg.oz - lx * sinY + bend * cosY;
+      const pRx = cfg.ox + rx * cosY + bend * sinY;
+      const pRz = cfg.oz - rx * sinY + bend * cosY;
+
+      positions.push(pLx, y, pLz, pRx, y, pRz);
+      uvs.push(0, u, 1, u);
+      colors.push(shade * 0.90, shade * 1.0, shade * 0.80);
+      colors.push(shade * 0.90, shade * 1.0, shade * 0.80);
+
+      if (s < segs) {
+        const a = vBase + s * 2;
+        indices.push(a, a + 1, a + 2, a + 1, a + 3, a + 2);
+      }
+    }
+    vBase += (segs + 1) * 2;
+  }
+
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+  geo.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+  geo.setIndex(indices);
+  geo.computeVertexNormals();
+  return geo;
+}
+
+/** Patch a MeshStandardMaterial with a deterministic travelling wind-wave vertex sway. */
+function attachWindSway(material, windUniforms, { refHeight = 0.22, ampX = 0.068, ampZ = 0.032, key = 'grass' } = {}) {
+  material.customProgramCacheKey = () => `storybook-wind-${key}`;
+  material.onBeforeCompile = (shader) => {
+    shader.uniforms.uWindTime = windUniforms.uWindTime;
+    shader.vertexShader = shader.vertexShader.replace(
+      '#include <common>',
+      `#include <common>
+      uniform float uWindTime;`
+    );
+    shader.vertexShader = shader.vertexShader.replace(
+      '#include <begin_vertex>',
+      `#include <begin_vertex>
+      #ifdef USE_INSTANCING
+        vec4 _sbBase = modelMatrix * instanceMatrix * vec4(0.0, 0.0, 0.0, 1.0);
+      #else
+        vec4 _sbBase = modelMatrix * vec4(0.0, 0.0, 0.0, 1.0);
+      #endif
+      float _sbMask = clamp(position.y / ${refHeight.toFixed(3)}, 0.0, 1.0);
+      _sbMask = _sbMask * _sbMask;
+      float _sbGust = sin(uWindTime * 2.2 + _sbBase.x * 0.45 + _sbBase.z * 0.35)
+                    + 0.38 * sin(uWindTime * 3.8 + _sbBase.x * 0.92 - _sbBase.z * 0.64);
+      transformed.x += _sbGust * ${ampX.toFixed(4)} * _sbMask;
+      transformed.z += _sbGust * ${ampZ.toFixed(4)} * _sbMask;`
+    );
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Sky Domes & Clouds
 // ---------------------------------------------------------------------------
 
 function buildSkyDome(THREE, preset) {
@@ -459,10 +450,11 @@ function buildCloudCluster(THREE, rand, scale = 1, tint = 0xffffff, emissive = 0
   const group = new THREE.Group();
   const mat = new THREE.MeshStandardMaterial({
     color: tint,
-    roughness: 0.92,
+    roughness: 0.94,
     metalness: 0.0,
     emissive,
     emissiveIntensity,
+    envMapIntensity: 0.12,
   });
   const count = 5 + Math.floor(rand() * 3);
   for (let i = 0; i < count; i++) {
@@ -480,71 +472,101 @@ function buildCloudCluster(THREE, rand, scale = 1, tint = 0xffffff, emissive = 0
 }
 
 // ---------------------------------------------------------------------------
-// Architecture & Storytelling Props
+// Chimney Smoke Puff System (pure modulo function of t)
+// ---------------------------------------------------------------------------
+
+function buildChimneySmoke(THREE, origin, smokeTex, seed = 1) {
+  const g = new THREE.Group();
+  g.position.copy(origin);
+  const rand = mulberry32(seed);
+  const puffs = [];
+  const count = 6;
+  for (let i = 0; i < count; i++) {
+    const mat = new THREE.SpriteMaterial({
+      map: smokeTex,
+      transparent: true,
+      depthWrite: false,
+      opacity: 0.55,
+      color: 0xfffdf8,
+    });
+    const sp = new THREE.Sprite(mat);
+    g.add(sp);
+    puffs.push({
+      sprite: sp,
+      offset: i / count,
+      driftPhase: rand() * Math.PI * 2,
+      driftAmp: 0.08 + rand() * 0.08,
+    });
+  }
+  return { group: g, puffs, period: 4.8 };
+}
+
+// ---------------------------------------------------------------------------
+// Architecture & Storytelling Props (Object-by-Object PBR Contrast!)
 // ---------------------------------------------------------------------------
 
 function buildCottage(THREE, opts) {
   const {
-    stoneTex,
-    stuccoTex,
-    roofTex,
-    woodTex,
+    matLib,
     shutterColor,
     scale = 1,
     preset = 'makulay-day',
+    smokeSystems = null,
+    flickerGlassMats = null,
+    seed = 1,
   } = opts;
   const isNight = preset === 'malambot-night';
   const isSunset = preset === 'sunset-fiesta';
   const g = new THREE.Group();
 
-  const stoneMat = new THREE.MeshStandardMaterial({
-    map: stoneTex,
-    color: isNight ? 0x99a9c9 : isSunset ? 0xcab09e : 0xffffff,
-    roughness: 0.88,
-  });
-  const stuccoMat = new THREE.MeshStandardMaterial({
-    map: stuccoTex,
-    color: isNight ? 0xaab4cf : isSunset ? 0xf2d1b5 : 0xffffff,
-    roughness: 0.84,
-  });
-  const timberMat = new THREE.MeshStandardMaterial({
-    map: woodTex,
-    color: isNight ? 0x45353c : 0x4f3224,
-    roughness: 0.78,
-  });
-  const roofMat = new THREE.MeshStandardMaterial({
-    map: roofTex,
-    color: isNight ? 0x6f6880 : isSunset ? 0xd98456 : 0xffffff,
-    roughness: 0.72,
-  });
+  const stoneMat = matLib.materials.roughStone;
+  const stuccoMat = matLib.materials.matteStucco;
+  const timberMat = matLib.materials.darkTimber;
+  const roofMat = matLib.materials.terracottaTile;
+  const ironMat = matLib.materials.brushedIron;
+  const brassMat = matLib.materials.polishedBrass;
+  const glazedPotMat = matLib.materials.glazedTerracotta;
+
+  // Per-cottage glass mat so warm candle flicker can be subtly phase-shifted
+  const glassMat = matLib.materials.glossyGlass.clone();
+  if (flickerGlassMats) {
+    flickerGlassMats.push({
+      mat: glassMat,
+      baseIntensity: glassMat.emissiveIntensity,
+      phase: seed * 1.7,
+    });
+  }
+
+  const shutterMat = matLib.makePaintedWoodMaterial(shutterColor, { roughness: 0.54 });
+  const doorMat = matLib.makePaintedWoodMaterial(isNight ? 0x4b2f24 : 0x6b3e24, { roughness: 0.56 });
+
   const snowMat = new THREE.MeshStandardMaterial({
     color: 0xe6effc,
-    roughness: 0.85,
+    roughness: 0.88,
     emissive: 0x3b4d74,
     emissiveIntensity: 0.25,
+    envMapIntensity: 0.28,
   });
   const icicleMat = new THREE.MeshStandardMaterial({
-    color: 0xbce6ff,
-    roughness: 0.15,
-    metalness: 0.1,
+    color: 0xc8ebff,
+    roughness: 0.10,
+    metalness: 0.12,
     transparent: true,
     opacity: 0.86,
     emissive: 0x5aa4e0,
     emissiveIntensity: 0.35,
-  });
-  const shutterMat = new THREE.MeshStandardMaterial({ color: shutterColor, roughness: 0.65 });
-  const glassMat = new THREE.MeshStandardMaterial({
-    color: isNight || isSunset ? 0xffd17a : 0x3c2b1e,
-    emissive: isNight ? 0xffb347 : isSunset ? 0xff9e38 : 0xffb85c,
-    emissiveIntensity: isNight ? 1.85 : isSunset ? 1.45 : 0.45,
-    roughness: 0.2,
+    envMapIntensity: 1.5,
   });
   const flowerColors = [0xe54b4b, 0xf4c430, 0xf270a1, 0xff8a2b];
   const brickMat = new THREE.MeshStandardMaterial({
     color: isNight ? 0x66434b : 0x9b4528,
-    roughness: 0.85,
+    bumpMap: matLib.textures.roughStone.bumpMap,
+    bumpScale: 0.032,
+    roughness: 0.90,
+    metalness: 0.0,
+    envMapIntensity: 0.24,
   });
-  const vineMat = new THREE.MeshStandardMaterial({ color: 0x2f7529, roughness: 0.85 });
+  const vineMat = matLib.makeOakLeafMaterial(0x3a8430);
 
   const w = 3.2;
   const d = 2.6;
@@ -552,8 +574,8 @@ function buildCottage(THREE, opts) {
   const stuccoH = 1.55;
 
   // Stone foundation plinth + lower floor
-  const plinth = new THREE.Mesh(new THREE.BoxGeometry(w + 0.18, 0.24, d + 0.18), stoneMat);
-  plinth.position.y = 0.12;
+  const plinth = new THREE.Mesh(new THREE.BoxGeometry(w + 0.20, 0.26, d + 0.20), stoneMat);
+  plinth.position.y = 0.13;
   plinth.receiveShadow = true;
   g.add(plinth);
 
@@ -563,19 +585,20 @@ function buildCottage(THREE, opts) {
   base.receiveShadow = true;
   g.add(base);
 
-  // Cantilevered upper half-timbered floor
+  // Cantilevered upper half-timbered matte stucco floor
   const upper = new THREE.Mesh(new THREE.BoxGeometry(w + 0.18, stuccoH, d + 0.18), stuccoMat);
   upper.position.y = stoneH + stuccoH / 2;
   upper.castShadow = true;
   upper.receiveShadow = true;
   g.add(upper);
 
-  // Framing beams on front face
+  // Framing weathered timber beams on front face
   const beamZ = (d + 0.18) / 2 + 0.03;
   function addBeam(bx, by, bw, bh, rotZ = 0) {
     const b = new THREE.Mesh(new THREE.BoxGeometry(bw, bh, 0.085), timberMat);
     b.position.set(bx, by, beamZ);
     b.rotation.z = rotZ;
+    b.castShadow = true;
     g.add(b);
   }
   const topY = stoneH + stuccoH;
@@ -591,7 +614,7 @@ function buildCottage(THREE, opts) {
   addBeam(1.1, stoneH + stuccoH * 0.77, 1.15, 0.075, 0.58);
   addBeam(1.1, stoneH + stuccoH * 0.77, 1.15, 0.075, -0.58);
 
-  // Mullioned window + shutters + sill + overflowing flowerbox
+  // Mullioned glossy glass window + painted shutters + iron hinges + overflowing flowerbox
   function addWindow(wx, wy, wz, withFlowers = true) {
     const wg = new THREE.Group();
     wg.position.set(wx, wy, wz);
@@ -599,44 +622,49 @@ function buildCottage(THREE, opts) {
     wg.add(frame);
     const pane = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.64, 0.095), glassMat);
     wg.add(pane);
-    const mullionV = new THREE.Mesh(new THREE.BoxGeometry(0.048, 0.66, 0.115), timberMat);
-    const mullionH = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.048, 0.115), timberMat);
+    const mullionV = new THREE.Mesh(new THREE.BoxGeometry(0.048, 0.66, 0.118), timberMat);
+    const mullionH = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.048, 0.118), timberMat);
     wg.add(mullionV, mullionH);
 
     // Sill ledge
-    const sill = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.07, 0.18), timberMat);
-    sill.position.set(0, -0.39, 0.06);
+    const sill = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.07, 0.19), timberMat);
+    sill.position.set(0, -0.39, 0.065);
+    sill.castShadow = true;
     wg.add(sill);
 
-    // Shutters
-    const sL = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.74, 0.05), shutterMat);
-    sL.position.set(-0.44, 0, 0.025);
-    const sR = sL.clone();
-    sR.position.x = 0.44;
-    wg.add(sL, sR);
+    // Painted wood shutters with tiny brushed iron hinge straps
+    for (const side of [-1, 1]) {
+      const sh = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.74, 0.05), shutterMat);
+      sh.position.set(side * 0.44, 0, 0.025);
+      sh.castShadow = true;
+      wg.add(sh);
+      for (const hy of [-0.22, 0.22]) {
+        const hinge = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.026, 0.06), ironMat);
+        hinge.position.set(side * 0.37, hy, 0.032);
+        wg.add(hinge);
+      }
+    }
 
     if (withFlowers && !isNight) {
-      const box = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.15, 0.22), timberMat);
-      box.position.set(0, -0.46, 0.11);
+      const box = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.15, 0.22), matLib.materials.weatheredWood);
+      box.position.set(0, -0.46, 0.115);
+      box.castShadow = true;
       wg.add(box);
-      // Leafy bed
+      // Leafy bed using organic clusters
       for (let i = 0; i < 4; i++) {
-        const leaf = new THREE.Mesh(new THREE.SphereGeometry(0.09, 7, 6), vineMat);
-        leaf.position.set(-0.22 + i * 0.15, -0.38, 0.13 + (i % 2) * 0.03);
+        const leaf = new THREE.Mesh(new THREE.IcosahedronGeometry(0.095, 1), vineMat);
+        leaf.position.set(-0.22 + i * 0.15, -0.37, 0.135 + (i % 2) * 0.03);
+        leaf.scale.set(1.15, 0.82, 0.95);
         wg.add(leaf);
       }
-      // Colorful overflowing blossoms
-      for (let i = 0; i < 5; i++) {
-        const flMat = new THREE.MeshStandardMaterial({
-          color: flowerColors[i % flowerColors.length],
-          roughness: 0.55,
-        });
-        const fl = new THREE.Mesh(new THREE.SphereGeometry(0.065, 8, 7), flMat);
-        fl.position.set(-0.24 + i * 0.12, -0.31 + (i % 2) * 0.04, 0.16);
+      // Colorful overflowing glossy-petal blossoms
+      for (let i = 0; i < 6; i++) {
+        const flMat = matLib.makeGlossyProduceMaterial(flowerColors[i % flowerColors.length], { roughness: 0.34 });
+        const fl = new THREE.Mesh(new THREE.SphereGeometry(0.062, 8, 7), flMat);
+        fl.position.set(-0.26 + i * 0.105, -0.29 + (i % 2) * 0.045, 0.165);
         wg.add(fl);
       }
     } else if (isNight) {
-      // Cozy snow pile on window sill
       const sillSnow = new THREE.Mesh(new THREE.BoxGeometry(0.74, 0.08, 0.19), snowMat);
       sillSnow.position.set(0, -0.33, 0.07);
       wg.add(sillSnow);
@@ -647,21 +675,55 @@ function buildCottage(THREE, opts) {
   addWindow(0.0, stoneH + stuccoH * 0.56, beamZ, true);
   addWindow(0.82, stoneH * 0.56, d / 2 + 0.05, true);
 
-  // Wooden door + small brass knob + entry stone step
-  const door = new THREE.Mesh(new THREE.BoxGeometry(0.74, 0.98, 0.12), timberMat);
+  // Painted wooden door + recessed trim + brushed iron hinge straps + polished brass knob + glazed terracotta pot
+  const doorFrame = new THREE.Mesh(new THREE.BoxGeometry(0.84, 1.06, 0.10), timberMat);
+  doorFrame.position.set(-0.82, 0.53, d / 2 + 0.025);
+  g.add(doorFrame);
+  const door = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.96, 0.12), doorMat);
   door.position.set(-0.82, 0.50, d / 2 + 0.05);
   g.add(door);
-  const knob = new THREE.Mesh(
-    new THREE.SphereGeometry(0.038, 10, 8),
-    new THREE.MeshStandardMaterial({ color: 0xe8b931, metalness: 0.72, roughness: 0.3 })
-  );
-  knob.position.set(-0.56, 0.48, d / 2 + 0.12);
+  // Iron strap hinges on door
+  for (const hy of [0.24, 0.76]) {
+    const strap = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.042, 0.03), ironMat);
+    strap.position.set(-1.01, hy, d / 2 + 0.12);
+    g.add(strap);
+  }
+  // Shiny polished brass backplate & doorknob!
+  const escutcheon = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.042, 0.016, 12), brassMat);
+  escutcheon.rotation.x = Math.PI / 2;
+  escutcheon.position.set(-0.56, 0.48, d / 2 + 0.112);
+  g.add(escutcheon);
+  const knob = new THREE.Mesh(new THREE.SphereGeometry(0.042, 14, 10), brassMat);
+  knob.position.set(-0.56, 0.48, d / 2 + 0.135);
   g.add(knob);
-  const step = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.12, 0.36), stoneMat);
-  step.position.set(-0.82, 0.06, d / 2 + 0.2);
+
+  const step = new THREE.Mesh(new THREE.BoxGeometry(0.98, 0.13, 0.38), stoneMat);
+  step.position.set(-0.82, 0.065, d / 2 + 0.21);
+  step.receiveShadow = true;
   g.add(step);
 
-  // Overhanging pitched gable roof with visible rafter tails
+  // Glazed shiny terracotta pot beside the door step!
+  if (!isNight) {
+    const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.095, 0.22, 14), glazedPotMat);
+    pot.position.set(-0.24, 0.11, d / 2 + 0.24);
+    pot.castShadow = true;
+    g.add(pot);
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(0.14, 0.022, 8, 16), glazedPotMat);
+    rim.rotation.x = Math.PI / 2;
+    rim.position.set(-0.24, 0.21, d / 2 + 0.24);
+    g.add(rim);
+    const bushTop = new THREE.Mesh(new THREE.IcosahedronGeometry(0.135, 1), vineMat);
+    bushTop.position.set(-0.24, 0.30, d / 2 + 0.24);
+    g.add(bushTop);
+    const bloom = new THREE.Mesh(
+      new THREE.SphereGeometry(0.048, 8, 7),
+      matLib.makeGlossyProduceMaterial(0xf2524c, { roughness: 0.24 })
+    );
+    bloom.position.set(-0.21, 0.39, d / 2 + 0.28);
+    g.add(bloom);
+  }
+
+  // Overhanging pitched terracotta gable roof with visible rafter tails
   const roofH = 1.92;
   const overhang = 0.44;
   const slopeLen = Math.hypot((d + overhang * 2) / 2, roofH);
@@ -680,7 +742,6 @@ function buildCottage(THREE, opts) {
   roofBack.rotation.x = -slopeAng;
   g.add(roofBack);
 
-  // Rafter tails peeking under front eaves
   for (let rx = -w / 2 - 0.18; rx <= w / 2 + 0.18; rx += 0.48) {
     const rafter = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.09, 0.32), timberMat);
     rafter.position.set(rx, topY - 0.08, (d + overhang * 2) / 2 - 0.1);
@@ -688,7 +749,6 @@ function buildCottage(THREE, opts) {
     g.add(rafter);
   }
 
-  // Sculpted 3D snow blanket & crystalline icicles for winter night preset!
   if (isNight) {
     const snowSlabGeo = new THREE.BoxGeometry(w + overhang * 2.04, 0.20, slopeLen + 0.08);
     const sf = new THREE.Mesh(snowSlabGeo, snowMat);
@@ -701,7 +761,6 @@ function buildCottage(THREE, opts) {
     sb.rotation.x = -slopeAng;
     g.add(sb);
 
-    // Thick rounded snow lip along front eave
     const lip = new THREE.Mesh(
       new THREE.CylinderGeometry(0.14, 0.14, w + overhang * 2.08, 12),
       snowMat
@@ -710,7 +769,6 @@ function buildCottage(THREE, opts) {
     lip.position.set(0, topY + 0.03, (d + overhang * 2) / 2 + 0.03);
     g.add(lip);
 
-    // Hanging crystalline icicles along front eave
     const randIce = mulberry32(Math.round((shutterColor & 0xff) * 31 + 17));
     for (let ix = -w / 2 - 0.28; ix <= w / 2 + 0.28; ix += 0.26) {
       if (randIce() < 0.22) continue;
@@ -722,7 +780,6 @@ function buildCottage(THREE, opts) {
     }
   }
 
-  // Ridge beam
   const ridge = new THREE.Mesh(new THREE.BoxGeometry(w + overhang * 2.1, 0.18, 0.22), isNight ? snowMat : brickMat);
   ridge.position.set(0, topY + roofH - 0.02, 0);
   g.add(ridge);
@@ -760,7 +817,7 @@ function buildCottage(THREE, opts) {
   dormer.add(dormFrame, dormWin, dormMulV, dormMulH);
   g.add(dormer);
 
-  // Brick chimney
+  // Brick chimney + rising deterministic smoke puffs!
   const chimney = new THREE.Mesh(new THREE.BoxGeometry(0.5, 1.4, 0.5), brickMat);
   chimney.position.set(0.95, topY + roofH - 0.14, -0.35);
   chimney.castShadow = true;
@@ -769,50 +826,41 @@ function buildCottage(THREE, opts) {
   chimCap.position.set(0.95, topY + roofH + 0.58, -0.35);
   g.add(chimCap);
 
+  if (smokeSystems) {
+    const smoke = buildChimneySmoke(
+      THREE,
+      new THREE.Vector3(0.95, topY + roofH + 0.72, -0.35),
+      matLib.textures.smoke,
+      seed + 501
+    );
+    g.add(smoke.group);
+    smokeSystems.push(smoke);
+  }
+
   g.scale.setScalar(scale);
   return g;
 }
 
-function buildWindmill(THREE, stoneTex, stuccoTex, woodTex, preset = 'makulay-day') {
+function buildWindmill(THREE, matLib, preset = 'makulay-day') {
   const isNight = preset === 'malambot-night';
   const g = new THREE.Group();
-  const stoneMat = new THREE.MeshStandardMaterial({
-    map: stoneTex,
-    color: isNight ? 0x99a9c9 : 0xffffff,
-    roughness: 0.9,
-  });
-  const stuccoMat = new THREE.MeshStandardMaterial({
-    map: stuccoTex,
-    color: isNight ? 0xa9b4cf : 0xffffff,
-    roughness: 0.86,
-  });
-  const woodMat = new THREE.MeshStandardMaterial({
-    map: woodTex,
-    color: isNight ? 0x45353c : 0x5c3a22,
-    roughness: 0.8,
-  });
-  const sailMat = new THREE.MeshStandardMaterial({
-    color: isNight ? 0xd0dced : 0xf6eedb,
-    roughness: 0.72,
-    side: THREE.DoubleSide,
-  });
-  const stripeMat = new THREE.MeshStandardMaterial({
-    color: isNight ? 0x8b3a42 : 0xc23e2b,
-    roughness: 0.68,
-    side: THREE.DoubleSide,
-  });
-  const snowMat = new THREE.MeshStandardMaterial({
-    color: 0xe6effc,
-    roughness: 0.85,
-  });
+  const stoneMat = matLib.materials.roughStone;
+  const stuccoMat = matLib.materials.matteStucco;
+  const woodMat = matLib.materials.darkTimber;
+  const ironMat = matLib.materials.brushedIron;
+  const brassMat = matLib.materials.polishedBrass;
+  const sailMat = matLib.materials.windmillSailCloth;
+  const stripeMat = matLib.materials.windmillSailStripe;
+  const snowMat = new THREE.MeshStandardMaterial({ color: 0xe6effc, roughness: 0.88 });
 
   // Tapered masonry base
   const base = new THREE.Mesh(new THREE.CylinderGeometry(1.46, 1.88, 2.25, 14), stoneMat);
   base.position.y = 1.12;
   base.castShadow = true;
+  base.receiveShadow = true;
   g.add(base);
 
-  // Arched wooden front door
+  // Arched wooden front door + brushed iron hinges + brass handle
   const door = new THREE.Mesh(new THREE.BoxGeometry(0.68, 1.1, 0.14), woodMat);
   door.position.set(0, 0.6, 1.72);
   g.add(door);
@@ -820,6 +868,9 @@ function buildWindmill(THREE, stoneTex, stuccoTex, woodTex, preset = 'makulay-da
   doorArch.rotation.x = Math.PI / 2;
   doorArch.position.set(0, 1.15, 1.70);
   g.add(doorArch);
+  const doorKnob = new THREE.Mesh(new THREE.SphereGeometry(0.04, 10, 8), brassMat);
+  doorKnob.position.set(0.22, 0.58, 1.81);
+  g.add(doorKnob);
 
   // Tapered upper stucco tower
   const tower = new THREE.Mesh(new THREE.CylinderGeometry(1.02, 1.44, 3.65, 14), stuccoMat);
@@ -827,17 +878,28 @@ function buildWindmill(THREE, stoneTex, stuccoTex, woodTex, preset = 'makulay-da
   tower.castShadow = true;
   g.add(tower);
 
-  // Conical roof cap (+ snow cap at night)
+  // Small upper arched window with glossy glass
+  const winPane = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.54, 0.12), matLib.materials.glossyGlass);
+  winPane.position.set(0, 4.15, 1.24);
+  g.add(winPane);
+  const winFrame = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.62, 0.08), woodMat);
+  winFrame.position.set(0, 4.15, 1.21);
+  g.add(winFrame);
+
+  // Conical roof cap (+ iron weathervane finial!)
   const cap = new THREE.Mesh(new THREE.ConeGeometry(1.22, 1.65, 14), woodMat);
   cap.position.y = 6.65;
   g.add(cap);
+  const finial = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.055, 0.42, 8), brassMat);
+  finial.position.y = 7.62;
+  g.add(finial);
   if (isNight) {
     const capSnow = new THREE.Mesh(new THREE.ConeGeometry(1.28, 1.05, 14), snowMat);
     capSnow.position.y = 7.05;
     g.add(capSnow);
   }
 
-  // Timber wrap-around balcony deck + support struts + railing posts
+  // Timber wrap-around balcony deck + iron corner brackets + railing
   const deck = new THREE.Mesh(new THREE.TorusGeometry(1.62, 0.16, 6, 20), woodMat);
   deck.rotation.x = Math.PI / 2;
   deck.position.y = 2.24;
@@ -859,128 +921,297 @@ function buildWindmill(THREE, stoneTex, stuccoTex, woodTex, preset = 'makulay-da
     }
   }
 
-  // Detailed latticed wood-and-cloth rotating sails
+  // Detailed latticed wood-and-woven-cloth sails + brushed iron center hub & bolts!
   const rotor = new THREE.Group();
   rotor.position.set(0, 5.48, 1.18);
-  const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.28, 0.58, 12), woodMat);
+
+  const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.32, 0.58, 16), ironMat);
   hub.rotation.x = Math.PI / 2;
   rotor.add(hub);
 
+  const hubPlate = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.08, 16), ironMat);
+  hubPlate.rotation.x = Math.PI / 2;
+  hubPlate.position.z = 0.30;
+  rotor.add(hubPlate);
+
+  const centerBoss = new THREE.Mesh(new THREE.SphereGeometry(0.11, 14, 10), brassMat);
+  centerBoss.scale.set(1, 1, 0.65);
+  centerBoss.position.z = 0.35;
+  rotor.add(centerBoss);
+
+  // 8 shiny metallic bolts around the brushed iron flange
+  const boltGeo = new THREE.CylinderGeometry(0.024, 0.024, 0.06, 6);
+  boltGeo.rotateX(Math.PI / 2);
+  for (let b = 0; b < 8; b++) {
+    const ba = (b / 8) * Math.PI * 2;
+    const bolt = new THREE.Mesh(boltGeo, brassMat);
+    bolt.position.set(Math.cos(ba) * 0.19, Math.sin(ba) * 0.19, 0.34);
+    rotor.add(bolt);
+  }
+
+  const sailCloths = [];
   for (let i = 0; i < 4; i++) {
     const blade = new THREE.Group();
     blade.rotation.z = (i * Math.PI) / 2 + 0.42;
 
     const spar = new THREE.Mesh(new THREE.BoxGeometry(0.14, 3.9, 0.12), woodMat);
     spar.position.y = 1.95;
+    spar.castShadow = true;
     blade.add(spar);
 
-    // Lattice crossbars
+    // Iron clamp band near hub
+    const clamp = new THREE.Mesh(new THREE.BoxGeometry(0.20, 0.14, 0.16), ironMat);
+    clamp.position.y = 0.42;
+    blade.add(clamp);
+
+    // Lattice crossbars in front of sail cloth for crisp carpentry depth
     for (let ry = 1.0; ry <= 3.7; ry += 0.45) {
-      const bar = new THREE.Mesh(new THREE.BoxGeometry(0.84, 0.05, 0.06), woodMat);
-      bar.position.set(0.38, ry, 0.02);
+      const bar = new THREE.Mesh(new THREE.BoxGeometry(0.84, 0.055, 0.055), woodMat);
+      bar.position.set(0.41, ry, 0.045);
       blade.add(bar);
     }
-    const edgeBar = new THREE.Mesh(new THREE.BoxGeometry(0.05, 2.9, 0.06), woodMat);
-    edgeBar.position.set(0.78, 2.35, 0.02);
+    const edgeBar = new THREE.Mesh(new THREE.BoxGeometry(0.055, 2.86, 0.055), woodMat);
+    edgeBar.position.set(0.81, 2.35, 0.045);
     blade.add(edgeBar);
 
-    const cloth = new THREE.Mesh(new THREE.BoxGeometry(0.72, 2.75, 0.03), sailMat);
-    cloth.position.set(0.38, 2.32, 0.04);
-    blade.add(cloth);
+    // Woven cloth sail neatly anchored along spar behind lattice bars
+    const clothPivot = new THREE.Group();
+    clothPivot.position.set(0.06, 2.34, 0.015);
+    const cloth = new THREE.Mesh(new THREE.PlaneGeometry(0.74, 2.74, 4, 8), sailMat);
+    cloth.position.x = 0.37;
+    cloth.castShadow = true;
+    clothPivot.add(cloth);
 
-    const redStripe = new THREE.Mesh(new THREE.BoxGeometry(0.74, 0.34, 0.045), stripeMat);
-    redStripe.position.set(0.38, 3.22, 0.05);
-    blade.add(redStripe);
+    const redStripe = new THREE.Mesh(new THREE.PlaneGeometry(0.75, 0.38, 4, 1), stripeMat);
+    redStripe.position.set(0.37, 0.88, 0.008);
+    clothPivot.add(redStripe);
 
+    blade.add(clothPivot);
+    sailCloths.push({ pivot: clothPivot, phase: i * 1.57 });
     rotor.add(blade);
   }
   g.add(rotor);
 
-  return { group: g, rotor };
+  return { group: g, rotor, sailCloths };
 }
 
-function buildOakTree(THREE, rand, scale = 1, preset = 'makulay-day') {
+/** Hero-grade branching oak tree with flared rough-bark trunk, forked limbs & 16-cluster volumetric canopy. */
+function buildOakTree(THREE, rand, matLib, scale = 1, preset = 'makulay-day') {
   const isSunset = preset === 'sunset-fiesta';
   const g = new THREE.Group();
-  const trunkMat = new THREE.MeshStandardMaterial({ color: 0x563820, roughness: 0.9 });
-  const greens = isSunset
-    ? [0x364d28, 0x4f682e, 0x768536, 0x999238]
-    : [0x265e2a, 0x377e32, 0x4fa23e, 0x73bf4b];
+  const barkMat = matLib.materials.roughBark;
 
-  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.24, 1.85, 8), trunkMat);
-  trunk.position.y = 0.92;
+  const greens = isSunset
+    ? [0x2f4620, 0x4b652a, 0x728430, 0x9ca436]
+    : [0x245824, 0x347d2f, 0x4ea638, 0x82cc44];
+  const leafMats = greens.map((c) => matLib.makeOakLeafMaterial(c));
+
+  // Tapered organic trunk with wide root flare
+  const trunkPts = [
+    new THREE.Vector2(0.01, -0.05),
+    new THREE.Vector2(0.36, 0.0),
+    new THREE.Vector2(0.28, 0.22),
+    new THREE.Vector2(0.22, 0.65),
+    new THREE.Vector2(0.18, 1.35),
+    new THREE.Vector2(0.15, 1.85),
+    new THREE.Vector2(0.09, 2.12),
+    new THREE.Vector2(0.01, 2.15),
+  ];
+  const trunkGeo = new THREE.LatheGeometry(trunkPts, 10);
+  const trunk = new THREE.Mesh(trunkGeo, barkMat);
   trunk.castShadow = true;
+  trunk.receiveShadow = true;
   g.add(trunk);
 
-  // Multi-tier clustered foliage: darker cool undersides -> sunlit bright top crowns
-  const puffs = [
-    [-0.58, 1.72, 0.22, 0.68, 0],
-    [0.62, 1.78, -0.18, 0.72, 0],
-    [0.0, 2.08, 0.0, 0.95, 1],
-    [-0.36, 2.36, -0.32, 0.68, 2],
-    [0.42, 2.38, 0.26, 0.65, 2],
-    [0.08, 2.74, 0.14, 0.70, 3],
+  // Subtle surface buttress roots gripping the earth
+  for (let r = 0; r < 4; r++) {
+    const ra = (r / 4) * Math.PI * 2 + rand() * 0.4;
+    const rootGeo = new THREE.CylinderGeometry(0.055, 0.11, 0.56, 7);
+    const root = new THREE.Mesh(rootGeo, barkMat);
+    root.position.set(Math.cos(ra) * 0.24, 0.12, Math.sin(ra) * 0.24);
+    root.rotation.set(Math.sin(ra) * 0.72, 0, -Math.cos(ra) * 0.72);
+    root.castShadow = true;
+    g.add(root);
+  }
+
+  // 4 visible angled main limbs reaching outward into the crown + secondary twigs
+  const limbAngles = [0.25, 1.82, 3.45, 5.02];
+  for (let i = 0; i < limbAngles.length; i++) {
+    const a = limbAngles[i] + (rand() - 0.5) * 0.35;
+    const limbLen = 0.88 + rand() * 0.28;
+    const limb = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.105, limbLen, 7), barkMat);
+    const tilt = 0.62 + rand() * 0.22;
+    const startY = 1.25 + (i % 2) * 0.22;
+    limb.position.set(
+      Math.cos(a) * Math.sin(tilt) * (limbLen * 0.48),
+      startY + Math.cos(tilt) * (limbLen * 0.44),
+      Math.sin(a) * Math.sin(tilt) * (limbLen * 0.48)
+    );
+    limb.rotation.set(Math.sin(a) * tilt, 0, -Math.cos(a) * tilt);
+    limb.castShadow = true;
+    g.add(limb);
+
+    // Forked secondary twig
+    const twig = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.048, 0.52, 6), barkMat);
+    const ta = a + (i % 2 === 0 ? 0.55 : -0.55);
+    twig.position.set(
+      Math.cos(a) * 0.42 + Math.cos(ta) * 0.16,
+      startY + 0.56,
+      Math.sin(a) * 0.42 + Math.sin(ta) * 0.16
+    );
+    twig.rotation.set(Math.sin(ta) * 0.52, 0, -Math.cos(ta) * 0.52);
+    g.add(twig);
+  }
+
+  // Rich sculpted 16-cluster multi-layered volumetric canopy
+  const canopy = new THREE.Group();
+  canopy.position.y = 2.02;
+  const clusters = [
+    // Deep shadow underside skirt (tier 0)
+    [-0.78, -0.18, 0.34, 0.56, 0],
+    [0.82, -0.14, -0.26, 0.58, 0],
+    [0.14, -0.22, -0.78, 0.54, 0],
+    [-0.24, -0.20, 0.72, 0.52, 0],
+    // Rich emerald mid-canopy (tier 1)
+    [-0.92, 0.22, -0.12, 0.62, 1],
+    [0.88, 0.26, 0.30, 0.60, 1],
+    [0.02, 0.16, 0.02, 0.78, 1],
+    [0.44, 0.28, -0.72, 0.56, 1],
+    [-0.46, 0.24, 0.68, 0.56, 1],
+    // Vibrant upper crown lobes (tier 2)
+    [-0.56, 0.64, 0.22, 0.58, 2],
+    [0.54, 0.68, -0.18, 0.58, 2],
+    [0.10, 0.62, 0.56, 0.52, 2],
+    [-0.12, 0.68, -0.54, 0.52, 2],
+    // Sunlit chartreuse top crown highlights (tier 3)
+    [-0.26, 1.02, 0.16, 0.50, 3],
+    [0.28, 1.04, -0.12, 0.48, 3],
+    [0.02, 1.24, 0.04, 0.46, 3],
   ];
-  for (const [px, py, pz, r, tier] of puffs) {
-    const leafMat = new THREE.MeshStandardMaterial({ color: greens[tier], roughness: 0.85 });
-    const puff = new THREE.Mesh(new THREE.DodecahedronGeometry(r * (0.9 + rand() * 0.18), 1), leafMat);
+
+  for (let i = 0; i < clusters.length; i++) {
+    const [px, py, pz, r, tier] = clusters[i];
+    const geo = createOrganicLeafClusterGeo(THREE, r * (0.94 + rand() * 0.16), i * 1.3 + rand() * 4, 0.76 + rand() * 0.12, 2);
+    const puff = new THREE.Mesh(geo, leafMats[tier]);
     puff.position.set(px, py, pz);
+    puff.rotation.set((rand() - 0.5) * 0.4, rand() * Math.PI * 2, (rand() - 0.5) * 0.4);
     puff.castShadow = true;
     puff.receiveShadow = true;
-    g.add(puff);
+    canopy.add(puff);
   }
+  g.add(canopy);
+  g.userData.canopy = canopy;
+  g.userData.swayPhase = rand() * Math.PI * 2;
   g.scale.setScalar(scale);
   return g;
 }
 
-function buildPineTree(THREE, scale = 1, snowy = false) {
+/** Hero-grade multi-tiered pine tree with 6 scalloped drooping whorls + rough-bark flared trunk. */
+function buildPineTree(THREE, matLib, scale = 1, snowy = false, seed = 1) {
   const g = new THREE.Group();
-  const trunkMat = new THREE.MeshStandardMaterial({ color: 0x472f1d, roughness: 0.92 });
-  const leafMat = new THREE.MeshStandardMaterial({
-    color: snowy ? 0x26484e : 0x265934,
-    roughness: 0.88,
-  });
-  const snowMat = new THREE.MeshStandardMaterial({ color: 0xe6effc, roughness: 0.85 });
+  const rand = mulberry32(seed);
+  const barkMat = matLib.materials.roughBark;
+  const leafDark = matLib.makePineNeedleMaterial(snowy ? 0x3b636a : 0x3a7a48);
+  const leafMid = matLib.makePineNeedleMaterial(snowy ? 0x4b777f : 0x4d9954);
+  const leafTip = matLib.makePineNeedleMaterial(snowy ? 0x5c8b94 : 0x67b85e);
+  const snowMat = new THREE.MeshStandardMaterial({ color: 0xe6effc, roughness: 0.88, envMapIntensity: 0.30 });
 
-  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.17, 1.1, 7), trunkMat);
-  trunk.position.y = 0.55;
+  // Visible rough-bark flared trunk
+  const trunkPts = [
+    new THREE.Vector2(0.01, -0.04),
+    new THREE.Vector2(0.24, 0.0),
+    new THREE.Vector2(0.16, 0.36),
+    new THREE.Vector2(0.12, 1.45),
+    new THREE.Vector2(0.05, 3.2),
+    new THREE.Vector2(0.01, 3.5),
+  ];
+  const trunk = new THREE.Mesh(new THREE.LatheGeometry(trunkPts, 9), barkMat);
+  trunk.castShadow = true;
+  trunk.receiveShadow = true;
   g.add(trunk);
 
-  const tiers = [
-    [1.35, 1.05, 1.35],
-    [2.15, 0.82, 1.2],
-    [2.85, 0.58, 1.05],
+  const canopy = new THREE.Group();
+  const whorls = [
+    [1.02, 1.18, 0.96, 10, leafDark],
+    [1.56, 1.04, 0.92, 9, leafDark],
+    [2.08, 0.88, 0.88, 9, leafMid],
+    [2.56, 0.72, 0.82, 8, leafMid],
+    [3.00, 0.54, 0.76, 8, leafTip],
+    [3.42, 0.34, 0.68, 7, leafTip],
   ];
-  for (const [y, r, h] of tiers) {
-    const cone = new THREE.Mesh(new THREE.ConeGeometry(r, h, 8), leafMat);
-    cone.position.y = y;
-    cone.castShadow = true;
-    g.add(cone);
+  for (let i = 0; i < whorls.length; i++) {
+    const [y, r, h, lobes, mat] = whorls[i];
+    const whorlGeo = createPineWhorlGeo(THREE, r, h, lobes, i * 0.73 + rand() * 3);
+    const tier = new THREE.Mesh(whorlGeo, mat);
+    tier.position.y = y;
+    tier.rotation.y = i * 0.42 + rand() * 0.3;
+    tier.castShadow = true;
+    tier.receiveShadow = true;
+    canopy.add(tier);
+
     if (snowy) {
-      const cap = new THREE.Mesh(new THREE.ConeGeometry(r * 0.82, h * 0.48, 8), snowMat);
+      const capGeo = createPineWhorlGeo(THREE, r * 0.78, h * 0.46, lobes, i * 0.73 + rand() * 3);
+      const cap = new THREE.Mesh(capGeo, snowMat);
       cap.position.y = y + h * 0.28;
-      g.add(cap);
+      cap.rotation.y = tier.rotation.y;
+      canopy.add(cap);
     }
   }
+  g.add(canopy);
+  g.userData.canopy = canopy;
+  g.userData.swayPhase = rand() * Math.PI * 2;
   g.scale.setScalar(scale);
   return g;
 }
 
-function buildFenceRun(THREE, points, woodTex, snowy = false) {
+/** Leafy foundation shrub/bush hugging cottage bases, boulders, and fence corners. */
+function buildShrub(THREE, rand, matLib, scale = 1, { withBerries = true, preset = 'makulay-day' } = {}) {
   const g = new THREE.Group();
-  const woodMat = new THREE.MeshStandardMaterial({
-    map: woodTex,
-    color: snowy ? 0x604c47 : 0x6e4729,
-    roughness: 0.86,
-  });
-  const snowMat = new THREE.MeshStandardMaterial({ color: 0xe6effc, roughness: 0.86 });
-  const postGeo = new THREE.CylinderGeometry(0.056, 0.070, 0.72, 7);
+  const isSunset = preset === 'sunset-fiesta';
+  const cols = isSunset ? [0x344a22, 0x4f682b, 0x6f8030] : [0x265926, 0x3b7f30, 0x5ba33c];
+  const mats = cols.map((c) => matLib.makeOakLeafMaterial(c));
+
+  const puffs = [
+    [-0.24, 0.16, 0.10, 0.24, 0],
+    [0.24, 0.14, -0.06, 0.22, 0],
+    [0.0, 0.22, 0.0, 0.29, 1],
+    [-0.12, 0.30, -0.10, 0.20, 2],
+    [0.14, 0.28, 0.14, 0.19, 2],
+  ];
+  for (let i = 0; i < puffs.length; i++) {
+    const [px, py, pz, r, t] = puffs[i];
+    const m = new THREE.Mesh(createOrganicLeafClusterGeo(THREE, r, i * 2.1 + rand() * 5, 0.78, 1), mats[t]);
+    m.position.set(px, py, pz);
+    m.castShadow = true;
+    m.receiveShadow = true;
+    g.add(m);
+  }
+  if (withBerries) {
+    const bColors = [0xe54b4b, 0xf4c430, 0xf270a1];
+    const bMat = matLib.makeGlossyProduceMaterial(bColors[Math.floor(rand() * bColors.length)], { roughness: 0.26 });
+    for (let i = 0; i < 4; i++) {
+      const a = rand() * Math.PI * 2;
+      const b = new THREE.Mesh(new THREE.SphereGeometry(0.036, 7, 6), bMat);
+      b.position.set(Math.cos(a) * 0.24, 0.22 + rand() * 0.14, Math.sin(a) * 0.22);
+      g.add(b);
+    }
+  }
+  g.userData.swayPhase = rand() * Math.PI * 2;
+  g.scale.setScalar(scale);
+  return g;
+}
+
+function buildFenceRun(THREE, points, matLib, snowy = false) {
+  const g = new THREE.Group();
+  const woodMat = matLib.materials.weatheredWood;
+  const snowMat = new THREE.MeshStandardMaterial({ color: 0xe6effc, roughness: 0.88 });
+  const postGeo = new THREE.CylinderGeometry(0.056, 0.072, 0.74, 8);
 
   for (let i = 0; i < points.length; i++) {
     const [px, pz, tilt = 0] = points[i];
     const py = groundHeight(px, pz);
     const post = new THREE.Mesh(postGeo, woodMat);
-    post.position.set(px, py + 0.32, pz);
+    post.position.set(px, py + 0.33, pz);
     post.rotation.z = tilt;
     post.castShadow = true;
     post.receiveShadow = true;
@@ -989,7 +1220,7 @@ function buildFenceRun(THREE, points, woodTex, snowy = false) {
     if (snowy) {
       const cap = new THREE.Mesh(new THREE.SphereGeometry(0.072, 8, 6), snowMat);
       cap.scale.set(1.05, 0.58, 1.05);
-      cap.position.set(px, py + 0.69, pz);
+      cap.position.set(px, py + 0.70, pz);
       g.add(cap);
     }
 
@@ -1020,34 +1251,57 @@ function buildFenceRun(THREE, points, woodTex, snowy = false) {
   return g;
 }
 
-function buildBarrel(THREE, woodTex) {
+function buildBarrel(THREE, matLib) {
   const g = new THREE.Group();
-  const woodMat = new THREE.MeshStandardMaterial({ map: woodTex, color: 0x7b4c26, roughness: 0.78 });
-  const hoopMat = new THREE.MeshStandardMaterial({ color: 0x2c303a, metalness: 0.55, roughness: 0.45 });
+  const woodMat = matLib.materials.weatheredWood;
+  const hoopMat = matLib.materials.brushedIron;
+  const brassMat = matLib.materials.polishedBrass;
+
   const pts = [
     new THREE.Vector2(0.01, 0),
     new THREE.Vector2(0.18, 0.02),
-    new THREE.Vector2(0.22, 0.24),
+    new THREE.Vector2(0.225, 0.24),
     new THREE.Vector2(0.18, 0.48),
     new THREE.Vector2(0.01, 0.50),
   ];
-  const body = new THREE.Mesh(new THREE.LatheGeometry(pts, 16), woodMat);
+  const body = new THREE.Mesh(new THREE.LatheGeometry(pts, 20), woodMat);
   body.castShadow = true;
+  body.receiveShadow = true;
   g.add(body);
-  for (const hy of [0.10, 0.39]) {
-    const hoop = new THREE.Mesh(new THREE.TorusGeometry(0.205, 0.012, 6, 18), hoopMat);
-    hoop.rotation.x = Math.PI / 2;
+
+  // Shiny brushed-iron hoops + rivets
+  for (const [hy, hr] of [[0.09, 0.198], [0.24, 0.228], [0.40, 0.198]]) {
+    const hoop = new THREE.Mesh(new THREE.CylinderGeometry(hr, hr, 0.034, 22, 1, true), hoopMat);
     hoop.position.y = hy;
-    g.add(hoop);
+    // Give solid rim feel with a subtle torus lip
+    const lip = new THREE.Mesh(new THREE.TorusGeometry(hr, 0.011, 8, 22), hoopMat);
+    lip.rotation.x = Math.PI / 2;
+    lip.position.y = hy;
+    g.add(hoop, lip);
+
+    // Subtle brass rivets around top & bottom hoops
+    if (hy !== 0.24) {
+      for (let r = 0; r < 6; r++) {
+        const a = (r / 6) * Math.PI * 2;
+        const rivet = new THREE.Mesh(new THREE.SphereGeometry(0.0085, 6, 6), brassMat);
+        rivet.position.set(Math.cos(a) * (hr + 0.01), hy, Math.sin(a) * (hr + 0.01));
+        g.add(rivet);
+      }
+    }
   }
   return g;
 }
 
-function buildFirewoodStack(THREE, woodTex, snowy = false) {
+function buildFirewoodStack(THREE, matLib, snowy = false) {
   const g = new THREE.Group();
-  const barkMat = new THREE.MeshStandardMaterial({ map: woodTex, color: 0x52341f, roughness: 0.9 });
-  const endMat = new THREE.MeshStandardMaterial({ color: 0xc29b68, roughness: 0.85 });
-  const snowMat = new THREE.MeshStandardMaterial({ color: 0xe6effc, roughness: 0.86 });
+  const barkMat = matLib.materials.roughBark;
+  const endMat = new THREE.MeshStandardMaterial({
+    color: 0xc8a06c,
+    bumpMap: matLib.textures.weatheredWood.bumpMap,
+    bumpScale: 0.02,
+    roughness: 0.88,
+  });
+  const snowMat = new THREE.MeshStandardMaterial({ color: 0xe6effc, roughness: 0.88 });
   const rows = [
     [-0.16, 0.06], [0, 0.06], [0.16, 0.06],
     [-0.08, 0.17], [0.08, 0.17],
@@ -1069,20 +1323,21 @@ function buildFirewoodStack(THREE, woodTex, snowy = false) {
   return g;
 }
 
-function buildSnowman(THREE) {
+function buildSnowman(THREE, matLib) {
   const g = new THREE.Group();
   const snowMat = new THREE.MeshStandardMaterial({
     color: 0xf0f6ff,
-    roughness: 0.78,
+    roughness: 0.84,
     emissive: 0x2a3b5c,
     emissiveIntensity: 0.18,
+    envMapIntensity: 0.32,
   });
-  const coalMat = new THREE.MeshBasicMaterial({ color: 0x161922 });
-  const carrotMat = new THREE.MeshStandardMaterial({ color: 0xf07121, roughness: 0.5 });
-  const scarfMat = new THREE.MeshStandardMaterial({ color: 0xc42833, roughness: 0.72 });
-  const goldTrimMat = new THREE.MeshStandardMaterial({ color: 0xf4c430, roughness: 0.55 });
-  const hatMat = new THREE.MeshStandardMaterial({ color: 0x222638, roughness: 0.6 });
-  const stickMat = new THREE.MeshStandardMaterial({ color: 0x4d311e, roughness: 0.9 });
+  const coalMat = new THREE.MeshStandardMaterial({ color: 0x161922, roughness: 0.72 });
+  const carrotMat = matLib.makeGlossyProduceMaterial(0xf07121, { roughness: 0.34 });
+  const scarfMat = matLib.makeWovenClothMaterial(0xc42833, { side: THREE.DoubleSide });
+  const goldTrimMat = matLib.makeWovenClothMaterial(0xf4c430, { side: THREE.DoubleSide });
+  const hatMat = matLib.makeWovenClothMaterial(0x222638);
+  const stickMat = matLib.materials.roughBark;
 
   const b1 = new THREE.Mesh(new THREE.SphereGeometry(0.36, 18, 14), snowMat);
   b1.position.y = 0.30;
@@ -1095,7 +1350,6 @@ function buildSnowman(THREE) {
   head.castShadow = true;
   g.add(b1, b2, head);
 
-  // Carrot nose + coal eyes + smile + buttons
   const nose = new THREE.Mesh(new THREE.ConeGeometry(0.032, 0.16, 8), carrotMat);
   nose.rotation.x = Math.PI / 2;
   nose.position.set(0, 1.15, 0.22);
@@ -1111,19 +1365,22 @@ function buildSnowman(THREE) {
     g.add(btn);
   }
 
-  // Warm red-and-gold knit scarf
-  const scarf = new THREE.Mesh(new THREE.TorusGeometry(0.19, 0.045, 8, 20), scarfMat);
+  // Woven knit scarf with fluttering tail pivot
+  const scarf = new THREE.Mesh(new THREE.TorusGeometry(0.19, 0.045, 10, 22), scarfMat);
   scarf.rotation.x = Math.PI / 2;
   scarf.position.y = 0.99;
-  const tail = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.28, 0.035), scarfMat);
-  tail.position.set(0.14, 0.87, 0.16);
-  tail.rotation.z = 0.22;
-  const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.084, 0.04, 0.04), goldTrimMat);
-  stripe.position.set(0.16, 0.77, 0.165);
-  stripe.rotation.z = 0.22;
-  g.add(scarf, tail, stripe);
+  g.add(scarf);
 
-  // Cute top hat
+  const tailPivot = new THREE.Group();
+  tailPivot.position.set(0.14, 0.99, 0.15);
+  const tail = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.28, 0.035), scarfMat);
+  tail.position.set(0, -0.14, 0);
+  const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.084, 0.042, 0.04), goldTrimMat);
+  stripe.position.set(0, -0.23, 0.002);
+  tailPivot.add(tail, stripe);
+  tailPivot.rotation.z = 0.22;
+  g.add(tailPivot);
+
   const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.20, 0.20, 0.035, 16), hatMat);
   brim.position.y = 1.31;
   const top = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.22, 16), hatMat);
@@ -1132,33 +1389,45 @@ function buildSnowman(THREE) {
   band.position.y = 1.35;
   g.add(brim, top, band);
 
-  // Stick arms
   for (const s of [-1, 1]) {
     const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.02, 0.44, 6), stickMat);
     arm.position.set(s * 0.36, 0.88, 0);
     arm.rotation.z = s * -1.05;
     g.add(arm);
   }
-  return g;
+  return { group: g, scarfTail: tailPivot };
 }
 
-function buildStreetlamp(THREE, glowTex) {
+function buildStreetlamp(THREE, matLib, glowTex) {
   const g = new THREE.Group();
-  const ironMat = new THREE.MeshStandardMaterial({ color: 0x242834, metalness: 0.65, roughness: 0.42 });
-  const glassMat = new THREE.MeshBasicMaterial({ color: 0xffe49e });
+  const ironMat = matLib.materials.brushedIron;
+  const brassMat = matLib.materials.polishedBrass;
+  const glassMat = new THREE.MeshStandardMaterial({
+    color: 0xffe4a0,
+    emissive: 0xffc85c,
+    emissiveIntensity: 1.8,
+    roughness: 0.08,
+    metalness: 0.14,
+    envMapIntensity: 1.6,
+  });
 
-  const base = new THREE.Mesh(new THREE.CylinderGeometry(0.10, 0.14, 0.36, 8), ironMat);
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(0.10, 0.15, 0.36, 10), ironMat);
   base.position.y = 0.18;
-  const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.038, 0.056, 2.35, 8), ironMat);
+  const baseRing = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.02, 8, 14), brassMat);
+  baseRing.rotation.x = Math.PI / 2;
+  baseRing.position.y = 0.36;
+  const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.038, 0.056, 2.35, 10), ironMat);
   pole.position.y = 1.38;
   pole.castShadow = true;
-  const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 0.08, 8), ironMat);
+  const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.082, 0.075, 0.09, 10), brassMat);
   collar.position.y = 2.48;
-  const cap = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.18, 6), ironMat);
+  const cap = new THREE.Mesh(new THREE.ConeGeometry(0.24, 0.19, 6), ironMat);
   cap.position.y = 2.86;
+  const finial = new THREE.Mesh(new THREE.SphereGeometry(0.048, 12, 10), brassMat);
+  finial.position.y = 2.98;
   const cage = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.11, 0.28, 6), glassMat);
   cage.position.y = 2.66;
-  g.add(base, pole, collar, cap, cage);
+  g.add(base, baseRing, pole, collar, cap, finial, cage);
 
   const halo = new THREE.Sprite(
     new THREE.SpriteMaterial({
@@ -1173,7 +1442,7 @@ function buildStreetlamp(THREE, glowTex) {
   halo.scale.set(1.5, 1.5, 1);
   g.add(halo);
 
-  return { group: g, halo };
+  return { group: g, halo, glassMat };
 }
 
 function buildCatenaryFairyLights(THREE, pStart, pEnd, sag, bulbCount, glowTex) {
@@ -1217,7 +1486,7 @@ function buildCatenaryFairyLights(THREE, pStart, pEnd, sag, bulbCount, glowTex) 
   return { group: g, bulbs };
 }
 
-function buildCatenaryBanderitas(THREE, pStart, pEnd, sag, flagCount, seed = 1) {
+function buildCatenaryBanderitas(THREE, matLib, pStart, pEnd, sag, flagCount, seed = 1) {
   const g = new THREE.Group();
   const rand = mulberry32(seed);
   const mid = pStart.clone().lerp(pEnd, 0.5);
@@ -1231,31 +1500,88 @@ function buildCatenaryBanderitas(THREE, pStart, pEnd, sag, flagCount, seed = 1) 
   g.add(cord);
 
   const palette = [0xe63946, 0xf7b801, 0x06a77d, 0x7b2cbf, 0xff7b00];
+  const clothMats = palette.map((c) =>
+    matLib.makeWovenClothMaterial(c, {
+      side: THREE.DoubleSide,
+      emissive: c,
+      emissiveIntensity: 0.14,
+    })
+  );
   const triGeo = new THREE.BufferGeometry();
   triGeo.setAttribute(
     'position',
     new THREE.Float32BufferAttribute([-0.14, 0, 0, 0.14, 0, 0, 0, -0.34, 0], 3)
   );
+  triGeo.setAttribute('uv', new THREE.Float32BufferAttribute([0, 1, 1, 1, 0.5, 0], 2));
   triGeo.computeVertexNormals();
 
   const flags = [];
   for (let i = 1; i < flagCount; i++) {
     const u = i / flagCount;
     const pos = curve.getPoint(u);
-    const mat = new THREE.MeshStandardMaterial({
-      color: palette[i % palette.length],
-      side: THREE.DoubleSide,
-      roughness: 0.65,
-      emissive: palette[i % palette.length],
-      emissiveIntensity: 0.16,
-    });
-    const flag = new THREE.Mesh(triGeo, mat);
+    const flag = new THREE.Mesh(triGeo, clothMats[i % clothMats.length]);
     flag.position.copy(pos);
     flag.rotation.y = Math.atan2(pEnd.x - pStart.x, pEnd.z - pStart.z) + Math.PI / 2;
     g.add(flag);
     flags.push({ flag, phase: rand() * Math.PI * 2 });
   }
   return { group: g, flags };
+}
+
+/** Colorful flapping-wing butterfly tracing smooth Lissajous paths over wildflowers. */
+function buildButterfly(THREE, wingColor, accentColor, seed = 1) {
+  const g = new THREE.Group();
+  const body = new THREE.Mesh(
+    new THREE.CapsuleGeometry(0.008, 0.038, 4, 6),
+    new THREE.MeshBasicMaterial({ color: 0x1b1620 })
+  );
+  body.rotation.x = Math.PI / 2;
+  g.add(body);
+
+  const wingGeo = new THREE.ShapeGeometry(
+    (() => {
+      const sh = new THREE.Shape();
+      sh.moveTo(0, 0);
+      sh.bezierCurveTo(0.04, 0.04, 0.08, 0.03, 0.068, -0.01);
+      sh.bezierCurveTo(0.06, -0.045, 0.025, -0.055, 0, -0.028);
+      sh.closePath();
+      return sh;
+    })(),
+    8
+  );
+  wingGeo.rotateX(-Math.PI / 2);
+
+  const wingMat = new THREE.MeshBasicMaterial({ color: wingColor, side: THREE.DoubleSide });
+  const tipMat = new THREE.MeshBasicMaterial({ color: accentColor, side: THREE.DoubleSide });
+
+  const wingL = new THREE.Group();
+  const mL = new THREE.Mesh(wingGeo, wingMat);
+  const dL = new THREE.Mesh(new THREE.CircleGeometry(0.014, 7), tipMat);
+  dL.rotation.x = -Math.PI / 2;
+  dL.position.set(0.04, 0.002, -0.01);
+  wingL.add(mL, dL);
+
+  const wingR = new THREE.Group();
+  const mR = mL.clone();
+  mR.scale.x = -1;
+  const dR = dL.clone();
+  dR.position.x = -0.04;
+  wingR.add(mR, dR);
+
+  g.add(wingL, wingR);
+  const rand = mulberry32(seed);
+  return {
+    group: g,
+    wingL,
+    wingR,
+    center: new THREE.Vector3((rand() - 0.5) * 3.0, 0.8 + rand() * 0.65, -2.5 + (rand() - 0.5) * 3.0),
+    ampX: 0.75 + rand() * 0.55,
+    ampY: 0.16 + rand() * 0.14,
+    ampZ: 0.65 + rand() * 0.45,
+    speed: 0.65 + rand() * 0.35,
+    flapSpeed: 18 + rand() * 6,
+    phase: rand() * Math.PI * 2,
+  };
 }
 
 function buildParticleField(THREE, count, seed, { color, size, spreadX, spreadZ, minY, maxY, opacity = 0.85, glowTex = null }) {
@@ -1381,25 +1707,34 @@ export function createStorybookEnvironment(THREE, { preset = 'makulay-day' } = {
   const isNight = activePreset === 'malambot-night';
   const isSunset = activePreset === 'sunset-fiesta';
   const group = new THREE.Group();
-  const rand = mulberry32(isNight ? 202609 : isSunset ? 202606 : 202604);
+  const seedBase = isNight ? 202609 : isSunset ? 202606 : 202604;
+  const rand = mulberry32(seedBase);
+
+  const matLib = createStorybookMaterialLibrary(THREE, { preset: activePreset, seed: seedBase });
+  const windUniforms = { uWindTime: { value: 0 } };
 
   const grassPalette = isNight ? 'night' : isSunset ? 'sunset' : 'day';
   const grassTex = makeGrassTexture(THREE, grassPalette);
   const dirtTex = makeDirtTexture(THREE, grassPalette);
   const pathAlphaTex = makePathAlphaTexture(THREE);
-  const roofTex = makeRoofTileTexture(THREE);
-  const stoneTex = makeStoneWallTexture(THREE);
-  const stuccoTex = makeStuccoTexture(THREE, isNight ? '#DCE4F2' : '#EFE5D1');
-  const woodTex = makeWoodPlankTexture(THREE, '#6A4428');
   const warmGlowTex = makeGlowSpriteTexture(THREE, '#FFF0C2', '#FFAE42');
   const softPollenTex = makeGlowSpriteTexture(THREE, '#FFF8DC', '#FFD978');
+
+  const smokeSystems = [];
+  const flickerGlassMats = [];
+  const swayCanopies = [];
+  const animatedLights = [];
+  const animatedFlags = [];
+  const animatedHalos = [];
+  const extraLights = [];
+  const animatedPointLights = [];
+  const butterflies = [];
+  let snowmanRef = null;
 
   // 1. Sky dome + celestial elements
   group.add(buildSkyDome(THREE, activePreset));
 
-  const stars = [];
   if (isNight) {
-    // Twinkling starfield
     const starPositions = new Float32Array(260 * 3);
     for (let i = 0; i < 260; i++) {
       const theta = rand() * Math.PI * 2;
@@ -1408,17 +1743,16 @@ export function createStorybookEnvironment(THREE, { preset = 'makulay-day' } = {
       starPositions[i * 3] = Math.cos(theta) * Math.cos(phi) * r;
       starPositions[i * 3 + 1] = Math.sin(phi) * r;
       starPositions[i * 3 + 2] = Math.sin(theta) * Math.cos(phi) * r;
-      stars.push({ phase: rand() * Math.PI * 2 });
     }
     const starGeo = new THREE.BufferGeometry();
     starGeo.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));
-    const starPoints = new THREE.Points(
-      starGeo,
-      new THREE.PointsMaterial({ color: 0xf4f8ff, size: 0.42, transparent: true, opacity: 0.9 })
+    group.add(
+      new THREE.Points(
+        starGeo,
+        new THREE.PointsMaterial({ color: 0xf4f8ff, size: 0.42, transparent: true, opacity: 0.9 })
+      )
     );
-    group.add(starPoints);
 
-    // Glowing moon + halo
     const moon = new THREE.Mesh(
       new THREE.SphereGeometry(2.3, 24, 18),
       new THREE.MeshBasicMaterial({ color: 0xfaf2d8 })
@@ -1438,7 +1772,6 @@ export function createStorybookEnvironment(THREE, { preset = 'makulay-day' } = {
     moonHalo.scale.set(13, 13, 1);
     group.add(moonHalo);
   } else if (isSunset) {
-    // Low golden backlit sun disc right behind ridge
     const sunDisc = new THREE.Mesh(
       new THREE.CircleGeometry(3.4, 32),
       new THREE.MeshBasicMaterial({ color: 0xffe49c })
@@ -1458,7 +1791,6 @@ export function createStorybookEnvironment(THREE, { preset = 'makulay-day' } = {
     sunHalo.scale.set(22, 22, 1);
     group.add(sunHalo);
   } else {
-    // Subtle soft sunlit glow high left
     const dayGlow = new THREE.Sprite(
       new THREE.SpriteMaterial({
         map: makeGlowSpriteTexture(THREE, '#FFFFFF', '#FFE8A8'),
@@ -1495,14 +1827,17 @@ export function createStorybookEnvironment(THREE, { preset = 'makulay-day' } = {
   terrainGeo.rotateX(-Math.PI / 2);
   const posAttr = terrainGeo.attributes.position;
   for (let i = 0; i < posAttr.count; i++) {
-    const x = posAttr.getX(i);
-    const z = posAttr.getZ(i);
-    posAttr.setY(i, groundHeight(x, z));
+    posAttr.setY(i, groundHeight(posAttr.getX(i), posAttr.getZ(i)));
   }
   terrainGeo.computeVertexNormals();
   const terrain = new THREE.Mesh(
     terrainGeo,
-    new THREE.MeshStandardMaterial({ map: grassTex, roughness: isNight ? 0.85 : 0.92, metalness: 0.0 })
+    new THREE.MeshStandardMaterial({
+      map: grassTex,
+      roughness: isNight ? 0.86 : 0.94,
+      metalness: 0.0,
+      envMapIntensity: 0.20,
+    })
   );
   terrain.receiveShadow = true;
   group.add(terrain);
@@ -1513,7 +1848,7 @@ export function createStorybookEnvironment(THREE, { preset = 'makulay-day' } = {
     const x = pathCenterX(z);
     pathPts.push(new THREE.Vector3(x, groundHeight(x, z) + 0.014, z));
   }
-  const pathWidth = 1.62; // Wider to accommodate soft feathered alpha verge edges
+  const pathWidth = 1.62;
   const pathVerts = [];
   const pathUVs = [];
   const pathIdx = [];
@@ -1544,10 +1879,13 @@ export function createStorybookEnvironment(THREE, { preset = 'makulay-day' } = {
     pathGeo,
     new THREE.MeshStandardMaterial({
       map: dirtTex,
+      bumpMap: matLib.textures.roughStone.bumpMap,
+      bumpScale: 0.014,
       alphaMap: pathAlphaTex,
       transparent: true,
       roughness: 0.94,
       metalness: 0.0,
+      envMapIntensity: 0.18,
       polygonOffset: true,
       polygonOffsetFactor: -1,
       polygonOffsetUnits: -1,
@@ -1556,14 +1894,11 @@ export function createStorybookEnvironment(THREE, { preset = 'makulay-day' } = {
   dirtPath.receiveShadow = true;
   group.add(dirtPath);
 
-  // Subtle grounded stepping stones along the path beyond the hero stage
-  const stoneStepMat = new THREE.MeshStandardMaterial({
-    color: isNight ? 0x8d9cb8 : 0xa59680,
-    roughness: 0.92,
-  });
+  // Grounded stepping stones along the path beyond hero stage (roughStone PBR)
+  const stoneStepMat = matLib.materials.roughStone;
   for (let z = -1.6; z >= -9.0; z -= 1.05) {
-    const sx = pathCenterX(z) + (Math.sin(z * 1.9) * 0.22);
-    const stone = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.21, 0.04, 7), stoneStepMat);
+    const sx = pathCenterX(z) + Math.sin(z * 1.9) * 0.22;
+    const stone = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.21, 0.04, 8), stoneStepMat);
     stone.scale.set(1.25, 1, 0.85);
     stone.position.set(sx, groundHeight(sx, z) + 0.014, z);
     stone.rotation.y = rand() * Math.PI;
@@ -1571,38 +1906,45 @@ export function createStorybookEnvironment(THREE, { preset = 'makulay-day' } = {
     group.add(stone);
   }
 
-  // Mossy boulders & pebbles framing the path verge
+  // Mossy boulders & verge pebbles
   const pebbleGeo = new THREE.DodecahedronGeometry(0.06, 0);
-  const pebbleMat = new THREE.MeshStandardMaterial({
-    color: isNight ? 0x7e8fb0 : 0x9b8970,
-    roughness: 0.92,
-  });
-  for (let i = 0; i < 30; i++) {
+  for (let i = 0; i < 34; i++) {
     const z = -10 + rand() * 14;
     const side = rand() > 0.5 ? 1 : -1;
-    const x = pathCenterX(z) + side * (0.58 + rand() * 0.3);
-    const peb = new THREE.Mesh(pebbleGeo, pebbleMat);
+    const x = pathCenterX(z) + side * (0.58 + rand() * 0.34);
+    const peb = new THREE.Mesh(pebbleGeo, stoneStepMat);
     peb.scale.set(0.8 + rand() * 1.1, 0.4 + rand() * 0.3, 0.8 + rand() * 0.9);
     peb.position.set(x, groundHeight(x, z) + 0.015, z);
     peb.rotation.y = rand() * Math.PI * 2;
     group.add(peb);
   }
+
+  const mossMat = matLib.makeOakLeafMaterial(isNight ? 0x486475 : isSunset ? 0x5c6d2c : 0x4d8a30);
   const boulderSpots = [
     [-2.4, -2.5, 0.42],
     [2.3, -4.6, 0.36],
     [-3.1, -6.4, 0.48],
+    [1.68, -1.85, 0.28], // Foreground close-up mossy rock
   ];
   for (const [bx, bz, br] of boulderSpots) {
-    const b = new THREE.Mesh(new THREE.DodecahedronGeometry(br, 1), stoneStepMat);
-    b.scale.set(1.3, 0.72, 1.05);
-    b.position.set(bx, groundHeight(bx, bz) + br * 0.25, bz);
-    b.rotation.y = rand() * Math.PI;
+    const rock = new THREE.Group();
+    const b = new THREE.Mesh(createOrganicLeafClusterGeo(THREE, br, bx * 7, 0.72, 1), stoneStepMat);
+    b.scale.set(1.25, 0.92, 1.05);
     b.castShadow = true;
     b.receiveShadow = true;
-    group.add(b);
+    rock.add(b);
+    if (!isNight) {
+      // Soft mossy patch crowning the boulder
+      const moss = new THREE.Mesh(createOrganicLeafClusterGeo(THREE, br * 0.62, bz * 5, 0.34, 1), mossMat);
+      moss.position.set(br * 0.08, br * 0.42, br * 0.06);
+      rock.add(moss);
+    }
+    rock.position.set(bx, groundHeight(bx, bz) + br * 0.22, bz);
+    rock.rotation.y = rand() * Math.PI;
+    group.add(rock);
   }
 
-  // 4. Rustic fences framing the path
+  // 4. Rustic weathered-wood fences framing the path
   group.add(
     buildFenceRun(
       THREE,
@@ -1614,7 +1956,7 @@ export function createStorybookEnvironment(THREE, { preset = 'makulay-day' } = {
         [-1.20, -2.35, -0.03],
         [-1.42, -3.95, 0.02],
       ],
-      woodTex,
+      matLib,
       isNight
     )
   );
@@ -1626,32 +1968,41 @@ export function createStorybookEnvironment(THREE, { preset = 'makulay-day' } = {
         [1.08, -3.3, -0.04],
         [0.92, -4.85, 0.02],
       ],
-      woodTex,
+      matLib,
       isNight
     )
   );
 
-  // 5. Dense instanced grass tufts & 5-petal wildflowers (day & sunset)
+  // 5. Dense curved multi-blade grass tufts + richer wildflowers + lavender sprigs (with travelling wind wave!)
   const dummy = new THREE.Object3D();
   if (!isNight) {
-    const tuftCount = 460;
-    const bladeGeo = new THREE.ConeGeometry(0.015, 0.14, 4);
-    bladeGeo.translate(0, 0.065, 0);
-    const bladeMat = new THREE.MeshStandardMaterial({ roughness: 0.9 });
-    const grassTufts = new THREE.InstancedMesh(bladeGeo, bladeMat, tuftCount);
+    const tuftCount = 1350;
+    const tuftGeo = createCurvedGrassTuftGeo(THREE);
+    const tuftMat = new THREE.MeshStandardMaterial({
+      vertexColors: true,
+      roughness: 0.88,
+      metalness: 0.0,
+      side: THREE.DoubleSide,
+      envMapIntensity: 0.24,
+    });
+    attachWindSway(tuftMat, windUniforms, { refHeight: 0.24, ampX: 0.072, ampZ: 0.034, key: 'grass' });
+    const grassTufts = new THREE.InstancedMesh(tuftGeo, tuftMat, tuftCount);
     const tuftColors = isSunset
-      ? [new THREE.Color(0x55622a), new THREE.Color(0x707432), new THREE.Color(0x968538)]
-      : [new THREE.Color(0x46892b), new THREE.Color(0x5ca638), new THREE.Color(0x74bc44)];
+      ? [new THREE.Color(0x5f6e2e), new THREE.Color(0x7c8034), new THREE.Color(0xa6943c), new THREE.Color(0x4c5824)]
+      : [new THREE.Color(0x448e2a), new THREE.Color(0x5eb238), new THREE.Color(0x82c946), new THREE.Color(0x367422)];
+
     let gIdx = 0;
     for (let i = 0; i < tuftCount; i++) {
-      const z = -10 + rand() * 15;
+      const z = -10.5 + rand() * 16.0;
       const side = rand() > 0.5 ? 1 : -1;
-      const x = pathCenterX(z) + side * (0.58 + Math.pow(rand(), 1.45) * 3.6);
+      const x = pathCenterX(z) + side * (0.54 + Math.pow(rand(), 1.25) * 4.5);
       if (Math.hypot(x, z) < 0.72) continue;
       const y = groundHeight(x, z);
-      dummy.position.set(x, y, z);
-      dummy.rotation.set((rand() - 0.5) * 0.45, rand() * Math.PI * 2, (rand() - 0.5) * 0.45);
-      dummy.scale.set(0.85 + rand() * 0.65, 0.72 + rand() * 0.88, 0.85 + rand() * 0.65);
+      dummy.position.set(x, y - 0.01, z);
+      dummy.rotation.set((rand() - 0.5) * 0.16, rand() * Math.PI * 2, (rand() - 0.5) * 0.16);
+      const sx = 0.88 + rand() * 0.65;
+      const sy = 0.75 + rand() * 0.92;
+      dummy.scale.set(sx, sy, sx);
       dummy.updateMatrix();
       grassTufts.setMatrixAt(gIdx, dummy.matrix);
       grassTufts.setColorAt(gIdx, tuftColors[Math.floor(rand() * tuftColors.length)]);
@@ -1662,51 +2013,68 @@ export function createStorybookEnvironment(THREE, { preset = 'makulay-day' } = {
     if (grassTufts.instanceColor) grassTufts.instanceColor.needsUpdate = true;
     group.add(grassTufts);
 
-    const flowerCount = isSunset ? 140 : 210;
-    const stemGeo = new THREE.CylinderGeometry(0.008, 0.011, 0.14, 5);
-    stemGeo.translate(0, 0.07, 0);
-    const stemMat = new THREE.MeshStandardMaterial({ color: isSunset ? 0x3f5422 : 0x2f6b22, roughness: 0.85 });
+    // Daisies & poppies with curved stems and wind sway
+    const flowerCount = isSunset ? 160 : 240;
+    const stemGeo = new THREE.CylinderGeometry(0.008, 0.012, 0.19, 5);
+    // Slight organic stem bow
+    const sPos = stemGeo.attributes.position;
+    for (let i = 0; i < sPos.count; i++) {
+      const hy = sPos.getY(i) + 0.095;
+      const bend = (hy / 0.19) * (hy / 0.19) * 0.025;
+      sPos.setXYZ(i, sPos.getX(i) + bend, hy, sPos.getZ(i));
+    }
+    stemGeo.computeVertexNormals();
+    const stemMat = new THREE.MeshStandardMaterial({ color: isSunset ? 0x3f5422 : 0x2f6b22, roughness: 0.86, envMapIntensity: 0.20 });
+    attachWindSway(stemMat, windUniforms, { refHeight: 0.20, ampX: 0.056, ampZ: 0.028, key: 'flower' });
     const stems = new THREE.InstancedMesh(stemGeo, stemMat, flowerCount);
-    const petalGeo = new THREE.SphereGeometry(0.028, 7, 5);
-    petalGeo.scale(1.15, 0.42, 0.82);
-    const petalMat = new THREE.MeshStandardMaterial({ roughness: 0.5 });
+
+    const petalGeo = new THREE.SphereGeometry(0.031, 7, 5);
+    petalGeo.scale(1.18, 0.38, 0.82);
+    petalGeo.translate(0, 0.19, 0);
+    const petalMat = new THREE.MeshStandardMaterial({ roughness: 0.44, envMapIntensity: 0.42 });
+    attachWindSway(petalMat, windUniforms, { refHeight: 0.20, ampX: 0.056, ampZ: 0.028, key: 'petal' });
     const petals = new THREE.InstancedMesh(petalGeo, petalMat, flowerCount * 5);
-    const centerGeo = new THREE.SphereGeometry(0.02, 7, 6);
+
+    const centerGeo = new THREE.SphereGeometry(0.022, 7, 6);
     centerGeo.scale(1, 0.55, 1);
-    const centerMat = new THREE.MeshStandardMaterial({ color: 0xf7cf3c, roughness: 0.5 });
+    centerGeo.translate(0, 0.19, 0);
+    const centerMat = new THREE.MeshStandardMaterial({ color: 0xf7cf3c, roughness: 0.48 });
+    attachWindSway(centerMat, windUniforms, { refHeight: 0.20, ampX: 0.056, ampZ: 0.028, key: 'center' });
     const centers = new THREE.InstancedMesh(centerGeo, centerMat, flowerCount);
 
     const flowerColors = [
-      new THREE.Color(0xe54b4b),
-      new THREE.Color(0xf4c430),
-      new THREE.Color(0x9b5de5),
-      new THREE.Color(0xf2842d),
-      new THREE.Color(0xf270a1),
-      new THREE.Color(0xfff7e6),
+      new THREE.Color(0xe54b4b), // Poppy red
+      new THREE.Color(0xf4c430), // Buttercup gold
+      new THREE.Color(0x9b5de5), // Meadow violet
+      new THREE.Color(0xf2842d), // Marigold orange
+      new THREE.Color(0xf270a1), // Pink cosmos
+      new THREE.Color(0xfff9ee), // Crisp daisy white
     ];
 
     let fIdx = 0;
     let pIdx = 0;
-    for (let attempt = 0; attempt < 950 && fIdx < flowerCount; attempt++) {
-      const z = -9.5 + rand() * 14.0;
+    for (let attempt = 0; attempt < 1100 && fIdx < flowerCount; attempt++) {
+      const z = -9.5 + rand() * 14.5;
       const side = rand() > 0.48 ? 1 : -1;
-      const x = pathCenterX(z) + side * (0.64 + Math.pow(rand(), 1.35) * 3.8);
+      const x = pathCenterX(z) + side * (0.62 + Math.pow(rand(), 1.32) * 3.9);
       if (Math.hypot(x, z) < 0.76) continue;
       const y = groundHeight(x, z);
-      const s = 0.74 + rand() * 0.65;
-      const tiltX = (rand() - 0.5) * 0.28;
-      const tiltZ = (rand() - 0.5) * 0.28;
+      const s = 0.78 + rand() * 0.65;
+      const tiltX = (rand() - 0.5) * 0.18;
+      const tiltZ = (rand() - 0.5) * 0.18;
       const yaw = rand() * Math.PI * 2;
       const col = flowerColors[Math.floor(rand() * flowerColors.length)];
 
       dummy.position.set(x, y, z);
-      dummy.rotation.set(tiltX * 0.5, yaw, tiltZ * 0.5);
+      dummy.rotation.set(tiltX, yaw, tiltZ);
       dummy.scale.setScalar(s);
       dummy.updateMatrix();
       stems.setMatrixAt(fIdx, dummy.matrix);
 
-      const headY = y + 0.145 * s;
-      dummy.position.set(x, headY, z);
+      // Tip offset matches curved stem top (local +0.025 in X rotated by yaw)
+      const tipX = x + Math.cos(yaw) * 0.025 * s;
+      const tipZ = z - Math.sin(yaw) * 0.025 * s;
+      dummy.position.set(tipX, y, tipZ);
       dummy.rotation.set(tiltX, yaw, tiltZ);
       dummy.scale.setScalar(s);
       dummy.updateMatrix();
@@ -1714,9 +2082,9 @@ export function createStorybookEnvironment(THREE, { preset = 'makulay-day' } = {
 
       for (let k = 0; k < 5; k++) {
         const ang = yaw + (k * Math.PI * 2) / 5;
-        const pr = 0.032 * s;
-        dummy.position.set(x + Math.cos(ang) * pr, headY - 0.004 * s, z + Math.sin(ang) * pr);
-        dummy.rotation.set(tiltX * 0.4, -ang, tiltZ * 0.4);
+        const pr = 0.036 * s;
+        dummy.position.set(tipX + Math.cos(ang) * pr, y - 0.004 * s, tipZ + Math.sin(ang) * pr);
+        dummy.rotation.set(tiltX * 0.5, -ang, tiltZ * 0.5);
         dummy.scale.setScalar(s);
         dummy.updateMatrix();
         petals.setMatrixAt(pIdx, dummy.matrix);
@@ -1733,71 +2101,118 @@ export function createStorybookEnvironment(THREE, { preset = 'makulay-day' } = {
     petals.instanceMatrix.needsUpdate = true;
     if (petals.instanceColor) petals.instanceColor.needsUpdate = true;
     group.add(stems, petals, centers);
+
+    // Tall lavender sprigs hugging the path verge
+    const lavCount = 42;
+    const lavStemGeo = new THREE.CylinderGeometry(0.008, 0.011, 0.30, 5);
+    lavStemGeo.translate(0, 0.15, 0);
+    const lavHeadGeo = new THREE.ConeGeometry(0.026, 0.14, 6);
+    lavHeadGeo.translate(0, 0.28, 0);
+    const lavStemMat = new THREE.MeshStandardMaterial({ color: 0x3b6e34, roughness: 0.88 });
+    const lavHeadMat = new THREE.MeshStandardMaterial({ color: 0x8b5ad9, roughness: 0.72 });
+    attachWindSway(lavStemMat, windUniforms, { refHeight: 0.32, ampX: 0.068, ampZ: 0.034, key: 'lav-stem' });
+    attachWindSway(lavHeadMat, windUniforms, { refHeight: 0.32, ampX: 0.068, ampZ: 0.034, key: 'lav-head' });
+    const lavStems = new THREE.InstancedMesh(lavStemGeo, lavStemMat, lavCount);
+    const lavHeads = new THREE.InstancedMesh(lavHeadGeo, lavHeadMat, lavCount);
+    for (let i = 0; i < lavCount; i++) {
+      const z = -6.5 + rand() * 10.0;
+      const side = i % 2 === 0 ? 1 : -1;
+      const x = pathCenterX(z) + side * (0.78 + rand() * 1.15);
+      if (Math.hypot(x, z) < 0.85) {
+        dummy.scale.setScalar(0.001);
+        dummy.updateMatrix();
+      } else {
+        const y = groundHeight(x, z);
+        const s = 0.82 + rand() * 0.45;
+        dummy.position.set(x, y, z);
+        dummy.rotation.set((rand() - 0.5) * 0.22, rand() * Math.PI * 2, (rand() - 0.5) * 0.22);
+        dummy.scale.setScalar(s);
+        dummy.updateMatrix();
+      }
+      lavStems.setMatrixAt(i, dummy.matrix);
+      lavHeads.setMatrixAt(i, dummy.matrix);
+    }
+    lavStems.instanceMatrix.needsUpdate = true;
+    lavHeads.instanceMatrix.needsUpdate = true;
+    group.add(lavStems, lavHeads);
   }
 
-  // 6. Half-timbered storybook cottages framing the village lane
+  // 6. Half-timbered storybook cottages with PBR contrast & chimney smoke
   const leftCottage = buildCottage(THREE, {
-    stoneTex,
-    stuccoTex,
-    roofTex,
-    woodTex,
+    matLib,
     shutterColor: 0x1e4631,
     scale: 0.92,
     preset: activePreset,
+    smokeSystems,
+    flickerGlassMats,
+    seed: 11,
   });
   leftCottage.position.set(-2.95, groundHeight(-2.95, -9.2) - 0.14, -9.2);
   leftCottage.rotation.y = 0.34;
   group.add(leftCottage);
 
   const rightCottage = buildCottage(THREE, {
-    stoneTex,
-    stuccoTex,
-    roofTex,
-    woodTex,
+    matLib,
     shutterColor: 0x4a2545,
     scale: 0.90,
     preset: activePreset,
+    smokeSystems,
+    flickerGlassMats,
+    seed: 29,
   });
   rightCottage.position.set(2.75, groundHeight(2.75, -10.2) - 0.14, -10.2);
   rightCottage.rotation.y = -0.32;
   group.add(rightCottage);
 
-  // Grounded storytelling props beside cottages
-  const leftLogs = buildFirewoodStack(THREE, woodTex, isNight);
+  // Foundation shrubs hugging cottages & fence corners
+  if (!isNight) {
+    const shrubSpots = [
+      [-1.75, -7.8, 0.95],
+      [-3.85, -7.4, 1.05],
+      [1.85, -8.8, 0.92],
+      [3.65, -8.6, 1.02],
+      [-1.45, -1.65, 0.72],
+      [1.48, -2.15, 0.76],
+      [-1.58, 1.15, 0.68],
+    ];
+    for (const [sx, sz, ss] of shrubSpots) {
+      const sh = buildShrub(THREE, rand, matLib, ss, { preset: activePreset });
+      sh.position.set(sx, groundHeight(sx, sz) - 0.04, sz);
+      group.add(sh);
+      swayCanopies.push({ obj: sh, phase: sh.userData.swayPhase, amp: 0.022, speed: 1.8 });
+    }
+  }
+
+  // Grounded storytelling props beside cottages (weathered wood + brushed iron hoops!)
+  const leftLogs = buildFirewoodStack(THREE, matLib, isNight);
   leftLogs.position.set(-1.95, groundHeight(-1.95, -7.2) - 0.02, -7.2);
   leftLogs.rotation.y = 0.35;
   group.add(leftLogs);
 
-  const barrel1 = buildBarrel(THREE, woodTex);
+  const barrel1 = buildBarrel(THREE, matLib);
   barrel1.position.set(-1.62, groundHeight(-1.62, -6.4) - 0.01, -6.4);
   group.add(barrel1);
 
-  const barrel2 = buildBarrel(THREE, woodTex);
+  const barrel2 = buildBarrel(THREE, matLib);
   barrel2.position.set(1.75, groundHeight(1.75, -7.6) - 0.01, -7.6);
   group.add(barrel2);
 
-  // 7. Upgraded Stone Windmill between the cottage roofs
-  const windmill = buildWindmill(THREE, stoneTex, stuccoTex, woodTex, activePreset);
+  // 7. Upgraded Stone Windmill with woven cloth sails & brushed iron hub
+  const windmill = buildWindmill(THREE, matLib, activePreset);
   windmill.group.position.set(-0.35, groundHeight(-0.35, -16.8) + 0.08, -16.8);
   windmill.group.rotation.y = 0.12;
   windmill.group.scale.setScalar(1.06);
   group.add(windmill.group);
 
-  // 8. Preset-specific Hero Props & Festive Details
-  const animatedLights = [];
-  const animatedFlags = [];
-  const animatedHalos = [];
-  const extraLights = [];
+  // 8. Preset-specific Hero Props & Living Particles
   let particles = null;
 
   if (isNight) {
-    // Charming snowman standing cheerfully on the snowy right foreground verge
-    const snowman = buildSnowman(THREE);
-    snowman.position.set(1.18, groundHeight(1.18, -3.5) - 0.02, -3.5);
-    snowman.rotation.y = -0.35;
-    group.add(snowman);
+    snowmanRef = buildSnowman(THREE, matLib);
+    snowmanRef.group.position.set(1.18, groundHeight(1.18, -3.5) - 0.02, -3.5);
+    snowmanRef.group.rotation.y = -0.35;
+    group.add(snowmanRef.group);
 
-    // Overhead catenary fairy lights draped across village lane
     const fl1 = buildCatenaryFairyLights(
       THREE,
       new THREE.Vector3(-2.6, 3.85, -7.2),
@@ -1817,14 +2232,13 @@ export function createStorybookEnvironment(THREE, { preset = 'makulay-day' } = {
     group.add(fl1.group, fl2.group);
     animatedLights.push(...fl1.bulbs, ...fl2.bulbs);
 
-    // Warm glowing window pool point lights spilling onto the snow
-    for (const [lx, ly, lz] of [[-1.9, 1.8, -6.8], [1.9, 1.8, -7.8]]) {
+    for (const [lx, ly, lz, ph] of [[-1.9, 1.8, -6.8, 0.4], [1.9, 1.8, -7.8, 2.3]]) {
       const pt = new THREE.PointLight(0xffb452, 6.2, 9.5, 1.6);
       pt.position.set(lx, ly, lz);
       extraLights.push(pt);
+      animatedPointLights.push({ light: pt, base: 6.2, phase: ph });
     }
 
-    // Multi-depth falling snow particles
     particles = buildParticleField(THREE, 240, 9913, {
       color: 0xf4f9ff,
       size: 0.085,
@@ -1836,52 +2250,31 @@ export function createStorybookEnvironment(THREE, { preset = 'makulay-day' } = {
     });
     group.add(particles.points);
   } else if (isSunset) {
-    // Colorful fiesta banderitas overhead across the sunset village street!
-    const b1 = buildCatenaryBanderitas(
-      THREE,
-      new THREE.Vector3(-3.0, 4.1, -3.5),
-      new THREE.Vector3(3.0, 4.0, -4.0),
-      0.68,
-      14,
-      401
-    );
-    const b2 = buildCatenaryBanderitas(
-      THREE,
-      new THREE.Vector3(-2.8, 3.8, -6.5),
-      new THREE.Vector3(2.8, 3.7, -7.0),
-      0.72,
-      14,
-      402
-    );
-    const b3 = buildCatenaryBanderitas(
-      THREE,
-      new THREE.Vector3(-2.6, 4.5, -9.0),
-      new THREE.Vector3(2.6, 4.35, -9.6),
-      0.65,
-      13,
-      403
-    );
+    const b1 = buildCatenaryBanderitas(THREE, matLib, new THREE.Vector3(-3.0, 4.1, -3.5), new THREE.Vector3(3.0, 4.0, -4.0), 0.68, 14, 401);
+    const b2 = buildCatenaryBanderitas(THREE, matLib, new THREE.Vector3(-2.8, 3.8, -6.5), new THREE.Vector3(2.8, 3.7, -7.0), 0.72, 14, 402);
+    const b3 = buildCatenaryBanderitas(THREE, matLib, new THREE.Vector3(-2.6, 4.5, -9.0), new THREE.Vector3(2.6, 4.35, -9.6), 0.65, 13, 403);
     group.add(b1.group, b2.group, b3.group);
     animatedFlags.push(...b1.flags, ...b2.flags, ...b3.flags);
 
-    // Vintage glowing streetlamps lining both sides of the lane
     const lampSpots = [
       [-1.55, -2.6],
       [1.62, -4.3],
       [-1.75, -6.5],
     ];
-    for (const [lx, lz] of lampSpots) {
-      const lamp = buildStreetlamp(THREE, warmGlowTex);
+    for (let i = 0; i < lampSpots.length; i++) {
+      const [lx, lz] = lampSpots[i];
+      const lamp = buildStreetlamp(THREE, matLib, warmGlowTex);
       lamp.group.position.set(lx, groundHeight(lx, lz) - 0.02, lz);
       group.add(lamp.group);
       animatedHalos.push(lamp.halo);
+      flickerGlassMats.push({ mat: lamp.glassMat, baseIntensity: 1.8, phase: i * 2.1 });
 
       const pt = new THREE.PointLight(0xffa642, 4.2, 7.5, 1.7);
       pt.position.set(lx, groundHeight(lx, lz) + 2.6, lz);
       extraLights.push(pt);
+      animatedPointLights.push({ light: pt, base: 4.2, phase: i * 1.9 });
     }
 
-    // Golden drifting dust / sunset ember motes
     particles = buildParticleField(THREE, 120, 7741, {
       color: 0xffd07a,
       size: 0.14,
@@ -1895,13 +2288,25 @@ export function createStorybookEnvironment(THREE, { preset = 'makulay-day' } = {
     group.add(particles.points);
   } else {
     // Daytime golden haystack mound on far right meadow
-    const hayMat = new THREE.MeshStandardMaterial({ color: 0xc99c2e, roughness: 0.92 });
+    const hayMat = matLib.makeWovenClothMaterial(0xd1a334);
     const hay = new THREE.Mesh(new THREE.ConeGeometry(0.95, 1.45, 14), hayMat);
     hay.position.set(3.2, groundHeight(3.2, -3.5) + 0.65, -3.5);
     hay.castShadow = true;
     group.add(hay);
 
-    // Subtle floating golden sunlit pollen motes
+    // 3 fluttering colorful butterflies dancing over the meadow wildflowers!
+    const bConfigs = [
+      [0xff9e2c, 0xfff5c0, 811],
+      [0x5cc8ff, 0x1e4a8a, 822],
+      [0xf270a1, 0xffe47a, 833],
+    ];
+    for (const [wc, ac, bs] of bConfigs) {
+      const bf = buildButterfly(THREE, wc, ac, bs);
+      group.add(bf.group);
+      butterflies.push(bf);
+    }
+
+    // Floating sunlit pollen motes
     particles = buildParticleField(THREE, 85, 3311, {
       color: 0xfff5c0,
       size: 0.11,
@@ -1915,17 +2320,23 @@ export function createStorybookEnvironment(THREE, { preset = 'makulay-day' } = {
     group.add(particles.points);
   }
 
-  // 9. Layered Oak & Pine Trees
+  // 9. Hero-Grade Branching Oak & Multi-Tiered Pine Trees
   const oakSpots = [
     [-4.9, -4.8, 1.15],
     [4.4, -6.2, 1.25],
     [-4.6, -11.5, 1.42],
     [4.8, -11.8, 1.38],
   ];
-  for (const [tx, tz, ts] of oakSpots) {
-    const tObj = isNight ? buildPineTree(THREE, ts * 1.1, true) : buildOakTree(THREE, rand, ts, activePreset);
+  for (let i = 0; i < oakSpots.length; i++) {
+    const [tx, tz, ts] = oakSpots[i];
+    const tObj = isNight
+      ? buildPineTree(THREE, matLib, ts * 1.1, true, 900 + i)
+      : buildOakTree(THREE, rand, matLib, ts, activePreset);
     tObj.position.set(tx, groundHeight(tx, tz) - 0.12, tz);
     group.add(tObj);
+    if (tObj.userData.canopy) {
+      swayCanopies.push({ obj: tObj.userData.canopy, phase: tObj.userData.swayPhase, amp: 0.026, speed: 1.25 + (i % 3) * 0.18 });
+    }
   }
   const pineSpots = [
     [0.4, -13.8, 1.3],
@@ -1934,20 +2345,25 @@ export function createStorybookEnvironment(THREE, { preset = 'makulay-day' } = {
     [2.8, -16.8, 1.65],
     [-3.8, -17.5, 1.72],
   ];
-  for (const [px, pz, ps] of pineSpots) {
-    const pine = buildPineTree(THREE, ps, isNight);
+  for (let i = 0; i < pineSpots.length; i++) {
+    const [px, pz, ps] = pineSpots[i];
+    const pine = buildPineTree(THREE, matLib, ps, isNight, 1200 + i);
     pine.position.set(px, groundHeight(px, pz) - 0.12, pz);
     group.add(pine);
+    if (pine.userData.canopy) {
+      swayCanopies.push({ obj: pine.userData.canopy, phase: pine.userData.swayPhase, amp: 0.020, speed: 1.05 + (i % 3) * 0.15 });
+    }
   }
 
   // 10. Distant rolling hills & misty snow-capped alpine mountains
   const hillColor = isNight ? 0x3b4d78 : isSunset ? 0x5c3852 : 0x457c49;
-  const hillMat = new THREE.MeshStandardMaterial({ color: hillColor, roughness: 0.95 });
+  const hillMat = new THREE.MeshStandardMaterial({ color: hillColor, roughness: 0.96, envMapIntensity: 0.14 });
   const ridgeColor = isNight ? 0x4d5b8c : isSunset ? 0x7b4266 : 0x7a9ac2;
-  const ridgeMat = new THREE.MeshStandardMaterial({ color: ridgeColor, roughness: 0.96 });
+  const ridgeMat = new THREE.MeshStandardMaterial({ color: ridgeColor, roughness: 0.96, envMapIntensity: 0.14 });
   const capMat = new THREE.MeshStandardMaterial({
     color: isNight ? 0xcad8f5 : isSunset ? 0xf5be8e : 0xf2f7ff,
     roughness: 0.92,
+    envMapIntensity: 0.22,
   });
 
   for (let i = 0; i < 6; i++) {
@@ -1969,42 +2385,92 @@ export function createStorybookEnvironment(THREE, { preset = 'makulay-day' } = {
     peak.rotation.y = rand() * Math.PI;
     group.add(peak);
 
-    // Snow cap on mountain peaks
     const snowCap = new THREE.Mesh(new THREE.ConeGeometry(mr * 0.36, mh * 0.34, 6), capMat);
     snowCap.position.set(mx, 5.2 + mh * 0.335, mz);
     snowCap.rotation.y = peak.rotation.y;
     group.add(snowCap);
   }
 
-  // Lighting metadata & live Three.js lights created on applyToScene
   const lighting = buildLightingSpec(activePreset);
   let activeLightGroup = null;
 
   function update(t = 0) {
-    // Windmill sails spin deterministically
-    windmill.rotor.rotation.z = -t * (isNight ? 0.18 : 0.28) - 0.35;
+    // 1. Travelling wind wave on instanced curved grass & wildflowers
+    windUniforms.uWindTime.value = t;
 
-    // Gentle cloud drift
+    // 2. Windmill sails spin + subtle woven cloth flutter behind lattice bars
+    windmill.rotor.rotation.z = -t * (isNight ? 0.18 : 0.28) - 0.35;
+    for (const sc of windmill.sailCloths) {
+      sc.pivot.rotation.y = -0.025 + Math.sin(t * 3.6 + sc.phase) * 0.028;
+    }
+
+    // 3. Tree canopy & foundation shrub gentle breeze sway
+    for (const sc of swayCanopies) {
+      sc.obj.rotation.z = Math.sin(t * sc.speed + sc.phase) * sc.amp;
+      sc.obj.rotation.x = Math.cos(t * sc.speed * 0.78 + sc.phase) * (sc.amp * 0.6);
+    }
+
+    // 4. Gentle cloud drift
     for (const c of clouds) {
       c.cloud.position.x = c.baseX + Math.sin(t * c.speed) * 0.45 + t * 0.08;
     }
 
-    // Fairy light subtle twinkle
+    // 5. Rising cottage chimney smoke puffs (pure modulo of t)
+    for (const sys of smokeSystems) {
+      for (const p of sys.puffs) {
+        const life = (((t / sys.period) + p.offset) % 1 + 1) % 1; // [0..1)
+        const rise = life * 3.1;
+        const driftX = life * 1.15 + Math.sin(t * 1.4 + p.driftPhase) * p.driftAmp * life;
+        const driftZ = Math.cos(t * 1.1 + p.driftPhase) * p.driftAmp * 0.6 * life;
+        const scale = 0.42 + life * 1.25;
+        const alpha = Math.sin(Math.min(1, life) * Math.PI) * 0.80 * (1.0 - life * 0.20);
+        p.sprite.position.set(driftX, rise, driftZ);
+        p.sprite.scale.set(scale, scale, 1);
+        p.sprite.material.opacity = Math.max(0, alpha);
+      }
+    }
+
+    // 6. Warm window & lantern organic candle flicker (±7%)
+    for (const fm of flickerGlassMats) {
+      const wave = 1.0 + 0.065 * Math.sin(t * 4.7 + fm.phase) + 0.03 * Math.sin(t * 9.3 + fm.phase * 1.7);
+      fm.mat.emissiveIntensity = fm.baseIntensity * wave;
+    }
+    for (const ap of animatedPointLights) {
+      const wave = 1.0 + 0.07 * Math.sin(t * 4.5 + ap.phase) + 0.03 * Math.cos(t * 8.1 + ap.phase);
+      ap.light.intensity = ap.base * wave;
+    }
+
+    // 7. Fairy lights, fiesta banderitas, snowman scarf, streetlamp halos
     for (const b of animatedLights) {
       b.halo.material.opacity = 0.58 + 0.24 * Math.sin(t * 2.6 + b.phase);
     }
-
-    // Banderitas breeze sway
     for (const f of animatedFlags) {
-      f.flag.rotation.x = Math.sin(t * 2.8 + f.phase) * 0.18;
+      f.flag.rotation.x = Math.sin(t * 2.8 + f.phase) * 0.20;
     }
-
-    // Streetlamp soft shimmer
     for (const h of animatedHalos) {
       h.material.opacity = 0.74 + 0.12 * Math.sin(t * 3.1);
     }
+    if (snowmanRef?.scarfTail) {
+      snowmanRef.scarfTail.rotation.z = 0.22 + Math.sin(t * 2.9) * 0.14;
+      snowmanRef.scarfTail.rotation.x = Math.sin(t * 2.1 + 0.8) * 0.10;
+    }
 
-    // Particles (falling snow or floating golden dust/pollen)
+    // 8. Flapping-wing butterflies along smooth Lissajous paths
+    for (const bf of butterflies) {
+      const u = t * bf.speed + bf.phase;
+      const nx = bf.center.x + Math.sin(u) * bf.ampX;
+      const ny = bf.center.y + Math.sin(u * 2.1) * bf.ampY;
+      const nz = bf.center.z + Math.sin(u * 0.7 + 0.6) * bf.ampZ;
+      const dx = Math.cos(u) * bf.ampX * bf.speed;
+      const dz = Math.cos(u * 0.7 + 0.6) * bf.ampZ * 0.7 * bf.speed;
+      bf.group.position.set(nx, ny, nz);
+      bf.group.rotation.y = Math.atan2(dx, dz);
+      const flap = Math.sin(t * bf.flapSpeed + bf.phase) * 0.92;
+      bf.wingL.rotation.z = flap;
+      bf.wingR.rotation.z = -flap;
+    }
+
+    // 9. Atmospheric particles (snow / sunlit pollen / golden embers)
     if (particles) {
       const attr = particles.geo.attributes.position;
       const spanY = particles.maxY - particles.minY;
@@ -2012,11 +2478,9 @@ export function createStorybookEnvironment(THREE, { preset = 'makulay-day' } = {
         const d = particles.baseData[i];
         let y;
         if (isNight) {
-          // Falling snow wraps downward cleanly in [minY, maxY]
           const offset = (d.y - t * d.speedY) % spanY;
           y = particles.minY + ((offset + spanY) % spanY);
         } else {
-          // Pollen / sunset embers gently rise
           const offset = (d.y + t * d.speedY * 0.32) % spanY;
           y = particles.minY + ((offset + spanY) % spanY);
         }
@@ -2034,6 +2498,8 @@ export function createStorybookEnvironment(THREE, { preset = 'makulay-day' } = {
     }
     scene.background = new THREE.Color(lighting.background);
     scene.fog = new THREE.Fog(lighting.fogColor, lighting.fogNear, lighting.fogFar);
+    // Procedural equirectangular sky/sun/ground reflection map makes metals, glass & produce gleam!
+    scene.environment = matLib.envMap;
 
     const lg = new THREE.Group();
     lg.userData.isStorybookLighting = true;
@@ -2067,14 +2533,12 @@ export function createStorybookEnvironment(THREE, { preset = 'makulay-day' } = {
       lg.add(pt);
     }
 
-    // Remove any previously applied environment lighting group
     const prev = scene.children.filter((c) => c.userData && c.userData.isStorybookLighting);
     for (const old of prev) scene.remove(old);
 
     scene.add(lg);
     activeLightGroup = lg;
 
-    // Retint hero Fresnel rim shaders to harmonize with environment mood
     if (heroRig) {
       if (heroRig.rimMat?.uniforms) {
         heroRig.rimMat.uniforms.uColor.value.setHex(lighting.heroRimColor);
@@ -2093,31 +2557,56 @@ export function createStorybookEnvironment(THREE, { preset = 'makulay-day' } = {
     preset: activePreset,
     group,
     lighting,
+    matLib,
     update,
     applyToScene,
     builders: {
       windmill: windmill.group,
       leftCottage,
       rightCottage,
-      textures: { grassTex, dirtTex, pathAlphaTex, roofTex, stoneTex, stuccoTex, woodTex, warmGlowTex },
+      matLib,
+      windUniforms,
+      textures: {
+        grassTex,
+        dirtTex,
+        pathAlphaTex,
+        roofTex: matLib.textures.terracottaTile.map,
+        stoneTex: matLib.textures.roughStone.map,
+        stuccoTex: matLib.textures.matteStucco.map,
+        woodTex: matLib.textures.weatheredWood.map,
+        warmGlowTex,
+      },
       createCottage: (opts = {}) =>
         buildCottage(THREE, {
-          stoneTex,
-          stuccoTex,
-          roofTex,
-          woodTex,
+          matLib,
           shutterColor: 0x1e4631,
           scale: 0.92,
           preset: activePreset,
+          smokeSystems,
+          flickerGlassMats,
+          seed: Math.round((opts.shutterColor || 1) % 997),
           ...opts,
         }),
-      createOakTree: (seed = 1, scale = 1.0) =>
-        buildOakTree(THREE, mulberry32(seed), scale, activePreset),
-      createPineTree: (scale = 1.0) => buildPineTree(THREE, scale, isNight),
-      createFenceRun: (points) => buildFenceRun(THREE, points, woodTex, isNight),
-      createBarrel: () => buildBarrel(THREE, woodTex),
-      createFirewoodStack: () => buildFirewoodStack(THREE, woodTex, isNight),
-      createStreetlamp: () => buildStreetlamp(THREE, warmGlowTex),
+      createOakTree: (seed = 1, scale = 1.0) => {
+        const tree = buildOakTree(THREE, mulberry32(seed), matLib, scale, activePreset);
+        if (tree.userData.canopy) {
+          swayCanopies.push({ obj: tree.userData.canopy, phase: tree.userData.swayPhase, amp: 0.025, speed: 1.25 });
+        }
+        return tree;
+      },
+      createPineTree: (scale = 1.0, seed = 101) => {
+        const pine = buildPineTree(THREE, matLib, scale, isNight, seed);
+        if (pine.userData.canopy) {
+          swayCanopies.push({ obj: pine.userData.canopy, phase: pine.userData.swayPhase, amp: 0.020, speed: 1.05 });
+        }
+        return pine;
+      },
+      createShrub: (seed = 1, scale = 1.0) =>
+        buildShrub(THREE, mulberry32(seed), matLib, scale, { preset: activePreset }),
+      createFenceRun: (points) => buildFenceRun(THREE, points, matLib, isNight),
+      createBarrel: () => buildBarrel(THREE, matLib),
+      createFirewoodStack: () => buildFirewoodStack(THREE, matLib, isNight),
+      createStreetlamp: () => buildStreetlamp(THREE, matLib, warmGlowTex),
     },
   };
 }

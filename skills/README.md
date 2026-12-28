@@ -15,6 +15,8 @@
 | [bakit-nga-ba-remotion-cartoon](../channels/bakit-nga-ba/skills/bakit-nga-ba-remotion-cartoon/SKILL.md) | Build Bakit Nga Ba vertical shorts with Remotion, Three.js, and the channel's templates. |
 | [bnb-3d-scriptwriting](scriptwriting/storytelling/bnb-3d-scriptwriting/SKILL.md) | Write third-person Tagalog stories with a character, an earned twist and a practical discovery. |
 | [bnb-3d-animation](../channels/bnb-3d/skills/bnb-3d-animation/SKILL.md) | Animate fully modeled characters and sets for Bakit Nga Ba 3D. |
+| [bnb-pro-animation](../channels/bnb-pro/skills/bnb-pro-animation/SKILL.md) | Animate Bakit Nga Ba Pro (`bnb-pro`) shorts using `storybook-toon-stickman`, Three.js, and Remotion. |
+| [storybook-toon-stickman](../channels/bnb-pro/skills/storybook-toon-stickman/SKILL.md) | Storybook toon-PBR 3D stickman characters, careers, expressions, village sets, and continuous drone camera for `bnb-pro`. |
 | [pawverse-3d-scriptwriting](scriptwriting/storytelling/pawverse-3d-scriptwriting/SKILL.md) | Write wholesome, emotional English stories about dogs and cats with a fair twist. |
 | [pawverse-3d-animation](../channels/pawverse-3d/skills/pawverse-3d-animation/SKILL.md) | Animate fully modeled dogs, cats and sets for Pawverse 3D. |
 
