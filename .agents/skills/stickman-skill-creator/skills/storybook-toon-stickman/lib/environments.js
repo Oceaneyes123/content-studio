@@ -2095,5 +2095,29 @@ export function createStorybookEnvironment(THREE, { preset = 'makulay-day' } = {
     lighting,
     update,
     applyToScene,
+    builders: {
+      windmill: windmill.group,
+      leftCottage,
+      rightCottage,
+      textures: { grassTex, dirtTex, pathAlphaTex, roofTex, stoneTex, stuccoTex, woodTex, warmGlowTex },
+      createCottage: (opts = {}) =>
+        buildCottage(THREE, {
+          stoneTex,
+          stuccoTex,
+          roofTex,
+          woodTex,
+          shutterColor: 0x1e4631,
+          scale: 0.92,
+          preset: activePreset,
+          ...opts,
+        }),
+      createOakTree: (seed = 1, scale = 1.0) =>
+        buildOakTree(THREE, mulberry32(seed), scale, activePreset),
+      createPineTree: (scale = 1.0) => buildPineTree(THREE, scale, isNight),
+      createFenceRun: (points) => buildFenceRun(THREE, points, woodTex, isNight),
+      createBarrel: () => buildBarrel(THREE, woodTex),
+      createFirewoodStack: () => buildFirewoodStack(THREE, woodTex, isNight),
+      createStreetlamp: () => buildStreetlamp(THREE, warmGlowTex),
+    },
   };
 }

@@ -18,10 +18,11 @@ description: >-
 
 ## Reusable Modules
 - **`lib/expressions.js`** — 8 deterministic facial presets (`neutral`, `happy`, `talk`, `wink`, `joyClosed`, `surprised`, `skeptical`, `determined`), `blendExpression(from, to, alpha)`, `evaluateExpressionTimeline(keyframes, t)`, clamped eye gaze (`lookX`, `lookY`), periodic auto-blink (`~0.14s` every `~3.1s`), deterministic talk visemes, dynamic blush, mustache bounce, and head squash/stretch.
-- **`lib/environments.js`** — `createStorybookEnvironment(THREE, { preset })` returning `{ preset, group, lighting, update(t), applyToScene(scene, heroRig) }` with 3 full 3D worlds:
+- **`lib/environments.js`** — `createStorybookEnvironment(THREE, { preset })` returning `{ preset, group, lighting, update(t), applyToScene(scene, heroRig), builders }` with 3 full 3D worlds:
   - `makulay-day`: Sunlit storybook village, feathered dirt path, timbered cottages with overflowing flowerboxes, latticed stone windmill, alpine peaks, wildflowers & floating pollen.
   - `malambot-night`: Cozy snowy night village, moon & twinkling stars, sculpted snow roofs & icicles, catenary fairy lights, warm window light pools, snowman & falling snow.
   - `sunset-fiesta`: Golden-hour sunset sky, low backlit sun, catenary fiesta banderitas, vintage glowing streetlamps, warm ember motes & intense fiery Fresnel rim.
+- **`lib/camera.js`** — Continuous drone camera choreography engine (`createCameraTrack`, `actor`, `anchor`, `applyCamera`, `coverageAt`, `auditCameraTrack`) using zero-cut setting segments, anti-overshoot centripetal Catmull-Rom splines, clamped FOV/roll, finite-difference velocity/whip-blur, 9:16 coverage math, and raycast obstruction auditing. See [references/CAMERA_CHOREOGRAPHY.md](./references/CAMERA_CHOREOGRAPHY.md).
 
 ## Non-Negotiable Rules
 1. **Engine-Agnostic Contract:** Export `createScene({ THREE, width, height })` returning `{ scene, camera, renderAt, meta }`. See [ADAPTERS.md](../../references/ADAPTERS.md).
@@ -31,16 +32,18 @@ description: >-
 5. **FK Joint Integrity:** Parent limbs hierarchically (`hips -> spine -> chest -> neck -> head`, `shoulder -> elbow -> hand`, `hip -> knee -> foot`). Joints never detach during gestures or walks.
 6. **Explicit Grounding:** Stage floor sits at `y = 0`; planted feet stay flush at `y = 0` with soft radial contact shadows anchored beneath the soles.
 7. **Lush World Framing:** Never strand the character in an empty void. Always load one of the 3 `lib/environments.js` presets (or an equivalent foreground/midground/horizon stack).
+8. **Zero-Cut Continuous Setting:** Within one setting, choreograph a single unbroken drone segment via `lib/camera.js` (`createCameraTrack`); cut between segments only when switching to a totally different setting.
 
 ## Quick Build Procedure
-1. Load proportions, hex palette, expressions, and environment specs from [references/design-spec.md](./references/design-spec.md).
-2. Import `createStorybookStickman` from `stickman-skill-creator/sandbox/storybook-toon-stickman.js`, expressions from `./lib/expressions.js`, and sets from `./lib/environments.js`.
-3. Drive deterministic expressions with `hero.applyExpression(...)` or `evaluateExpressionTimeline(...)` and animate the world via `env.update(t)`.
-4. Render turnaround, expression, and environment QA contact sheets:
+1. Load proportions, hex palette, expressions, and environment specs from [references/design-spec.md](./references/design-spec.md), and camera rules from [references/CAMERA_CHOREOGRAPHY.md](./references/CAMERA_CHOREOGRAPHY.md).
+2. Import `createStorybookStickman` from `stickman-skill-creator/sandbox/storybook-toon-stickman.js`, expressions from `./lib/expressions.js`, sets from `./lib/environments.js`, and camera splines from `./lib/camera.js`.
+3. Drive deterministic expressions with `hero.applyExpression(...)` or `evaluateExpressionTimeline(...)`, animate the world via `env.update(t)`, and apply drone trajectories via `applyCamera(camera, track.camAt(t))`.
+4. Render turnaround, expression, environment, and continuous drone QA contact sheets:
    ```powershell
    python stickman-skill-creator/scripts/render_preview.py --scene stickman-skill-creator/sandbox/storybook-toon-stickman.js --out stickman-skill-creator/artifacts/storybook-toon-stickman-preview --width 720 --height 1280 --times 0,0.8,1.6,2.4 --presets front,three-quarter,side,shot
    python stickman-skill-creator/scripts/render_preview.py --scene stickman-skill-creator/sandbox/storybook-expression-showcase.js --out stickman-skill-creator/artifacts/storybook-expressions-qa --width 720 --height 1280 --presets "" --times 0,1,2,3,4,5,6,7
    python stickman-skill-creator/scripts/render_preview.py --scene stickman-skill-creator/sandbox/storybook-environment-showcase.js --out stickman-skill-creator/artifacts/storybook-environments-qa --width 720 --height 1280 --presets "" --times 0,1,2,3,4,5
+   python stickman-skill-creator/scripts/render_preview.py --scene stickman-skill-creator/sandbox/storybook-drone-showcase.js --out stickman-skill-creator/artifacts/storybook-drone-qa --width 720 --height 1280 --presets "" --times 0,1.5,3,4.5,6,7.5,9,11.5
    ```
 5. Inspect each `contact_sheet.png` for brow/hat clearance, eye readability, outline continuity, foot grounding at `y = 0`, rim separation, and depth framing.
 6. Validate structure and run regression evals defined in [evals/evals.json](./evals/evals.json):
