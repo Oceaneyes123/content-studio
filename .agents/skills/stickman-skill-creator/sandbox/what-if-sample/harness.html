@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>What-If Animation 3D Harness</title>
+  <style>
+    html, body { margin: 0; padding: 0; overflow: hidden; background: #0d0f14; width: 100%; height: 100%; }
+    canvas { display: block; }
+    #caption-overlay { position: fixed; inset: 0; pointer-events: none; display: none; z-index: 10; }
+    #word-caption {
+      position: absolute; left: 50%; bottom: 6.5%;
+      transform: translateX(-50%);
+      font-family: 'Segoe UI', 'Poppins', 'Arial', sans-serif;
+      font-weight: 800; font-size: 30px; line-height: 1.24;
+      color: #FFFFFF; text-align: center; max-width: 86%;
+      padding: 8px 20px; border-radius: 10px;
+      background: rgba(12, 14, 22, 0.70);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+      display: none;
+    }
+    #title-banner {
+      position: absolute; inset: 0; display: none;
+      flex-direction: column; align-items: center; justify-content: flex-start;
+      padding-top: 8.5%;
+      background: linear-gradient(180deg, rgba(16, 12, 22, 0.58) 0%, rgba(16, 12, 22, 0.12) 48%, rgba(16, 12, 22, 0.22) 100%);
+    }
+    #banner-title {
+      font-family: 'Segoe UI Black', 'Arial Black', sans-serif;
+      font-weight: 900; font-size: 62px; line-height: 1.04;
+      letter-spacing: 2px; text-align: center; text-transform: uppercase;
+      color: #FFD97D;
+      -webkit-text-stroke: 10px #111218; paint-order: stroke fill;
+      filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.82));
+    }
+    #banner-subtitle {
+      margin-top: 18px;
+      font-family: 'Segoe UI', 'Arial', sans-serif;
+      font-weight: 700; font-size: 18px; letter-spacing: 3px; text-transform: uppercase;
+      color: #111218; background: linear-gradient(180deg, #FFE494, #F5B14B);
+      padding: 8px 22px; border-radius: 999px;
+      border: 3px solid #111218;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+    }
+  </style>
+  <script type="importmap">
+    { "imports": { "three": "/channels/unwritten-stories/node_modules/three/build/three.module.js" } }
+  </script>
+</head>
+<body>
+  <canvas id="stage"></canvas>
+  <div id="caption-overlay">
+    <div id="word-caption"></div>
+    <div id="title-banner">
+      <div id="banner-title"></div>
+      <div id="banner-subtitle"></div>
+    </div>
+  </div>
+  <script type="module">
+    import * as THREE from 'three';
+    const params = new URLSearchParams(window.location.search);
+    const width = Number(params.get('width') || 1280);
+    const height = Number(params.get('height') || 720);
+    const greyPass = params.get('grey') === '1';
+
+    const canvas = document.getElementById('stage');
+    canvas.width = width; canvas.height = height;
+
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: !greyPass, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
+    renderer.setSize(width, height, false);
+    renderer.setPixelRatio(1);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = greyPass ? 1.0 : 1.08;
+    renderer.shadowMap.enabled = !greyPass;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+    const mod = await import('/stickman-skill-creator/sandbox/what-if-sample/scene.js');
+    const rig = mod.createScene({ THREE, width, height });
+
+    const overlay = document.getElementById('caption-overlay');
+    const wordEl = document.getElementById('word-caption');
+    const bannerEl = document.getElementById('title-banner');
+    const bannerTitle = document.getElementById('banner-title');
+    const bannerSub = document.getElementById('banner-subtitle');
+
+    function updateCaption(t) {
+      if (greyPass || typeof rig.getCaptionAt !== 'function') { overlay.style.display = 'none'; return; }
+      const cap = rig.getCaptionAt(t);
+      if (!cap) { overlay.style.display = 'none'; return; }
+      overlay.style.display = 'block';
+      if (cap.type === 'banner') {
+        wordEl.style.display = 'none';
+        bannerEl.style.display = 'flex';
+        bannerTitle.innerHTML = String(cap.title || '').split('\n').map(l => l.replace(/</g, '&lt;')).join('<br>');
+        bannerTitle.style.transform = `scale(${(cap.scale ?? 1).toFixed(4)})`;
+        bannerSub.textContent = cap.subtitle || '';
+        bannerSub.style.transform = `scale(${(cap.subtitleScale ?? 1).toFixed(4)})`;
+      } else {
+        bannerEl.style.display = 'none';
+        wordEl.style.display = 'block';
+        wordEl.textContent = cap.text || '';
+      }
+    }
+
+    window.__whatif = {
+      ready: true,
+      meta: rig.meta,
+      render(t, preset = 'shot') {
+        rig.renderAt(t, { cameraPreset: preset, greyPass });
+        renderer.render(rig.scene, rig.camera);
+        updateCaption(t);
+      },
+      sampleJoints(t) {
+        rig.renderAt(t, { cameraPreset: 'shot', greyPass });
+        return rig.getAllJoints();
+      },
+    };
+    window.__whatif.render(0, 'shot');
+  </script>
+</body>
+</html>

@@ -30,6 +30,7 @@ export async function initEpisode(episodeDir, idea, { biblePath = DEFAULT_BIBLE_
     title: cleanIdea,
     downloadResolution: '720p Upscaled',
     idea: cleanIdea,
+    continuity: bible.continuityTemplate,
     shots: bible.beatTemplate.map((beat) => ({
       id: beat.id,
       role: beat.role,
@@ -56,7 +57,7 @@ function resolveBibleRef(bibleDir, relPath) {
   return absPath;
 }
 
-export function compileShotPrompt(shot, bible, { continuation = false } = {}) {
+export function compileShotPrompt(shot, bible, { continuation = false, continuity } = {}) {
   const charDescriptions = [];
   const refs = [];
   const seenRefs = new Set();
@@ -115,12 +116,19 @@ export function compileShotPrompt(shot, bible, { continuation = false } = {}) {
   ] : [
     beats ? 'Photorealistic vertical 9:16 sitcom. Natural dog anatomy. No titles, subtitles or watermarks.' : bible.style,
     shot.camera ? `Camera: ${shot.camera}.` : '',
-    charDescriptions.length ? `Subjects: ${charDescriptions.join('; ')}.` : '',
+    !continuity && charDescriptions.length ? `Subjects: ${charDescriptions.join('; ')}.` : '',
     charDescriptions.length > 1 ? bible.scaleRule : '',
     setDescription ? `Setting: ${setDescription}.` : '',
   ];
   const parts = [
     ...visual,
+    ...(continuity ? [
+      `Cast: ${continuity.cast}`,
+      `Props: ${continuity.props}`,
+      `Geography: ${continuity.geography}`,
+      'Keep the same objects across cuts. Show weight on paws or a surface, contact before motion and support after release. Two forepaws and two hind legs per dog.',
+      continuation ? `Opening positions: ${continuity.handoff}` : '',
+    ] : []),
     'Keep each dog identical throughout every frame. Preserve breed, face, muzzle, ears, coat length, markings and relative size. Keep the exact clothing, colors, patterns and accessories. No added fur, headwear or wardrobe changes.',
     `Action: ${String(shot.action ?? '').trim()}.`,
     shot.audio ? `Audio: ${String(shot.audio).trim()}.` : '',
@@ -128,6 +136,8 @@ export function compileShotPrompt(shot, bible, { continuation = false } = {}) {
       'Generate the finished edited sequence in this single video. Execute every timed cut and camera movement on screen. Keep audio continuous across cuts. Preserve identities, prop ownership and geography.',
       ...beats.map((b, i) => `${b.start}–${beats[i + 1]?.start ?? shot.durationHint}s: ${b.transition}. ${b.camera}. ${b.action}. Sound: ${b.sound}.`),
       continuation ? 'Hold the final reaction.' : 'End on a stable, unobstructed frame for the continuation.',
+      continuity && !continuation ? `Last frame: ${continuity.handoff}` : '',
+      continuity && continuation ? `Visible payoff: ${continuity.payoff}` : '',
     ] : []),
     bible.negative ? `Avoid: ${bible.negative}.` : '',
   ].filter(Boolean);
@@ -161,6 +171,15 @@ export async function compileEpisode(episodeDir, {
   const compiledShots = [];
   const seenIds = new Set();
   const paired = episode.shots.length === 2 && episode.shots.every(s => Number(s.durationHint) === 10);
+  const { continuity } = episode;
+  if (continuity !== undefined) {
+    if (!paired) throw new Error('Continuity requires two 10-second shots');
+    for (const key of ['cast', 'props', 'geography', 'handoff', 'payoff']) {
+      if (typeof continuity?.[key] !== 'string' || !continuity[key].trim() || /\bTODO\b/i.test(continuity[key])) {
+        throw new Error(`Complete continuity.${key} in shots.json`);
+      }
+    }
+  }
   for (let i = 0; i < episode.shots.length; i += 1) {
     const shot = episode.shots[i];
     const id = String(shot.id ?? `shot_${String(i + 1).padStart(2, '0')}`).trim();
@@ -173,7 +192,9 @@ export async function compileEpisode(episodeDir, {
     }
 
     const continuation = paired && i === 1;
-    const { prompt, references } = compileShotPrompt({ ...shot, id }, bible, { continuation });
+    if (continuity && !shot.beats?.length) throw new Error(`Add timed beats for ${id}`);
+    const { prompt, references } = compileShotPrompt({ ...shot, id }, bible, { continuation, continuity });
+    if (continuity && /\bTODO\b/i.test(prompt)) throw new Error(`Replace TODO directions in ${id}`);
     compiledShots.push({
       id,
       role: shot.role ?? null,

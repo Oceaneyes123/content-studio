@@ -10,11 +10,11 @@ Use [Unwritten Stories Storyboarding](skills/unwritten-stories-storyboarding/SKI
 
 Use [`$unwritten-stories`](../../.agents/skills/unwritten-stories/SKILL.md) to start a story, resume an episode or check the next handoff.
 
-Use the [six channel skills](../../skills/README.md) in sequence. Blueprint → approved SCRIPT.md → voice and pacing preview → approved master → reviewed timing.json and timing.srt → art bible → shot list → timed animatic → blocking and camera → lighting and acting polish → graphics and captions → mix → independent review → approved delivery. Keep each production under productions/unwritten-stories. Room 404 is a narrated mystery. Its approved low-poly cast establishes the channel default.
+Use the [six channel skills](../../skills/README.md) in sequence. Blueprint → approved SCRIPT.md → voice and pacing preview → approved master → reviewed timing.json and timing.srt → art bible → shot list → timed animatic → blocking and camera → lighting and acting polish → graphics and captions → mix → independent review → approved delivery. Keep each production under productions/unwritten-stories. New episodes default to 2nd-person `"What If"` stories staged in the **16:9 `urban-clay-diorama`** 3D style (`stickman-skill-creator/skills/urban-clay-diorama/`).
 
 ## Characters
 
-Start with the [shared low-poly rig and presets](characters/README.md). Keep casting decisions, timing, blocking and prop coordinates in the episode. Check changes against a previously approved composition before adopting them across the channel.
+Start with the [urban-clay-diorama 3D library](../../stickman-skill-creator/skills/urban-clay-diorama/SKILL.md) (`createUrbanClayCharacter`, `createUrbanClayEnvironment`, `evaluateExpressionTimeline`, `createHudCard`, `createHoloRing`) adapted to 16:9 widescreen. Legacy Room 404 low-poly rigs remain under [characters/README.md](characters/README.md) for older episodes only. Keep casting decisions, timing, blocking and prop coordinates in the episode. Check changes against a previously approved composition before adopting them across the channel.
 
 ## Shared checks
 

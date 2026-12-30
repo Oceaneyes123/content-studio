@@ -2,7 +2,7 @@
 
 ## Design the episode
 
-Begin with the audience's first question. Choose one silhouette, material contrast and recurring shape that support it. Use stylized low-poly forms with readable planes, grounded props and restrained detail. Keep the channel recognizable through consistent facial construction, lighting logic and typography. Let the episode choose its own palette. Archive actual reference images with source, rights and the quality being studied.
+Begin with the audience's first question. Choose one silhouette, material contrast and recurring shape that support it. Use stylized `urban-clay-diorama` soft-matte vinyl/clay PBR forms (zero black ink outlines) with tactile miniature sets, grounded props, and Cycles-like bounce lighting. Keep the channel recognizable through consistent clay facial construction (glossy catchlight oval eyes, sculpted wedge noses, floating brows), lighting logic and typography. Let the episode choose its own palette. Archive actual reference images with source, rights and the quality being studied.
 
 Build a turnaround in front, three-quarter, profile and rear views at one scale. Mark eye line, jaw, shoulder width, elbow, wrist and shoe contact. Compare neutral, doubt and alarm under both key directions. At delivery size—especially on `50mm+` lenses and thumbnails—verify recessed eye sockets, visible sclera framing the pupil/iris, persistent upper eyelids grazing the iris at rest (not hidden until blink), angled brow planes, mouth visibility through head turns and hand silhouette against clothing. Pull back or redesign geometry when a close lens exposes floating features.
 

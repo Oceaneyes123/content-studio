@@ -231,7 +231,7 @@ export async function runAssistedQueue(episodeDir, options = {}) {
         const frame = join(absDir, 'start-frame.png');
         await extractStartFrame(source, frame);
         console.log('Use Flow Save frame > Animate on the last frame, or attach this START FRAME: ' + frame);
-        const ready = await rl.question('Verify the start thumbnail matches A’s final frame, dogs, outfits and room. Type yes to continue: ');
+        const ready = await rl.question('Check A against the opening positions above. Verify the Start thumbnail, cast, accessories, screen sides, complete props and paw support. Type yes to continue, or stop to revise and recompile: ');
         if (ready.trim().toLowerCase() !== 'yes') break;
       }
       const prefilled = await tryPrefillPrompt(session.page, shot.prompt);
@@ -239,7 +239,9 @@ export async function runAssistedQueue(episodeDir, options = {}) {
       console.log(shot.startFrameFrom ? 'Use only the verified start frame.' : 'Attach the listed reference images.');
       console.log('Verify Omni 1.2 + 360p + 9:16, then click Generate.');
 
-      const answer = (await rl.question(`When finished, enter the exact Flow clip title (Enter for "${shot.flowTitle}", or "s" to skip, "q" to quit): `)).trim();
+      console.log('Review before accepting: check limbs, contact, prop identity and audio across cuts. Reject floating objects or an unclear cause and effect.');
+      console.log(shot.startFrameFrom ? 'Check the opening match and visible payoff through the last frame.' : 'Check the handoff frame shows the evidence needed by the next clip.');
+      const answer = (await rl.question(`For an accepted take, enter the exact Flow clip title (Enter for "${shot.flowTitle}", or "s" to skip, "q" to quit): `)).trim();
       if (answer.toLowerCase() === 'q') break;
       if (answer.toLowerCase() === 's') {
         state.shots[shot.id] = { status: 'skipped', updatedAt: new Date().toISOString() };

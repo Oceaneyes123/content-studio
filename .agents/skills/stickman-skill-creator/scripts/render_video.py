@@ -161,6 +161,153 @@ def generate_storybook_audio(wav_path: Path, duration: float = 15.0, sample_rate
         wf.writeframes(bytes(frames))
 
 
+def generate_urban_clay_audio(wav_path: Path, duration: float = 30.0, sample_rate: int = 44100) -> None:
+    """Warm deterministic 30s Filipino explainer lo-fi marimba + electric-piano chord bed:
+    - 0.0–7.5s: Sunny barangay marimba groove (F -> C -> Dm -> Bb)
+    - 7.5s: Subtle warm transition chime into Sponge City cutaway
+    - 7.5–15.0s: Thoughtful explainer electric-piano pulses + soft rain shimmer
+    - 15.0s: Cozy transition chime into Filipino home dinner
+    - 15.0–21.5s: Warm acoustic electric-piano lullaby chords
+    - 21.5s: Crisp ascending transition chime into Manila night skyway
+    - 21.5–27.5s: Uplifting city-night lo-fi groove
+    - 27.5–30.0s: Warm resolve major-9 finale chord & bell tail
+    """
+    n_samples = int(duration * sample_rate)
+    buf = [0.0] * n_samples
+
+    def note_hz(midi: float) -> float:
+        return 440.0 * (2.0 ** ((midi - 69.0) / 12.0))
+
+    def add_tone(start_s: float, dur_s: float, freq: float, amp: float, mode: str = "epiano") -> None:
+        i0 = int(start_s * sample_rate)
+        i1 = min(n_samples, int((start_s + dur_s) * sample_rate))
+        if i0 >= n_samples or i1 <= i0:
+            return
+        two_pi_f = 2.0 * math.pi * freq
+        for i in range(max(0, i0), i1):
+            t = (i - i0) / sample_rate
+            if mode == "marimba":
+                env = min(1.0, t / 0.008) * math.exp(-t * 5.6)
+                sig = math.sin(two_pi_f * t) + 0.24 * math.sin(two_pi_f * 3.0 * t) * math.exp(-t * 15.0)
+            elif mode == "epiano":
+                attack = min(1.0, t / 0.025)
+                release = min(1.0, max(0.0, (dur_s - t) / 0.38))
+                env = attack * release * math.exp(-t * 1.15)
+                sig = (
+                    0.78 * math.sin(two_pi_f * t)
+                    + 0.18 * math.sin(two_pi_f * 2.0 * t) * math.exp(-t * 3.2)
+                    + 0.06 * math.sin(two_pi_f * 3.0 * t) * math.exp(-t * 8.0)
+                )
+            elif mode == "bass":
+                attack = min(1.0, t / 0.03)
+                release = min(1.0, max(0.0, (dur_s - t) / 0.25))
+                env = attack * release * math.exp(-t * 1.6)
+                sig = 0.85 * math.sin(two_pi_f * t) + 0.15 * math.sin(two_pi_f * 2.0 * t)
+            else:  # chime
+                env = min(1.0, t / 0.006) * math.exp(-t * 2.1)
+                sig = math.sin(two_pi_f * t) + 0.28 * math.sin(two_pi_f * 2.756 * t) * math.exp(-t * 5.5)
+            buf[i] += amp * env * sig
+
+    def add_chime_swipe(center_t: float, notes: list[int], amp: float = 0.052) -> None:
+        for idx, m in enumerate(notes):
+            add_tone(center_t - 0.12 + idx * 0.06, 0.85, note_hz(m), amp, "chime")
+
+    # Act 1 (0.0–7.5s): Sunny barangay court groove — F -> C -> Dm -> Bb
+    act1 = [
+        (0.0, [53, 57, 60, 65]),
+        (1.875, [48, 52, 55, 60]),
+        (3.75, [50, 53, 57, 62]),
+        (5.625, [46, 50, 53, 58]),
+    ]
+    for bt, ch in act1:
+        add_tone(bt, 1.85, note_hz(ch[0] - 12), 0.14, "bass")
+        for m in ch:
+            add_tone(bt, 1.85, note_hz(m), 0.048, "epiano")
+        for step in range(6):
+            nt = bt + step * 0.3125
+            if nt < 7.4:
+                m = ch[step % len(ch)] + (12 if step % 2 == 0 else 24)
+                add_tone(nt, 0.42, note_hz(m), 0.085 if step % 2 == 0 else 0.06, "marimba")
+
+    # Act 2 (7.5–15.0s): Sponge City explainer — thoughtful Dm7 -> Bbmaj7 -> C -> F
+    add_chime_swipe(7.5, [65, 69, 72, 77])
+    act2 = [
+        (7.5, [50, 53, 57, 60, 64]),
+        (9.375, [46, 50, 53, 57, 62]),
+        (11.25, [48, 52, 55, 59, 64]),
+        (13.125, [53, 57, 60, 64, 67]),
+    ]
+    for bt, ch in act2:
+        add_tone(bt, 1.85, note_hz(ch[0] - 12), 0.13, "bass")
+        for m in ch[:4]:
+            add_tone(bt, 1.85, note_hz(m), 0.045, "epiano")
+        for step in range(4):
+            nt = bt + step * 0.468
+            if nt < 14.9:
+                add_tone(nt, 0.65, note_hz(ch[step % len(ch)] + 12), 0.065, "marimba")
+
+    # Act 3 (15.0–21.5s): Warm cozy Filipino family dinner — Bbmaj7 -> Am7 -> Gm7 -> C9
+    add_chime_swipe(15.0, [62, 65, 69, 74], 0.045)
+    act3 = [
+        (15.0, [46, 50, 53, 57]),
+        (16.625, [45, 48, 52, 55]),
+        (18.25, [43, 46, 50, 53]),
+        (19.875, [48, 52, 55, 58, 62]),
+    ]
+    for bt, ch in act3:
+        add_tone(bt, 1.65, note_hz(ch[0] - 12), 0.12, "bass")
+        for idx, m in enumerate(ch[:4]):
+            add_tone(bt + idx * 0.04, 1.65, note_hz(m), 0.052, "epiano")
+        add_tone(bt + 0.55, 0.72, note_hz(ch[2] + 12), 0.055, "marimba")
+        add_tone(bt + 1.1, 0.65, note_hz(ch[1] + 24), 0.042, "marimba")
+
+    # Act 4 (21.5–27.5s): Manila Skyway night lo-fi lift — Dm9 -> Gm9 -> Bbmaj7 -> C11
+    add_chime_swipe(21.5, [60, 65, 69, 72, 76], 0.054)
+    act4 = [
+        (21.5, [50, 53, 57, 60, 64]),
+        (23.0, [43, 46, 50, 53, 57]),
+        (24.5, [46, 50, 53, 57, 62]),
+        (26.0, [48, 53, 55, 58, 62]),
+    ]
+    for bt, ch in act4:
+        add_tone(bt, 1.5, note_hz(ch[0] - 12), 0.14, "bass")
+        for m in ch[:4]:
+            add_tone(bt, 1.5, note_hz(m), 0.048, "epiano")
+        for step in range(4):
+            nt = bt + step * 0.375
+            if nt < 27.4:
+                add_tone(nt, 0.45, note_hz(ch[step % len(ch)] + 12), 0.072, "marimba")
+
+    # Finale resolve chord (27.5–30.0s): Warm Fmaj9 lockup + soft chime sparkle
+    finale_chord = [41, 53, 57, 60, 64, 67, 72]
+    add_tone(27.5, 2.5, note_hz(41), 0.16, "bass")
+    for idx, m in enumerate(finale_chord[1:]):
+        add_tone(27.5 + idx * 0.045, 2.45, note_hz(m), 0.055, "epiano")
+    for idx, m in enumerate([72, 76, 79, 84, 89]):
+        add_tone(27.72 + idx * 0.08, 2.15, note_hz(m), 0.048, "chime")
+
+    # Gentle fade-in (0.15s) and fade-out (0.6s) + soft normalization
+    fade_in = int(0.15 * sample_rate)
+    fade_out = int(0.6 * sample_rate)
+    peak = max(abs(x) for x in buf) or 1.0
+    norm = min(1.0, 0.85 / peak)
+
+    with wave.open(str(wav_path), "wb") as wf:
+        wf.setnchannels(1)
+        wf.setsampwidth(2)
+        wf.setframerate(sample_rate)
+        frames = bytearray()
+        for i, sample in enumerate(buf):
+            env = 1.0
+            if i < fade_in:
+                env = i / fade_in
+            elif i > n_samples - fade_out:
+                env = max(0.0, (n_samples - i) / fade_out)
+            val = max(-0.98, min(0.98, sample * norm * env))
+            frames.extend(struct.pack("<h", int(val * 32767)))
+        wf.writeframes(bytes(frames))
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Render a deterministic Three.js stickman scene directly to MP4.")
     parser.add_argument("--scene", required=True, help="Scene JS module path relative to repo root or absolute")
@@ -170,6 +317,7 @@ def main() -> int:
     parser.add_argument("--fps", type=int, default=30)
     parser.add_argument("--duration", type=float, default=15.0)
     parser.add_argument("--preset", default="shot")
+    parser.add_argument("--audio-style", choices=["storybook", "urban-clay"], default="storybook", help="Procedural audio bed style")
     parser.add_argument("--no-audio", action="store_true", help="Skip procedural audio bed muxing")
     args = parser.parse_args()
 
@@ -199,8 +347,11 @@ def main() -> int:
     with tempfile.TemporaryDirectory() as tmpdir:
         tmp_audio = Path(tmpdir) / "bed.wav"
         if not args.no_audio:
-            print(f"Generating procedural audio bed ({args.duration:.2f}s)...", flush=True)
-            generate_storybook_audio(tmp_audio, duration=args.duration)
+            print(f"Generating procedural audio bed ({args.audio_style}, {args.duration:.2f}s)...", flush=True)
+            if args.audio_style == "urban-clay":
+                generate_urban_clay_audio(tmp_audio, duration=args.duration)
+            else:
+                generate_storybook_audio(tmp_audio, duration=args.duration)
 
         ffmpeg_cmd = [
             "ffmpeg",

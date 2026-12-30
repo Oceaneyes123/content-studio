@@ -1,0 +1,75 @@
+{
+  "skill": "urban-clay-diorama",
+  "version": "1.0.0",
+  "reference_contact_sheet": "stickman-skill-creator/artifacts/references/us1-ref/contact_sheet.png",
+  "cases": [
+    {
+      "id": "structure-and-contract",
+      "type": "static",
+      "description": "Skill documents engine-agnostic Three.js contract, zero black ink outlines, sculpted wedge nose, glossy oval eyes, FK hierarchy, 4 environment presets, HUD cards, and key hex palette.",
+      "must_contain": [
+        "createScene",
+        "renderAt",
+        "y = 0",
+        "No black ink outlines",
+        "barangay-court-street",
+        "diorama-cutaway",
+        "filipino-home-interior",
+        "creator-desk-night",
+        "#3D9478",
+        "#172536",
+        "#F2C94C",
+        "#22343D",
+        "#628C7D",
+        "#132844",
+        "armCast",
+        "hardhat-yellow"
+      ],
+      "must_not_contain": [
+        "Math.random() inside"
+      ]
+    },
+    {
+      "id": "hero-preview-vertical",
+      "type": "render",
+      "description": "Hero vertical slice on barangay-court-street renders cleanly at 720x1280 with zero console errors, turnaround presets, and animated timeline.",
+      "scene": "sandbox/urban-clay-diorama.js",
+      "width": 720,
+      "height": 1280,
+      "times": [0.0, 0.8, 1.6, 2.4],
+      "presets": ["front", "three-quarter", "side", "shot"],
+      "assertions": {
+        "max_console_errors": 0,
+        "min_non_blank_ratio": 0.25
+      }
+    },
+    {
+      "id": "cast-showcase-qa",
+      "type": "render",
+      "description": "All 6 cast showcase frames (kid player, maintenance clipboard, maintenance rake, Filipino family trio, creator w/ blue arm cast at desk, expression grid) render cleanly with zero console errors.",
+      "scene": "sandbox/urban-clay-cast-showcase.js",
+      "width": 720,
+      "height": 1280,
+      "times": [0, 1, 2, 3, 4, 5],
+      "presets": [],
+      "assertions": {
+        "max_console_errors": 0,
+        "min_non_blank_ratio": 0.25
+      }
+    },
+    {
+      "id": "environments-showcase-qa",
+      "type": "render",
+      "description": "All 4 environment presets (2 angles each = 8 frames) render cleanly with characters and graphics and zero console errors.",
+      "scene": "sandbox/urban-clay-environments-showcase.js",
+      "width": 720,
+      "height": 1280,
+      "times": [0, 1, 2, 3, 4, 5, 6, 7],
+      "presets": [],
+      "assertions": {
+        "max_console_errors": 0,
+        "min_non_blank_ratio": 0.25
+      }
+    }
+  ]
+}

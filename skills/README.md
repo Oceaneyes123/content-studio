@@ -13,6 +13,7 @@
 | [unwritten-stories-sound-design](../channels/unwritten-stories/skills/unwritten-stories-sound-design/SKILL.md) | Score, synchronize and audition dialogue, ambience, music, Foley and featured effects. |
 | [unwritten-stories-quality-review](../channels/unwritten-stories/skills/unwritten-stories-quality-review/SKILL.md) | Audit rendered storytelling, choreography, continuity, synchronization and delivery independently. |
 | [bakit-nga-ba-remotion-cartoon](../channels/bakit-nga-ba/skills/bakit-nga-ba-remotion-cartoon/SKILL.md) | Build Bakit Nga Ba vertical shorts with Remotion, Three.js, and the channel's templates. |
+| [facebook-page-replies](../.agents/skills/facebook-page-replies/SKILL.md) | Find unanswered Bakit Nga Ba Facebook comments and post tailored replies through the Graph API. |
 | [bnb-3d-scriptwriting](scriptwriting/storytelling/bnb-3d-scriptwriting/SKILL.md) | Write third-person Tagalog stories with a character, an earned twist and a practical discovery. |
 | [bnb-3d-animation](../channels/bnb-3d/skills/bnb-3d-animation/SKILL.md) | Animate fully modeled characters and sets for Bakit Nga Ba 3D. |
 | [bnb-pro-animation](../channels/bnb-pro/skills/bnb-pro-animation/SKILL.md) | Animate Bakit Nga Ba Pro (`bnb-pro`) shorts using `storybook-toon-stickman`, Three.js, and Remotion. |

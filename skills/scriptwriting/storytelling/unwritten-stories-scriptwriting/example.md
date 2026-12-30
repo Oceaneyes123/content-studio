@@ -1,33 +1,54 @@
-# The Return Slot — scriptwriting
+# What If Everyone Was Paid $500 to Never Tell You the TRUTH? — scriptwriting
 
-Fictional training example. All times, measurements and results are illustrative. No recording, asset license or approval is implied.
+Fictional training example demonstrating the 2nd-person `"What If You..."` format. All times and measurements are illustrative. No recording, asset license, or approval is implied.
 
 ## Blueprint
 
-A night librarian must account for every return before a storm closure. She tapes the outside slot shut to keep out rain. Another book drops. Leaving would strand anyone in the locked stacks. She checks the tape before calling security. A second chute connects the upstairs archive. The trapped cleaner is sending books down to attract attention. The librarian reopens the building and forfeits the last bus. End on two wet umbrellas beside the desk.
+- **Title:** `What If Everyone Was Paid $500 to Never Tell You the TRUTH?`
+- **Engine:** Hidden social system + emotional wound.
+- **Cold open (`0:00–0:20`):** On your 21st birthday, your sister hands you a burnt cake and says it tastes incredible. Her watch buzzes. `$500` hits her screen.
+- **Rule economy (`0:30–1:30`):** Every lie told directly to `"You"` pays the speaker `$500`. One honest word voids their account—and takes back every dollar they ever earned from you. Your best friend just bought a car. Your mother paid off the house.
+- **Human anchor:** Your mother, who raised you alone and now flinches every time you ask a real question.
+- **33% Fracture:** You test the rule on purpose—stepping into traffic to see if anyone will shout `"Stop."` A stranger grabs your coat and says `"Nice weather,"` then his phone buzzes.
+- **66% Collapse:** You ask your mother if your father really left, or if he died. She opens her mouth, checks the mortgage envelope on the counter, and smiles. `"He's doing great, honey."` Her watch buzzes. You walk out.
+- **Act 4 Reversal & Full-Circle Echo:** You realize silence isn't a lie—and neither is a burnt cake. On your next birthday, you slide the bank transfer back across the table, light one candle, and ask nothing. Your mother scrapes off the black crust, takes a bite, and coughs. `"It's terrible."` Her phone flashes red: `-$148,000`. She keeps eating anyway.
+- **Closing question:** `"If honesty cost you everything you owned, would you still say it?"`
 
-The opening uses gradual discovery. The final rescue answers how the book arrived. A second supernatural twist would dilute the human stakes.
+| Rule / Prop ID | Planted at | Early use / reading | Cost or edge-case | Act 4 Payoff |
+|---|---|---|---|---|
+| Wristwatch buzz | `0:08` | Signals `$500` payout for a lie | Honest word triggers full clawback (`-$148,000`) | Red clawback flash proves her love is real |
+| Burnt birthday cake | `0:03` | First absurd compliment (`"Incredible"`) | Symbol of fake perfection | Full-circle echo: `"It's terrible."` |
 
-| Plant | First reading | Truth | Payoff |
-|---|---|---|---|
-| Blue tape across slot | Stops rain | Outside route excluded | Seal remains continuous after impact |
-| Two labels above bin | Old inventory tags | Separate routes | Follow upstairs label to archive |
-| Repeated three knocks | Loose chute | Deliberate signal | Cleaner repeats rhythm at door |
-
-## Opening excerpt for the other five examples
+## Opening excerpt
 
 ```markdown
 ## Narration
 
-I sealed the slot.
+The cake is black on one side.
 
-Then another book fell.
+Your sister takes a bite anyway.
 
-The tape was still intact.
+"Best cake I've ever had," she says.
+
+Her watch buzzes.
+
+Five hundred dollars.
+
+You look at the screen before she can tilt it away.
+
+Your balance is twelve dollars.
+
+Hers just hit forty thousand.
+
+One rule runs your whole town.
+
+Every lie spoken to your face pays five hundred dollars.
+
+One honest word takes every penny back.
 ```
 
-Weak draft “I was terrified when a mysterious book inexplicably appeared.” The revision gives us a mechanism to test and a silence for impact. The significant word is “intact.” The first twelve seconds contain thirteen words. Reserve the gaps for a sound and a physical inspection. The rest of the story follows after this excerpt.
-
-Check that the upstairs label exists before the explanation. Keep the tape visible during sealing but hide its condition after impact until the inspection. The cleaner cannot speak through the chute over the storm. Establish that noise before using it as a constraint.
+**Why this passes:**
+- **0:00–0:25:** Zero `"What if..."` repetition, zero `"Rule one..."` essay setup. Concrete sensory image (`black cake`), instant proof (`watch buzzes, $500`), personal contrast (`$12 vs $40,000`), and the exact rule economy locked in 65 words (~24 seconds at 160 WPM).
+- **Cadence:** 11 sentences, 65 words (`5.9 words/sentence` average; 7 of 11 sentences `<= 6 words`). Every sentence is a single clear camera cut—zero cryptic confusion.
 
 [Return to field guide](reference.md)

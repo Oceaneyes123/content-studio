@@ -15,8 +15,8 @@ Defaults live in [config.json](./config.json). Canonical dog & set references li
 
 Generate one 10-second 360x640 output per shot. Shot A covers the hook and escalation.
 After downloading A the assisted runner decodes its last frame to episode-local
-`start-frame.png`. In Flow, attach that PNG as **Start frame** for B and confirm in
-the terminal. Use the character descriptions for continuity. B covers the reaction
+`start-frame.png` when preparing B. In Flow, attach that PNG as **Start frame** for B and confirm in
+the terminal. Verify the visible dogs, accessories, props and their support. B covers the reaction
 and punchline. If A changes, regenerate B too. Existing downloads are skipped.
 
 New episodes request `720p Upscaled` for both downloads. Generate at 360p and
@@ -36,7 +36,7 @@ the full executable path. Set `PAWVERSE_GPU_TEST=1` to include the GPU integrati
 # 1. Scaffold a new episode (creates shots.json + clips/)
 node channels/pawverse/compile.mjs productions/pawverse/002-sofa --init --idea "Chihuahua steals the whole sofa"
 
-# 2. Fill in the 2 shot actions (and optional hook/captions) in shots.json
+# 2. Fill continuity, both actions, audio and timed beats in shots.json
 
 # 3. Run everything end-to-end (compile -> assisted Flow 360p -> edit -> cover + release.json)
 node channels/pawverse/run.mjs productions/pawverse/002-sofa `
@@ -109,6 +109,28 @@ Adaptive Contrast Adaptive Sharpening (`cas`) on short side:
 ```powershell
 node --test channels/pawverse/download.test.mjs channels/pawverse/edit.test.mjs channels/pawverse/pipeline.test.mjs channels/pawverse/release.test.mjs
 ```
+
+## Continuity in shots.json
+
+New scaffolds share one top-level `continuity` object. Write short, concrete sentences. The compiler repeats cast, props and geography in both prompts. It places the handoff at the end of A and the opening of B, and reveals the payoff only in B. Keep future surprises out of the shared descriptions.
+
+```json
+{
+  "continuity": {
+    "cast": "Chuwy is a tiny fawn Chihuahua with upright ears, white chest, red collar and gold bone tag. Rotty is a massive black-and-tan Rottweiler with tan brows, floppy ears, navy collar and round silver tag.",
+    "props": "Two shallow golden waffle bowls with scalloped rims, one per dog. One steel dispenser with a black lever and a fixed drip tray. Keep both bowls the same shape, never cones.",
+    "geography": "Bright mint and pink tiled dessert shop. Stay on the aisle side of the counter. Machine left, Chuwy center and Rotty to his right.",
+    "handoff": "Chuwy looks up at the raised lever. His empty bowl rests on the tray. Rotty remains visible at right, hind feet planted, left forepaw under his full bowl and right forepaw bracing the rim.",
+    "payoff": "Dripping Chuwy blinks beside his empty bowl on the dry counter. Rotty licks his intact swirl once and meets the lens. Both supporting paws and the whole bowl remain visible."
+  }
+}
+```
+
+`cast` supplies the episode's appearance in place of default wardrobe descriptions. Keep the shot's `characters` keys for reference selection. Use `set: null` for an original location and describe it in `geography`. A named set adds its description and image to A. Check for contradictions with the attached references.
+
+Use each beat's `action` to move between states. For example, Chuwy parks the bowl on the tray, pulls with both paws, releases the lever and slides the bowl out of the splash path before looking up. For a collapsing cabinet, establish the dimensions, door count, hardware and legs in `props`. Show the joint opening, sides folding and top settling flat in a clear side view. Keep the dogs clear of the fall.
+
+Compile before dry-running. Inspect both prompts in `flow-queue.json` or use `node channels/pawverse/flow-runner.mjs <episode-dir> --dry-run`. Missing continuity details, missing beats or TODO directions block compilation for the new format. Old files without `continuity` retain their original behavior. The compiler cannot judge the footage. Follow the [take review](../../.agents/skills/pawverse/SKILL.md#accept-or-retake) before accepting a download or running the editor.
 
 ## Timed camera controls
 

@@ -1,0 +1,10965 @@
+{
+  "starts": [
+    0.0,
+    69.32,
+    157.2,
+    282.08,
+    401.66,
+    540.72,
+    733.555
+  ],
+  "seconds": 733.555,
+  "audio": "03-andoks-at-chooks-to-go/mix.wav",
+  "captionWords": [
+    {
+      "word": "Biyernes",
+      "start": 0.0,
+      "end": 0.56
+    },
+    {
+      "word": "ng",
+      "start": 0.56,
+      "end": 0.74
+    },
+    {
+      "word": "gabi,",
+      "start": 0.74,
+      "end": 1.1
+    },
+    {
+      "word": "alas",
+      "start": 1.56,
+      "end": 1.81
+    },
+    {
+      "word": "sais",
+      "start": 1.81,
+      "end": 2.06
+    },
+    {
+      "word": "y",
+      "start": 2.06,
+      "end": 2.31
+    },
+    {
+      "word": "medya,",
+      "start": 2.31,
+      "end": 2.56
+    },
+    {
+      "word": "at",
+      "start": 2.56,
+      "end": 3.12
+    },
+    {
+      "word": "punong-puno",
+      "start": 3.12,
+      "end": 3.38
+    },
+    {
+      "word": "ng",
+      "start": 3.38,
+      "end": 3.64
+    },
+    {
+      "word": "mga",
+      "start": 3.64,
+      "end": 3.88
+    },
+    {
+      "word": "taong",
+      "start": 3.88,
+      "end": 4.22
+    },
+    {
+      "word": "pagod",
+      "start": 4.22,
+      "end": 4.64
+    },
+    {
+      "word": "galing",
+      "start": 4.64,
+      "end": 4.94
+    },
+    {
+      "word": "trabaho",
+      "start": 4.94,
+      "end": 5.44
+    },
+    {
+      "word": "ang",
+      "start": 5.44,
+      "end": 5.62
+    },
+    {
+      "word": "gilid",
+      "start": 5.62,
+      "end": 6.02
+    },
+    {
+      "word": "ng",
+      "start": 6.02,
+      "end": 6.14
+    },
+    {
+      "word": "highway.",
+      "start": 6.14,
+      "end": 6.46
+    },
+    {
+      "word": "Nakatayo",
+      "start": 7.48,
+      "end": 8.04
+    },
+    {
+      "word": "ka",
+      "start": 8.04,
+      "end": 8.18
+    },
+    {
+      "word": "ngayon",
+      "start": 8.18,
+      "end": 8.44
+    },
+    {
+      "word": "sa",
+      "start": 8.44,
+      "end": 8.58
+    },
+    {
+      "word": "likod",
+      "start": 8.58,
+      "end": 8.84
+    },
+    {
+      "word": "ng",
+      "start": 8.84,
+      "end": 8.94
+    },
+    {
+      "word": "malinis",
+      "start": 8.94,
+      "end": 9.38
+    },
+    {
+      "word": "at",
+      "start": 9.38,
+      "end": 9.62
+    },
+    {
+      "word": "maliwanag",
+      "start": 9.62,
+      "end": 10.14
+    },
+    {
+      "word": "na",
+      "start": 10.14,
+      "end": 10.24
+    },
+    {
+      "word": "counter",
+      "start": 10.24,
+      "end": 10.58
+    },
+    {
+      "word": "ng",
+      "start": 10.58,
+      "end": 10.78
+    },
+    {
+      "word": "bagong",
+      "start": 10.78,
+      "end": 11.16
+    },
+    {
+      "word": "bukas",
+      "start": 11.16,
+      "end": 11.46
+    },
+    {
+      "word": "na",
+      "start": 11.46,
+      "end": 11.64
+    },
+    {
+      "word": "Chooks-to-Go.",
+      "start": 11.64,
+      "end": 12.3
+    },
+    {
+      "word": "Suot",
+      "start": 13.06,
+      "end": 13.44
+    },
+    {
+      "word": "mo",
+      "start": 13.44,
+      "end": 13.54
+    },
+    {
+      "word": "ang",
+      "start": 13.54,
+      "end": 13.68
+    },
+    {
+      "word": "bago",
+      "start": 13.68,
+      "end": 14.04
+    },
+    {
+      "word": "mong",
+      "start": 14.04,
+      "end": 14.2
+    },
+    {
+      "word": "plantsadong",
+      "start": 14.2,
+      "end": 14.84
+    },
+    {
+      "word": "uniporme,",
+      "start": 14.84,
+      "end": 15.54
+    },
+    {
+      "word": "nakatayo",
+      "start": 15.78,
+      "end": 16.14
+    },
+    {
+      "word": "nang",
+      "start": 16.14,
+      "end": 16.3
+    },
+    {
+      "word": "tuwid,",
+      "start": 16.3,
+      "end": 16.72
+    },
+    {
+      "word": "at",
+      "start": 16.72,
+      "end": 17.06
+    },
+    {
+      "word": "pilit",
+      "start": 17.06,
+      "end": 17.4
+    },
+    {
+      "word": "na",
+      "start": 17.4,
+      "end": 17.65
+    },
+    {
+      "word": "ngumingiti",
+      "start": 17.65,
+      "end": 17.9
+    },
+    {
+      "word": "sa",
+      "start": 17.9,
+      "end": 18.12
+    },
+    {
+      "word": "bawat",
+      "start": 18.12,
+      "end": 18.44
+    },
+    {
+      "word": "bumibili.",
+      "start": 18.44,
+      "end": 19.02
+    },
+    {
+      "word": "Pero",
+      "start": 19.66,
+      "end": 19.94
+    },
+    {
+      "word": "sa",
+      "start": 19.94,
+      "end": 20.08
+    },
+    {
+      "word": "kabila",
+      "start": 20.08,
+      "end": 20.38
+    },
+    {
+      "word": "ng",
+      "start": 20.38,
+      "end": 20.58
+    },
+    {
+      "word": "kalsada,",
+      "start": 20.58,
+      "end": 21.12
+    },
+    {
+      "word": "wala",
+      "start": 21.56,
+      "end": 21.7
+    },
+    {
+      "word": "pang",
+      "start": 21.7,
+      "end": 21.94
+    },
+    {
+      "word": "tatlumpung",
+      "start": 21.94,
+      "end": 22.42
+    },
+    {
+      "word": "hakbang",
+      "start": 22.42,
+      "end": 22.82
+    },
+    {
+      "word": "mula",
+      "start": 22.82,
+      "end": 23.08
+    },
+    {
+      "word": "sa",
+      "start": 23.08,
+      "end": 23.26
+    },
+    {
+      "word": "kinatatayuan",
+      "start": 23.26,
+      "end": 24.04
+    },
+    {
+      "word": "mo,",
+      "start": 24.04,
+      "end": 24.18
+    },
+    {
+      "word": "nakatayo",
+      "start": 24.6,
+      "end": 25.0
+    },
+    {
+      "word": "rin",
+      "start": 25.0,
+      "end": 25.2
+    },
+    {
+      "word": "ang",
+      "start": 25.2,
+      "end": 25.3
+    },
+    {
+      "word": "isang",
+      "start": 25.3,
+      "end": 25.58
+    },
+    {
+      "word": "taong",
+      "start": 25.58,
+      "end": 25.88
+    },
+    {
+      "word": "hindi",
+      "start": 25.88,
+      "end": 26.1
+    },
+    {
+      "word": "mo",
+      "start": 26.1,
+      "end": 26.26
+    },
+    {
+      "word": "magawang",
+      "start": 26.26,
+      "end": 26.64
+    },
+    {
+      "word": "titigan",
+      "start": 26.64,
+      "end": 26.92
+    },
+    {
+      "word": "nang",
+      "start": 26.92,
+      "end": 27.2
+    },
+    {
+      "word": "matagal.",
+      "start": 27.2,
+      "end": 27.72
+    },
+    {
+      "word": "Ang",
+      "start": 28.04,
+      "end": 28.14
+    },
+    {
+      "word": "tatay",
+      "start": 28.14,
+      "end": 28.5
+    },
+    {
+      "word": "mo.",
+      "start": 28.5,
+      "end": 28.64
+    },
+    {
+      "word": "Mahigit",
+      "start": 28.64,
+      "end": 29.32
+    },
+    {
+      "word": "dalawampung",
+      "start": 29.32,
+      "end": 29.54
+    },
+    {
+      "word": "taon",
+      "start": 29.54,
+      "end": 30.16
+    },
+    {
+      "word": "na",
+      "start": 30.16,
+      "end": 30.26
+    },
+    {
+      "word": "siyang",
+      "start": 30.26,
+      "end": 30.42
+    },
+    {
+      "word": "nagluluto",
+      "start": 30.42,
+      "end": 31.02
+    },
+    {
+      "word": "at",
+      "start": 31.02,
+      "end": 31.34
+    },
+    {
+      "word": "nagpapaikot",
+      "start": 31.34,
+      "end": 32.08
+    },
+    {
+      "word": "ng",
+      "start": 32.08,
+      "end": 32.18
+    },
+    {
+      "word": "manok",
+      "start": 32.18,
+      "end": 32.46
+    },
+    {
+      "word": "sa",
+      "start": 32.46,
+      "end": 32.62
+    },
+    {
+      "word": "lumang",
+      "start": 32.62,
+      "end": 32.94
+    },
+    {
+      "word": "Andok's",
+      "start": 32.94,
+      "end": 33.4
+    },
+    {
+      "word": "sa",
+      "start": 33.4,
+      "end": 33.58
+    },
+    {
+      "word": "kanto.",
+      "start": 33.58,
+      "end": 33.96
+    },
+    {
+      "word": "Bawat",
+      "start": 34.6,
+      "end": 34.94
+    },
+    {
+      "word": "tulo",
+      "start": 34.94,
+      "end": 35.2
+    },
+    {
+      "word": "ng",
+      "start": 35.2,
+      "end": 35.3
+    },
+    {
+      "word": "pawis",
+      "start": 35.3,
+      "end": 35.6
+    },
+    {
+      "word": "sa",
+      "start": 35.6,
+      "end": 35.78
+    },
+    {
+      "word": "noo",
+      "start": 35.78,
+      "end": 35.92
+    },
+    {
+      "word": "niya,",
+      "start": 35.92,
+      "end": 36.06
+    },
+    {
+      "word": "bawat",
+      "start": 36.64,
+      "end": 36.84
+    },
+    {
+      "word": "paso",
+      "start": 36.84,
+      "end": 37.107
+    },
+    {
+      "word": "sa",
+      "start": 37.107,
+      "end": 37.373
+    },
+    {
+      "word": "braso",
+      "start": 37.373,
+      "end": 37.64
+    },
+    {
+      "word": "niya,",
+      "start": 37.64,
+      "end": 37.86
+    },
+    {
+      "word": "doon",
+      "start": 38.32,
+      "end": 38.58
+    },
+    {
+      "word": "nanggaling",
+      "start": 38.58,
+      "end": 38.96
+    },
+    {
+      "word": "ang",
+      "start": 38.96,
+      "end": 39.16
+    },
+    {
+      "word": "pambayad",
+      "start": 39.16,
+      "end": 39.64
+    },
+    {
+      "word": "sa",
+      "start": 39.64,
+      "end": 39.78
+    },
+    {
+      "word": "baon",
+      "start": 39.78,
+      "end": 40.1
+    },
+    {
+      "word": "mo",
+      "start": 40.1,
+      "end": 40.26
+    },
+    {
+      "word": "noong",
+      "start": 40.26,
+      "end": 40.5
+    },
+    {
+      "word": "bata",
+      "start": 40.5,
+      "end": 40.7
+    },
+    {
+      "word": "ka",
+      "start": 40.7,
+      "end": 40.9
+    },
+    {
+      "word": "pa.",
+      "start": 40.9,
+      "end": 41.16
+    },
+    {
+      "word": "Dahan-dahan",
+      "start": 42.02,
+      "end": 42.54
+    },
+    {
+      "word": "mong",
+      "start": 42.54,
+      "end": 42.813
+    },
+    {
+      "word": "itinaas",
+      "start": 42.813,
+      "end": 43.087
+    },
+    {
+      "word": "ang",
+      "start": 43.087,
+      "end": 43.36
+    },
+    {
+      "word": "kamay",
+      "start": 43.36,
+      "end": 43.62
+    },
+    {
+      "word": "mo",
+      "start": 43.62,
+      "end": 43.78
+    },
+    {
+      "word": "para",
+      "start": 43.78,
+      "end": 44.04
+    },
+    {
+      "word": "kumaway",
+      "start": 44.04,
+      "end": 44.48
+    },
+    {
+      "word": "sa",
+      "start": 44.48,
+      "end": 44.6
+    },
+    {
+      "word": "kanya",
+      "start": 44.6,
+      "end": 44.78
+    },
+    {
+      "word": "sa",
+      "start": 44.78,
+      "end": 44.94
+    },
+    {
+      "word": "pagitan",
+      "start": 44.94,
+      "end": 45.28
+    },
+    {
+      "word": "ng",
+      "start": 45.28,
+      "end": 45.42
+    },
+    {
+      "word": "mga",
+      "start": 45.42,
+      "end": 45.58
+    },
+    {
+      "word": "dumaraang",
+      "start": 45.58,
+      "end": 46.06
+    },
+    {
+      "word": "sasakyan.",
+      "start": 46.06,
+      "end": 46.58
+    },
+    {
+      "word": "Nagtagpo",
+      "start": 47.52,
+      "end": 48.04
+    },
+    {
+      "word": "ang",
+      "start": 48.04,
+      "end": 48.22
+    },
+    {
+      "word": "mga",
+      "start": 48.22,
+      "end": 48.38
+    },
+    {
+      "word": "mata",
+      "start": 48.38,
+      "end": 48.65
+    },
+    {
+      "word": "ninyo",
+      "start": 48.65,
+      "end": 48.92
+    },
+    {
+      "word": "sa",
+      "start": 48.92,
+      "end": 49.06
+    },
+    {
+      "word": "isang",
+      "start": 49.06,
+      "end": 49.28
+    },
+    {
+      "word": "iglap.",
+      "start": 49.28,
+      "end": 49.72
+    },
+    {
+      "word": "Pero",
+      "start": 49.98,
+      "end": 50.18
+    },
+    {
+      "word": "bago",
+      "start": 50.18,
+      "end": 50.58
+    },
+    {
+      "word": "mo",
+      "start": 50.58,
+      "end": 50.64
+    },
+    {
+      "word": "pa",
+      "start": 50.64,
+      "end": 50.8
+    },
+    {
+      "word": "tuluyang",
+      "start": 50.8,
+      "end": 51.28
+    },
+    {
+      "word": "maiguhit",
+      "start": 51.28,
+      "end": 51.8
+    },
+    {
+      "word": "ang",
+      "start": 51.8,
+      "end": 52.0
+    },
+    {
+      "word": "ngiti",
+      "start": 52.0,
+      "end": 52.16
+    },
+    {
+      "word": "sa",
+      "start": 52.16,
+      "end": 52.32
+    },
+    {
+      "word": "mukha",
+      "start": 52.32,
+      "end": 52.66
+    },
+    {
+      "word": "mo,",
+      "start": 52.66,
+      "end": 52.84
+    },
+    {
+      "word": "marahan",
+      "start": 52.84,
+      "end": 53.68
+    },
+    {
+      "word": "niyang",
+      "start": 53.68,
+      "end": 53.9
+    },
+    {
+      "word": "iniiwas",
+      "start": 53.9,
+      "end": 54.48
+    },
+    {
+      "word": "ang",
+      "start": 54.48,
+      "end": 54.68
+    },
+    {
+      "word": "tingin",
+      "start": 54.68,
+      "end": 55.02
+    },
+    {
+      "word": "niya,",
+      "start": 55.02,
+      "end": 55.24
+    },
+    {
+      "word": "at",
+      "start": 55.24,
+      "end": 55.82
+    },
+    {
+      "word": "tahimik",
+      "start": 55.82,
+      "end": 56.26
+    },
+    {
+      "word": "na",
+      "start": 56.26,
+      "end": 56.38
+    },
+    {
+      "word": "bumalik",
+      "start": 56.38,
+      "end": 56.74
+    },
+    {
+      "word": "sa",
+      "start": 56.74,
+      "end": 56.9
+    },
+    {
+      "word": "pagbabalot",
+      "start": 56.9,
+      "end": 57.5
+    },
+    {
+      "word": "ng",
+      "start": 57.5,
+      "end": 57.64
+    },
+    {
+      "word": "mainit",
+      "start": 57.64,
+      "end": 58.06
+    },
+    {
+      "word": "na",
+      "start": 58.06,
+      "end": 58.18
+    },
+    {
+      "word": "litson",
+      "start": 58.18,
+      "end": 58.5
+    },
+    {
+      "word": "manok",
+      "start": 58.58,
+      "end": 58.78
+    },
+    {
+      "word": "at",
+      "start": 58.78,
+      "end": 59.02
+    },
+    {
+      "word": "maliit",
+      "start": 59.02,
+      "end": 59.34
+    },
+    {
+      "word": "na",
+      "start": 59.34,
+      "end": 59.52
+    },
+    {
+      "word": "lalagyan",
+      "start": 59.52,
+      "end": 59.94
+    },
+    {
+      "word": "ng",
+      "start": 59.94,
+      "end": 60.08
+    },
+    {
+      "word": "sarsa.",
+      "start": 60.08,
+      "end": 60.4
+    },
+    {
+      "word": "Parang",
+      "start": 61.18,
+      "end": 61.58
+    },
+    {
+      "word": "may",
+      "start": 61.58,
+      "end": 61.72
+    },
+    {
+      "word": "malamig",
+      "start": 61.72,
+      "end": 62.12
+    },
+    {
+      "word": "na",
+      "start": 62.12,
+      "end": 62.24
+    },
+    {
+      "word": "tubig",
+      "start": 62.24,
+      "end": 62.56
+    },
+    {
+      "word": "na",
+      "start": 62.56,
+      "end": 62.68
+    },
+    {
+      "word": "bumuhos",
+      "start": 62.68,
+      "end": 63.0
+    },
+    {
+      "word": "sa",
+      "start": 63.0,
+      "end": 63.2
+    },
+    {
+      "word": "dibdib",
+      "start": 63.2,
+      "end": 63.5
+    },
+    {
+      "word": "mo.",
+      "start": 63.5,
+      "end": 63.64
+    },
+    {
+      "word": "Hindi",
+      "start": 64.36,
+      "end": 64.58
+    },
+    {
+      "word": "pala",
+      "start": 64.58,
+      "end": 64.88
+    },
+    {
+      "word": "ibang",
+      "start": 64.88,
+      "end": 65.08
+    },
+    {
+      "word": "negosyo",
+      "start": 65.08,
+      "end": 65.6
+    },
+    {
+      "word": "ang",
+      "start": 65.6,
+      "end": 65.7
+    },
+    {
+      "word": "kalaban",
+      "start": 65.7,
+      "end": 66.08
+    },
+    {
+      "word": "mo",
+      "start": 66.08,
+      "end": 66.26
+    },
+    {
+      "word": "ngayong",
+      "start": 66.26,
+      "end": 66.5
+    },
+    {
+      "word": "gabi,",
+      "start": 66.5,
+      "end": 66.84
+    },
+    {
+      "word": "kundi",
+      "start": 66.84,
+      "end": 67.44
+    },
+    {
+      "word": "ang",
+      "start": 67.44,
+      "end": 67.58
+    },
+    {
+      "word": "taong",
+      "start": 67.58,
+      "end": 67.86
+    },
+    {
+      "word": "pinakamamahal",
+      "start": 67.86,
+      "end": 68.64
+    },
+    {
+      "word": "mo.",
+      "start": 68.64,
+      "end": 68.82
+    },
+    {
+      "word": "Hindi",
+      "start": 69.32,
+      "end": 69.56
+    },
+    {
+      "word": "mo",
+      "start": 69.56,
+      "end": 69.76
+    },
+    {
+      "word": "naman",
+      "start": 69.76,
+      "end": 69.96
+    },
+    {
+      "word": "ginustong",
+      "start": 69.96,
+      "end": 70.38
+    },
+    {
+      "word": "saktan",
+      "start": 70.38,
+      "end": 70.76
+    },
+    {
+      "word": "siya.",
+      "start": 70.76,
+      "end": 71.1
+    },
+    {
+      "word": "Tatlong",
+      "start": 71.6,
+      "end": 71.92
+    },
+    {
+      "word": "buwan",
+      "start": 71.92,
+      "end": 72.22
+    },
+    {
+      "word": "lang",
+      "start": 72.22,
+      "end": 72.4
+    },
+    {
+      "word": "ang",
+      "start": 72.4,
+      "end": 72.58
+    },
+    {
+      "word": "nakalipas",
+      "start": 72.58,
+      "end": 73.12
+    },
+    {
+      "word": "nang",
+      "start": 73.12,
+      "end": 73.26
+    },
+    {
+      "word": "maoperahan",
+      "start": 73.26,
+      "end": 73.86
+    },
+    {
+      "word": "ang",
+      "start": 73.86,
+      "end": 74.04
+    },
+    {
+      "word": "nanay",
+      "start": 74.04,
+      "end": 74.32
+    },
+    {
+      "word": "mo",
+      "start": 74.32,
+      "end": 74.6
+    },
+    {
+      "word": "at",
+      "start": 74.6,
+      "end": 74.86
+    },
+    {
+      "word": "kailanganing",
+      "start": 74.86,
+      "end": 75.41
+    },
+    {
+      "word": "madoble",
+      "start": 75.41,
+      "end": 75.96
+    },
+    {
+      "word": "ang",
+      "start": 75.96,
+      "end": 76.1
+    },
+    {
+      "word": "buwanang",
+      "start": 76.1,
+      "end": 76.5
+    },
+    {
+      "word": "budget",
+      "start": 76.5,
+      "end": 76.82
+    },
+    {
+      "word": "sa",
+      "start": 76.82,
+      "end": 77.02
+    },
+    {
+      "word": "bahay.",
+      "start": 77.02,
+      "end": 77.38
+    },
+    {
+      "word": "Matagal",
+      "start": 77.38,
+      "end": 78.06
+    },
+    {
+      "word": "kang",
+      "start": 78.06,
+      "end": 78.18
+    },
+    {
+      "word": "nagsilbi",
+      "start": 78.18,
+      "end": 78.68
+    },
+    {
+      "word": "bilang",
+      "start": 78.68,
+      "end": 78.94
+    },
+    {
+      "word": "simpleng",
+      "start": 78.94,
+      "end": 79.46
+    },
+    {
+      "word": "crew",
+      "start": 79.46,
+      "end": 79.64
+    },
+    {
+      "word": "sa",
+      "start": 79.64,
+      "end": 79.78
+    },
+    {
+      "word": "ibang",
+      "start": 79.78,
+      "end": 79.92
+    },
+    {
+      "word": "sangay",
+      "start": 79.92,
+      "end": 80.22
+    },
+    {
+      "word": "ng",
+      "start": 80.22,
+      "end": 80.34
+    },
+    {
+      "word": "mall,",
+      "start": 80.34,
+      "end": 80.6
+    },
+    {
+      "word": "hanggang",
+      "start": 81.02,
+      "end": 81.24
+    },
+    {
+      "word": "sa",
+      "start": 81.24,
+      "end": 81.42
+    },
+    {
+      "word": "alukin",
+      "start": 81.42,
+      "end": 81.82
+    },
+    {
+      "word": "ka",
+      "start": 81.82,
+      "end": 81.96
+    },
+    {
+      "word": "ng",
+      "start": 81.96,
+      "end": 82.04
+    },
+    {
+      "word": "promosyon",
+      "start": 82.04,
+      "end": 82.4
+    },
+    {
+      "word": "bilang",
+      "start": 82.4,
+      "end": 82.78
+    },
+    {
+      "word": "branch",
+      "start": 82.78,
+      "end": 83.2
+    },
+    {
+      "word": "supervisor",
+      "start": 83.2,
+      "end": 83.84
+    },
+    {
+      "word": "sa",
+      "start": 83.84,
+      "end": 84.06
+    },
+    {
+      "word": "bagong",
+      "start": 84.06,
+      "end": 84.32
+    },
+    {
+      "word": "tayong",
+      "start": 84.32,
+      "end": 84.62
+    },
+    {
+      "word": "Chooks-to-Go.",
+      "start": 84.62,
+      "end": 85.24
+    },
+    {
+      "word": "Mas",
+      "start": 85.86,
+      "end": 85.98
+    },
+    {
+      "word": "mataas",
+      "start": 85.98,
+      "end": 86.23
+    },
+    {
+      "word": "ang",
+      "start": 86.23,
+      "end": 86.48
+    },
+    {
+      "word": "sahod,",
+      "start": 86.48,
+      "end": 86.92
+    },
+    {
+      "word": "mas",
+      "start": 87.28,
+      "end": 87.4
+    },
+    {
+      "word": "malapit",
+      "start": 87.4,
+      "end": 87.8
+    },
+    {
+      "word": "sa",
+      "start": 87.8,
+      "end": 87.9
+    },
+    {
+      "word": "bahay,",
+      "start": 87.9,
+      "end": 88.36
+    },
+    {
+      "word": "at",
+      "start": 88.36,
+      "end": 88.7
+    },
+    {
+      "word": "may",
+      "start": 88.7,
+      "end": 88.84
+    },
+    {
+      "word": "libreng",
+      "start": 88.84,
+      "end": 89.22
+    },
+    {
+      "word": "medical",
+      "start": 89.22,
+      "end": 89.5
+    },
+    {
+      "word": "coverage",
+      "start": 89.5,
+      "end": 90.0
+    },
+    {
+      "word": "para",
+      "start": 90.0,
+      "end": 90.32
+    },
+    {
+      "word": "sa",
+      "start": 90.32,
+      "end": 90.46
+    },
+    {
+      "word": "pamilya.",
+      "start": 90.46,
+      "end": 90.98
+    },
+    {
+      "word": "Sinubukan",
+      "start": 91.34,
+      "end": 91.7
+    },
+    {
+      "word": "mong",
+      "start": 91.7,
+      "end": 91.9
+    },
+    {
+      "word": "ipaliwanag",
+      "start": 91.9,
+      "end": 92.46
+    },
+    {
+      "word": "iyon",
+      "start": 92.46,
+      "end": 92.6
+    },
+    {
+      "word": "sa",
+      "start": 92.6,
+      "end": 92.74
+    },
+    {
+      "word": "tatay",
+      "start": 92.74,
+      "end": 93.02
+    },
+    {
+      "word": "mo",
+      "start": 93.02,
+      "end": 93.18
+    },
+    {
+      "word": "noong",
+      "start": 93.18,
+      "end": 93.34
+    },
+    {
+      "word": "gabi",
+      "start": 93.34,
+      "end": 93.62
+    },
+    {
+      "word": "bago",
+      "start": 93.62,
+      "end": 94.0
+    },
+    {
+      "word": "ka",
+      "start": 94.0,
+      "end": 94.12
+    },
+    {
+      "word": "pumirma.",
+      "start": 94.12,
+      "end": 94.52
+    },
+    {
+      "word": "Pero",
+      "start": 94.52,
+      "end": 95.1
+    },
+    {
+      "word": "hindi",
+      "start": 95.1,
+      "end": 95.38
+    },
+    {
+      "word": "siya",
+      "start": 95.38,
+      "end": 95.58
+    },
+    {
+      "word": "sumigaw.",
+      "start": 95.58,
+      "end": 95.98
+    },
+    {
+      "word": "Tahimik",
+      "start": 96.58,
+      "end": 97.04
+    },
+    {
+      "word": "lang",
+      "start": 97.04,
+      "end": 97.18
+    },
+    {
+      "word": "siyang",
+      "start": 97.18,
+      "end": 97.32
+    },
+    {
+      "word": "nakatitig",
+      "start": 97.32,
+      "end": 97.82
+    },
+    {
+      "word": "sa",
+      "start": 97.82,
+      "end": 97.94
+    },
+    {
+      "word": "baso",
+      "start": 97.94,
+      "end": 98.28
+    },
+    {
+      "word": "niya",
+      "start": 98.28,
+      "end": 98.36
+    },
+    {
+      "word": "ng",
+      "start": 98.36,
+      "end": 98.46
+    },
+    {
+      "word": "tubig",
+      "start": 98.46,
+      "end": 98.82
+    },
+    {
+      "word": "at",
+      "start": 98.82,
+      "end": 98.96
+    },
+    {
+      "word": "mahinang",
+      "start": 98.96,
+      "end": 99.32
+    },
+    {
+      "word": "bumulong.",
+      "start": 99.32,
+      "end": 99.76
+    },
+    {
+      "word": "Sa",
+      "start": 99.76,
+      "end": 100.18
+    },
+    {
+      "word": "lahat",
+      "start": 100.18,
+      "end": 100.42
+    },
+    {
+      "word": "ng",
+      "start": 100.42,
+      "end": 100.5
+    },
+    {
+      "word": "pwedeng",
+      "start": 100.5,
+      "end": 100.82
+    },
+    {
+      "word": "itayo",
+      "start": 100.82,
+      "end": 101.12
+    },
+    {
+      "word": "sa",
+      "start": 101.12,
+      "end": 101.3
+    },
+    {
+      "word": "tapat",
+      "start": 101.3,
+      "end": 101.52
+    },
+    {
+      "word": "ng",
+      "start": 101.52,
+      "end": 101.64
+    },
+    {
+      "word": "pinagtatrabahuhan",
+      "start": 101.64,
+      "end": 102.4
+    },
+    {
+      "word": "ko,",
+      "start": 102.4,
+      "end": 102.7
+    },
+    {
+      "word": "bakit",
+      "start": 103.08,
+      "end": 103.36
+    },
+    {
+      "word": "doon",
+      "start": 103.36,
+      "end": 103.515
+    },
+    {
+      "word": "pa",
+      "start": 103.515,
+      "end": 103.67
+    },
+    {
+      "word": "sa",
+      "start": 103.67,
+      "end": 103.825
+    },
+    {
+      "word": "kanto",
+      "start": 103.825,
+      "end": 103.98
+    },
+    {
+      "word": "natin?",
+      "start": 103.98,
+      "end": 104.34
+    },
+    {
+      "word": "At",
+      "start": 104.34,
+      "end": 104.8
+    },
+    {
+      "word": "alam",
+      "start": 104.8,
+      "end": 105.02
+    },
+    {
+      "word": "mo",
+      "start": 105.02,
+      "end": 105.12
+    },
+    {
+      "word": "kung",
+      "start": 105.12,
+      "end": 105.26
+    },
+    {
+      "word": "ano",
+      "start": 105.26,
+      "end": 105.46
+    },
+    {
+      "word": "ang",
+      "start": 105.46,
+      "end": 105.6
+    },
+    {
+      "word": "pinakamasakit",
+      "start": 105.6,
+      "end": 106.34
+    },
+    {
+      "word": "sa",
+      "start": 106.34,
+      "end": 106.5
+    },
+    {
+      "word": "araw",
+      "start": 106.5,
+      "end": 106.8
+    },
+    {
+      "word": "ng",
+      "start": 106.8,
+      "end": 106.9
+    },
+    {
+      "word": "opening?",
+      "start": 106.9,
+      "end": 107.26
+    },
+    {
+      "word": "Nang",
+      "start": 108.0,
+      "end": 108.24
+    },
+    {
+      "word": "isabit",
+      "start": 108.24,
+      "end": 108.66
+    },
+    {
+      "word": "ng",
+      "start": 108.66,
+      "end": 108.78
+    },
+    {
+      "word": "crew",
+      "start": 108.78,
+      "end": 109.04
+    },
+    {
+      "word": "sa",
+      "start": 109.04,
+      "end": 109.18
+    },
+    {
+      "word": "itaas",
+      "start": 109.18,
+      "end": 109.48
+    },
+    {
+      "word": "ng",
+      "start": 109.48,
+      "end": 109.6
+    },
+    {
+      "word": "pinto",
+      "start": 109.6,
+      "end": 109.96
+    },
+    {
+      "word": "mo",
+      "start": 109.96,
+      "end": 110.08
+    },
+    {
+      "word": "ang",
+      "start": 110.08,
+      "end": 110.22
+    },
+    {
+      "word": "malaking",
+      "start": 110.22,
+      "end": 110.52
+    },
+    {
+      "word": "linyang",
+      "start": 110.52,
+      "end": 111.02
+    },
+    {
+      "word": "nababasa",
+      "start": 111.02,
+      "end": 111.58
+    },
+    {
+      "word": "ng",
+      "start": 111.58,
+      "end": 111.72
+    },
+    {
+      "word": "bawat",
+      "start": 111.72,
+      "end": 112.0
+    },
+    {
+      "word": "dumadaan.",
+      "start": 112.0,
+      "end": 112.64
+    },
+    {
+      "word": "Masarap",
+      "start": 113.28,
+      "end": 113.68
+    },
+    {
+      "word": "kahit",
+      "start": 113.68,
+      "end": 113.92
+    },
+    {
+      "word": "walang",
+      "start": 113.92,
+      "end": 114.2
+    },
+    {
+      "word": "sauce.",
+      "start": 114.2,
+      "end": 114.48
+    },
+    {
+      "word": "Para",
+      "start": 115.28,
+      "end": 115.48
+    },
+    {
+      "word": "sa",
+      "start": 115.48,
+      "end": 115.6
+    },
+    {
+      "word": "isang",
+      "start": 115.6,
+      "end": 115.78
+    },
+    {
+      "word": "amang",
+      "start": 115.78,
+      "end": 116.02
+    },
+    {
+      "word": "inilaan",
+      "start": 116.02,
+      "end": 116.48
+    },
+    {
+      "word": "ang",
+      "start": 116.48,
+      "end": 116.6
+    },
+    {
+      "word": "halos",
+      "start": 116.6,
+      "end": 116.94
+    },
+    {
+      "word": "buong",
+      "start": 116.94,
+      "end": 117.22
+    },
+    {
+      "word": "buhay",
+      "start": 117.22,
+      "end": 117.52
+    },
+    {
+      "word": "niya",
+      "start": 117.52,
+      "end": 117.72
+    },
+    {
+      "word": "sa",
+      "start": 117.72,
+      "end": 117.84
+    },
+    {
+      "word": "tamang",
+      "start": 117.84,
+      "end": 118.14
+    },
+    {
+      "word": "sarsa",
+      "start": 118.14,
+      "end": 118.42
+    },
+    {
+      "word": "at",
+      "start": 118.42,
+      "end": 118.68
+    },
+    {
+      "word": "klasikong",
+      "start": 118.68,
+      "end": 119.18
+    },
+    {
+      "word": "timpla,",
+      "start": 119.18,
+      "end": 119.58
+    },
+    {
+      "word": "parang",
+      "start": 120.18,
+      "end": 120.44
+    },
+    {
+      "word": "sampal",
+      "start": 120.44,
+      "end": 120.7
+    },
+    {
+      "word": "iyon",
+      "start": 120.7,
+      "end": 120.96
+    },
+    {
+      "word": "na",
+      "start": 120.96,
+      "end": 121.04
+    },
+    {
+      "word": "sinasabing",
+      "start": 121.04,
+      "end": 121.58
+    },
+    {
+      "word": "hindi",
+      "start": 121.58,
+      "end": 121.88
+    },
+    {
+      "word": "na",
+      "start": 121.88,
+      "end": 122.06
+    },
+    {
+      "word": "kailangan",
+      "start": 122.06,
+      "end": 122.46
+    },
+    {
+      "word": "ang",
+      "start": 122.46,
+      "end": 122.62
+    },
+    {
+      "word": "lahat",
+      "start": 122.62,
+      "end": 122.9
+    },
+    {
+      "word": "ng",
+      "start": 122.9,
+      "end": 122.98
+    },
+    {
+      "word": "pinaghirapan",
+      "start": 122.98,
+      "end": 123.62
+    },
+    {
+      "word": "niya.",
+      "start": 123.62,
+      "end": 123.94
+    },
+    {
+      "word": "Habang",
+      "start": 124.48,
+      "end": 124.74
+    },
+    {
+      "word": "pinagmamasdan",
+      "start": 124.74,
+      "end": 125.38
+    },
+    {
+      "word": "mo",
+      "start": 125.38,
+      "end": 125.5
+    },
+    {
+      "word": "ang",
+      "start": 125.5,
+      "end": 125.62
+    },
+    {
+      "word": "dalawang",
+      "start": 125.62,
+      "end": 125.98
+    },
+    {
+      "word": "ilaw",
+      "start": 125.98,
+      "end": 126.4
+    },
+    {
+      "word": "na",
+      "start": 126.4,
+      "end": 126.52
+    },
+    {
+      "word": "magkatapat",
+      "start": 126.52,
+      "end": 127.08
+    },
+    {
+      "word": "sa",
+      "start": 127.08,
+      "end": 127.24
+    },
+    {
+      "word": "gitna",
+      "start": 127.24,
+      "end": 127.52
+    },
+    {
+      "word": "ng",
+      "start": 127.52,
+      "end": 127.64
+    },
+    {
+      "word": "traffic,",
+      "start": 127.64,
+      "end": 128.01
+    },
+    {
+      "word": "napaisip",
+      "start": 128.01,
+      "end": 128.38
+    },
+    {
+      "word": "ka",
+      "start": 128.38,
+      "end": 128.75
+    },
+    {
+      "word": "tuloy.",
+      "start": 128.75,
+      "end": 129.12
+    },
+    {
+      "word": "Bakit",
+      "start": 129.12,
+      "end": 129.76
+    },
+    {
+      "word": "nga",
+      "start": 129.76,
+      "end": 129.96
+    },
+    {
+      "word": "ba",
+      "start": 129.96,
+      "end": 130.16
+    },
+    {
+      "word": "halos",
+      "start": 130.16,
+      "end": 130.36
+    },
+    {
+      "word": "laging",
+      "start": 130.36,
+      "end": 130.74
+    },
+    {
+      "word": "magkatabi",
+      "start": 130.74,
+      "end": 131.32
+    },
+    {
+      "word": "o",
+      "start": 131.32,
+      "end": 131.46
+    },
+    {
+      "word": "magkatapat",
+      "start": 131.46,
+      "end": 132.0
+    },
+    {
+      "word": "sa",
+      "start": 132.0,
+      "end": 132.14
+    },
+    {
+      "word": "kanto",
+      "start": 132.14,
+      "end": 132.42
+    },
+    {
+      "word": "ang",
+      "start": 132.42,
+      "end": 132.56
+    },
+    {
+      "word": "Andok's",
+      "start": 132.56,
+      "end": 132.827
+    },
+    {
+      "word": "at",
+      "start": 132.827,
+      "end": 133.093
+    },
+    {
+      "word": "Chooks-to-Go?",
+      "start": 133.093,
+      "end": 133.36
+    },
+    {
+      "word": "Sa",
+      "start": 134.3,
+      "end": 134.54
+    },
+    {
+      "word": "negosyo,",
+      "start": 134.54,
+      "end": 135.04
+    },
+    {
+      "word": "tinatawag",
+      "start": 135.18,
+      "end": 135.66
+    },
+    {
+      "word": "iyang",
+      "start": 135.66,
+      "end": 135.86
+    },
+    {
+      "word": "retail",
+      "start": 135.86,
+      "end": 136.16
+    },
+    {
+      "word": "clustering",
+      "start": 136.16,
+      "end": 136.76
+    },
+    {
+      "word": "o",
+      "start": 136.76,
+      "end": 137.08
+    },
+    {
+      "word": "Hotelling's",
+      "start": 137.08,
+      "end": 137.45
+    },
+    {
+      "word": "Law.",
+      "start": 137.45,
+      "end": 137.82
+    },
+    {
+      "word": "Kapag",
+      "start": 138.38,
+      "end": 138.64
+    },
+    {
+      "word": "matagal",
+      "start": 138.64,
+      "end": 139.04
+    },
+    {
+      "word": "nang",
+      "start": 139.04,
+      "end": 139.287
+    },
+    {
+      "word": "malakas",
+      "start": 139.287,
+      "end": 139.533
+    },
+    {
+      "word": "ang",
+      "start": 139.533,
+      "end": 139.78
+    },
+    {
+      "word": "isang",
+      "start": 139.78,
+      "end": 140.02
+    },
+    {
+      "word": "tindahan",
+      "start": 140.02,
+      "end": 140.42
+    },
+    {
+      "word": "sa",
+      "start": 140.42,
+      "end": 140.62
+    },
+    {
+      "word": "kanto,",
+      "start": 140.62,
+      "end": 140.98
+    },
+    {
+      "word": "napatunayan",
+      "start": 141.32,
+      "end": 141.8
+    },
+    {
+      "word": "na",
+      "start": 141.8,
+      "end": 141.96
+    },
+    {
+      "word": "nitong",
+      "start": 141.96,
+      "end": 142.22
+    },
+    {
+      "word": "maraming",
+      "start": 142.22,
+      "end": 142.5
+    },
+    {
+      "word": "taong",
+      "start": 142.5,
+      "end": 142.76
+    },
+    {
+      "word": "bumibili",
+      "start": 142.76,
+      "end": 143.2
+    },
+    {
+      "word": "doon,",
+      "start": 143.2,
+      "end": 143.6
+    },
+    {
+      "word": "kaya",
+      "start": 143.9,
+      "end": 144.16
+    },
+    {
+      "word": "mas",
+      "start": 144.16,
+      "end": 144.32
+    },
+    {
+      "word": "ligtas",
+      "start": 144.32,
+      "end": 144.62
+    },
+    {
+      "word": "na",
+      "start": 144.62,
+      "end": 144.76
+    },
+    {
+      "word": "lumapit",
+      "start": 144.76,
+      "end": 145.2
+    },
+    {
+      "word": "ang",
+      "start": 145.2,
+      "end": 145.3
+    },
+    {
+      "word": "kalaban",
+      "start": 145.3,
+      "end": 145.68
+    },
+    {
+      "word": "kaysa",
+      "start": 145.68,
+      "end": 145.98
+    },
+    {
+      "word": "maghanap",
+      "start": 145.98,
+      "end": 146.32
+    },
+    {
+      "word": "ng",
+      "start": 146.32,
+      "end": 146.44
+    },
+    {
+      "word": "tahimik",
+      "start": 146.44,
+      "end": 146.92
+    },
+    {
+      "word": "na",
+      "start": 146.92,
+      "end": 147.0
+    },
+    {
+      "word": "lugar.",
+      "start": 147.0,
+      "end": 147.26
+    },
+    {
+      "word": "Totoo",
+      "start": 148.0,
+      "end": 148.213
+    },
+    {
+      "word": "nga",
+      "start": 148.213,
+      "end": 148.427
+    },
+    {
+      "word": "namang",
+      "start": 148.427,
+      "end": 148.64
+    },
+    {
+      "word": "matalino",
+      "start": 148.64,
+      "end": 149.06
+    },
+    {
+      "word": "iyon",
+      "start": 149.06,
+      "end": 149.22
+    },
+    {
+      "word": "sa",
+      "start": 149.22,
+      "end": 149.36
+    },
+    {
+      "word": "papel.",
+      "start": 149.36,
+      "end": 149.72
+    },
+    {
+      "word": "Pero",
+      "start": 150.14,
+      "end": 150.34
+    },
+    {
+      "word": "kapag",
+      "start": 150.34,
+      "end": 150.6
+    },
+    {
+      "word": "ang",
+      "start": 150.6,
+      "end": 150.72
+    },
+    {
+      "word": "nasa",
+      "start": 150.72,
+      "end": 151.0
+    },
+    {
+      "word": "kabilang",
+      "start": 151.0,
+      "end": 151.3
+    },
+    {
+      "word": "kalsada",
+      "start": 151.3,
+      "end": 151.76
+    },
+    {
+      "word": "ay",
+      "start": 151.76,
+      "end": 151.9
+    },
+    {
+      "word": "ang",
+      "start": 151.9,
+      "end": 152.04
+    },
+    {
+      "word": "sarili",
+      "start": 152.04,
+      "end": 152.36
+    },
+    {
+      "word": "mong",
+      "start": 152.36,
+      "end": 152.56
+    },
+    {
+      "word": "ama,",
+      "start": 152.56,
+      "end": 152.74
+    },
+    {
+      "word": "bawat",
+      "start": 152.74,
+      "end": 153.26
+    },
+    {
+      "word": "araw",
+      "start": 153.26,
+      "end": 153.56
+    },
+    {
+      "word": "na",
+      "start": 153.56,
+      "end": 153.62
+    },
+    {
+      "word": "dumaraan",
+      "start": 153.62,
+      "end": 154.16
+    },
+    {
+      "word": "ay",
+      "start": 154.16,
+      "end": 154.28
+    },
+    {
+      "word": "parang",
+      "start": 154.28,
+      "end": 154.58
+    },
+    {
+      "word": "mabigat",
+      "start": 154.58,
+      "end": 154.94
+    },
+    {
+      "word": "na",
+      "start": 154.94,
+      "end": 155.02
+    },
+    {
+      "word": "pader",
+      "start": 155.02,
+      "end": 155.24
+    },
+    {
+      "word": "na",
+      "start": 155.24,
+      "end": 155.46
+    },
+    {
+      "word": "hindi",
+      "start": 155.46,
+      "end": 155.66
+    },
+    {
+      "word": "mo",
+      "start": 155.66,
+      "end": 155.8
+    },
+    {
+      "word": "alam",
+      "start": 155.8,
+      "end": 156.02
+    },
+    {
+      "word": "kung",
+      "start": 156.02,
+      "end": 156.14
+    },
+    {
+      "word": "paano",
+      "start": 156.14,
+      "end": 156.52
+    },
+    {
+      "word": "tibagin.",
+      "start": 156.52,
+      "end": 156.96
+    },
+    {
+      "word": "Lumipas",
+      "start": 157.2,
+      "end": 157.72
+    },
+    {
+      "word": "ang",
+      "start": 157.72,
+      "end": 157.82
+    },
+    {
+      "word": "ikalawang",
+      "start": 157.82,
+      "end": 158.24
+    },
+    {
+      "word": "linggo,",
+      "start": 158.24,
+      "end": 158.48
+    },
+    {
+      "word": "at",
+      "start": 158.48,
+      "end": 159.08
+    },
+    {
+      "word": "doon",
+      "start": 159.08,
+      "end": 159.34
+    },
+    {
+      "word": "mo",
+      "start": 159.34,
+      "end": 159.44
+    },
+    {
+      "word": "naramdaman",
+      "start": 159.44,
+      "end": 159.9
+    },
+    {
+      "word": "ang",
+      "start": 159.9,
+      "end": 160.06
+    },
+    {
+      "word": "bigat",
+      "start": 160.06,
+      "end": 160.46
+    },
+    {
+      "word": "ng",
+      "start": 160.46,
+      "end": 160.58
+    },
+    {
+      "word": "magkabilang",
+      "start": 160.58,
+      "end": 161.16
+    },
+    {
+      "word": "mundo.",
+      "start": 161.16,
+      "end": 161.44
+    },
+    {
+      "word": "Tuwing",
+      "start": 162.08,
+      "end": 162.375
+    },
+    {
+      "word": "umiihip",
+      "start": 162.375,
+      "end": 162.67
+    },
+    {
+      "word": "ang",
+      "start": 162.67,
+      "end": 162.965
+    },
+    {
+      "word": "hangin",
+      "start": 162.965,
+      "end": 163.26
+    },
+    {
+      "word": "mula",
+      "start": 163.26,
+      "end": 163.46
+    },
+    {
+      "word": "sa",
+      "start": 163.46,
+      "end": 163.66
+    },
+    {
+      "word": "kabila,",
+      "start": 163.66,
+      "end": 164.0
+    },
+    {
+      "word": "pumapasok",
+      "start": 164.3,
+      "end": 164.88
+    },
+    {
+      "word": "hanggang",
+      "start": 164.88,
+      "end": 165.2
+    },
+    {
+      "word": "sa",
+      "start": 165.2,
+      "end": 165.34
+    },
+    {
+      "word": "counter",
+      "start": 165.34,
+      "end": 165.68
+    },
+    {
+      "word": "mo",
+      "start": 165.68,
+      "end": 165.98
+    },
+    {
+      "word": "ang",
+      "start": 165.98,
+      "end": 166.18
+    },
+    {
+      "word": "pamilyar",
+      "start": 166.18,
+      "end": 166.72
+    },
+    {
+      "word": "na",
+      "start": 166.72,
+      "end": 166.86
+    },
+    {
+      "word": "amoy",
+      "start": 166.86,
+      "end": 167.12
+    },
+    {
+      "word": "ng",
+      "start": 167.12,
+      "end": 167.26
+    },
+    {
+      "word": "usok",
+      "start": 167.26,
+      "end": 167.7
+    },
+    {
+      "word": "at",
+      "start": 167.7,
+      "end": 168.02
+    },
+    {
+      "word": "mainit",
+      "start": 168.02,
+      "end": 168.46
+    },
+    {
+      "word": "na",
+      "start": 168.46,
+      "end": 168.58
+    },
+    {
+      "word": "litson",
+      "start": 168.58,
+      "end": 168.86
+    },
+    {
+      "word": "manok.",
+      "start": 168.86,
+      "end": 169.2
+    },
+    {
+      "word": "Naalala",
+      "start": 169.7,
+      "end": 170.24
+    },
+    {
+      "word": "mo",
+      "start": 170.24,
+      "end": 170.4
+    },
+    {
+      "word": "bigla",
+      "start": 170.4,
+      "end": 170.74
+    },
+    {
+      "word": "noong",
+      "start": 170.94,
+      "end": 171.16
+    },
+    {
+      "word": "maliit",
+      "start": 171.16,
+      "end": 171.54
+    },
+    {
+      "word": "ka",
+      "start": 171.54,
+      "end": 171.64
+    },
+    {
+      "word": "pa.",
+      "start": 171.64,
+      "end": 171.8
+    },
+    {
+      "word": "Tuwing",
+      "start": 172.44,
+      "end": 172.64
+    },
+    {
+      "word": "araw",
+      "start": 172.64,
+      "end": 173.04
+    },
+    {
+      "word": "ng",
+      "start": 173.04,
+      "end": 173.14
+    },
+    {
+      "word": "sahod",
+      "start": 173.14,
+      "end": 173.58
+    },
+    {
+      "word": "ng",
+      "start": 173.58,
+      "end": 173.7
+    },
+    {
+      "word": "tatay",
+      "start": 173.7,
+      "end": 174.06
+    },
+    {
+      "word": "mo,",
+      "start": 174.06,
+      "end": 174.24
+    },
+    {
+      "word": "maghihintay",
+      "start": 174.54,
+      "end": 174.96
+    },
+    {
+      "word": "ka",
+      "start": 174.96,
+      "end": 175.08
+    },
+    {
+      "word": "sa",
+      "start": 175.08,
+      "end": 175.2
+    },
+    {
+      "word": "harap",
+      "start": 175.2,
+      "end": 175.5
+    },
+    {
+      "word": "ng",
+      "start": 175.5,
+      "end": 175.6
+    },
+    {
+      "word": "pintuan",
+      "start": 175.6,
+      "end": 176.12
+    },
+    {
+      "word": "hanggang",
+      "start": 176.12,
+      "end": 176.66
+    },
+    {
+      "word": "dumating",
+      "start": 176.66,
+      "end": 176.94
+    },
+    {
+      "word": "siya",
+      "start": 176.94,
+      "end": 177.24
+    },
+    {
+      "word": "na",
+      "start": 177.24,
+      "end": 177.34
+    },
+    {
+      "word": "may",
+      "start": 177.34,
+      "end": 177.46
+    },
+    {
+      "word": "bitbit",
+      "start": 177.46,
+      "end": 177.94
+    },
+    {
+      "word": "na",
+      "start": 177.94,
+      "end": 178.1
+    },
+    {
+      "word": "kayumangging",
+      "start": 178.1,
+      "end": 178.6
+    },
+    {
+      "word": "supot.",
+      "start": 178.6,
+      "end": 179.08
+    },
+    {
+      "word": "Hindi",
+      "start": 179.08,
+      "end": 179.8
+    },
+    {
+      "word": "ka",
+      "start": 179.8,
+      "end": 179.94
+    },
+    {
+      "word": "matutulog",
+      "start": 179.94,
+      "end": 180.52
+    },
+    {
+      "word": "hangga't",
+      "start": 180.52,
+      "end": 180.8
+    },
+    {
+      "word": "hindi",
+      "start": 180.8,
+      "end": 181.0
+    },
+    {
+      "word": "ka",
+      "start": 181.0,
+      "end": 181.16
+    },
+    {
+      "word": "nakakasawsaw",
+      "start": 181.16,
+      "end": 181.96
+    },
+    {
+      "word": "sa",
+      "start": 181.96,
+      "end": 182.14
+    },
+    {
+      "word": "mainit",
+      "start": 182.14,
+      "end": 182.54
+    },
+    {
+      "word": "na",
+      "start": 182.54,
+      "end": 182.66
+    },
+    {
+      "word": "sarsa",
+      "start": 182.66,
+      "end": 182.88
+    },
+    {
+      "word": "kasama",
+      "start": 182.88,
+      "end": 183.42
+    },
+    {
+      "word": "ang",
+      "start": 183.42,
+      "end": 183.56
+    },
+    {
+      "word": "kapatid",
+      "start": 183.56,
+      "end": 183.96
+    },
+    {
+      "word": "mo.",
+      "start": 183.96,
+      "end": 184.14
+    },
+    {
+      "word": "Pero",
+      "start": 184.46,
+      "end": 184.62
+    },
+    {
+      "word": "ngayon,",
+      "start": 184.62,
+      "end": 185.02
+    },
+    {
+      "word": "iba",
+      "start": 185.24,
+      "end": 185.42
+    },
+    {
+      "word": "na",
+      "start": 185.42,
+      "end": 185.56
+    },
+    {
+      "word": "ang",
+      "start": 185.56,
+      "end": 185.7
+    },
+    {
+      "word": "timplang",
+      "start": 185.7,
+      "end": 186.02
+    },
+    {
+      "word": "dumaraan",
+      "start": 186.02,
+      "end": 186.6
+    },
+    {
+      "word": "sa",
+      "start": 186.6,
+      "end": 186.74
+    },
+    {
+      "word": "mga",
+      "start": 186.74,
+      "end": 186.9
+    },
+    {
+      "word": "kamay",
+      "start": 186.9,
+      "end": 187.2
+    },
+    {
+      "word": "mo.",
+      "start": 187.2,
+      "end": 187.36
+    },
+    {
+      "word": "Sa",
+      "start": 187.88,
+      "end": 188.08
+    },
+    {
+      "word": "kabila,",
+      "start": 188.08,
+      "end": 188.38
+    },
+    {
+      "word": "puno",
+      "start": 188.74,
+      "end": 188.96
+    },
+    {
+      "word": "ng",
+      "start": 188.96,
+      "end": 189.04
+    },
+    {
+      "word": "usok",
+      "start": 189.04,
+      "end": 189.44
+    },
+    {
+      "word": "at",
+      "start": 189.44,
+      "end": 189.6
+    },
+    {
+      "word": "tawanan",
+      "start": 189.6,
+      "end": 189.84
+    },
+    {
+      "word": "ang",
+      "start": 189.84,
+      "end": 190.08
+    },
+    {
+      "word": "pila",
+      "start": 190.08,
+      "end": 190.4
+    },
+    {
+      "word": "sa",
+      "start": 190.4,
+      "end": 190.52
+    },
+    {
+      "word": "Andok's.",
+      "start": 190.52,
+      "end": 190.9
+    },
+    {
+      "word": "Sa",
+      "start": 191.46,
+      "end": 191.58
+    },
+    {
+      "word": "panig",
+      "start": 191.58,
+      "end": 191.88
+    },
+    {
+      "word": "mo",
+      "start": 191.88,
+      "end": 191.98
+    },
+    {
+      "word": "naman,",
+      "start": 191.98,
+      "end": 192.22
+    },
+    {
+      "word": "mabilis",
+      "start": 192.46,
+      "end": 192.82
+    },
+    {
+      "word": "ang",
+      "start": 192.82,
+      "end": 192.94
+    },
+    {
+      "word": "galaw",
+      "start": 192.94,
+      "end": 193.24
+    },
+    {
+      "word": "ng",
+      "start": 193.24,
+      "end": 193.34
+    },
+    {
+      "word": "mga",
+      "start": 193.34,
+      "end": 193.52
+    },
+    {
+      "word": "empleyadong",
+      "start": 193.52,
+      "end": 194.11
+    },
+    {
+      "word": "nagmamadaling",
+      "start": 194.11,
+      "end": 194.7
+    },
+    {
+      "word": "umuwi",
+      "start": 194.7,
+      "end": 195.06
+    },
+    {
+      "word": "sa",
+      "start": 195.06,
+      "end": 195.2
+    },
+    {
+      "word": "ulan,",
+      "start": 195.2,
+      "end": 195.44
+    },
+    {
+      "word": "bumibili",
+      "start": 195.8,
+      "end": 196.18
+    },
+    {
+      "word": "ng",
+      "start": 196.18,
+      "end": 196.34
+    },
+    {
+      "word": "oven-roasted",
+      "start": 196.34,
+      "end": 196.96
+    },
+    {
+      "word": "na",
+      "start": 196.96,
+      "end": 197.16
+    },
+    {
+      "word": "manok",
+      "start": 197.16,
+      "end": 197.4
+    },
+    {
+      "word": "na",
+      "start": 197.4,
+      "end": 197.52
+    },
+    {
+      "word": "deretso",
+      "start": 197.52,
+      "end": 197.84
+    },
+    {
+      "word": "na",
+      "start": 197.84,
+      "end": 198.02
+    },
+    {
+      "word": "sa",
+      "start": 198.02,
+      "end": 198.16
+    },
+    {
+      "word": "bag.",
+      "start": 198.16,
+      "end": 198.34
+    },
+    {
+      "word": "Isang",
+      "start": 198.34,
+      "end": 199.26
+    },
+    {
+      "word": "gabing",
+      "start": 199.26,
+      "end": 199.5
+    },
+    {
+      "word": "malakas",
+      "start": 199.5,
+      "end": 199.94
+    },
+    {
+      "word": "ang",
+      "start": 199.94,
+      "end": 200.04
+    },
+    {
+      "word": "buhos",
+      "start": 200.04,
+      "end": 200.4
+    },
+    {
+      "word": "ng",
+      "start": 200.4,
+      "end": 200.52
+    },
+    {
+      "word": "ulan,",
+      "start": 200.52,
+      "end": 200.84
+    },
+    {
+      "word": "napatagal",
+      "start": 201.2,
+      "end": 201.74
+    },
+    {
+      "word": "ang",
+      "start": 201.74,
+      "end": 201.86
+    },
+    {
+      "word": "huling",
+      "start": 201.86,
+      "end": 202.14
+    },
+    {
+      "word": "batch",
+      "start": 202.14,
+      "end": 202.36
+    },
+    {
+      "word": "ng",
+      "start": 202.36,
+      "end": 202.56
+    },
+    {
+      "word": "luto",
+      "start": 202.56,
+      "end": 202.88
+    },
+    {
+      "word": "mo",
+      "start": 202.88,
+      "end": 203.06
+    },
+    {
+      "word": "nang",
+      "start": 203.06,
+      "end": 203.347
+    },
+    {
+      "word": "halos",
+      "start": 203.347,
+      "end": 203.633
+    },
+    {
+      "word": "sampung",
+      "start": 203.633,
+      "end": 203.92
+    },
+    {
+      "word": "minuto",
+      "start": 203.92,
+      "end": 204.38
+    },
+    {
+      "word": "dahil",
+      "start": 204.38,
+      "end": 205.0
+    },
+    {
+      "word": "sa",
+      "start": 205.0,
+      "end": 205.16
+    },
+    {
+      "word": "sunod-sunod",
+      "start": 205.16,
+      "end": 205.7
+    },
+    {
+      "word": "na",
+      "start": 205.7,
+      "end": 205.84
+    },
+    {
+      "word": "order.",
+      "start": 205.84,
+      "end": 206.12
+    },
+    {
+      "word": "Habang",
+      "start": 206.76,
+      "end": 207.04
+    },
+    {
+      "word": "humihingi",
+      "start": 207.04,
+      "end": 207.273
+    },
+    {
+      "word": "ka",
+      "start": 207.273,
+      "end": 207.507
+    },
+    {
+      "word": "ng",
+      "start": 207.507,
+      "end": 207.74
+    },
+    {
+      "word": "pasensya,",
+      "start": 207.74,
+      "end": 208.32
+    },
+    {
+      "word": "isang",
+      "start": 208.7,
+      "end": 208.9
+    },
+    {
+      "word": "naiinip",
+      "start": 208.9,
+      "end": 209.32
+    },
+    {
+      "word": "na",
+      "start": 209.32,
+      "end": 209.44
+    },
+    {
+      "word": "lalaki",
+      "start": 209.44,
+      "end": 209.78
+    },
+    {
+      "word": "ang",
+      "start": 209.78,
+      "end": 209.94
+    },
+    {
+      "word": "biglang",
+      "start": 209.94,
+      "end": 210.3
+    },
+    {
+      "word": "napalakas",
+      "start": 210.3,
+      "end": 210.98
+    },
+    {
+      "word": "ang",
+      "start": 210.98,
+      "end": 211.1
+    },
+    {
+      "word": "boses",
+      "start": 211.1,
+      "end": 211.34
+    },
+    {
+      "word": "sa",
+      "start": 211.34,
+      "end": 211.56
+    },
+    {
+      "word": "harap",
+      "start": 211.56,
+      "end": 211.84
+    },
+    {
+      "word": "ng",
+      "start": 211.84,
+      "end": 211.96
+    },
+    {
+      "word": "mahabang",
+      "start": 211.96,
+      "end": 212.44
+    },
+    {
+      "word": "pila.",
+      "start": 212.44,
+      "end": 212.82
+    },
+    {
+      "word": "Ang",
+      "start": 213.1,
+      "end": 213.28
+    },
+    {
+      "word": "bagal",
+      "start": 213.28,
+      "end": 213.54
+    },
+    {
+      "word": "naman!",
+      "start": 213.54,
+      "end": 213.78
+    },
+    {
+      "word": "Akala",
+      "start": 214.4,
+      "end": 214.74
+    },
+    {
+      "word": "ko",
+      "start": 214.74,
+      "end": 214.86
+    },
+    {
+      "word": "ba",
+      "start": 214.86,
+      "end": 214.98
+    },
+    {
+      "word": "mas",
+      "start": 214.98,
+      "end": 215.14
+    },
+    {
+      "word": "mabilis",
+      "start": 215.14,
+      "end": 215.56
+    },
+    {
+      "word": "dito?",
+      "start": 215.56,
+      "end": 215.88
+    },
+    {
+      "word": "Masarap",
+      "start": 216.44,
+      "end": 216.84
+    },
+    {
+      "word": "pa",
+      "start": 216.84,
+      "end": 216.98
+    },
+    {
+      "word": "rin",
+      "start": 216.98,
+      "end": 217.06
+    },
+    {
+      "word": "naman",
+      "start": 217.06,
+      "end": 217.24
+    },
+    {
+      "word": "ang",
+      "start": 217.24,
+      "end": 217.38
+    },
+    {
+      "word": "may",
+      "start": 217.38,
+      "end": 217.5
+    },
+    {
+      "word": "sarsa",
+      "start": 217.5,
+      "end": 217.71
+    },
+    {
+      "word": "sa",
+      "start": 217.71,
+      "end": 217.92
+    },
+    {
+      "word": "kabila,",
+      "start": 217.92,
+      "end": 218.32
+    },
+    {
+      "word": "doon",
+      "start": 218.8,
+      "end": 218.907
+    },
+    {
+      "word": "na",
+      "start": 218.907,
+      "end": 219.013
+    },
+    {
+      "word": "lang",
+      "start": 219.013,
+      "end": 219.12
+    },
+    {
+      "word": "sana",
+      "start": 219.12,
+      "end": 219.3
+    },
+    {
+      "word": "ako",
+      "start": 219.3,
+      "end": 219.58
+    },
+    {
+      "word": "pumila!",
+      "start": 219.58,
+      "end": 219.98
+    },
+    {
+      "word": "Napatingin",
+      "start": 220.62,
+      "end": 221.16
+    },
+    {
+      "word": "sa",
+      "start": 221.16,
+      "end": 221.3
+    },
+    {
+      "word": "iyo",
+      "start": 221.3,
+      "end": 221.46
+    },
+    {
+      "word": "ang",
+      "start": 221.46,
+      "end": 221.56
+    },
+    {
+      "word": "lahat",
+      "start": 221.56,
+      "end": 221.82
+    },
+    {
+      "word": "ng",
+      "start": 221.82,
+      "end": 221.92
+    },
+    {
+      "word": "tao",
+      "start": 221.92,
+      "end": 222.16
+    },
+    {
+      "word": "sa",
+      "start": 222.16,
+      "end": 222.32
+    },
+    {
+      "word": "loob.",
+      "start": 222.32,
+      "end": 222.72
+    },
+    {
+      "word": "Namula",
+      "start": 223.2,
+      "end": 223.56
+    },
+    {
+      "word": "ang",
+      "start": 223.56,
+      "end": 223.74
+    },
+    {
+      "word": "tainga",
+      "start": 223.74,
+      "end": 223.99
+    },
+    {
+      "word": "mo",
+      "start": 223.99,
+      "end": 224.24
+    },
+    {
+      "word": "at",
+      "start": 224.24,
+      "end": 224.36
+    },
+    {
+      "word": "nanikip",
+      "start": 224.36,
+      "end": 224.59
+    },
+    {
+      "word": "ang",
+      "start": 224.59,
+      "end": 224.82
+    },
+    {
+      "word": "lalamunan",
+      "start": 224.82,
+      "end": 225.34
+    },
+    {
+      "word": "mo.",
+      "start": 225.34,
+      "end": 225.5
+    },
+    {
+      "word": "Pero",
+      "start": 225.5,
+      "end": 226.36
+    },
+    {
+      "word": "imbes",
+      "start": 226.36,
+      "end": 226.62
+    },
+    {
+      "word": "na",
+      "start": 226.62,
+      "end": 226.72
+    },
+    {
+      "word": "sumagot",
+      "start": 226.72,
+      "end": 227.1
+    },
+    {
+      "word": "nang",
+      "start": 227.1,
+      "end": 227.2
+    },
+    {
+      "word": "pabalang,",
+      "start": 227.2,
+      "end": 227.68
+    },
+    {
+      "word": "yumuko",
+      "start": 228.12,
+      "end": 228.293
+    },
+    {
+      "word": "ka",
+      "start": 228.293,
+      "end": 228.467
+    },
+    {
+      "word": "nang",
+      "start": 228.467,
+      "end": 228.64
+    },
+    {
+      "word": "magalang,",
+      "start": 228.64,
+      "end": 229.22
+    },
+    {
+      "word": "inabutan",
+      "start": 229.68,
+      "end": 230.06
+    },
+    {
+      "word": "siya",
+      "start": 230.06,
+      "end": 230.28
+    },
+    {
+      "word": "ng",
+      "start": 230.28,
+      "end": 230.38
+    },
+    {
+      "word": "malinis",
+      "start": 230.38,
+      "end": 230.7
+    },
+    {
+      "word": "na",
+      "start": 230.7,
+      "end": 230.86
+    },
+    {
+      "word": "resibo,",
+      "start": 230.86,
+      "end": 231.26
+    },
+    {
+      "word": "at",
+      "start": 231.26,
+      "end": 231.76
+    },
+    {
+      "word": "mahinahong",
+      "start": 231.76,
+      "end": 232.22
+    },
+    {
+      "word": "sinabi",
+      "start": 232.22,
+      "end": 232.62
+    },
+    {
+      "word": "na",
+      "start": 232.62,
+      "end": 232.74
+    },
+    {
+      "word": "ilang",
+      "start": 232.74,
+      "end": 232.96
+    },
+    {
+      "word": "minuto",
+      "start": 232.96,
+      "end": 233.32
+    },
+    {
+      "word": "na",
+      "start": 233.32,
+      "end": 233.42
+    },
+    {
+      "word": "lang",
+      "start": 233.42,
+      "end": 233.58
+    },
+    {
+      "word": "ay",
+      "start": 233.58,
+      "end": 233.7
+    },
+    {
+      "word": "bagong",
+      "start": 233.7,
+      "end": 234.02
+    },
+    {
+      "word": "hango",
+      "start": 234.02,
+      "end": 234.19
+    },
+    {
+      "word": "na",
+      "start": 234.19,
+      "end": 234.36
+    },
+    {
+      "word": "ang",
+      "start": 234.36,
+      "end": 234.46
+    },
+    {
+      "word": "mainit",
+      "start": 234.46,
+      "end": 234.88
+    },
+    {
+      "word": "na",
+      "start": 234.88,
+      "end": 235.05
+    },
+    {
+      "word": "manok.",
+      "start": 235.05,
+      "end": 235.22
+    },
+    {
+      "word": "Habang",
+      "start": 235.94,
+      "end": 236.22
+    },
+    {
+      "word": "pinagmamasdan",
+      "start": 236.22,
+      "end": 236.88
+    },
+    {
+      "word": "mo",
+      "start": 236.88,
+      "end": 237.0
+    },
+    {
+      "word": "siyang",
+      "start": 237.0,
+      "end": 237.14
+    },
+    {
+      "word": "naghihintay,",
+      "start": 237.14,
+      "end": 237.76
+    },
+    {
+      "word": "biglang",
+      "start": 238.18,
+      "end": 238.42
+    },
+    {
+      "word": "pumasok",
+      "start": 238.42,
+      "end": 238.84
+    },
+    {
+      "word": "sa",
+      "start": 238.84,
+      "end": 238.96
+    },
+    {
+      "word": "isip",
+      "start": 238.96,
+      "end": 239.24
+    },
+    {
+      "word": "mo",
+      "start": 239.24,
+      "end": 239.36
+    },
+    {
+      "word": "ang",
+      "start": 239.36,
+      "end": 239.46
+    },
+    {
+      "word": "isang",
+      "start": 239.46,
+      "end": 239.68
+    },
+    {
+      "word": "katotohanan.",
+      "start": 239.68,
+      "end": 240.26
+    },
+    {
+      "word": "Bakit",
+      "start": 240.66,
+      "end": 240.96
+    },
+    {
+      "word": "nga",
+      "start": 240.96,
+      "end": 241.133
+    },
+    {
+      "word": "ba",
+      "start": 241.133,
+      "end": 241.307
+    },
+    {
+      "word": "sikat",
+      "start": 241.307,
+      "end": 241.48
+    },
+    {
+      "word": "ang",
+      "start": 241.48,
+      "end": 241.7
+    },
+    {
+      "word": "linyang",
+      "start": 241.7,
+      "end": 241.98
+    },
+    {
+      "word": "masarap",
+      "start": 241.98,
+      "end": 242.44
+    },
+    {
+      "word": "kahit",
+      "start": 242.74,
+      "end": 242.96
+    },
+    {
+      "word": "walang",
+      "start": 242.96,
+      "end": 243.18
+    },
+    {
+      "word": "sauce",
+      "start": 243.18,
+      "end": 243.44
+    },
+    {
+      "word": "ng",
+      "start": 243.44,
+      "end": 243.66
+    },
+    {
+      "word": "Chooks-to-Go",
+      "start": 243.66,
+      "end": 244.3
+    },
+    {
+      "word": "kumpara",
+      "start": 244.3,
+      "end": 244.7
+    },
+    {
+      "word": "sa",
+      "start": 244.7,
+      "end": 244.86
+    },
+    {
+      "word": "klasikong",
+      "start": 244.86,
+      "end": 245.4
+    },
+    {
+      "word": "sarsa",
+      "start": 245.4,
+      "end": 245.88
+    },
+    {
+      "word": "ng",
+      "start": 245.88,
+      "end": 245.98
+    },
+    {
+      "word": "Andok's?",
+      "start": 245.98,
+      "end": 246.4
+    },
+    {
+      "word": "Noong",
+      "start": 247.28,
+      "end": 247.6
+    },
+    {
+      "word": "dekada",
+      "start": 247.6,
+      "end": 247.92
+    },
+    {
+      "word": "otsenta",
+      "start": 247.92,
+      "end": 248.24
+    },
+    {
+      "word": "pa",
+      "start": 248.24,
+      "end": 248.6
+    },
+    {
+      "word": "nagsimula",
+      "start": 248.6,
+      "end": 249.08
+    },
+    {
+      "word": "ang",
+      "start": 249.08,
+      "end": 249.24
+    },
+    {
+      "word": "Andok's,",
+      "start": 249.24,
+      "end": 249.76
+    },
+    {
+      "word": "at",
+      "start": 249.76,
+      "end": 250.16
+    },
+    {
+      "word": "tumatak",
+      "start": 250.16,
+      "end": 250.52
+    },
+    {
+      "word": "na",
+      "start": 250.52,
+      "end": 250.66
+    },
+    {
+      "word": "ito",
+      "start": 250.66,
+      "end": 250.86
+    },
+    {
+      "word": "sa",
+      "start": 250.86,
+      "end": 250.96
+    },
+    {
+      "word": "panlasang",
+      "start": 250.96,
+      "end": 251.46
+    },
+    {
+      "word": "Pinoy",
+      "start": 251.46,
+      "end": 251.82
+    },
+    {
+      "word": "dahil",
+      "start": 251.82,
+      "end": 252.18
+    },
+    {
+      "word": "sa",
+      "start": 252.18,
+      "end": 252.3
+    },
+    {
+      "word": "malinamnam",
+      "start": 252.3,
+      "end": 252.86
+    },
+    {
+      "word": "na",
+      "start": 252.86,
+      "end": 253.0
+    },
+    {
+      "word": "sawsawan.",
+      "start": 253.0,
+      "end": 253.52
+    },
+    {
+      "word": "Nang",
+      "start": 253.52,
+      "end": 254.46
+    },
+    {
+      "word": "pumasok",
+      "start": 254.46,
+      "end": 254.88
+    },
+    {
+      "word": "ang",
+      "start": 254.88,
+      "end": 255.0
+    },
+    {
+      "word": "Chooks-to-Go",
+      "start": 255.0,
+      "end": 255.58
+    },
+    {
+      "word": "makalipas",
+      "start": 255.58,
+      "end": 256.16
+    },
+    {
+      "word": "ang",
+      "start": 256.16,
+      "end": 256.26
+    },
+    {
+      "word": "mahigit",
+      "start": 256.26,
+      "end": 256.55
+    },
+    {
+      "word": "dalawang",
+      "start": 256.55,
+      "end": 256.84
+    },
+    {
+      "word": "dekada,",
+      "start": 256.84,
+      "end": 257.3
+    },
+    {
+      "word": "kinailangan",
+      "start": 257.52,
+      "end": 257.85
+    },
+    {
+      "word": "nito",
+      "start": 257.85,
+      "end": 258.18
+    },
+    {
+      "word": "ng",
+      "start": 258.18,
+      "end": 258.26
+    },
+    {
+      "word": "malinaw",
+      "start": 258.26,
+      "end": 258.68
+    },
+    {
+      "word": "na",
+      "start": 258.68,
+      "end": 258.76
+    },
+    {
+      "word": "kaibahan,",
+      "start": 258.76,
+      "end": 259.22
+    },
+    {
+      "word": "kaya",
+      "start": 259.6,
+      "end": 259.76
+    },
+    {
+      "word": "siniksik",
+      "start": 259.76,
+      "end": 260.2
+    },
+    {
+      "word": "nila",
+      "start": 260.2,
+      "end": 260.42
+    },
+    {
+      "word": "ang",
+      "start": 260.42,
+      "end": 260.58
+    },
+    {
+      "word": "tamis",
+      "start": 260.58,
+      "end": 260.98
+    },
+    {
+      "word": "at",
+      "start": 260.98,
+      "end": 261.18
+    },
+    {
+      "word": "alat",
+      "start": 261.18,
+      "end": 261.56
+    },
+    {
+      "word": "hanggang",
+      "start": 261.56,
+      "end": 261.84
+    },
+    {
+      "word": "sa",
+      "start": 261.84,
+      "end": 262.0
+    },
+    {
+      "word": "loob",
+      "start": 262.0,
+      "end": 262.24
+    },
+    {
+      "word": "ng",
+      "start": 262.24,
+      "end": 262.36
+    },
+    {
+      "word": "karne",
+      "start": 262.36,
+      "end": 262.74
+    },
+    {
+      "word": "para",
+      "start": 262.74,
+      "end": 263.02
+    },
+    {
+      "word": "sa",
+      "start": 263.02,
+      "end": 263.18
+    },
+    {
+      "word": "mga",
+      "start": 263.18,
+      "end": 263.32
+    },
+    {
+      "word": "taong",
+      "start": 263.32,
+      "end": 263.6
+    },
+    {
+      "word": "gusto",
+      "start": 263.6,
+      "end": 263.84
+    },
+    {
+      "word": "ng",
+      "start": 263.84,
+      "end": 264.06
+    },
+    {
+      "word": "mabilisang",
+      "start": 264.06,
+      "end": 264.56
+    },
+    {
+      "word": "hapunan",
+      "start": 264.56,
+      "end": 265.02
+    },
+    {
+      "word": "kahit",
+      "start": 265.02,
+      "end": 265.5
+    },
+    {
+      "word": "walang",
+      "start": 265.5,
+      "end": 265.76
+    },
+    {
+      "word": "dagdag",
+      "start": 265.76,
+      "end": 266.16
+    },
+    {
+      "word": "na",
+      "start": 266.16,
+      "end": 266.3
+    },
+    {
+      "word": "sawsawan.",
+      "start": 266.3,
+      "end": 266.88
+    },
+    {
+      "word": "Hindi",
+      "start": 267.58,
+      "end": 267.88
+    },
+    {
+      "word": "ka",
+      "start": 267.88,
+      "end": 268.11
+    },
+    {
+      "word": "galit",
+      "start": 268.11,
+      "end": 268.34
+    },
+    {
+      "word": "sa",
+      "start": 268.34,
+      "end": 268.5
+    },
+    {
+      "word": "lalaking",
+      "start": 268.5,
+      "end": 268.8
+    },
+    {
+      "word": "sumigaw.",
+      "start": 268.8,
+      "end": 269.32
+    },
+    {
+      "word": "Ang",
+      "start": 269.6,
+      "end": 269.74
+    },
+    {
+      "word": "masakit",
+      "start": 269.74,
+      "end": 270.12
+    },
+    {
+      "word": "lang,",
+      "start": 270.12,
+      "end": 270.3
+    },
+    {
+      "word": "pag-uwi",
+      "start": 270.3,
+      "end": 270.76
+    },
+    {
+      "word": "mo",
+      "start": 270.76,
+      "end": 270.92
+    },
+    {
+      "word": "ng",
+      "start": 270.92,
+      "end": 271.0
+    },
+    {
+      "word": "bahay",
+      "start": 271.0,
+      "end": 271.36
+    },
+    {
+      "word": "nang",
+      "start": 271.36,
+      "end": 271.48
+    },
+    {
+      "word": "gabing",
+      "start": 271.48,
+      "end": 271.78
+    },
+    {
+      "word": "iyon,",
+      "start": 271.78,
+      "end": 272.06
+    },
+    {
+      "word": "nakita",
+      "start": 272.52,
+      "end": 272.82
+    },
+    {
+      "word": "mong",
+      "start": 272.82,
+      "end": 273.04
+    },
+    {
+      "word": "tapos",
+      "start": 273.04,
+      "end": 273.34
+    },
+    {
+      "word": "nang",
+      "start": 273.34,
+      "end": 273.48
+    },
+    {
+      "word": "kumain",
+      "start": 273.48,
+      "end": 273.84
+    },
+    {
+      "word": "ang",
+      "start": 273.84,
+      "end": 274.0
+    },
+    {
+      "word": "tatay",
+      "start": 274.0,
+      "end": 274.34
+    },
+    {
+      "word": "mo.",
+      "start": 274.34,
+      "end": 274.52
+    },
+    {
+      "word": "Tahimik",
+      "start": 274.52,
+      "end": 275.62
+    },
+    {
+      "word": "siyang",
+      "start": 275.62,
+      "end": 275.76
+    },
+    {
+      "word": "nakaupo",
+      "start": 275.76,
+      "end": 276.22
+    },
+    {
+      "word": "sa",
+      "start": 276.22,
+      "end": 276.34
+    },
+    {
+      "word": "sala,",
+      "start": 276.34,
+      "end": 276.68
+    },
+    {
+      "word": "at",
+      "start": 276.68,
+      "end": 277.1
+    },
+    {
+      "word": "nakapatong",
+      "start": 277.1,
+      "end": 277.62
+    },
+    {
+      "word": "pa",
+      "start": 277.62,
+      "end": 277.82
+    },
+    {
+      "word": "rin",
+      "start": 277.82,
+      "end": 277.9
+    },
+    {
+      "word": "sa",
+      "start": 277.9,
+      "end": 278.04
+    },
+    {
+      "word": "gilid",
+      "start": 278.04,
+      "end": 278.38
+    },
+    {
+      "word": "ng",
+      "start": 278.38,
+      "end": 278.48
+    },
+    {
+      "word": "lababo",
+      "start": 278.48,
+      "end": 278.96
+    },
+    {
+      "word": "ang",
+      "start": 278.96,
+      "end": 279.14
+    },
+    {
+      "word": "isang",
+      "start": 279.14,
+      "end": 279.4
+    },
+    {
+      "word": "malamig",
+      "start": 279.4,
+      "end": 279.78
+    },
+    {
+      "word": "na",
+      "start": 279.78,
+      "end": 279.92
+    },
+    {
+      "word": "takip",
+      "start": 279.92,
+      "end": 280.2
+    },
+    {
+      "word": "ng",
+      "start": 280.2,
+      "end": 280.34
+    },
+    {
+      "word": "lalagyan",
+      "start": 280.34,
+      "end": 280.72
+    },
+    {
+      "word": "ng",
+      "start": 280.72,
+      "end": 280.86
+    },
+    {
+      "word": "sarsa.",
+      "start": 280.86,
+      "end": 281.12
+    },
+    {
+      "word": "Pagsapit",
+      "start": 282.08,
+      "end": 282.62
+    },
+    {
+      "word": "ng",
+      "start": 282.62,
+      "end": 282.74
+    },
+    {
+      "word": "ikaanim",
+      "start": 282.74,
+      "end": 283.16
+    },
+    {
+      "word": "na",
+      "start": 283.16,
+      "end": 283.24
+    },
+    {
+      "word": "linggo,",
+      "start": 283.24,
+      "end": 283.56
+    },
+    {
+      "word": "dumating",
+      "start": 284.04,
+      "end": 284.34
+    },
+    {
+      "word": "ang",
+      "start": 284.34,
+      "end": 284.54
+    },
+    {
+      "word": "isang",
+      "start": 284.54,
+      "end": 284.8
+    },
+    {
+      "word": "malakas",
+      "start": 284.8,
+      "end": 285.24
+    },
+    {
+      "word": "na",
+      "start": 285.24,
+      "end": 285.38
+    },
+    {
+      "word": "pagsubok",
+      "start": 285.38,
+      "end": 285.94
+    },
+    {
+      "word": "sa",
+      "start": 285.94,
+      "end": 286.12
+    },
+    {
+      "word": "buong",
+      "start": 286.12,
+      "end": 286.3
+    },
+    {
+      "word": "bayan.",
+      "start": 286.3,
+      "end": 286.76
+    },
+    {
+      "word": "Nagkulang",
+      "start": 287.32,
+      "end": 287.8
+    },
+    {
+      "word": "ang",
+      "start": 287.8,
+      "end": 287.94
+    },
+    {
+      "word": "dating",
+      "start": 287.94,
+      "end": 288.2
+    },
+    {
+      "word": "ng",
+      "start": 288.2,
+      "end": 288.32
+    },
+    {
+      "word": "manok",
+      "start": 288.32,
+      "end": 288.6
+    },
+    {
+      "word": "mula",
+      "start": 288.6,
+      "end": 288.86
+    },
+    {
+      "word": "sa",
+      "start": 288.86,
+      "end": 289.08
+    },
+    {
+      "word": "ilang",
+      "start": 289.08,
+      "end": 289.24
+    },
+    {
+      "word": "supplier",
+      "start": 289.24,
+      "end": 289.68
+    },
+    {
+      "word": "dahil",
+      "start": 289.68,
+      "end": 290.36
+    },
+    {
+      "word": "sa",
+      "start": 290.36,
+      "end": 290.52
+    },
+    {
+      "word": "sunod-sunod",
+      "start": 290.52,
+      "end": 291.08
+    },
+    {
+      "word": "na",
+      "start": 291.08,
+      "end": 291.18
+    },
+    {
+      "word": "bagyo",
+      "start": 291.18,
+      "end": 291.54
+    },
+    {
+      "word": "at",
+      "start": 291.54,
+      "end": 291.88
+    },
+    {
+      "word": "mataas",
+      "start": 291.88,
+      "end": 292.26
+    },
+    {
+      "word": "na",
+      "start": 292.26,
+      "end": 292.36
+    },
+    {
+      "word": "gastos",
+      "start": 292.36,
+      "end": 292.76
+    },
+    {
+      "word": "sa",
+      "start": 292.76,
+      "end": 292.88
+    },
+    {
+      "word": "biyahe.",
+      "start": 292.88,
+      "end": 293.34
+    },
+    {
+      "word": "Noong",
+      "start": 293.34,
+      "end": 293.8
+    },
+    {
+      "word": "unang",
+      "start": 293.8,
+      "end": 294.24
+    },
+    {
+      "word": "araw",
+      "start": 294.24,
+      "end": 294.52
+    },
+    {
+      "word": "ng",
+      "start": 294.52,
+      "end": 294.64
+    },
+    {
+      "word": "kakulangan,",
+      "start": 294.64,
+      "end": 295.16
+    },
+    {
+      "word": "nakita",
+      "start": 295.68,
+      "end": 296.02
+    },
+    {
+      "word": "mo",
+      "start": 296.02,
+      "end": 296.18
+    },
+    {
+      "word": "mula",
+      "start": 296.18,
+      "end": 296.4
+    },
+    {
+      "word": "sa",
+      "start": 296.4,
+      "end": 296.58
+    },
+    {
+      "word": "bintana",
+      "start": 296.58,
+      "end": 297.02
+    },
+    {
+      "word": "mo",
+      "start": 297.02,
+      "end": 297.2
+    },
+    {
+      "word": "na",
+      "start": 297.2,
+      "end": 297.32
+    },
+    {
+      "word": "bandang",
+      "start": 297.32,
+      "end": 297.68
+    },
+    {
+      "word": "alas",
+      "start": 297.68,
+      "end": 298.04
+    },
+    {
+      "word": "kwatro",
+      "start": 298.04,
+      "end": 298.307
+    },
+    {
+      "word": "pa",
+      "start": 298.307,
+      "end": 298.573
+    },
+    {
+      "word": "lang",
+      "start": 298.573,
+      "end": 298.84
+    },
+    {
+      "word": "ng",
+      "start": 298.84,
+      "end": 298.98
+    },
+    {
+      "word": "hapon,",
+      "start": 298.98,
+      "end": 299.48
+    },
+    {
+      "word": "nakapaskil",
+      "start": 299.48,
+      "end": 300.54
+    },
+    {
+      "word": "na",
+      "start": 300.54,
+      "end": 300.72
+    },
+    {
+      "word": "ang",
+      "start": 300.72,
+      "end": 300.9
+    },
+    {
+      "word": "maliit",
+      "start": 300.9,
+      "end": 301.26
+    },
+    {
+      "word": "na",
+      "start": 301.26,
+      "end": 301.36
+    },
+    {
+      "word": "karton",
+      "start": 301.36,
+      "end": 301.7
+    },
+    {
+      "word": "sa",
+      "start": 301.7,
+      "end": 301.82
+    },
+    {
+      "word": "kabila",
+      "start": 301.82,
+      "end": 302.18
+    },
+    {
+      "word": "na",
+      "start": 302.18,
+      "end": 302.32
+    },
+    {
+      "word": "nagsasabing",
+      "start": 302.32,
+      "end": 302.86
+    },
+    {
+      "word": "ubos",
+      "start": 302.86,
+      "end": 303.3
+    },
+    {
+      "word": "na",
+      "start": 303.3,
+      "end": 303.5
+    },
+    {
+      "word": "ang",
+      "start": 303.5,
+      "end": 303.68
+    },
+    {
+      "word": "litson",
+      "start": 303.68,
+      "end": 304.06
+    },
+    {
+      "word": "manok.",
+      "start": 304.06,
+      "end": 304.42
+    },
+    {
+      "word": "Maagang",
+      "start": 304.82,
+      "end": 305.38
+    },
+    {
+      "word": "isinara",
+      "start": 305.38,
+      "end": 305.8
+    },
+    {
+      "word": "ang",
+      "start": 305.8,
+      "end": 305.96
+    },
+    {
+      "word": "kalahati",
+      "start": 305.96,
+      "end": 306.44
+    },
+    {
+      "word": "ng",
+      "start": 306.44,
+      "end": 306.6
+    },
+    {
+      "word": "pwesto,",
+      "start": 306.6,
+      "end": 306.98
+    },
+    {
+      "word": "at",
+      "start": 306.98,
+      "end": 307.56
+    },
+    {
+      "word": "dahil",
+      "start": 307.56,
+      "end": 307.88
+    },
+    {
+      "word": "nabawasan",
+      "start": 307.88,
+      "end": 308.4
+    },
+    {
+      "word": "ang",
+      "start": 308.4,
+      "end": 308.54
+    },
+    {
+      "word": "oras",
+      "start": 308.54,
+      "end": 308.86
+    },
+    {
+      "word": "ng",
+      "start": 308.86,
+      "end": 308.96
+    },
+    {
+      "word": "operasyon,",
+      "start": 308.96,
+      "end": 309.58
+    },
+    {
+      "word": "nabawasan",
+      "start": 310.0,
+      "end": 310.48
+    },
+    {
+      "word": "din",
+      "start": 310.48,
+      "end": 310.68
+    },
+    {
+      "word": "ang",
+      "start": 310.68,
+      "end": 310.82
+    },
+    {
+      "word": "overtime",
+      "start": 310.82,
+      "end": 311.2
+    },
+    {
+      "word": "na",
+      "start": 311.2,
+      "end": 311.42
+    },
+    {
+      "word": "inaasahan",
+      "start": 311.42,
+      "end": 311.98
+    },
+    {
+      "word": "sana",
+      "start": 311.98,
+      "end": 312.36
+    },
+    {
+      "word": "ng",
+      "start": 312.36,
+      "end": 312.46
+    },
+    {
+      "word": "tatay",
+      "start": 312.46,
+      "end": 312.8
+    },
+    {
+      "word": "mo",
+      "start": 312.8,
+      "end": 312.94
+    },
+    {
+      "word": "para",
+      "start": 312.94,
+      "end": 313.14
+    },
+    {
+      "word": "sa",
+      "start": 313.14,
+      "end": 313.28
+    },
+    {
+      "word": "panggastos",
+      "start": 313.28,
+      "end": 313.74
+    },
+    {
+      "word": "sa",
+      "start": 313.74,
+      "end": 313.92
+    },
+    {
+      "word": "kuryente",
+      "start": 313.92,
+      "end": 314.36
+    },
+    {
+      "word": "at",
+      "start": 314.36,
+      "end": 314.92
+    },
+    {
+      "word": "gamot",
+      "start": 314.92,
+      "end": 315.24
+    },
+    {
+      "word": "ng",
+      "start": 315.24,
+      "end": 315.4
+    },
+    {
+      "word": "nanay",
+      "start": 315.4,
+      "end": 315.72
+    },
+    {
+      "word": "mo.",
+      "start": 315.72,
+      "end": 315.9
+    },
+    {
+      "word": "Samantala,",
+      "start": 315.9,
+      "end": 316.54
+    },
+    {
+      "word": "sa",
+      "start": 316.54,
+      "end": 316.78
+    },
+    {
+      "word": "mismong",
+      "start": 316.78,
+      "end": 318.04
+    },
+    {
+      "word": "oras",
+      "start": 318.04,
+      "end": 318.3
+    },
+    {
+      "word": "ding",
+      "start": 318.3,
+      "end": 318.44
+    },
+    {
+      "word": "iyon,",
+      "start": 318.44,
+      "end": 318.72
+    },
+    {
+      "word": "isang",
+      "start": 319.14,
+      "end": 319.34
+    },
+    {
+      "word": "malaking",
+      "start": 319.34,
+      "end": 319.68
+    },
+    {
+      "word": "delivery",
+      "start": 319.68,
+      "end": 320.06
+    },
+    {
+      "word": "truck",
+      "start": 320.06,
+      "end": 320.5
+    },
+    {
+      "word": "ang",
+      "start": 320.5,
+      "end": 320.7
+    },
+    {
+      "word": "huminto",
+      "start": 320.7,
+      "end": 321.08
+    },
+    {
+      "word": "sa",
+      "start": 321.08,
+      "end": 321.28
+    },
+    {
+      "word": "tapat",
+      "start": 321.28,
+      "end": 321.56
+    },
+    {
+      "word": "ng",
+      "start": 321.56,
+      "end": 321.68
+    },
+    {
+      "word": "tindahan",
+      "start": 321.68,
+      "end": 322.08
+    },
+    {
+      "word": "mo.",
+      "start": 322.08,
+      "end": 322.34
+    },
+    {
+      "word": "Walang",
+      "start": 322.64,
+      "end": 322.88
+    },
+    {
+      "word": "mintis.",
+      "start": 322.88,
+      "end": 323.44
+    },
+    {
+      "word": "Punong-puno",
+      "start": 323.88,
+      "end": 324.44
+    },
+    {
+      "word": "pa",
+      "start": 324.44,
+      "end": 324.64
+    },
+    {
+      "word": "rin",
+      "start": 324.64,
+      "end": 324.76
+    },
+    {
+      "word": "ang",
+      "start": 324.76,
+      "end": 324.88
+    },
+    {
+      "word": "crates",
+      "start": 324.88,
+      "end": 325.22
+    },
+    {
+      "word": "ng",
+      "start": 325.22,
+      "end": 325.42
+    },
+    {
+      "word": "sariwang",
+      "start": 325.42,
+      "end": 325.92
+    },
+    {
+      "word": "manok,",
+      "start": 325.92,
+      "end": 326.32
+    },
+    {
+      "word": "tuloy-tuloy",
+      "start": 326.32,
+      "end": 327.14
+    },
+    {
+      "word": "ang",
+      "start": 327.14,
+      "end": 327.26
+    },
+    {
+      "word": "ikot",
+      "start": 327.26,
+      "end": 327.58
+    },
+    {
+      "word": "ng",
+      "start": 327.58,
+      "end": 327.68
+    },
+    {
+      "word": "oven,",
+      "start": 327.68,
+      "end": 328.0
+    },
+    {
+      "word": "at",
+      "start": 328.0,
+      "end": 328.42
+    },
+    {
+      "word": "mahaba",
+      "start": 328.42,
+      "end": 328.96
+    },
+    {
+      "word": "ang",
+      "start": 328.96,
+      "end": 329.12
+    },
+    {
+      "word": "pila",
+      "start": 329.12,
+      "end": 329.44
+    },
+    {
+      "word": "ng",
+      "start": 329.44,
+      "end": 329.58
+    },
+    {
+      "word": "mga",
+      "start": 329.58,
+      "end": 329.78
+    },
+    {
+      "word": "taong",
+      "start": 329.78,
+      "end": 330.12
+    },
+    {
+      "word": "walang",
+      "start": 330.12,
+      "end": 330.4
+    },
+    {
+      "word": "mabilhan",
+      "start": 330.4,
+      "end": 330.84
+    },
+    {
+      "word": "sa",
+      "start": 330.84,
+      "end": 331.02
+    },
+    {
+      "word": "iba.",
+      "start": 331.02,
+      "end": 331.2
+    },
+    {
+      "word": "Doon",
+      "start": 331.88,
+      "end": 332.22
+    },
+    {
+      "word": "mo",
+      "start": 332.22,
+      "end": 332.32
+    },
+    {
+      "word": "biglang",
+      "start": 332.32,
+      "end": 332.64
+    },
+    {
+      "word": "naranasan",
+      "start": 332.64,
+      "end": 333.26
+    },
+    {
+      "word": "ang",
+      "start": 333.26,
+      "end": 333.38
+    },
+    {
+      "word": "isang",
+      "start": 333.38,
+      "end": 333.62
+    },
+    {
+      "word": "masakit",
+      "start": 333.62,
+      "end": 334.04
+    },
+    {
+      "word": "na",
+      "start": 334.04,
+      "end": 334.16
+    },
+    {
+      "word": "pakiramdam",
+      "start": 334.16,
+      "end": 334.7
+    },
+    {
+      "word": "ng",
+      "start": 334.7,
+      "end": 334.88
+    },
+    {
+      "word": "tagumpay.",
+      "start": 334.88,
+      "end": 335.42
+    },
+    {
+      "word": "Habang",
+      "start": 336.2,
+      "end": 336.54
+    },
+    {
+      "word": "binibilang",
+      "start": 336.54,
+      "end": 337.14
+    },
+    {
+      "word": "mo",
+      "start": 337.14,
+      "end": 337.26
+    },
+    {
+      "word": "ang",
+      "start": 337.26,
+      "end": 337.38
+    },
+    {
+      "word": "mataas",
+      "start": 337.38,
+      "end": 337.82
+    },
+    {
+      "word": "na",
+      "start": 337.82,
+      "end": 337.94
+    },
+    {
+      "word": "benta",
+      "start": 337.94,
+      "end": 338.22
+    },
+    {
+      "word": "sa",
+      "start": 338.22,
+      "end": 338.42
+    },
+    {
+      "word": "kaha,",
+      "start": 338.42,
+      "end": 338.78
+    },
+    {
+      "word": "napasulyap",
+      "start": 338.78,
+      "end": 339.52
+    },
+    {
+      "word": "ka",
+      "start": 339.52,
+      "end": 339.66
+    },
+    {
+      "word": "sa",
+      "start": 339.66,
+      "end": 339.8
+    },
+    {
+      "word": "labas",
+      "start": 339.8,
+      "end": 340.12
+    },
+    {
+      "word": "sa",
+      "start": 340.12,
+      "end": 340.26
+    },
+    {
+      "word": "pagitan",
+      "start": 340.26,
+      "end": 340.6
+    },
+    {
+      "word": "ng",
+      "start": 340.6,
+      "end": 340.76
+    },
+    {
+      "word": "patak",
+      "start": 340.76,
+      "end": 341.16
+    },
+    {
+      "word": "ng",
+      "start": 341.16,
+      "end": 341.3
+    },
+    {
+      "word": "ulan.",
+      "start": 341.3,
+      "end": 341.6
+    },
+    {
+      "word": "Nakita",
+      "start": 342.34,
+      "end": 342.66
+    },
+    {
+      "word": "mo",
+      "start": 342.66,
+      "end": 342.8
+    },
+    {
+      "word": "ang",
+      "start": 342.8,
+      "end": 342.9
+    },
+    {
+      "word": "tatay",
+      "start": 342.9,
+      "end": 343.22
+    },
+    {
+      "word": "mo",
+      "start": 343.22,
+      "end": 343.48
+    },
+    {
+      "word": "na",
+      "start": 343.48,
+      "end": 343.62
+    },
+    {
+      "word": "nakaupo",
+      "start": 343.62,
+      "end": 343.92
+    },
+    {
+      "word": "nang",
+      "start": 343.92,
+      "end": 344.22
+    },
+    {
+      "word": "mag-isa",
+      "start": 344.22,
+      "end": 344.52
+    },
+    {
+      "word": "sa",
+      "start": 344.52,
+      "end": 344.72
+    },
+    {
+      "word": "maliit",
+      "start": 344.72,
+      "end": 345.08
+    },
+    {
+      "word": "na",
+      "start": 345.08,
+      "end": 345.18
+    },
+    {
+      "word": "kahoy",
+      "start": 345.18,
+      "end": 345.52
+    },
+    {
+      "word": "na",
+      "start": 345.52,
+      "end": 345.64
+    },
+    {
+      "word": "bangko",
+      "start": 345.64,
+      "end": 346.0
+    },
+    {
+      "word": "sa",
+      "start": 346.0,
+      "end": 346.14
+    },
+    {
+      "word": "ilalim",
+      "start": 346.14,
+      "end": 346.52
+    },
+    {
+      "word": "ng",
+      "start": 346.52,
+      "end": 346.66
+    },
+    {
+      "word": "bubong",
+      "start": 346.66,
+      "end": 346.96
+    },
+    {
+      "word": "ng",
+      "start": 346.96,
+      "end": 347.08
+    },
+    {
+      "word": "Andok's.",
+      "start": 347.08,
+      "end": 347.54
+    },
+    {
+      "word": "Nakatitig",
+      "start": 348.36,
+      "end": 348.88
+    },
+    {
+      "word": "siya",
+      "start": 348.88,
+      "end": 349.06
+    },
+    {
+      "word": "sa",
+      "start": 349.06,
+      "end": 349.18
+    },
+    {
+      "word": "unloading",
+      "start": 349.18,
+      "end": 349.68
+    },
+    {
+      "word": "crew",
+      "start": 349.68,
+      "end": 349.88
+    },
+    {
+      "word": "ng",
+      "start": 349.88,
+      "end": 350.02
+    },
+    {
+      "word": "truck",
+      "start": 350.02,
+      "end": 350.28
+    },
+    {
+      "word": "ninyo.",
+      "start": 350.28,
+      "end": 350.72
+    },
+    {
+      "word": "Nakayuko",
+      "start": 350.72,
+      "end": 351.48
+    },
+    {
+      "word": "ang",
+      "start": 351.48,
+      "end": 351.64
+    },
+    {
+      "word": "mga",
+      "start": 351.64,
+      "end": 351.78
+    },
+    {
+      "word": "balikat",
+      "start": 351.78,
+      "end": 352.16
+    },
+    {
+      "word": "niya,",
+      "start": 352.16,
+      "end": 352.52
+    },
+    {
+      "word": "basa",
+      "start": 352.52,
+      "end": 352.98
+    },
+    {
+      "word": "ang",
+      "start": 352.98,
+      "end": 353.1
+    },
+    {
+      "word": "laylayan",
+      "start": 353.1,
+      "end": 353.52
+    },
+    {
+      "word": "ng",
+      "start": 353.52,
+      "end": 353.68
+    },
+    {
+      "word": "pantalon",
+      "start": 353.68,
+      "end": 354.16
+    },
+    {
+      "word": "niya,",
+      "start": 354.16,
+      "end": 354.48
+    },
+    {
+      "word": "at",
+      "start": 354.48,
+      "end": 354.66
+    },
+    {
+      "word": "halatang",
+      "start": 354.66,
+      "end": 355.04
+    },
+    {
+      "word": "pagod",
+      "start": 355.04,
+      "end": 355.44
+    },
+    {
+      "word": "na",
+      "start": 355.44,
+      "end": 355.58
+    },
+    {
+      "word": "pagod.",
+      "start": 355.58,
+      "end": 356.04
+    },
+    {
+      "word": "Parang",
+      "start": 356.62,
+      "end": 356.9
+    },
+    {
+      "word": "piniga",
+      "start": 356.9,
+      "end": 357.22
+    },
+    {
+      "word": "ang",
+      "start": 357.22,
+      "end": 357.36
+    },
+    {
+      "word": "puso",
+      "start": 357.36,
+      "end": 357.62
+    },
+    {
+      "word": "mo",
+      "start": 357.62,
+      "end": 357.92
+    },
+    {
+      "word": "habang",
+      "start": 357.92,
+      "end": 358.26
+    },
+    {
+      "word": "pinagmamasdan",
+      "start": 358.26,
+      "end": 359.0
+    },
+    {
+      "word": "mo",
+      "start": 359.0,
+      "end": 359.14
+    },
+    {
+      "word": "siya.",
+      "start": 359.14,
+      "end": 359.36
+    },
+    {
+      "word": "Doon",
+      "start": 359.84,
+      "end": 360.18
+    },
+    {
+      "word": "mo",
+      "start": 360.18,
+      "end": 360.28
+    },
+    {
+      "word": "naunawaan",
+      "start": 360.28,
+      "end": 360.63
+    },
+    {
+      "word": "ang",
+      "start": 360.63,
+      "end": 360.98
+    },
+    {
+      "word": "isang",
+      "start": 360.98,
+      "end": 361.2
+    },
+    {
+      "word": "tahimik",
+      "start": 361.2,
+      "end": 361.68
+    },
+    {
+      "word": "pero",
+      "start": 361.68,
+      "end": 361.92
+    },
+    {
+      "word": "malaking",
+      "start": 361.92,
+      "end": 362.32
+    },
+    {
+      "word": "kalamangan",
+      "start": 362.32,
+      "end": 362.86
+    },
+    {
+      "word": "sa",
+      "start": 362.86,
+      "end": 363.04
+    },
+    {
+      "word": "negosyo.",
+      "start": 363.04,
+      "end": 363.56
+    },
+    {
+      "word": "Bakit",
+      "start": 364.0,
+      "end": 364.36
+    },
+    {
+      "word": "nga",
+      "start": 364.36,
+      "end": 364.5
+    },
+    {
+      "word": "ba",
+      "start": 364.5,
+      "end": 364.62
+    },
+    {
+      "word": "mas",
+      "start": 364.62,
+      "end": 364.84
+    },
+    {
+      "word": "kayang",
+      "start": 364.84,
+      "end": 365.08
+    },
+    {
+      "word": "panatilihing",
+      "start": 365.08,
+      "end": 365.62
+    },
+    {
+      "word": "tuloy-tuloy",
+      "start": 365.62,
+      "end": 366.24
+    },
+    {
+      "word": "ang",
+      "start": 366.24,
+      "end": 366.34
+    },
+    {
+      "word": "supply",
+      "start": 366.34,
+      "end": 366.64
+    },
+    {
+      "word": "ng",
+      "start": 366.64,
+      "end": 366.82
+    },
+    {
+      "word": "Chooks-to-Go",
+      "start": 366.82,
+      "end": 367.42
+    },
+    {
+      "word": "kahit",
+      "start": 367.42,
+      "end": 367.92
+    },
+    {
+      "word": "nagmamahalan",
+      "start": 367.92,
+      "end": 368.66
+    },
+    {
+      "word": "o",
+      "start": 368.66,
+      "end": 368.88
+    },
+    {
+      "word": "nagkukulang",
+      "start": 368.88,
+      "end": 369.5
+    },
+    {
+      "word": "ang",
+      "start": 369.5,
+      "end": 369.64
+    },
+    {
+      "word": "manok",
+      "start": 369.64,
+      "end": 369.92
+    },
+    {
+      "word": "sa",
+      "start": 369.92,
+      "end": 370.04
+    },
+    {
+      "word": "palengke?",
+      "start": 370.04,
+      "end": 370.5
+    },
+    {
+      "word": "Dahil",
+      "start": 370.5,
+      "end": 371.44
+    },
+    {
+      "word": "nasa",
+      "start": 371.44,
+      "end": 371.71
+    },
+    {
+      "word": "likod",
+      "start": 371.71,
+      "end": 371.98
+    },
+    {
+      "word": "nito",
+      "start": 371.98,
+      "end": 372.22
+    },
+    {
+      "word": "ang",
+      "start": 372.22,
+      "end": 372.36
+    },
+    {
+      "word": "isang",
+      "start": 372.36,
+      "end": 372.58
+    },
+    {
+      "word": "malaking",
+      "start": 372.58,
+      "end": 372.88
+    },
+    {
+      "word": "producer",
+      "start": 372.88,
+      "end": 373.24
+    },
+    {
+      "word": "ng",
+      "start": 373.24,
+      "end": 373.5
+    },
+    {
+      "word": "manok",
+      "start": 373.5,
+      "end": 373.8
+    },
+    {
+      "word": "na",
+      "start": 373.8,
+      "end": 373.94
+    },
+    {
+      "word": "may",
+      "start": 373.94,
+      "end": 374.17
+    },
+    {
+      "word": "hawak",
+      "start": 374.17,
+      "end": 374.4
+    },
+    {
+      "word": "sa",
+      "start": 374.4,
+      "end": 374.52
+    },
+    {
+      "word": "malaking",
+      "start": 374.52,
+      "end": 374.84
+    },
+    {
+      "word": "bahagi",
+      "start": 374.84,
+      "end": 375.26
+    },
+    {
+      "word": "ng",
+      "start": 375.26,
+      "end": 375.42
+    },
+    {
+      "word": "proseso,",
+      "start": 375.42,
+      "end": 376.0
+    },
+    {
+      "word": "mula",
+      "start": 376.32,
+      "end": 376.48
+    },
+    {
+      "word": "sa",
+      "start": 376.48,
+      "end": 376.66
+    },
+    {
+      "word": "patuka",
+      "start": 376.66,
+      "end": 377.04
+    },
+    {
+      "word": "hanggang",
+      "start": 377.04,
+      "end": 377.36
+    },
+    {
+      "word": "sa",
+      "start": 377.36,
+      "end": 377.56
+    },
+    {
+      "word": "pag-aalaga.",
+      "start": 377.56,
+      "end": 378.2
+    },
+    {
+      "word": "Tinatawag",
+      "start": 378.56,
+      "end": 379.0
+    },
+    {
+      "word": "iyang",
+      "start": 379.0,
+      "end": 379.14
+    },
+    {
+      "word": "vertical",
+      "start": 379.14,
+      "end": 379.42
+    },
+    {
+      "word": "integration,",
+      "start": 379.42,
+      "end": 380.2
+    },
+    {
+      "word": "kaya",
+      "start": 380.2,
+      "end": 380.68
+    },
+    {
+      "word": "mas",
+      "start": 380.68,
+      "end": 380.82
+    },
+    {
+      "word": "nababalanse",
+      "start": 380.82,
+      "end": 381.48
+    },
+    {
+      "word": "nila",
+      "start": 381.48,
+      "end": 381.66
+    },
+    {
+      "word": "ang",
+      "start": 381.66,
+      "end": 381.78
+    },
+    {
+      "word": "dami",
+      "start": 381.78,
+      "end": 382.16
+    },
+    {
+      "word": "at",
+      "start": 382.16,
+      "end": 382.28
+    },
+    {
+      "word": "daloy",
+      "start": 382.28,
+      "end": 382.64
+    },
+    {
+      "word": "ng",
+      "start": 382.64,
+      "end": 382.76
+    },
+    {
+      "word": "stock",
+      "start": 382.76,
+      "end": 383.06
+    },
+    {
+      "word": "kumpara",
+      "start": 383.06,
+      "end": 383.58
+    },
+    {
+      "word": "sa",
+      "start": 383.58,
+      "end": 383.72
+    },
+    {
+      "word": "mga",
+      "start": 383.72,
+      "end": 383.88
+    },
+    {
+      "word": "operasyong",
+      "start": 383.88,
+      "end": 384.36
+    },
+    {
+      "word": "nakadepende",
+      "start": 384.36,
+      "end": 384.96
+    },
+    {
+      "word": "pa",
+      "start": 384.96,
+      "end": 385.18
+    },
+    {
+      "word": "sa",
+      "start": 385.18,
+      "end": 385.34
+    },
+    {
+      "word": "mas",
+      "start": 385.34,
+      "end": 385.48
+    },
+    {
+      "word": "malawak",
+      "start": 385.48,
+      "end": 385.92
+    },
+    {
+      "word": "na",
+      "start": 385.92,
+      "end": 386.02
+    },
+    {
+      "word": "labas",
+      "start": 386.02,
+      "end": 386.32
+    },
+    {
+      "word": "na",
+      "start": 386.32,
+      "end": 386.44
+    },
+    {
+      "word": "bilihan.",
+      "start": 386.44,
+      "end": 386.86
+    },
+    {
+      "word": "Nang",
+      "start": 387.54,
+      "end": 387.76
+    },
+    {
+      "word": "magsarado",
+      "start": 387.76,
+      "end": 388.32
+    },
+    {
+      "word": "kayo",
+      "start": 388.32,
+      "end": 388.54
+    },
+    {
+      "word": "nang",
+      "start": 388.54,
+      "end": 388.66
+    },
+    {
+      "word": "gabing",
+      "start": 388.66,
+      "end": 388.94
+    },
+    {
+      "word": "iyon,",
+      "start": 388.94,
+      "end": 389.24
+    },
+    {
+      "word": "hindi",
+      "start": 389.56,
+      "end": 389.68
+    },
+    {
+      "word": "ka",
+      "start": 389.68,
+      "end": 389.86
+    },
+    {
+      "word": "nakaramdam",
+      "start": 389.86,
+      "end": 390.28
+    },
+    {
+      "word": "ng",
+      "start": 390.28,
+      "end": 390.4
+    },
+    {
+      "word": "saya.",
+      "start": 390.4,
+      "end": 390.74
+    },
+    {
+      "word": "Pinatay",
+      "start": 391.4,
+      "end": 391.92
+    },
+    {
+      "word": "mo",
+      "start": 391.92,
+      "end": 392.06
+    },
+    {
+      "word": "lang",
+      "start": 392.06,
+      "end": 392.22
+    },
+    {
+      "word": "ang",
+      "start": 392.22,
+      "end": 392.34
+    },
+    {
+      "word": "ilaw",
+      "start": 392.34,
+      "end": 392.6
+    },
+    {
+      "word": "sa",
+      "start": 392.6,
+      "end": 392.76
+    },
+    {
+      "word": "loob,",
+      "start": 392.76,
+      "end": 393.14
+    },
+    {
+      "word": "at",
+      "start": 393.14,
+      "end": 393.5
+    },
+    {
+      "word": "bumulong",
+      "start": 393.5,
+      "end": 393.84
+    },
+    {
+      "word": "ka",
+      "start": 393.84,
+      "end": 393.98
+    },
+    {
+      "word": "sa",
+      "start": 393.98,
+      "end": 394.08
+    },
+    {
+      "word": "sarili",
+      "start": 394.08,
+      "end": 394.42
+    },
+    {
+      "word": "mo.",
+      "start": 394.42,
+      "end": 394.56
+    },
+    {
+      "word": "Anong",
+      "start": 395.16,
+      "end": 395.36
+    },
+    {
+      "word": "silbi",
+      "start": 395.36,
+      "end": 395.64
+    },
+    {
+      "word": "ng",
+      "start": 395.64,
+      "end": 395.74
+    },
+    {
+      "word": "puno",
+      "start": 395.74,
+      "end": 396.06
+    },
+    {
+      "word": "kong",
+      "start": 396.06,
+      "end": 396.22
+    },
+    {
+      "word": "oven",
+      "start": 396.22,
+      "end": 396.52
+    },
+    {
+      "word": "kung",
+      "start": 396.52,
+      "end": 396.76
+    },
+    {
+      "word": "ang",
+      "start": 396.76,
+      "end": 396.88
+    },
+    {
+      "word": "taong",
+      "start": 396.88,
+      "end": 397.25
+    },
+    {
+      "word": "nagturo",
+      "start": 397.25,
+      "end": 397.62
+    },
+    {
+      "word": "sa",
+      "start": 397.62,
+      "end": 397.78
+    },
+    {
+      "word": "akin",
+      "start": 397.78,
+      "end": 398.02
+    },
+    {
+      "word": "kung",
+      "start": 398.02,
+      "end": 398.36
+    },
+    {
+      "word": "paano",
+      "start": 398.36,
+      "end": 398.74
+    },
+    {
+      "word": "lumaban",
+      "start": 398.74,
+      "end": 399.18
+    },
+    {
+      "word": "ay",
+      "start": 399.18,
+      "end": 399.38
+    },
+    {
+      "word": "nauubusan",
+      "start": 399.38,
+      "end": 399.92
+    },
+    {
+      "word": "na",
+      "start": 399.92,
+      "end": 400.08
+    },
+    {
+      "word": "ng",
+      "start": 400.08,
+      "end": 400.2
+    },
+    {
+      "word": "lakas",
+      "start": 400.2,
+      "end": 400.48
+    },
+    {
+      "word": "sa",
+      "start": 400.48,
+      "end": 400.58
+    },
+    {
+      "word": "kabila?",
+      "start": 400.58,
+      "end": 400.86
+    },
+    {
+      "word": "Dumating",
+      "start": 401.66,
+      "end": 401.96
+    },
+    {
+      "word": "ang",
+      "start": 401.96,
+      "end": 402.12
+    },
+    {
+      "word": "huling",
+      "start": 402.12,
+      "end": 402.34
+    },
+    {
+      "word": "Biyernes",
+      "start": 402.34,
+      "end": 402.74
+    },
+    {
+      "word": "ng",
+      "start": 402.74,
+      "end": 402.88
+    },
+    {
+      "word": "buwan.",
+      "start": 402.88,
+      "end": 403.18
+    },
+    {
+      "word": "Bumuhos",
+      "start": 403.52,
+      "end": 403.94
+    },
+    {
+      "word": "ang",
+      "start": 403.94,
+      "end": 404.08
+    },
+    {
+      "word": "napakalakas",
+      "start": 404.08,
+      "end": 404.72
+    },
+    {
+      "word": "na",
+      "start": 404.72,
+      "end": 404.84
+    },
+    {
+      "word": "ulan",
+      "start": 404.84,
+      "end": 405.08
+    },
+    {
+      "word": "bandang",
+      "start": 405.08,
+      "end": 405.5
+    },
+    {
+      "word": "alas",
+      "start": 405.5,
+      "end": 405.74
+    },
+    {
+      "word": "nuebe",
+      "start": 405.74,
+      "end": 405.96
+    },
+    {
+      "word": "ng",
+      "start": 405.96,
+      "end": 406.16
+    },
+    {
+      "word": "gabi,",
+      "start": 406.16,
+      "end": 406.52
+    },
+    {
+      "word": "kasabay",
+      "start": 406.88,
+      "end": 407.2
+    },
+    {
+      "word": "ng",
+      "start": 407.2,
+      "end": 407.34
+    },
+    {
+      "word": "malakas",
+      "start": 407.34,
+      "end": 407.72
+    },
+    {
+      "word": "na",
+      "start": 407.72,
+      "end": 407.88
+    },
+    {
+      "word": "hangin",
+      "start": 407.88,
+      "end": 408.26
+    },
+    {
+      "word": "na",
+      "start": 408.26,
+      "end": 408.36
+    },
+    {
+      "word": "nagpapalipad",
+      "start": 408.36,
+      "end": 409.06
+    },
+    {
+      "word": "ng",
+      "start": 409.06,
+      "end": 409.18
+    },
+    {
+      "word": "mga",
+      "start": 409.18,
+      "end": 409.34
+    },
+    {
+      "word": "dahon",
+      "start": 409.34,
+      "end": 409.7
+    },
+    {
+      "word": "sa",
+      "start": 409.7,
+      "end": 409.86
+    },
+    {
+      "word": "highway.",
+      "start": 409.86,
+      "end": 410.26
+    },
+    {
+      "word": "Halos",
+      "start": 410.26,
+      "end": 411.36
+    },
+    {
+      "word": "wala",
+      "start": 411.36,
+      "end": 411.58
+    },
+    {
+      "word": "nang",
+      "start": 411.58,
+      "end": 411.76
+    },
+    {
+      "word": "tao",
+      "start": 411.76,
+      "end": 412.0
+    },
+    {
+      "word": "sa",
+      "start": 412.0,
+      "end": 412.14
+    },
+    {
+      "word": "kalsada.",
+      "start": 412.14,
+      "end": 412.64
+    },
+    {
+      "word": "Maaga",
+      "start": 413.28,
+      "end": 413.53
+    },
+    {
+      "word": "kang",
+      "start": 413.53,
+      "end": 413.78
+    },
+    {
+      "word": "natapos",
+      "start": 413.78,
+      "end": 414.26
+    },
+    {
+      "word": "maglinis",
+      "start": 414.26,
+      "end": 414.78
+    },
+    {
+      "word": "ng",
+      "start": 414.78,
+      "end": 414.9
+    },
+    {
+      "word": "counter.",
+      "start": 414.9,
+      "end": 415.28
+    },
+    {
+      "word": "Ilang",
+      "start": 416.02,
+      "end": 416.24
+    },
+    {
+      "word": "punas",
+      "start": 416.24,
+      "end": 416.6
+    },
+    {
+      "word": "lang",
+      "start": 416.6,
+      "end": 416.74
+    },
+    {
+      "word": "sa",
+      "start": 416.74,
+      "end": 416.88
+    },
+    {
+      "word": "salamin,",
+      "start": 416.88,
+      "end": 417.26
+    },
+    {
+      "word": "patay",
+      "start": 417.58,
+      "end": 417.8
+    },
+    {
+      "word": "sa",
+      "start": 417.8,
+      "end": 417.94
+    },
+    {
+      "word": "malinis",
+      "start": 417.94,
+      "end": 418.34
+    },
+    {
+      "word": "na",
+      "start": 418.34,
+      "end": 418.46
+    },
+    {
+      "word": "oven,",
+      "start": 418.46,
+      "end": 418.74
+    },
+    {
+      "word": "at",
+      "start": 418.74,
+      "end": 419.34
+    },
+    {
+      "word": "bitbit",
+      "start": 419.34,
+      "end": 419.7
+    },
+    {
+      "word": "ang",
+      "start": 419.7,
+      "end": 419.84
+    },
+    {
+      "word": "maliit",
+      "start": 419.84,
+      "end": 420.14
+    },
+    {
+      "word": "na",
+      "start": 420.14,
+      "end": 420.22
+    },
+    {
+      "word": "plastic",
+      "start": 420.22,
+      "end": 420.54
+    },
+    {
+      "word": "bag",
+      "start": 420.54,
+      "end": 420.84
+    },
+    {
+      "word": "kung",
+      "start": 420.84,
+      "end": 421.1
+    },
+    {
+      "word": "saan",
+      "start": 421.1,
+      "end": 421.42
+    },
+    {
+      "word": "nakalagay",
+      "start": 421.42,
+      "end": 421.84
+    },
+    {
+      "word": "ang",
+      "start": 421.84,
+      "end": 421.98
+    },
+    {
+      "word": "isang",
+      "start": 421.98,
+      "end": 422.24
+    },
+    {
+      "word": "buong",
+      "start": 422.24,
+      "end": 422.48
+    },
+    {
+      "word": "oven-roasted",
+      "start": 422.48,
+      "end": 423.16
+    },
+    {
+      "word": "chicken",
+      "start": 423.16,
+      "end": 423.6
+    },
+    {
+      "word": "na",
+      "start": 423.6,
+      "end": 423.94
+    },
+    {
+      "word": "binili",
+      "start": 423.94,
+      "end": 424.17
+    },
+    {
+      "word": "mo",
+      "start": 424.17,
+      "end": 424.4
+    },
+    {
+      "word": "gamit",
+      "start": 424.4,
+      "end": 424.76
+    },
+    {
+      "word": "ang",
+      "start": 424.76,
+      "end": 424.88
+    },
+    {
+      "word": "staff",
+      "start": 424.88,
+      "end": 425.14
+    },
+    {
+      "word": "discount",
+      "start": 425.14,
+      "end": 425.62
+    },
+    {
+      "word": "mo",
+      "start": 425.62,
+      "end": 425.86
+    },
+    {
+      "word": "para",
+      "start": 425.86,
+      "end": 426.46
+    },
+    {
+      "word": "maiuwi",
+      "start": 426.46,
+      "end": 426.98
+    },
+    {
+      "word": "sa",
+      "start": 426.98,
+      "end": 427.14
+    },
+    {
+      "word": "hapunan",
+      "start": 427.14,
+      "end": 427.45
+    },
+    {
+      "word": "ninyo",
+      "start": 427.45,
+      "end": 427.76
+    },
+    {
+      "word": "ng",
+      "start": 427.76,
+      "end": 427.9
+    },
+    {
+      "word": "nanay",
+      "start": 427.9,
+      "end": 428.34
+    },
+    {
+      "word": "at",
+      "start": 428.34,
+      "end": 428.54
+    },
+    {
+      "word": "kapatid",
+      "start": 428.54,
+      "end": 428.9
+    },
+    {
+      "word": "mo.",
+      "start": 428.9,
+      "end": 429.1
+    },
+    {
+      "word": "Bago",
+      "start": 429.1,
+      "end": 429.66
+    },
+    {
+      "word": "ka",
+      "start": 429.66,
+      "end": 429.92
+    },
+    {
+      "word": "tuluyang",
+      "start": 429.92,
+      "end": 430.18
+    },
+    {
+      "word": "magbukas",
+      "start": 430.18,
+      "end": 430.62
+    },
+    {
+      "word": "ng",
+      "start": 430.62,
+      "end": 430.78
+    },
+    {
+      "word": "payong,",
+      "start": 430.78,
+      "end": 431.24
+    },
+    {
+      "word": "muli",
+      "start": 431.42,
+      "end": 431.76
+    },
+    {
+      "word": "kang",
+      "start": 431.76,
+      "end": 431.88
+    },
+    {
+      "word": "sumilip",
+      "start": 431.88,
+      "end": 432.34
+    },
+    {
+      "word": "sa",
+      "start": 432.34,
+      "end": 432.48
+    },
+    {
+      "word": "madilim",
+      "start": 432.48,
+      "end": 432.78
+    },
+    {
+      "word": "na",
+      "start": 432.78,
+      "end": 432.92
+    },
+    {
+      "word": "kabila.",
+      "start": 432.92,
+      "end": 433.26
+    },
+    {
+      "word": "Sarado",
+      "start": 434.22,
+      "end": 434.74
+    },
+    {
+      "word": "na",
+      "start": 434.74,
+      "end": 434.88
+    },
+    {
+      "word": "halos",
+      "start": 434.88,
+      "end": 435.2
+    },
+    {
+      "word": "ang",
+      "start": 435.2,
+      "end": 435.32
+    },
+    {
+      "word": "ilaw",
+      "start": 435.32,
+      "end": 435.66
+    },
+    {
+      "word": "sa",
+      "start": 435.66,
+      "end": 435.8
+    },
+    {
+      "word": "kanto,",
+      "start": 435.8,
+      "end": 436.14
+    },
+    {
+      "word": "maliban",
+      "start": 436.6,
+      "end": 436.88
+    },
+    {
+      "word": "sa",
+      "start": 436.88,
+      "end": 437.02
+    },
+    {
+      "word": "isang",
+      "start": 437.02,
+      "end": 437.22
+    },
+    {
+      "word": "kumikislap",
+      "start": 437.22,
+      "end": 437.82
+    },
+    {
+      "word": "na",
+      "start": 437.82,
+      "end": 437.98
+    },
+    {
+      "word": "dilaw",
+      "start": 437.98,
+      "end": 438.22
+    },
+    {
+      "word": "na",
+      "start": 438.22,
+      "end": 438.34
+    },
+    {
+      "word": "bumbilya.",
+      "start": 438.34,
+      "end": 438.86
+    },
+    {
+      "word": "At",
+      "start": 439.36,
+      "end": 439.68
+    },
+    {
+      "word": "doon",
+      "start": 439.68,
+      "end": 439.82
+    },
+    {
+      "word": "mo",
+      "start": 439.82,
+      "end": 439.96
+    },
+    {
+      "word": "nakita",
+      "start": 439.96,
+      "end": 440.28
+    },
+    {
+      "word": "ang",
+      "start": 440.28,
+      "end": 440.44
+    },
+    {
+      "word": "tatay",
+      "start": 440.44,
+      "end": 440.76
+    },
+    {
+      "word": "mo,",
+      "start": 440.76,
+      "end": 440.96
+    },
+    {
+      "word": "mag-isang",
+      "start": 441.38,
+      "end": 441.62
+    },
+    {
+      "word": "nagbubuhat",
+      "start": 441.62,
+      "end": 442.14
+    },
+    {
+      "word": "ng",
+      "start": 442.14,
+      "end": 442.26
+    },
+    {
+      "word": "mabigat",
+      "start": 442.26,
+      "end": 442.62
+    },
+    {
+      "word": "na",
+      "start": 442.62,
+      "end": 442.74
+    },
+    {
+      "word": "tray",
+      "start": 442.74,
+      "end": 442.94
+    },
+    {
+      "word": "ng",
+      "start": 442.94,
+      "end": 443.08
+    },
+    {
+      "word": "liempo",
+      "start": 443.08,
+      "end": 443.54
+    },
+    {
+      "word": "at",
+      "start": 443.54,
+      "end": 443.8
+    },
+    {
+      "word": "mga",
+      "start": 443.8,
+      "end": 443.98
+    },
+    {
+      "word": "lagayan",
+      "start": 443.98,
+      "end": 444.36
+    },
+    {
+      "word": "ng",
+      "start": 444.36,
+      "end": 444.5
+    },
+    {
+      "word": "mantika",
+      "start": 444.5,
+      "end": 444.82
+    },
+    {
+      "word": "pabalik",
+      "start": 444.82,
+      "end": 445.24
+    },
+    {
+      "word": "sa",
+      "start": 445.24,
+      "end": 445.38
+    },
+    {
+      "word": "loob,",
+      "start": 445.38,
+      "end": 445.72
+    },
+    {
+      "word": "dahil",
+      "start": 446.1,
+      "end": 446.36
+    },
+    {
+      "word": "nagkataong",
+      "start": 446.36,
+      "end": 446.9
+    },
+    {
+      "word": "may",
+      "start": 446.9,
+      "end": 447.04
+    },
+    {
+      "word": "sakit",
+      "start": 447.04,
+      "end": 447.34
+    },
+    {
+      "word": "ang",
+      "start": 447.34,
+      "end": 447.44
+    },
+    {
+      "word": "kasama",
+      "start": 447.44,
+      "end": 447.8
+    },
+    {
+      "word": "niyang",
+      "start": 447.8,
+      "end": 447.98
+    },
+    {
+      "word": "crew",
+      "start": 447.98,
+      "end": 448.18
+    },
+    {
+      "word": "ngayong",
+      "start": 448.18,
+      "end": 448.44
+    },
+    {
+      "word": "gabi.",
+      "start": 448.44,
+      "end": 448.7
+    },
+    {
+      "word": "Sinubukan",
+      "start": 449.48,
+      "end": 450.04
+    },
+    {
+      "word": "niyang",
+      "start": 450.04,
+      "end": 450.16
+    },
+    {
+      "word": "hilahin",
+      "start": 450.16,
+      "end": 450.5
+    },
+    {
+      "word": "pababa",
+      "start": 450.5,
+      "end": 450.88
+    },
+    {
+      "word": "ang",
+      "start": 450.88,
+      "end": 451.04
+    },
+    {
+      "word": "lumang",
+      "start": 451.04,
+      "end": 451.34
+    },
+    {
+      "word": "bakal",
+      "start": 451.34,
+      "end": 451.68
+    },
+    {
+      "word": "na",
+      "start": 451.68,
+      "end": 451.8
+    },
+    {
+      "word": "shutter,",
+      "start": 451.8,
+      "end": 452.1
+    },
+    {
+      "word": "pero",
+      "start": 452.1,
+      "end": 452.66
+    },
+    {
+      "word": "naipit",
+      "start": 452.66,
+      "end": 453.16
+    },
+    {
+      "word": "ito",
+      "start": 453.16,
+      "end": 453.34
+    },
+    {
+      "word": "sa",
+      "start": 453.34,
+      "end": 453.46
+    },
+    {
+      "word": "gitna",
+      "start": 453.46,
+      "end": 453.76
+    },
+    {
+      "word": "dahil",
+      "start": 453.76,
+      "end": 454.22
+    },
+    {
+      "word": "sa",
+      "start": 454.22,
+      "end": 454.36
+    },
+    {
+      "word": "hangin",
+      "start": 454.36,
+      "end": 454.68
+    },
+    {
+      "word": "at",
+      "start": 454.68,
+      "end": 454.84
+    },
+    {
+      "word": "kalawang.",
+      "start": 454.84,
+      "end": 455.28
+    },
+    {
+      "word": "Biglang",
+      "start": 455.62,
+      "end": 455.9
+    },
+    {
+      "word": "bumigay",
+      "start": 455.9,
+      "end": 456.32
+    },
+    {
+      "word": "ang",
+      "start": 456.32,
+      "end": 456.46
+    },
+    {
+      "word": "mahina",
+      "start": 456.46,
+      "end": 456.8
+    },
+    {
+      "word": "niyang",
+      "start": 456.8,
+      "end": 457.06
+    },
+    {
+      "word": "tuhod.",
+      "start": 457.06,
+      "end": 457.82
+    },
+    {
+      "word": "Lumuhod",
+      "start": 457.82,
+      "end": 458.58
+    },
+    {
+      "word": "siya",
+      "start": 458.58,
+      "end": 458.8
+    },
+    {
+      "word": "sa",
+      "start": 458.8,
+      "end": 458.9
+    },
+    {
+      "word": "madulas",
+      "start": 458.9,
+      "end": 459.3
+    },
+    {
+      "word": "at",
+      "start": 459.3,
+      "end": 459.6
+    },
+    {
+      "word": "maputik",
+      "start": 459.6,
+      "end": 460.02
+    },
+    {
+      "word": "na",
+      "start": 460.02,
+      "end": 460.12
+    },
+    {
+      "word": "semento,",
+      "start": 460.12,
+      "end": 460.68
+    },
+    {
+      "word": "at",
+      "start": 460.68,
+      "end": 461.28
+    },
+    {
+      "word": "nabitiwan",
+      "start": 461.28,
+      "end": 461.86
+    },
+    {
+      "word": "ang",
+      "start": 461.86,
+      "end": 461.98
+    },
+    {
+      "word": "mabigat",
+      "start": 461.98,
+      "end": 462.4
+    },
+    {
+      "word": "na",
+      "start": 462.4,
+      "end": 462.52
+    },
+    {
+      "word": "hawakan",
+      "start": 462.52,
+      "end": 462.94
+    },
+    {
+      "word": "sa",
+      "start": 462.94,
+      "end": 463.16
+    },
+    {
+      "word": "gitna",
+      "start": 463.16,
+      "end": 463.44
+    },
+    {
+      "word": "ng",
+      "start": 463.44,
+      "end": 463.58
+    },
+    {
+      "word": "malakas",
+      "start": 463.58,
+      "end": 463.96
+    },
+    {
+      "word": "na",
+      "start": 463.96,
+      "end": 464.08
+    },
+    {
+      "word": "ulan.",
+      "start": 464.08,
+      "end": 464.34
+    },
+    {
+      "word": "Hindi",
+      "start": 465.18,
+      "end": 465.42
+    },
+    {
+      "word": "ka",
+      "start": 465.42,
+      "end": 465.58
+    },
+    {
+      "word": "na",
+      "start": 465.58,
+      "end": 465.64
+    },
+    {
+      "word": "nagdalawang-isip.",
+      "start": 465.64,
+      "end": 466.64
+    },
+    {
+      "word": "Wala",
+      "start": 467.34,
+      "end": 467.52
+    },
+    {
+      "word": "ka",
+      "start": 467.52,
+      "end": 467.68
+    },
+    {
+      "word": "nang",
+      "start": 467.68,
+      "end": 467.98
+    },
+    {
+      "word": "pakialam",
+      "start": 467.98,
+      "end": 468.28
+    },
+    {
+      "word": "kung",
+      "start": 468.28,
+      "end": 468.46
+    },
+    {
+      "word": "nakasuot",
+      "start": 468.46,
+      "end": 468.88
+    },
+    {
+      "word": "ka",
+      "start": 468.88,
+      "end": 468.98
+    },
+    {
+      "word": "pa",
+      "start": 468.98,
+      "end": 469.12
+    },
+    {
+      "word": "ng",
+      "start": 469.12,
+      "end": 469.22
+    },
+    {
+      "word": "uniporme",
+      "start": 469.22,
+      "end": 469.84
+    },
+    {
+      "word": "ng",
+      "start": 469.84,
+      "end": 469.94
+    },
+    {
+      "word": "Chooks-to-Go.",
+      "start": 469.94,
+      "end": 470.64
+    },
+    {
+      "word": "Mahigpit",
+      "start": 471.32,
+      "end": 471.84
+    },
+    {
+      "word": "mong",
+      "start": 471.84,
+      "end": 472.0
+    },
+    {
+      "word": "hawak",
+      "start": 472.0,
+      "end": 472.4
+    },
+    {
+      "word": "ang",
+      "start": 472.4,
+      "end": 472.52
+    },
+    {
+      "word": "bag",
+      "start": 472.52,
+      "end": 472.74
+    },
+    {
+      "word": "ng",
+      "start": 472.74,
+      "end": 472.9
+    },
+    {
+      "word": "mainit",
+      "start": 472.9,
+      "end": 473.36
+    },
+    {
+      "word": "mong",
+      "start": 473.36,
+      "end": 473.5
+    },
+    {
+      "word": "hapunan",
+      "start": 473.5,
+      "end": 474.02
+    },
+    {
+      "word": "at",
+      "start": 474.02,
+      "end": 474.26
+    },
+    {
+      "word": "ang",
+      "start": 474.26,
+      "end": 474.38
+    },
+    {
+      "word": "payong",
+      "start": 474.38,
+      "end": 474.74
+    },
+    {
+      "word": "mo,",
+      "start": 474.74,
+      "end": 474.88
+    },
+    {
+      "word": "at",
+      "start": 475.32,
+      "end": 475.5
+    },
+    {
+      "word": "kumaripas",
+      "start": 475.5,
+      "end": 475.8
+    },
+    {
+      "word": "ka",
+      "start": 475.8,
+      "end": 476.1
+    },
+    {
+      "word": "ng",
+      "start": 476.1,
+      "end": 476.18
+    },
+    {
+      "word": "takbo",
+      "start": 476.18,
+      "end": 476.48
+    },
+    {
+      "word": "patawid",
+      "start": 476.48,
+      "end": 476.9
+    },
+    {
+      "word": "sa",
+      "start": 476.9,
+      "end": 477.04
+    },
+    {
+      "word": "basang",
+      "start": 477.04,
+      "end": 477.3
+    },
+    {
+      "word": "highway.",
+      "start": 477.3,
+      "end": 477.62
+    },
+    {
+      "word": "Tay!",
+      "start": 478.4,
+      "end": 478.92
+    },
+    {
+      "word": "sigaw",
+      "start": 479.6,
+      "end": 479.9
+    },
+    {
+      "word": "mo",
+      "start": 479.9,
+      "end": 480.0
+    },
+    {
+      "word": "sa",
+      "start": 480.0,
+      "end": 480.14
+    },
+    {
+      "word": "gitna",
+      "start": 480.14,
+      "end": 480.4
+    },
+    {
+      "word": "ng",
+      "start": 480.4,
+      "end": 480.52
+    },
+    {
+      "word": "ulan.",
+      "start": 480.52,
+      "end": 480.8
+    },
+    {
+      "word": "Agad",
+      "start": 481.18,
+      "end": 481.42
+    },
+    {
+      "word": "mong",
+      "start": 481.42,
+      "end": 481.6
+    },
+    {
+      "word": "isinilong",
+      "start": 481.6,
+      "end": 482.2
+    },
+    {
+      "word": "ang",
+      "start": 482.2,
+      "end": 482.34
+    },
+    {
+      "word": "payong",
+      "start": 482.34,
+      "end": 482.68
+    },
+    {
+      "word": "sa",
+      "start": 482.68,
+      "end": 482.82
+    },
+    {
+      "word": "ulo",
+      "start": 482.82,
+      "end": 483.08
+    },
+    {
+      "word": "niya,",
+      "start": 483.08,
+      "end": 483.58
+    },
+    {
+      "word": "inilapag",
+      "start": 483.72,
+      "end": 484.16
+    },
+    {
+      "word": "ang",
+      "start": 484.16,
+      "end": 484.3
+    },
+    {
+      "word": "dala",
+      "start": 484.3,
+      "end": 484.47
+    },
+    {
+      "word": "mong",
+      "start": 484.47,
+      "end": 484.64
+    },
+    {
+      "word": "bag",
+      "start": 484.64,
+      "end": 484.88
+    },
+    {
+      "word": "sa",
+      "start": 484.88,
+      "end": 485.06
+    },
+    {
+      "word": "tuyong",
+      "start": 485.06,
+      "end": 485.34
+    },
+    {
+      "word": "sulok",
+      "start": 485.34,
+      "end": 485.7
+    },
+    {
+      "word": "ng",
+      "start": 485.7,
+      "end": 485.8
+    },
+    {
+      "word": "silong,",
+      "start": 485.8,
+      "end": 486.24
+    },
+    {
+      "word": "at",
+      "start": 486.24,
+      "end": 486.74
+    },
+    {
+      "word": "mabilis",
+      "start": 486.74,
+      "end": 487.24
+    },
+    {
+      "word": "na",
+      "start": 487.24,
+      "end": 487.38
+    },
+    {
+      "word": "inalalayan",
+      "start": 487.38,
+      "end": 487.98
+    },
+    {
+      "word": "ang",
+      "start": 487.98,
+      "end": 488.14
+    },
+    {
+      "word": "mabigat",
+      "start": 488.14,
+      "end": 488.5
+    },
+    {
+      "word": "niyang",
+      "start": 488.5,
+      "end": 488.64
+    },
+    {
+      "word": "braso.",
+      "start": 488.64,
+      "end": 489.1
+    },
+    {
+      "word": "Malamig",
+      "start": 489.76,
+      "end": 490.16
+    },
+    {
+      "word": "ang",
+      "start": 490.16,
+      "end": 490.28
+    },
+    {
+      "word": "balat",
+      "start": 490.28,
+      "end": 490.56
+    },
+    {
+      "word": "niya",
+      "start": 490.56,
+      "end": 490.76
+    },
+    {
+      "word": "at",
+      "start": 490.76,
+      "end": 490.88
+    },
+    {
+      "word": "nanginginig",
+      "start": 490.88,
+      "end": 491.19
+    },
+    {
+      "word": "ang",
+      "start": 491.19,
+      "end": 491.5
+    },
+    {
+      "word": "mga",
+      "start": 491.5,
+      "end": 491.66
+    },
+    {
+      "word": "kamay",
+      "start": 491.66,
+      "end": 492.0
+    },
+    {
+      "word": "niya",
+      "start": 492.0,
+      "end": 492.12
+    },
+    {
+      "word": "sa",
+      "start": 492.12,
+      "end": 492.24
+    },
+    {
+      "word": "pagod",
+      "start": 492.24,
+      "end": 492.66
+    },
+    {
+      "word": "at",
+      "start": 492.66,
+      "end": 492.82
+    },
+    {
+      "word": "hiya.",
+      "start": 492.82,
+      "end": 493.08
+    },
+    {
+      "word": "Hinawakan",
+      "start": 493.08,
+      "end": 494.1
+    },
+    {
+      "word": "mo",
+      "start": 494.1,
+      "end": 494.28
+    },
+    {
+      "word": "ang",
+      "start": 494.28,
+      "end": 494.38
+    },
+    {
+      "word": "mabigat",
+      "start": 494.38,
+      "end": 494.78
+    },
+    {
+      "word": "na",
+      "start": 494.78,
+      "end": 494.9
+    },
+    {
+      "word": "bakal",
+      "start": 494.9,
+      "end": 495.22
+    },
+    {
+      "word": "na",
+      "start": 495.22,
+      "end": 495.34
+    },
+    {
+      "word": "shutter,",
+      "start": 495.34,
+      "end": 495.64
+    },
+    {
+      "word": "buong",
+      "start": 496.12,
+      "end": 496.28
+    },
+    {
+      "word": "lakas",
+      "start": 496.28,
+      "end": 496.6
+    },
+    {
+      "word": "mo",
+      "start": 496.6,
+      "end": 496.72
+    },
+    {
+      "word": "itong",
+      "start": 496.72,
+      "end": 496.98
+    },
+    {
+      "word": "hinila",
+      "start": 496.98,
+      "end": 497.3
+    },
+    {
+      "word": "pababa",
+      "start": 497.3,
+      "end": 497.68
+    },
+    {
+      "word": "hanggang",
+      "start": 497.68,
+      "end": 498.04
+    },
+    {
+      "word": "tuluyang",
+      "start": 498.04,
+      "end": 498.5
+    },
+    {
+      "word": "sumara,",
+      "start": 498.5,
+      "end": 498.88
+    },
+    {
+      "word": "at",
+      "start": 498.88,
+      "end": 499.3
+    },
+    {
+      "word": "mabilis",
+      "start": 499.3,
+      "end": 499.72
+    },
+    {
+      "word": "mong",
+      "start": 499.72,
+      "end": 499.94
+    },
+    {
+      "word": "tinulungang",
+      "start": 499.94,
+      "end": 500.38
+    },
+    {
+      "word": "itabi",
+      "start": 500.38,
+      "end": 500.7
+    },
+    {
+      "word": "ang",
+      "start": 500.7,
+      "end": 500.88
+    },
+    {
+      "word": "natitira",
+      "start": 500.88,
+      "end": 501.3
+    },
+    {
+      "word": "niyang",
+      "start": 501.3,
+      "end": 501.5
+    },
+    {
+      "word": "mabibigat",
+      "start": 501.5,
+      "end": 502.08
+    },
+    {
+      "word": "na",
+      "start": 502.08,
+      "end": 502.18
+    },
+    {
+      "word": "gamit.",
+      "start": 502.18,
+      "end": 502.56
+    },
+    {
+      "word": "Napatingin",
+      "start": 502.94,
+      "end": 503.42
+    },
+    {
+      "word": "ka",
+      "start": 503.42,
+      "end": 503.58
+    },
+    {
+      "word": "sa",
+      "start": 503.58,
+      "end": 503.7
+    },
+    {
+      "word": "dami",
+      "start": 503.7,
+      "end": 504.12
+    },
+    {
+      "word": "ng",
+      "start": 504.12,
+      "end": 504.2
+    },
+    {
+      "word": "inililigpit",
+      "start": 504.2,
+      "end": 504.86
+    },
+    {
+      "word": "ng",
+      "start": 504.86,
+      "end": 505.06
+    },
+    {
+      "word": "tatay",
+      "start": 505.06,
+      "end": 505.44
+    },
+    {
+      "word": "mo",
+      "start": 505.44,
+      "end": 505.58
+    },
+    {
+      "word": "kumpara",
+      "start": 505.58,
+      "end": 505.96
+    },
+    {
+      "word": "sa",
+      "start": 505.96,
+      "end": 506.14
+    },
+    {
+      "word": "magaang",
+      "start": 506.14,
+      "end": 506.5
+    },
+    {
+      "word": "tindahan",
+      "start": 506.5,
+      "end": 506.88
+    },
+    {
+      "word": "mo.",
+      "start": 506.88,
+      "end": 507.14
+    },
+    {
+      "word": "Doon",
+      "start": 507.46,
+      "end": 507.62
+    },
+    {
+      "word": "mo",
+      "start": 507.62,
+      "end": 507.76
+    },
+    {
+      "word": "naalala",
+      "start": 507.76,
+      "end": 508.22
+    },
+    {
+      "word": "ang",
+      "start": 508.22,
+      "end": 508.38
+    },
+    {
+      "word": "isa",
+      "start": 508.38,
+      "end": 508.52
+    },
+    {
+      "word": "pang",
+      "start": 508.52,
+      "end": 508.66
+    },
+    {
+      "word": "kaibahan",
+      "start": 508.66,
+      "end": 509.06
+    },
+    {
+      "word": "ng",
+      "start": 509.06,
+      "end": 509.22
+    },
+    {
+      "word": "dalawang",
+      "start": 509.22,
+      "end": 509.58
+    },
+    {
+      "word": "higante.",
+      "start": 509.58,
+      "end": 510.0
+    },
+    {
+      "word": "Bakit",
+      "start": 510.56,
+      "end": 510.9
+    },
+    {
+      "word": "nga",
+      "start": 510.9,
+      "end": 511.06
+    },
+    {
+      "word": "ba",
+      "start": 511.06,
+      "end": 511.16
+    },
+    {
+      "word": "mas",
+      "start": 511.16,
+      "end": 511.34
+    },
+    {
+      "word": "maraming",
+      "start": 511.34,
+      "end": 511.68
+    },
+    {
+      "word": "klase",
+      "start": 511.68,
+      "end": 512.04
+    },
+    {
+      "word": "ng",
+      "start": 512.04,
+      "end": 512.18
+    },
+    {
+      "word": "ulam",
+      "start": 512.18,
+      "end": 512.52
+    },
+    {
+      "word": "sa",
+      "start": 512.52,
+      "end": 512.68
+    },
+    {
+      "word": "Andok's",
+      "start": 512.68,
+      "end": 513.0
+    },
+    {
+      "word": "kumpara",
+      "start": 513.0,
+      "end": 513.44
+    },
+    {
+      "word": "sa",
+      "start": 513.44,
+      "end": 513.62
+    },
+    {
+      "word": "Chooks-to-Go?",
+      "start": 513.62,
+      "end": 514.26
+    },
+    {
+      "word": "Karaniwang",
+      "start": 514.92,
+      "end": 515.52
+    },
+    {
+      "word": "naka-design",
+      "start": 515.52,
+      "end": 516.08
+    },
+    {
+      "word": "ang",
+      "start": 516.08,
+      "end": 516.18
+    },
+    {
+      "word": "Chooks-to-Go",
+      "start": 516.18,
+      "end": 516.74
+    },
+    {
+      "word": "bilang",
+      "start": 516.74,
+      "end": 517.04
+    },
+    {
+      "word": "compact",
+      "start": 517.04,
+      "end": 517.54
+    },
+    {
+      "word": "at",
+      "start": 517.54,
+      "end": 517.84
+    },
+    {
+      "word": "mabilis",
+      "start": 517.84,
+      "end": 518.26
+    },
+    {
+      "word": "na",
+      "start": 518.26,
+      "end": 518.4
+    },
+    {
+      "word": "pwestong",
+      "start": 518.4,
+      "end": 518.8
+    },
+    {
+      "word": "nakatutok",
+      "start": 518.8,
+      "end": 519.32
+    },
+    {
+      "word": "sa",
+      "start": 519.32,
+      "end": 519.44
+    },
+    {
+      "word": "manok",
+      "start": 519.44,
+      "end": 519.74
+    },
+    {
+      "word": "para",
+      "start": 519.74,
+      "end": 520.24
+    },
+    {
+      "word": "mas",
+      "start": 520.24,
+      "end": 520.4
+    },
+    {
+      "word": "magaan",
+      "start": 520.4,
+      "end": 520.66
+    },
+    {
+      "word": "ang",
+      "start": 520.66,
+      "end": 520.92
+    },
+    {
+      "word": "operasyon",
+      "start": 520.92,
+      "end": 521.46
+    },
+    {
+      "word": "at",
+      "start": 521.46,
+      "end": 521.66
+    },
+    {
+      "word": "mas",
+      "start": 521.66,
+      "end": 521.82
+    },
+    {
+      "word": "mabilis",
+      "start": 521.82,
+      "end": 522.3
+    },
+    {
+      "word": "ang",
+      "start": 522.3,
+      "end": 522.42
+    },
+    {
+      "word": "serbisyo.",
+      "start": 522.42,
+      "end": 523.34
+    },
+    {
+      "word": "Samantalang",
+      "start": 523.34,
+      "end": 524.26
+    },
+    {
+      "word": "ang",
+      "start": 524.26,
+      "end": 524.38
+    },
+    {
+      "word": "Andok's",
+      "start": 524.38,
+      "end": 524.74
+    },
+    {
+      "word": "ay",
+      "start": 524.74,
+      "end": 524.86
+    },
+    {
+      "word": "lumawak",
+      "start": 524.86,
+      "end": 525.3
+    },
+    {
+      "word": "bilang",
+      "start": 525.3,
+      "end": 525.5
+    },
+    {
+      "word": "kumpletong",
+      "start": 525.5,
+      "end": 525.98
+    },
+    {
+      "word": "takbuhan",
+      "start": 525.98,
+      "end": 526.46
+    },
+    {
+      "word": "ng",
+      "start": 526.46,
+      "end": 526.58
+    },
+    {
+      "word": "pamilya",
+      "start": 526.58,
+      "end": 526.92
+    },
+    {
+      "word": "at",
+      "start": 526.92,
+      "end": 527.06
+    },
+    {
+      "word": "barkada,",
+      "start": 527.06,
+      "end": 527.54
+    },
+    {
+      "word": "mula",
+      "start": 527.54,
+      "end": 528.08
+    },
+    {
+      "word": "sa",
+      "start": 528.08,
+      "end": 528.28
+    },
+    {
+      "word": "liempo",
+      "start": 528.28,
+      "end": 528.64
+    },
+    {
+      "word": "hanggang",
+      "start": 528.64,
+      "end": 528.88
+    },
+    {
+      "word": "sa",
+      "start": 528.88,
+      "end": 529.0
+    },
+    {
+      "word": "pritong",
+      "start": 529.0,
+      "end": 529.34
+    },
+    {
+      "word": "manok,",
+      "start": 529.34,
+      "end": 529.84
+    },
+    {
+      "word": "kaya",
+      "start": 529.84,
+      "end": 530.18
+    },
+    {
+      "word": "mas",
+      "start": 530.18,
+      "end": 530.38
+    },
+    {
+      "word": "mabigat",
+      "start": 530.38,
+      "end": 530.8
+    },
+    {
+      "word": "ang",
+      "start": 530.8,
+      "end": 530.94
+    },
+    {
+      "word": "araw-araw",
+      "start": 530.94,
+      "end": 531.6
+    },
+    {
+      "word": "na",
+      "start": 531.6,
+      "end": 531.68
+    },
+    {
+      "word": "paghahanda",
+      "start": 531.68,
+      "end": 532.16
+    },
+    {
+      "word": "sa",
+      "start": 532.16,
+      "end": 532.42
+    },
+    {
+      "word": "likod",
+      "start": 532.42,
+      "end": 532.66
+    },
+    {
+      "word": "ng",
+      "start": 532.66,
+      "end": 532.8
+    },
+    {
+      "word": "counter.",
+      "start": 532.8,
+      "end": 533.16
+    },
+    {
+      "word": "Nang",
+      "start": 533.58,
+      "end": 533.66
+    },
+    {
+      "word": "matapos",
+      "start": 533.66,
+      "end": 534.12
+    },
+    {
+      "word": "kayong",
+      "start": 534.12,
+      "end": 534.3
+    },
+    {
+      "word": "magligpit,",
+      "start": 534.3,
+      "end": 534.88
+    },
+    {
+      "word": "kapwa",
+      "start": 535.22,
+      "end": 535.48
+    },
+    {
+      "word": "kayo",
+      "start": 535.48,
+      "end": 535.7
+    },
+    {
+      "word": "basang-basa",
+      "start": 535.7,
+      "end": 536.32
+    },
+    {
+      "word": "at",
+      "start": 536.32,
+      "end": 536.48
+    },
+    {
+      "word": "hinihingal",
+      "start": 536.48,
+      "end": 536.9
+    },
+    {
+      "word": "sa",
+      "start": 536.9,
+      "end": 537.04
+    },
+    {
+      "word": "ilalim",
+      "start": 537.04,
+      "end": 537.4
+    },
+    {
+      "word": "ng",
+      "start": 537.4,
+      "end": 537.52
+    },
+    {
+      "word": "makitid",
+      "start": 537.52,
+      "end": 537.94
+    },
+    {
+      "word": "na",
+      "start": 537.94,
+      "end": 538.08
+    },
+    {
+      "word": "bubong",
+      "start": 538.08,
+      "end": 538.42
+    },
+    {
+      "word": "habang",
+      "start": 538.42,
+      "end": 538.96
+    },
+    {
+      "word": "bumubuhos",
+      "start": 538.96,
+      "end": 539.52
+    },
+    {
+      "word": "ang",
+      "start": 539.52,
+      "end": 539.62
+    },
+    {
+      "word": "ulan",
+      "start": 539.62,
+      "end": 539.9
+    },
+    {
+      "word": "sa",
+      "start": 539.9,
+      "end": 540.08
+    },
+    {
+      "word": "harap",
+      "start": 540.08,
+      "end": 540.32
+    },
+    {
+      "word": "ninyo.",
+      "start": 540.32,
+      "end": 540.72
+    },
+    {
+      "word": "Matagal",
+      "start": 540.72,
+      "end": 541.62
+    },
+    {
+      "word": "na",
+      "start": 541.62,
+      "end": 541.7
+    },
+    {
+      "word": "katahimikan",
+      "start": 541.7,
+      "end": 542.05
+    },
+    {
+      "word": "ang",
+      "start": 542.05,
+      "end": 542.4
+    },
+    {
+      "word": "bumalot",
+      "start": 542.4,
+      "end": 542.8
+    },
+    {
+      "word": "sa",
+      "start": 542.8,
+      "end": 542.94
+    },
+    {
+      "word": "inyong",
+      "start": 542.94,
+      "end": 543.14
+    },
+    {
+      "word": "dalawa.",
+      "start": 543.14,
+      "end": 543.5
+    },
+    {
+      "word": "Tanging",
+      "start": 543.9,
+      "end": 544.3
+    },
+    {
+      "word": "ang",
+      "start": 544.3,
+      "end": 544.46
+    },
+    {
+      "word": "tunog",
+      "start": 544.46,
+      "end": 544.76
+    },
+    {
+      "word": "lang",
+      "start": 544.76,
+      "end": 544.94
+    },
+    {
+      "word": "ng",
+      "start": 544.94,
+      "end": 545.12
+    },
+    {
+      "word": "malakas",
+      "start": 545.12,
+      "end": 545.5
+    },
+    {
+      "word": "na",
+      "start": 545.5,
+      "end": 545.62
+    },
+    {
+      "word": "ulan",
+      "start": 545.62,
+      "end": 545.84
+    },
+    {
+      "word": "sa",
+      "start": 545.84,
+      "end": 546.04
+    },
+    {
+      "word": "yero",
+      "start": 546.04,
+      "end": 546.28
+    },
+    {
+      "word": "at",
+      "start": 546.28,
+      "end": 546.74
+    },
+    {
+      "word": "ang",
+      "start": 546.74,
+      "end": 546.84
+    },
+    {
+      "word": "paminsan-minsang",
+      "start": 546.84,
+      "end": 547.62
+    },
+    {
+      "word": "daan",
+      "start": 547.62,
+      "end": 547.94
+    },
+    {
+      "word": "ng",
+      "start": 547.94,
+      "end": 548.02
+    },
+    {
+      "word": "sasakyan",
+      "start": 548.02,
+      "end": 548.5
+    },
+    {
+      "word": "sa",
+      "start": 548.5,
+      "end": 548.66
+    },
+    {
+      "word": "kalsada",
+      "start": 548.66,
+      "end": 549.04
+    },
+    {
+      "word": "ang",
+      "start": 549.04,
+      "end": 549.22
+    },
+    {
+      "word": "naririnig.",
+      "start": 549.22,
+      "end": 549.8
+    },
+    {
+      "word": "Dahan-dahang",
+      "start": 550.2,
+      "end": 550.78
+    },
+    {
+      "word": "napaupo",
+      "start": 550.78,
+      "end": 551.36
+    },
+    {
+      "word": "ang",
+      "start": 551.36,
+      "end": 551.48
+    },
+    {
+      "word": "tatay",
+      "start": 551.48,
+      "end": 551.82
+    },
+    {
+      "word": "mo",
+      "start": 551.82,
+      "end": 551.96
+    },
+    {
+      "word": "sa",
+      "start": 551.96,
+      "end": 552.1
+    },
+    {
+      "word": "dalawang",
+      "start": 552.1,
+      "end": 552.46
+    },
+    {
+      "word": "luma",
+      "start": 552.46,
+      "end": 552.72
+    },
+    {
+      "word": "at",
+      "start": 552.72,
+      "end": 552.92
+    },
+    {
+      "word": "kupas",
+      "start": 552.92,
+      "end": 553.2
+    },
+    {
+      "word": "na",
+      "start": 553.2,
+      "end": 553.34
+    },
+    {
+      "word": "bangkong",
+      "start": 553.34,
+      "end": 553.6
+    },
+    {
+      "word": "plastik",
+      "start": 553.6,
+      "end": 554.0
+    },
+    {
+      "word": "na",
+      "start": 554.0,
+      "end": 554.22
+    },
+    {
+      "word": "nakasandal",
+      "start": 554.22,
+      "end": 554.7
+    },
+    {
+      "word": "sa",
+      "start": 554.7,
+      "end": 554.84
+    },
+    {
+      "word": "pader.",
+      "start": 554.84,
+      "end": 555.18
+    },
+    {
+      "word": "Umupo",
+      "start": 555.86,
+      "end": 556.2
+    },
+    {
+      "word": "ka",
+      "start": 556.2,
+      "end": 556.32
+    },
+    {
+      "word": "sa",
+      "start": 556.32,
+      "end": 556.44
+    },
+    {
+      "word": "tabi",
+      "start": 556.44,
+      "end": 556.66
+    },
+    {
+      "word": "niya,",
+      "start": 556.66,
+      "end": 556.86
+    },
+    {
+      "word": "pinupunasan",
+      "start": 557.14,
+      "end": 557.62
+    },
+    {
+      "word": "ang",
+      "start": 557.62,
+      "end": 557.86
+    },
+    {
+      "word": "tubig",
+      "start": 557.86,
+      "end": 558.18
+    },
+    {
+      "word": "sa",
+      "start": 558.18,
+      "end": 558.34
+    },
+    {
+      "word": "mukha",
+      "start": 558.34,
+      "end": 558.6
+    },
+    {
+      "word": "mo.",
+      "start": 558.6,
+      "end": 558.74
+    },
+    {
+      "word": "Maya-maya,",
+      "start": 558.74,
+      "end": 559.56
+    },
+    {
+      "word": "tahimik",
+      "start": 560.04,
+      "end": 560.5
+    },
+    {
+      "word": "na",
+      "start": 560.5,
+      "end": 560.58
+    },
+    {
+      "word": "kumilos",
+      "start": 560.58,
+      "end": 561.04
+    },
+    {
+      "word": "ang",
+      "start": 561.04,
+      "end": 561.16
+    },
+    {
+      "word": "tatay",
+      "start": 561.16,
+      "end": 561.5
+    },
+    {
+      "word": "mo.",
+      "start": 561.5,
+      "end": 561.7
+    },
+    {
+      "word": "Inabot",
+      "start": 562.52,
+      "end": 562.88
+    },
+    {
+      "word": "niya",
+      "start": 562.88,
+      "end": 563.08
+    },
+    {
+      "word": "ang",
+      "start": 563.08,
+      "end": 563.18
+    },
+    {
+      "word": "tuyo",
+      "start": 563.18,
+      "end": 563.48
+    },
+    {
+      "word": "niyang",
+      "start": 563.48,
+      "end": 563.68
+    },
+    {
+      "word": "lunch",
+      "start": 563.68,
+      "end": 563.96
+    },
+    {
+      "word": "bag",
+      "start": 563.96,
+      "end": 564.22
+    },
+    {
+      "word": "sa",
+      "start": 564.22,
+      "end": 564.42
+    },
+    {
+      "word": "sulok,",
+      "start": 564.42,
+      "end": 564.84
+    },
+    {
+      "word": "at",
+      "start": 564.84,
+      "end": 565.5
+    },
+    {
+      "word": "inilabas",
+      "start": 565.5,
+      "end": 566.02
+    },
+    {
+      "word": "mula",
+      "start": 566.02,
+      "end": 566.32
+    },
+    {
+      "word": "roon",
+      "start": 566.32,
+      "end": 566.62
+    },
+    {
+      "word": "ang",
+      "start": 566.62,
+      "end": 566.7
+    },
+    {
+      "word": "isang",
+      "start": 566.7,
+      "end": 566.94
+    },
+    {
+      "word": "maliit",
+      "start": 566.94,
+      "end": 567.3
+    },
+    {
+      "word": "na",
+      "start": 567.3,
+      "end": 567.42
+    },
+    {
+      "word": "kayumangging",
+      "start": 567.42,
+      "end": 567.9
+    },
+    {
+      "word": "supot",
+      "start": 567.9,
+      "end": 568.38
+    },
+    {
+      "word": "na",
+      "start": 568.38,
+      "end": 568.5
+    },
+    {
+      "word": "maingat",
+      "start": 568.5,
+      "end": 568.94
+    },
+    {
+      "word": "niyang",
+      "start": 568.94,
+      "end": 569.1
+    },
+    {
+      "word": "binalot",
+      "start": 569.1,
+      "end": 569.52
+    },
+    {
+      "word": "sa",
+      "start": 569.52,
+      "end": 569.66
+    },
+    {
+      "word": "plastik",
+      "start": 569.66,
+      "end": 570.06
+    },
+    {
+      "word": "para",
+      "start": 570.06,
+      "end": 570.34
+    },
+    {
+      "word": "hindi",
+      "start": 570.34,
+      "end": 570.58
+    },
+    {
+      "word": "mabasa",
+      "start": 570.58,
+      "end": 570.98
+    },
+    {
+      "word": "ng",
+      "start": 570.98,
+      "end": 571.14
+    },
+    {
+      "word": "ulan.",
+      "start": 571.14,
+      "end": 571.42
+    },
+    {
+      "word": "Nang",
+      "start": 572.24,
+      "end": 572.54
+    },
+    {
+      "word": "buksan",
+      "start": 572.54,
+      "end": 572.94
+    },
+    {
+      "word": "niya",
+      "start": 572.94,
+      "end": 573.1
+    },
+    {
+      "word": "iyon,",
+      "start": 573.1,
+      "end": 573.3
+    },
+    {
+      "word": "bumungad",
+      "start": 573.96,
+      "end": 574.4
+    },
+    {
+      "word": "sa",
+      "start": 574.4,
+      "end": 574.56
+    },
+    {
+      "word": "iyo",
+      "start": 574.56,
+      "end": 574.72
+    },
+    {
+      "word": "ang",
+      "start": 574.72,
+      "end": 574.82
+    },
+    {
+      "word": "isang",
+      "start": 574.82,
+      "end": 575.06
+    },
+    {
+      "word": "maliit",
+      "start": 575.06,
+      "end": 575.42
+    },
+    {
+      "word": "na",
+      "start": 575.42,
+      "end": 575.54
+    },
+    {
+      "word": "lalagyan",
+      "start": 575.54,
+      "end": 575.94
+    },
+    {
+      "word": "ng",
+      "start": 575.94,
+      "end": 576.08
+    },
+    {
+      "word": "sarsa",
+      "start": 576.08,
+      "end": 576.42
+    },
+    {
+      "word": "na",
+      "start": 576.42,
+      "end": 576.94
+    },
+    {
+      "word": "mainit",
+      "start": 576.94,
+      "end": 577.38
+    },
+    {
+      "word": "pa",
+      "start": 577.38,
+      "end": 577.58
+    },
+    {
+      "word": "rin",
+      "start": 577.58,
+      "end": 577.66
+    },
+    {
+      "word": "nang",
+      "start": 577.66,
+      "end": 577.8
+    },
+    {
+      "word": "bahagya.",
+      "start": 577.8,
+      "end": 578.32
+    },
+    {
+      "word": "Halos",
+      "start": 579.02,
+      "end": 579.52
+    },
+    {
+      "word": "huminto",
+      "start": 579.52,
+      "end": 579.86
+    },
+    {
+      "word": "ang",
+      "start": 579.86,
+      "end": 580.04
+    },
+    {
+      "word": "paghinga",
+      "start": 580.04,
+      "end": 580.293
+    },
+    {
+      "word": "mo",
+      "start": 580.293,
+      "end": 580.547
+    },
+    {
+      "word": "nang",
+      "start": 580.547,
+      "end": 580.8
+    },
+    {
+      "word": "marinig",
+      "start": 580.8,
+      "end": 581.28
+    },
+    {
+      "word": "mo",
+      "start": 581.28,
+      "end": 581.42
+    },
+    {
+      "word": "ang",
+      "start": 581.42,
+      "end": 581.56
+    },
+    {
+      "word": "mahina",
+      "start": 581.56,
+      "end": 581.96
+    },
+    {
+      "word": "at",
+      "start": 581.96,
+      "end": 582.12
+    },
+    {
+      "word": "paos",
+      "start": 582.12,
+      "end": 582.4
+    },
+    {
+      "word": "niyang",
+      "start": 582.4,
+      "end": 582.58
+    },
+    {
+      "word": "boses.",
+      "start": 582.58,
+      "end": 582.9
+    },
+    {
+      "word": "Itinabi",
+      "start": 583.68,
+      "end": 584.16
+    },
+    {
+      "word": "ko",
+      "start": 584.16,
+      "end": 584.34
+    },
+    {
+      "word": "iyan",
+      "start": 584.34,
+      "end": 584.52
+    },
+    {
+      "word": "kanina",
+      "start": 584.52,
+      "end": 584.82
+    },
+    {
+      "word": "mula",
+      "start": 584.82,
+      "end": 585.06
+    },
+    {
+      "word": "sa",
+      "start": 585.06,
+      "end": 585.24
+    },
+    {
+      "word": "alawans",
+      "start": 585.24,
+      "end": 585.54
+    },
+    {
+      "word": "ko.",
+      "start": 585.54,
+      "end": 585.9
+    },
+    {
+      "word": "Nakita",
+      "start": 586.28,
+      "end": 586.62
+    },
+    {
+      "word": "kasi",
+      "start": 586.62,
+      "end": 586.86
+    },
+    {
+      "word": "kita",
+      "start": 586.86,
+      "end": 587.06
+    },
+    {
+      "word": "sa",
+      "start": 587.06,
+      "end": 587.24
+    },
+    {
+      "word": "kabila",
+      "start": 587.24,
+      "end": 587.66
+    },
+    {
+      "word": "simula",
+      "start": 587.72,
+      "end": 587.94
+    },
+    {
+      "word": "tanghali,",
+      "start": 587.94,
+      "end": 588.58
+    },
+    {
+      "word": "hindi",
+      "start": 588.72,
+      "end": 588.84
+    },
+    {
+      "word": "ka",
+      "start": 588.84,
+      "end": 588.95
+    },
+    {
+      "word": "man",
+      "start": 588.95,
+      "end": 589.06
+    },
+    {
+      "word": "lang",
+      "start": 589.06,
+      "end": 589.2
+    },
+    {
+      "word": "umupo",
+      "start": 589.2,
+      "end": 589.6
+    },
+    {
+      "word": "o",
+      "start": 589.6,
+      "end": 589.72
+    },
+    {
+      "word": "lumabas",
+      "start": 589.72,
+      "end": 590.12
+    },
+    {
+      "word": "para",
+      "start": 590.12,
+      "end": 590.36
+    },
+    {
+      "word": "mag-merienda.",
+      "start": 590.36,
+      "end": 591.0
+    },
+    {
+      "word": "Alam",
+      "start": 591.62,
+      "end": 591.82
+    },
+    {
+      "word": "kong",
+      "start": 591.82,
+      "end": 592.04
+    },
+    {
+      "word": "gutom",
+      "start": 592.04,
+      "end": 592.26
+    },
+    {
+      "word": "ka",
+      "start": 592.26,
+      "end": 592.44
+    },
+    {
+      "word": "na.",
+      "start": 592.44,
+      "end": 592.58
+    },
+    {
+      "word": "Biglang",
+      "start": 592.96,
+      "end": 593.24
+    },
+    {
+      "word": "uminit",
+      "start": 593.24,
+      "end": 593.64
+    },
+    {
+      "word": "ang",
+      "start": 593.64,
+      "end": 593.76
+    },
+    {
+      "word": "mga",
+      "start": 593.76,
+      "end": 593.94
+    },
+    {
+      "word": "mata",
+      "start": 593.94,
+      "end": 594.16
+    },
+    {
+      "word": "mo",
+      "start": 594.16,
+      "end": 594.38
+    },
+    {
+      "word": "at",
+      "start": 594.38,
+      "end": 594.58
+    },
+    {
+      "word": "naramdaman",
+      "start": 594.58,
+      "end": 595.04
+    },
+    {
+      "word": "mong",
+      "start": 595.04,
+      "end": 595.26
+    },
+    {
+      "word": "bumara",
+      "start": 595.26,
+      "end": 595.64
+    },
+    {
+      "word": "ang",
+      "start": 595.64,
+      "end": 595.84
+    },
+    {
+      "word": "luha",
+      "start": 595.84,
+      "end": 596.2
+    },
+    {
+      "word": "sa",
+      "start": 596.2,
+      "end": 596.4
+    },
+    {
+      "word": "lalamunan",
+      "start": 596.4,
+      "end": 596.92
+    },
+    {
+      "word": "mo.",
+      "start": 596.92,
+      "end": 597.08
+    },
+    {
+      "word": "Ang",
+      "start": 597.66,
+      "end": 597.84
+    },
+    {
+      "word": "buong",
+      "start": 597.84,
+      "end": 598.06
+    },
+    {
+      "word": "akala",
+      "start": 598.06,
+      "end": 598.34
+    },
+    {
+      "word": "mo,",
+      "start": 598.34,
+      "end": 598.62
+    },
+    {
+      "word": "galit",
+      "start": 598.9,
+      "end": 599.1
+    },
+    {
+      "word": "at",
+      "start": 599.1,
+      "end": 599.24
+    },
+    {
+      "word": "poot",
+      "start": 599.24,
+      "end": 599.54
+    },
+    {
+      "word": "ang",
+      "start": 599.54,
+      "end": 599.66
+    },
+    {
+      "word": "dahilan",
+      "start": 599.66,
+      "end": 600.0
+    },
+    {
+      "word": "kung",
+      "start": 600.0,
+      "end": 600.2
+    },
+    {
+      "word": "bakit",
+      "start": 600.2,
+      "end": 600.56
+    },
+    {
+      "word": "siya",
+      "start": 600.56,
+      "end": 600.7
+    },
+    {
+      "word": "umiiwas",
+      "start": 600.7,
+      "end": 601.16
+    },
+    {
+      "word": "ng",
+      "start": 601.16,
+      "end": 601.3
+    },
+    {
+      "word": "tingin",
+      "start": 601.3,
+      "end": 601.56
+    },
+    {
+      "word": "araw-araw.",
+      "start": 601.56,
+      "end": 602.2
+    },
+    {
+      "word": "Ang",
+      "start": 602.66,
+      "end": 602.8
+    },
+    {
+      "word": "totoo,",
+      "start": 602.8,
+      "end": 603.14
+    },
+    {
+      "word": "tahimik",
+      "start": 603.14,
+      "end": 603.54
+    },
+    {
+      "word": "lang",
+      "start": 603.54,
+      "end": 603.68
+    },
+    {
+      "word": "pala",
+      "start": 603.68,
+      "end": 603.88
+    },
+    {
+      "word": "siyang",
+      "start": 603.88,
+      "end": 604.04
+    },
+    {
+      "word": "nasasaktan",
+      "start": 604.04,
+      "end": 604.72
+    },
+    {
+      "word": "dahil",
+      "start": 604.72,
+      "end": 605.02
+    },
+    {
+      "word": "pakiramdam",
+      "start": 605.02,
+      "end": 605.6
+    },
+    {
+      "word": "niya",
+      "start": 605.6,
+      "end": 605.88
+    },
+    {
+      "word": "ay",
+      "start": 605.88,
+      "end": 606.04
+    },
+    {
+      "word": "lumalayo",
+      "start": 606.04,
+      "end": 606.54
+    },
+    {
+      "word": "ka",
+      "start": 606.54,
+      "end": 606.7
+    },
+    {
+      "word": "na",
+      "start": 606.7,
+      "end": 606.82
+    },
+    {
+      "word": "sa",
+      "start": 606.82,
+      "end": 606.94
+    },
+    {
+      "word": "mundong",
+      "start": 606.94,
+      "end": 607.26
+    },
+    {
+      "word": "binuo",
+      "start": 607.26,
+      "end": 607.68
+    },
+    {
+      "word": "niya",
+      "start": 607.68,
+      "end": 607.82
+    },
+    {
+      "word": "para",
+      "start": 607.82,
+      "end": 608.02
+    },
+    {
+      "word": "sa",
+      "start": 608.02,
+      "end": 608.2
+    },
+    {
+      "word": "iyo,",
+      "start": 608.2,
+      "end": 608.38
+    },
+    {
+      "word": "pero",
+      "start": 608.38,
+      "end": 608.68
+    },
+    {
+      "word": "ni",
+      "start": 608.68,
+      "end": 608.98
+    },
+    {
+      "word": "minsan,",
+      "start": 608.98,
+      "end": 609.28
+    },
+    {
+      "word": "hindi",
+      "start": 609.58,
+      "end": 609.76
+    },
+    {
+      "word": "siya",
+      "start": 609.76,
+      "end": 609.96
+    },
+    {
+      "word": "huminto",
+      "start": 609.96,
+      "end": 610.26
+    },
+    {
+      "word": "sa",
+      "start": 610.26,
+      "end": 610.44
+    },
+    {
+      "word": "pagmamalasakit",
+      "start": 610.44,
+      "end": 611.26
+    },
+    {
+      "word": "bilang",
+      "start": 611.26,
+      "end": 611.5
+    },
+    {
+      "word": "ama.",
+      "start": 611.5,
+      "end": 611.78
+    },
+    {
+      "word": "Pasensya",
+      "start": 612.06,
+      "end": 612.46
+    },
+    {
+      "word": "ka",
+      "start": 612.46,
+      "end": 612.56
+    },
+    {
+      "word": "na,",
+      "start": 612.56,
+      "end": 612.7
+    },
+    {
+      "word": "tay,",
+      "start": 613.04,
+      "end": 613.22
+    },
+    {
+      "word": "bulong",
+      "start": 613.5,
+      "end": 613.7
+    },
+    {
+      "word": "mo",
+      "start": 613.7,
+      "end": 613.88
+    },
+    {
+      "word": "habang",
+      "start": 614.4,
+      "end": 614.68
+    },
+    {
+      "word": "pinipigilan",
+      "start": 614.68,
+      "end": 615.34
+    },
+    {
+      "word": "ang",
+      "start": 615.34,
+      "end": 615.46
+    },
+    {
+      "word": "panginginig",
+      "start": 615.46,
+      "end": 616.04
+    },
+    {
+      "word": "ng",
+      "start": 616.04,
+      "end": 616.18
+    },
+    {
+      "word": "boses",
+      "start": 616.18,
+      "end": 616.46
+    },
+    {
+      "word": "mo.",
+      "start": 616.46,
+      "end": 616.76
+    },
+    {
+      "word": "Hindi",
+      "start": 617.58,
+      "end": 617.8
+    },
+    {
+      "word": "ko",
+      "start": 617.8,
+      "end": 617.94
+    },
+    {
+      "word": "naman",
+      "start": 617.94,
+      "end": 618.1
+    },
+    {
+      "word": "po",
+      "start": 618.1,
+      "end": 618.28
+    },
+    {
+      "word": "kinalimutan",
+      "start": 618.28,
+      "end": 618.86
+    },
+    {
+      "word": "kung",
+      "start": 618.86,
+      "end": 619.04
+    },
+    {
+      "word": "saan",
+      "start": 619.04,
+      "end": 619.26
+    },
+    {
+      "word": "ako",
+      "start": 619.26,
+      "end": 619.48
+    },
+    {
+      "word": "galing.",
+      "start": 619.48,
+      "end": 619.74
+    },
+    {
+      "word": "Gusto",
+      "start": 620.5,
+      "end": 620.78
+    },
+    {
+      "word": "ko",
+      "start": 620.78,
+      "end": 620.86
+    },
+    {
+      "word": "lang",
+      "start": 620.86,
+      "end": 620.96
+    },
+    {
+      "word": "pong",
+      "start": 620.96,
+      "end": 621.1
+    },
+    {
+      "word": "makatulong",
+      "start": 621.1,
+      "end": 621.6
+    },
+    {
+      "word": "kay",
+      "start": 621.6,
+      "end": 621.76
+    },
+    {
+      "word": "nanay",
+      "start": 621.76,
+      "end": 622.16
+    },
+    {
+      "word": "at",
+      "start": 622.16,
+      "end": 622.32
+    },
+    {
+      "word": "makita",
+      "start": 622.32,
+      "end": 622.65
+    },
+    {
+      "word": "ninyong",
+      "start": 622.65,
+      "end": 622.98
+    },
+    {
+      "word": "kaya",
+      "start": 622.98,
+      "end": 623.26
+    },
+    {
+      "word": "ko",
+      "start": 623.26,
+      "end": 623.4
+    },
+    {
+      "word": "na",
+      "start": 623.4,
+      "end": 623.49
+    },
+    {
+      "word": "ring",
+      "start": 623.49,
+      "end": 623.58
+    },
+    {
+      "word": "magdala",
+      "start": 623.58,
+      "end": 623.94
+    },
+    {
+      "word": "ng",
+      "start": 623.94,
+      "end": 624.1
+    },
+    {
+      "word": "bigat.",
+      "start": 624.1,
+      "end": 624.48
+    },
+    {
+      "word": "Dahan-dahan",
+      "start": 625.02,
+      "end": 625.46
+    },
+    {
+      "word": "mong",
+      "start": 625.46,
+      "end": 625.9
+    },
+    {
+      "word": "inabot",
+      "start": 625.9,
+      "end": 626.32
+    },
+    {
+      "word": "ang",
+      "start": 626.32,
+      "end": 626.46
+    },
+    {
+      "word": "sarili",
+      "start": 626.46,
+      "end": 626.78
+    },
+    {
+      "word": "mong",
+      "start": 626.78,
+      "end": 626.98
+    },
+    {
+      "word": "plastic",
+      "start": 626.98,
+      "end": 627.34
+    },
+    {
+      "word": "bag",
+      "start": 627.34,
+      "end": 627.66
+    },
+    {
+      "word": "sa",
+      "start": 627.66,
+      "end": 627.88
+    },
+    {
+      "word": "tuyong",
+      "start": 627.88,
+      "end": 628.12
+    },
+    {
+      "word": "sulok,",
+      "start": 628.12,
+      "end": 628.6
+    },
+    {
+      "word": "at",
+      "start": 628.6,
+      "end": 629.1
+    },
+    {
+      "word": "inilabas",
+      "start": 629.1,
+      "end": 629.56
+    },
+    {
+      "word": "ang",
+      "start": 629.56,
+      "end": 629.68
+    },
+    {
+      "word": "mainit",
+      "start": 629.68,
+      "end": 630.02
+    },
+    {
+      "word": "pang",
+      "start": 630.02,
+      "end": 630.2
+    },
+    {
+      "word": "oven-roasted",
+      "start": 630.2,
+      "end": 630.88
+    },
+    {
+      "word": "na",
+      "start": 630.88,
+      "end": 631.1
+    },
+    {
+      "word": "manok",
+      "start": 631.1,
+      "end": 631.34
+    },
+    {
+      "word": "ng",
+      "start": 631.34,
+      "end": 631.46
+    },
+    {
+      "word": "Chooks-to-Go.",
+      "start": 631.46,
+      "end": 632.213
+    },
+    {
+      "word": "Walang",
+      "start": 632.213,
+      "end": 632.967
+    },
+    {
+      "word": "pagmamayabang,",
+      "start": 632.967,
+      "end": 633.72
+    },
+    {
+      "word": "pinunit",
+      "start": 634.2,
+      "end": 634.62
+    },
+    {
+      "word": "mo",
+      "start": 634.62,
+      "end": 634.74
+    },
+    {
+      "word": "ang",
+      "start": 634.74,
+      "end": 634.84
+    },
+    {
+      "word": "kalahati",
+      "start": 634.84,
+      "end": 635.36
+    },
+    {
+      "word": "at",
+      "start": 635.36,
+      "end": 635.52
+    },
+    {
+      "word": "iniabot",
+      "start": 635.52,
+      "end": 635.94
+    },
+    {
+      "word": "ito",
+      "start": 635.94,
+      "end": 636.1
+    },
+    {
+      "word": "sa",
+      "start": 636.1,
+      "end": 636.22
+    },
+    {
+      "word": "kanya.",
+      "start": 636.22,
+      "end": 636.48
+    },
+    {
+      "word": "Ngumiti",
+      "start": 637.24,
+      "end": 637.72
+    },
+    {
+      "word": "ang",
+      "start": 637.72,
+      "end": 637.86
+    },
+    {
+      "word": "tatay",
+      "start": 637.86,
+      "end": 638.2
+    },
+    {
+      "word": "mo",
+      "start": 638.2,
+      "end": 638.36
+    },
+    {
+      "word": "nang",
+      "start": 638.36,
+      "end": 638.48
+    },
+    {
+      "word": "may",
+      "start": 638.48,
+      "end": 638.66
+    },
+    {
+      "word": "pangingilid",
+      "start": 638.66,
+      "end": 639.34
+    },
+    {
+      "word": "ng",
+      "start": 639.34,
+      "end": 639.44
+    },
+    {
+      "word": "luha",
+      "start": 639.44,
+      "end": 639.8
+    },
+    {
+      "word": "sa",
+      "start": 639.8,
+      "end": 640.02
+    },
+    {
+      "word": "gilid",
+      "start": 640.02,
+      "end": 640.42
+    },
+    {
+      "word": "ng",
+      "start": 640.42,
+      "end": 640.52
+    },
+    {
+      "word": "mata",
+      "start": 640.52,
+      "end": 640.7
+    },
+    {
+      "word": "niya.",
+      "start": 640.7,
+      "end": 640.96
+    },
+    {
+      "word": "Tinanggap",
+      "start": 641.22,
+      "end": 641.6
+    },
+    {
+      "word": "niya",
+      "start": 641.6,
+      "end": 641.76
+    },
+    {
+      "word": "ito,",
+      "start": 641.76,
+      "end": 642.02
+    },
+    {
+      "word": "at",
+      "start": 642.02,
+      "end": 642.4
+    },
+    {
+      "word": "sa",
+      "start": 642.4,
+      "end": 642.52
+    },
+    {
+      "word": "gitna",
+      "start": 642.52,
+      "end": 642.76
+    },
+    {
+      "word": "ng",
+      "start": 642.76,
+      "end": 642.88
+    },
+    {
+      "word": "malakas",
+      "start": 642.88,
+      "end": 643.24
+    },
+    {
+      "word": "na",
+      "start": 643.24,
+      "end": 643.38
+    },
+    {
+      "word": "ulan,",
+      "start": 643.38,
+      "end": 643.64
+    },
+    {
+      "word": "dahan-dahan",
+      "start": 644.1,
+      "end": 644.45
+    },
+    {
+      "word": "niyang",
+      "start": 644.45,
+      "end": 644.8
+    },
+    {
+      "word": "binuksan",
+      "start": 644.8,
+      "end": 645.34
+    },
+    {
+      "word": "ang",
+      "start": 645.34,
+      "end": 645.5
+    },
+    {
+      "word": "maliit",
+      "start": 645.5,
+      "end": 645.8
+    },
+    {
+      "word": "na",
+      "start": 645.8,
+      "end": 645.96
+    },
+    {
+      "word": "lalagyan",
+      "start": 645.96,
+      "end": 646.38
+    },
+    {
+      "word": "ng",
+      "start": 646.38,
+      "end": 646.52
+    },
+    {
+      "word": "Andok's",
+      "start": 646.52,
+      "end": 646.88
+    },
+    {
+      "word": "sarsa",
+      "start": 646.88,
+      "end": 647.14
+    },
+    {
+      "word": "at",
+      "start": 647.14,
+      "end": 647.78
+    },
+    {
+      "word": "itinapat",
+      "start": 647.78,
+      "end": 648.16
+    },
+    {
+      "word": "ito",
+      "start": 648.16,
+      "end": 648.42
+    },
+    {
+      "word": "sa",
+      "start": 648.42,
+      "end": 648.54
+    },
+    {
+      "word": "pagitan",
+      "start": 648.54,
+      "end": 649.167
+    },
+    {
+      "word": "ninyo.",
+      "start": 649.167,
+      "end": 649.793
+    },
+    {
+      "word": "Isinawsaw",
+      "start": 649.793,
+      "end": 650.42
+    },
+    {
+      "word": "mo",
+      "start": 650.42,
+      "end": 650.54
+    },
+    {
+      "word": "ang",
+      "start": 650.54,
+      "end": 650.7
+    },
+    {
+      "word": "mainit",
+      "start": 650.7,
+      "end": 651.16
+    },
+    {
+      "word": "na",
+      "start": 651.16,
+      "end": 651.28
+    },
+    {
+      "word": "manok",
+      "start": 651.28,
+      "end": 651.52
+    },
+    {
+      "word": "ng",
+      "start": 651.52,
+      "end": 651.66
+    },
+    {
+      "word": "Chooks-to-Go",
+      "start": 651.66,
+      "end": 652.16
+    },
+    {
+      "word": "diretso",
+      "start": 652.16,
+      "end": 652.66
+    },
+    {
+      "word": "sa",
+      "start": 652.66,
+      "end": 652.76
+    },
+    {
+      "word": "paborito",
+      "start": 652.76,
+      "end": 653.18
+    },
+    {
+      "word": "mong",
+      "start": 653.18,
+      "end": 653.36
+    },
+    {
+      "word": "sarsa",
+      "start": 653.36,
+      "end": 653.64
+    },
+    {
+      "word": "ng",
+      "start": 653.64,
+      "end": 653.88
+    },
+    {
+      "word": "tatay",
+      "start": 653.88,
+      "end": 654.26
+    },
+    {
+      "word": "mo.",
+      "start": 654.26,
+      "end": 654.42
+    },
+    {
+      "word": "At",
+      "start": 654.84,
+      "end": 655.04
+    },
+    {
+      "word": "pagkagat",
+      "start": 655.04,
+      "end": 655.42
+    },
+    {
+      "word": "mo",
+      "start": 655.42,
+      "end": 655.56
+    },
+    {
+      "word": "rito,",
+      "start": 655.56,
+      "end": 655.82
+    },
+    {
+      "word": "sabay",
+      "start": 656.26,
+      "end": 656.46
+    },
+    {
+      "word": "kayong",
+      "start": 656.46,
+      "end": 656.68
+    },
+    {
+      "word": "natawa",
+      "start": 656.68,
+      "end": 656.92
+    },
+    {
+      "word": "nang",
+      "start": 656.92,
+      "end": 657.16
+    },
+    {
+      "word": "mahina",
+      "start": 657.16,
+      "end": 657.46
+    },
+    {
+      "word": "sa",
+      "start": 657.46,
+      "end": 657.64
+    },
+    {
+      "word": "kabila",
+      "start": 657.64,
+      "end": 657.92
+    },
+    {
+      "word": "ng",
+      "start": 657.92,
+      "end": 658.08
+    },
+    {
+      "word": "mga",
+      "start": 658.08,
+      "end": 658.22
+    },
+    {
+      "word": "luha.",
+      "start": 658.22,
+      "end": 658.6
+    },
+    {
+      "word": "Hindi",
+      "start": 659.1,
+      "end": 659.28
+    },
+    {
+      "word": "mo",
+      "start": 659.28,
+      "end": 659.5
+    },
+    {
+      "word": "na",
+      "start": 659.5,
+      "end": 659.58
+    },
+    {
+      "word": "maalala",
+      "start": 659.58,
+      "end": 660.02
+    },
+    {
+      "word": "kung",
+      "start": 660.02,
+      "end": 660.22
+    },
+    {
+      "word": "kailan",
+      "start": 660.22,
+      "end": 660.433
+    },
+    {
+      "word": "ka",
+      "start": 660.433,
+      "end": 660.647
+    },
+    {
+      "word": "huling",
+      "start": 660.647,
+      "end": 660.86
+    },
+    {
+      "word": "nakaramdam",
+      "start": 660.86,
+      "end": 661.38
+    },
+    {
+      "word": "ng",
+      "start": 661.38,
+      "end": 661.54
+    },
+    {
+      "word": "ganoong",
+      "start": 661.54,
+      "end": 661.76
+    },
+    {
+      "word": "kapayapaan",
+      "start": 661.76,
+      "end": 662.42
+    },
+    {
+      "word": "sa",
+      "start": 662.42,
+      "end": 662.52
+    },
+    {
+      "word": "dibdib",
+      "start": 662.52,
+      "end": 662.86
+    },
+    {
+      "word": "mo.",
+      "start": 662.86,
+      "end": 663.04
+    },
+    {
+      "word": "Doon",
+      "start": 663.04,
+      "end": 663.7
+    },
+    {
+      "word": "mo",
+      "start": 663.7,
+      "end": 663.82
+    },
+    {
+      "word": "narealize",
+      "start": 663.82,
+      "end": 664.26
+    },
+    {
+      "word": "ang",
+      "start": 664.26,
+      "end": 664.48
+    },
+    {
+      "word": "totoong",
+      "start": 664.48,
+      "end": 664.82
+    },
+    {
+      "word": "dahilan",
+      "start": 664.82,
+      "end": 665.14
+    },
+    {
+      "word": "na",
+      "start": 665.14,
+      "end": 665.52
+    },
+    {
+      "word": "hindi",
+      "start": 665.52,
+      "end": 665.72
+    },
+    {
+      "word": "laging",
+      "start": 665.72,
+      "end": 666.02
+    },
+    {
+      "word": "nakasulat",
+      "start": 666.02,
+      "end": 666.58
+    },
+    {
+      "word": "sa",
+      "start": 666.58,
+      "end": 666.7
+    },
+    {
+      "word": "mga",
+      "start": 666.7,
+      "end": 666.86
+    },
+    {
+      "word": "business",
+      "start": 666.86,
+      "end": 667.12
+    },
+    {
+      "word": "book.",
+      "start": 667.12,
+      "end": 667.48
+    },
+    {
+      "word": "Bakit",
+      "start": 667.78,
+      "end": 668.08
+    },
+    {
+      "word": "nga",
+      "start": 668.08,
+      "end": 668.22
+    },
+    {
+      "word": "ba",
+      "start": 668.22,
+      "end": 668.38
+    },
+    {
+      "word": "hindi",
+      "start": 668.38,
+      "end": 668.6
+    },
+    {
+      "word": "kailanman",
+      "start": 668.6,
+      "end": 669.15
+    },
+    {
+      "word": "tuluyang",
+      "start": 669.15,
+      "end": 669.7
+    },
+    {
+      "word": "nagpalubog",
+      "start": 669.7,
+      "end": 670.3
+    },
+    {
+      "word": "sa",
+      "start": 670.3,
+      "end": 670.44
+    },
+    {
+      "word": "isa",
+      "start": 670.44,
+      "end": 670.62
+    },
+    {
+      "word": "ang",
+      "start": 670.62,
+      "end": 671.04
+    },
+    {
+      "word": "Chooks-to-Go",
+      "start": 671.04,
+      "end": 671.64
+    },
+    {
+      "word": "at",
+      "start": 671.64,
+      "end": 671.84
+    },
+    {
+      "word": "Andok's",
+      "start": 671.84,
+      "end": 672.24
+    },
+    {
+      "word": "sa",
+      "start": 672.24,
+      "end": 672.58
+    },
+    {
+      "word": "loob",
+      "start": 672.58,
+      "end": 672.84
+    },
+    {
+      "word": "ng",
+      "start": 672.84,
+      "end": 672.94
+    },
+    {
+      "word": "mahigit",
+      "start": 672.94,
+      "end": 673.32
+    },
+    {
+      "word": "isang",
+      "start": 673.32,
+      "end": 673.56
+    },
+    {
+      "word": "dekada?",
+      "start": 673.56,
+      "end": 673.98
+    },
+    {
+      "word": "Kasi",
+      "start": 674.66,
+      "end": 674.98
+    },
+    {
+      "word": "hindi",
+      "start": 674.98,
+      "end": 675.22
+    },
+    {
+      "word": "pala",
+      "start": 675.22,
+      "end": 675.48
+    },
+    {
+      "word": "iisang",
+      "start": 675.48,
+      "end": 675.86
+    },
+    {
+      "word": "oras",
+      "start": 675.86,
+      "end": 676.12
+    },
+    {
+      "word": "sa",
+      "start": 676.12,
+      "end": 676.3
+    },
+    {
+      "word": "buhay",
+      "start": 676.3,
+      "end": 676.54
+    },
+    {
+      "word": "ng",
+      "start": 676.54,
+      "end": 676.66
+    },
+    {
+      "word": "Pinoy",
+      "start": 676.66,
+      "end": 677.04
+    },
+    {
+      "word": "ang",
+      "start": 677.04,
+      "end": 677.22
+    },
+    {
+      "word": "pinaglalabanan",
+      "start": 677.22,
+      "end": 678.08
+    },
+    {
+      "word": "nila.",
+      "start": 678.08,
+      "end": 678.26
+    },
+    {
+      "word": "Ang",
+      "start": 678.86,
+      "end": 679.0
+    },
+    {
+      "word": "Chooks-to-Go",
+      "start": 679.0,
+      "end": 679.68
+    },
+    {
+      "word": "ay",
+      "start": 679.68,
+      "end": 679.86
+    },
+    {
+      "word": "madalas",
+      "start": 679.86,
+      "end": 680.26
+    },
+    {
+      "word": "naging",
+      "start": 680.26,
+      "end": 680.46
+    },
+    {
+      "word": "kakampi",
+      "start": 680.46,
+      "end": 681.0
+    },
+    {
+      "word": "ng",
+      "start": 681.0,
+      "end": 681.1
+    },
+    {
+      "word": "mga",
+      "start": 681.1,
+      "end": 681.28
+    },
+    {
+      "word": "pagod",
+      "start": 681.28,
+      "end": 681.94
+    },
+    {
+      "word": "na",
+      "start": 681.94,
+      "end": 682.08
+    },
+    {
+      "word": "taong",
+      "start": 682.08,
+      "end": 682.3
+    },
+    {
+      "word": "gusto",
+      "start": 682.3,
+      "end": 682.52
+    },
+    {
+      "word": "ng",
+      "start": 682.52,
+      "end": 682.7
+    },
+    {
+      "word": "mabilis",
+      "start": 682.7,
+      "end": 683.24
+    },
+    {
+      "word": "at",
+      "start": 683.24,
+      "end": 683.42
+    },
+    {
+      "word": "masarap",
+      "start": 683.42,
+      "end": 683.84
+    },
+    {
+      "word": "na",
+      "start": 683.84,
+      "end": 683.94
+    },
+    {
+      "word": "hapunan",
+      "start": 683.94,
+      "end": 684.34
+    },
+    {
+      "word": "pag-uwi",
+      "start": 684.34,
+      "end": 684.78
+    },
+    {
+      "word": "galing",
+      "start": 684.78,
+      "end": 685.08
+    },
+    {
+      "word": "trabaho.",
+      "start": 685.08,
+      "end": 685.62
+    },
+    {
+      "word": "Samantalang",
+      "start": 685.62,
+      "end": 687.02
+    },
+    {
+      "word": "ang",
+      "start": 687.02,
+      "end": 687.12
+    },
+    {
+      "word": "Andok's",
+      "start": 687.12,
+      "end": 687.52
+    },
+    {
+      "word": "ay",
+      "start": 687.52,
+      "end": 687.68
+    },
+    {
+      "word": "naging",
+      "start": 687.68,
+      "end": 687.84
+    },
+    {
+      "word": "bahagi",
+      "start": 687.84,
+      "end": 688.32
+    },
+    {
+      "word": "na",
+      "start": 688.32,
+      "end": 688.46
+    },
+    {
+      "word": "ng",
+      "start": 688.46,
+      "end": 688.58
+    },
+    {
+      "word": "klasikong",
+      "start": 688.58,
+      "end": 689.02
+    },
+    {
+      "word": "alaala,",
+      "start": 689.02,
+      "end": 689.54
+    },
+    {
+      "word": "ng",
+      "start": 689.54,
+      "end": 690.08
+    },
+    {
+      "word": "Weekend",
+      "start": 690.08,
+      "end": 690.61
+    },
+    {
+      "word": "salu-salo,",
+      "start": 690.61,
+      "end": 691.14
+    },
+    {
+      "word": "at",
+      "start": 691.14,
+      "end": 691.52
+    },
+    {
+      "word": "ng",
+      "start": 691.52,
+      "end": 691.64
+    },
+    {
+      "word": "paboritong",
+      "start": 691.64,
+      "end": 692.2
+    },
+    {
+      "word": "sawsawang",
+      "start": 692.2,
+      "end": 692.76
+    },
+    {
+      "word": "nakagisnan",
+      "start": 692.76,
+      "end": 693.3
+    },
+    {
+      "word": "ng",
+      "start": 693.3,
+      "end": 693.46
+    },
+    {
+      "word": "bawat",
+      "start": 693.46,
+      "end": 693.7
+    },
+    {
+      "word": "henerasyon.",
+      "start": 693.7,
+      "end": 694.04
+    },
+    {
+      "word": "Magkatapat",
+      "start": 694.68,
+      "end": 695.16
+    },
+    {
+      "word": "man",
+      "start": 695.16,
+      "end": 695.32
+    },
+    {
+      "word": "sila",
+      "start": 695.32,
+      "end": 695.56
+    },
+    {
+      "word": "sa",
+      "start": 695.56,
+      "end": 695.7
+    },
+    {
+      "word": "bawat",
+      "start": 695.7,
+      "end": 696.02
+    },
+    {
+      "word": "kanto",
+      "start": 696.02,
+      "end": 696.32
+    },
+    {
+      "word": "ng",
+      "start": 696.32,
+      "end": 696.46
+    },
+    {
+      "word": "bansa,",
+      "start": 696.46,
+      "end": 696.78
+    },
+    {
+      "word": "hindi",
+      "start": 697.22,
+      "end": 697.42
+    },
+    {
+      "word": "nila",
+      "start": 697.42,
+      "end": 697.64
+    },
+    {
+      "word": "kailangang",
+      "start": 697.64,
+      "end": 698.02
+    },
+    {
+      "word": "burahin",
+      "start": 698.02,
+      "end": 698.52
+    },
+    {
+      "word": "ang",
+      "start": 698.52,
+      "end": 698.62
+    },
+    {
+      "word": "isa't",
+      "start": 698.62,
+      "end": 698.92
+    },
+    {
+      "word": "isa",
+      "start": 698.92,
+      "end": 699.12
+    },
+    {
+      "word": "para",
+      "start": 699.12,
+      "end": 699.48
+    },
+    {
+      "word": "manalo.",
+      "start": 699.48,
+      "end": 699.94
+    },
+    {
+      "word": "Dahil",
+      "start": 700.34,
+      "end": 700.56
+    },
+    {
+      "word": "sa",
+      "start": 700.56,
+      "end": 700.68
+    },
+    {
+      "word": "dulo",
+      "start": 700.68,
+      "end": 700.9
+    },
+    {
+      "word": "ng",
+      "start": 700.9,
+      "end": 701.02
+    },
+    {
+      "word": "bawat",
+      "start": 701.02,
+      "end": 701.32
+    },
+    {
+      "word": "nakakapagod",
+      "start": 701.32,
+      "end": 701.92
+    },
+    {
+      "word": "na",
+      "start": 701.92,
+      "end": 702.0
+    },
+    {
+      "word": "araw,",
+      "start": 702.0,
+      "end": 702.4
+    },
+    {
+      "word": "ang",
+      "start": 702.66,
+      "end": 702.72
+    },
+    {
+      "word": "totoong",
+      "start": 702.72,
+      "end": 703.06
+    },
+    {
+      "word": "panalo",
+      "start": 703.06,
+      "end": 703.5
+    },
+    {
+      "word": "ay",
+      "start": 703.5,
+      "end": 703.66
+    },
+    {
+      "word": "hindi",
+      "start": 703.66,
+      "end": 703.9
+    },
+    {
+      "word": "kung",
+      "start": 703.9,
+      "end": 704.1
+    },
+    {
+      "word": "anong",
+      "start": 704.1,
+      "end": 704.32
+    },
+    {
+      "word": "logo",
+      "start": 704.32,
+      "end": 704.7
+    },
+    {
+      "word": "ang",
+      "start": 704.7,
+      "end": 704.9
+    },
+    {
+      "word": "nakasabit",
+      "start": 704.9,
+      "end": 705.44
+    },
+    {
+      "word": "sa",
+      "start": 705.44,
+      "end": 705.6
+    },
+    {
+      "word": "labas",
+      "start": 705.6,
+      "end": 705.84
+    },
+    {
+      "word": "ng",
+      "start": 705.84,
+      "end": 705.98
+    },
+    {
+      "word": "pinto,",
+      "start": 705.98,
+      "end": 706.4
+    },
+    {
+      "word": "kundi",
+      "start": 706.74,
+      "end": 706.98
+    },
+    {
+      "word": "kung",
+      "start": 706.98,
+      "end": 707.08
+    },
+    {
+      "word": "sino",
+      "start": 707.08,
+      "end": 707.36
+    },
+    {
+      "word": "ang",
+      "start": 707.36,
+      "end": 707.54
+    },
+    {
+      "word": "kasama",
+      "start": 707.54,
+      "end": 707.9
+    },
+    {
+      "word": "mong",
+      "start": 707.9,
+      "end": 708.08
+    },
+    {
+      "word": "kumakain",
+      "start": 708.08,
+      "end": 708.6
+    },
+    {
+      "word": "sa",
+      "start": 708.6,
+      "end": 708.78
+    },
+    {
+      "word": "loob.",
+      "start": 708.78,
+      "end": 709.12
+    },
+    {
+      "word": "Tumila",
+      "start": 709.12,
+      "end": 710.12
+    },
+    {
+      "word": "na",
+      "start": 710.12,
+      "end": 710.26
+    },
+    {
+      "word": "rin",
+      "start": 710.26,
+      "end": 710.4
+    },
+    {
+      "word": "sa",
+      "start": 710.4,
+      "end": 710.52
+    },
+    {
+      "word": "wakas",
+      "start": 710.52,
+      "end": 710.71
+    },
+    {
+      "word": "ang",
+      "start": 710.71,
+      "end": 710.9
+    },
+    {
+      "word": "ulan.",
+      "start": 710.9,
+      "end": 711.18
+    },
+    {
+      "word": "Sabay",
+      "start": 711.52,
+      "end": 711.76
+    },
+    {
+      "word": "kayong",
+      "start": 711.76,
+      "end": 711.96
+    },
+    {
+      "word": "tumayo",
+      "start": 711.96,
+      "end": 712.32
+    },
+    {
+      "word": "ng",
+      "start": 712.32,
+      "end": 712.48
+    },
+    {
+      "word": "tatay",
+      "start": 712.48,
+      "end": 712.88
+    },
+    {
+      "word": "mo,",
+      "start": 712.88,
+      "end": 713.04
+    },
+    {
+      "word": "bitbit",
+      "start": 713.34,
+      "end": 713.7
+    },
+    {
+      "word": "ang",
+      "start": 713.7,
+      "end": 713.88
+    },
+    {
+      "word": "natirang",
+      "start": 713.88,
+      "end": 714.24
+    },
+    {
+      "word": "pagkain",
+      "start": 714.24,
+      "end": 714.7
+    },
+    {
+      "word": "sa",
+      "start": 714.7,
+      "end": 714.9
+    },
+    {
+      "word": "ilalim",
+      "start": 714.9,
+      "end": 715.26
+    },
+    {
+      "word": "ng",
+      "start": 715.26,
+      "end": 715.38
+    },
+    {
+      "word": "iisang",
+      "start": 715.38,
+      "end": 715.78
+    },
+    {
+      "word": "payong,",
+      "start": 715.78,
+      "end": 716.22
+    },
+    {
+      "word": "at",
+      "start": 716.22,
+      "end": 716.62
+    },
+    {
+      "word": "tahimik",
+      "start": 716.62,
+      "end": 717.06
+    },
+    {
+      "word": "na",
+      "start": 717.06,
+      "end": 717.14
+    },
+    {
+      "word": "naglakad",
+      "start": 717.14,
+      "end": 717.58
+    },
+    {
+      "word": "pauwi",
+      "start": 717.58,
+      "end": 717.98
+    },
+    {
+      "word": "sa",
+      "start": 717.98,
+      "end": 718.1
+    },
+    {
+      "word": "bahay.",
+      "start": 718.1,
+      "end": 718.42
+    },
+    {
+      "word": "Sa",
+      "start": 718.76,
+      "end": 718.88
+    },
+    {
+      "word": "likod",
+      "start": 718.88,
+      "end": 719.2
+    },
+    {
+      "word": "ninyo,",
+      "start": 719.2,
+      "end": 719.58
+    },
+    {
+      "word": "kumikislap",
+      "start": 719.78,
+      "end": 720.26
+    },
+    {
+      "word": "pa",
+      "start": 720.26,
+      "end": 720.44
+    },
+    {
+      "word": "rin",
+      "start": 720.44,
+      "end": 720.58
+    },
+    {
+      "word": "sa",
+      "start": 720.58,
+      "end": 720.72
+    },
+    {
+      "word": "basang",
+      "start": 720.72,
+      "end": 721.04
+    },
+    {
+      "word": "kalsada",
+      "start": 721.04,
+      "end": 721.66
+    },
+    {
+      "word": "ang",
+      "start": 721.66,
+      "end": 721.86
+    },
+    {
+      "word": "dalawang",
+      "start": 721.86,
+      "end": 722.22
+    },
+    {
+      "word": "magkatapat",
+      "start": 722.22,
+      "end": 722.72
+    },
+    {
+      "word": "na",
+      "start": 722.72,
+      "end": 722.9
+    },
+    {
+      "word": "ilaw",
+      "start": 722.9,
+      "end": 723.3
+    },
+    {
+      "word": "sa",
+      "start": 723.3,
+      "end": 723.46
+    },
+    {
+      "word": "kanto.",
+      "start": 723.46,
+      "end": 723.86
+    },
+    {
+      "word": "Magkaiba",
+      "start": 724.42,
+      "end": 724.9
+    },
+    {
+      "word": "ng",
+      "start": 724.9,
+      "end": 725.08
+    },
+    {
+      "word": "kulay.",
+      "start": 725.08,
+      "end": 725.54
+    },
+    {
+      "word": "Magkaiba",
+      "start": 726.22,
+      "end": 726.86
+    },
+    {
+      "word": "ng",
+      "start": 726.86,
+      "end": 727.06
+    },
+    {
+      "word": "timpla.",
+      "start": 727.06,
+      "end": 727.54
+    },
+    {
+      "word": "Pero",
+      "start": 728.38,
+      "end": 728.66
+    },
+    {
+      "word": "parehong",
+      "start": 728.66,
+      "end": 729.08
+    },
+    {
+      "word": "ilaw",
+      "start": 729.08,
+      "end": 729.52
+    },
+    {
+      "word": "na",
+      "start": 729.52,
+      "end": 729.6
+    },
+    {
+      "word": "matagal",
+      "start": 729.6,
+      "end": 730.06
+    },
+    {
+      "word": "nang",
+      "start": 730.06,
+      "end": 730.16
+    },
+    {
+      "word": "nagdadala",
+      "start": 730.16,
+      "end": 730.8
+    },
+    {
+      "word": "ng",
+      "start": 730.8,
+      "end": 730.94
+    },
+    {
+      "word": "mainit",
+      "start": 730.94,
+      "end": 731.36
+    },
+    {
+      "word": "na",
+      "start": 731.36,
+      "end": 731.46
+    },
+    {
+      "word": "hapunan",
+      "start": 731.46,
+      "end": 731.94
+    },
+    {
+      "word": "sa",
+      "start": 731.94,
+      "end": 732.12
+    },
+    {
+      "word": "bawat",
+      "start": 732.12,
+      "end": 732.5
+    },
+    {
+      "word": "tahanang",
+      "start": 732.5,
+      "end": 732.88
+    },
+    {
+      "word": "Pilipino.",
+      "start": 732.88,
+      "end": 733.42
+    }
+  ]
+}

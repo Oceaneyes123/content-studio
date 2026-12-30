@@ -5,7 +5,7 @@ description: Audit Unwritten Stories exports for storytelling, choreography, con
 
 # Unwritten Stories — quality review
 
-For low-poly characters, compare against the approved in-engine cast. Check facial resets, skinned clothing, feet and fingers at contacts, including reverse seeks.
+For `urban-clay-diorama` characters, compare against the approved in-engine clay cast (soft-matte vinyl/clay PBR, zero black ink outlines, glossy catchlight oval eyes, FK joint integrity, grounded contact shadows). Check facial expression resets, clothing, feet and 4-fingered clay hands at contacts, including reverse seeks.
 
 Compare the actual export with the approved board. Run shared tests and HyperFrames check. Record dependency versions, timing hashes, exact render and missing checks. Test forward, backward and random seeks. Inspect every shot, adjacent cut frames, before/contact/after frames, and mandatory **24fps burst strips (`0.5–1.0s` windows)** covering walk starts/stops, turns, seated transitions, and prop contacts (never rely on single shot-midpoint stills `u = 0.5` alone). Project critical targets and test declared bounds, hand distances, planted feet and ownership. Review intersections visually even when proxies pass. Inspect rendered contact sheets by eye for hero prop readability, device/UI occlusion, character headroom, caption clearance, and walk-path obstacle clearance; treat passing automated scripts as necessary but not sufficient.
 

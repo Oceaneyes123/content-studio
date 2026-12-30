@@ -12,7 +12,11 @@ Write what each spouse wants, what one claims and what the camera catches them d
 
 Rotate household chores, deliveries, money, food, work, phones, in-laws and travel. Vary who wins and how. If removing the costumes leaves no recognizable human behavior, rewrite the premise.
 
-Aim for eight visual beats across two 10-second clips. Write every cut, angle, move and sound cue directly into the timed Flow prompts. A cut or transition every 2–3 seconds should redirect attention or reveal something new. Adjust for comic timing. Give each pitch a timed sequence and a short caption that invites recognition without spoiling the ending.
+Aim for three or four major beats per 10-second clip. Write every cut, angle, move and sound cue directly into the timed Flow prompts. A cut or transition every 2–3 seconds should redirect attention or reveal something new. Adjust for comic timing. Give each pitch a timed sequence and a short caption that invites recognition without spoiling the ending.
+
+Write the silent proof of the punchline first. If a dog calls the wreckage a low table, the audience must see a level surface at floor height before the line. Establish the same object's shape and scale early. Choose one distinctive detail viewers can follow across cuts.
+
+Act out the business with two forepaws. Track which paw is free, where the weight rests, what makes the object move and where it lands. Give a dog a ledge to park a bowl before pulling a lever with both paws. Move the bowl clear before a splash if an empty bowl is part of the joke. Keep the other dog's dessert supported and visible through the final look.
 
 | Seconds | Plot | Example direction |
 | --- | --- | --- |
@@ -25,7 +29,9 @@ Aim for eight visual beats across two 10-second clips. Write every cut, angle, m
 | 15–17.5 | Land the excuse | Snap to her face for “Shipping was free.” |
 | 17.5–20 | Let the audience react | Cut to his silent stare, another doorbell rings |
 
-Plan the join before writing the prompts. List each dog's position, clothing, prop ownership, lighting and camera angle. Keep the action possible within one vertical two-shot. A short line can sharpen the gag. Preserve approved dialogue verbatim. In a separate script keep only spoken words under `## Narration`. Put shot directions, pauses, sound cues and captions outside it. In `shots.json` use `action` for visible behavior and `audio` for synchronized sound and any quoted dialogue.
+Plan the join before writing the prompts. Compose the last second of A as a stable vertical two-shot with both dogs, key props and their supports readable. Record the exact pose, accessories, eyelines, lighting, camera side and prop states in the [continuity plan](../../../channels/pawverse/README.md#continuity-in-shotsjson). Begin B there. Allow 1.5–2 seconds for the final look when timing permits.
+
+A short line can sharpen the gag. Preserve approved dialogue verbatim. In a separate script keep only spoken words under `## Narration`. Put shot directions, pauses, sound cues and captions outside it. In `shots.json` use `action` for visible behavior, `audio` for the overall sound plan and each beat's `sound` for synchronized cues and quoted dialogue.
 
 **Example from Episode 003.** A husband snores through a game. His wife waits for the next snore and taps the remote. The screen glow dies. He bolts upright, protests “Hey! I was watching that!” and turns it back on. He immediately snores again. His wife stares at the camera.
 

@@ -6,6 +6,11 @@ import {
   calculateEpisodeMetadata as calculateAsoMetadata,
 } from './videos/01-bakit-umiikot-ang-aso-bago-matulog/Episode';
 import asoProps from './videos/01-bakit-umiikot-ang-aso-bago-matulog/preview.json';
+import {
+  Episode as AndoksAtChooksToGo,
+  calculateEpisodeMetadata as calculateAndoksMetadata,
+} from './videos/03-andoks-at-chooks-to-go/Episode';
+import andoksProps from './videos/03-andoks-at-chooks-to-go/preview.json';
 
 function Shot({ create }) {
   const ref = useRef(null);
@@ -31,6 +36,16 @@ function StorybookPreview() {
 
 registerRoot(() => (
   <>
+    <Composition
+      id="AndoksAtChooksToGo"
+      component={AndoksAtChooksToGo}
+      width={1080}
+      height={1920}
+      fps={30}
+      durationInFrames={Math.ceil(andoksProps.seconds * 30)}
+      defaultProps={andoksProps}
+      calculateMetadata={calculateAndoksMetadata}
+    />
     <Composition
       id="BakitUmiikotAngAso"
       component={BakitUmiikotAngAso}

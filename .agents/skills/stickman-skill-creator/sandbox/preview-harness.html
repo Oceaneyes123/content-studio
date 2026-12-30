@@ -219,8 +219,16 @@
         titleBannerEl.style.display = 'none';
         wordCaptionEl.style.display = 'block';
         wordCaptionEl.textContent = cap.text || '';
-        const fontSize = Math.round(Math.min(width, height) * 0.106);
+        const fontSize = cap.fontSize
+          ? Math.round(Math.min(width, height) * cap.fontSize)
+          : Math.round(Math.min(width, height) * 0.106);
         wordCaptionEl.style.fontSize = `${fontSize}px`;
+        wordCaptionEl.style.whiteSpace = cap.wrap ? 'normal' : 'nowrap';
+        wordCaptionEl.style.maxWidth = cap.wrap ? '86%' : 'none';
+        wordCaptionEl.style.bottom = cap.bottom || '18%';
+        wordCaptionEl.style.webkitTextStroke = cap.strokeWidth
+          ? `${cap.strokeWidth}px #1A102B`
+          : '15px #1A102B';
         wordCaptionEl.style.transform = `translateX(-50%) scale(${scale.toFixed(4)})`;
       }
     }

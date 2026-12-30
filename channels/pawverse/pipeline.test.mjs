@@ -16,6 +16,21 @@ async function withTempDir(fn) {
   }
 }
 
+async function directEpisode({ starter, shotsPath }) {
+  starter.continuity = {
+    cast: 'Tiny fawn Chihuahua Chuwy in red and large black-and-tan Rottweiler Rotty in blue.',
+    props: 'One round woven basket with a red handle belongs to Rotty.',
+    geography: 'Sofa left, basket right, seen from the door.',
+    handoff: 'Both dogs visible. Rotty pins the handle to the floor with his left paw.',
+    payoff: 'Chuwy sleeps inside the basket as Rotty looks at camera.',
+  };
+  for (const shot of starter.shots) {
+    shot.action = shot.role;
+    for (const beat of shot.beats) beat.action = `Rotty watches Chuwy at ${beat.start}s`;
+  }
+  await writeFile(shotsPath, JSON.stringify(starter));
+}
+
 test('initEpisode and compileEpisode build Omni 1.2 360p flow queue and starter edit.json', async () => {
   await withTempDir(async (dir) => {
     const init = await initEpisode(dir, 'Chihuahua steals Rottweiler sofa');
@@ -24,6 +39,8 @@ test('initEpisode and compileEpisode build Omni 1.2 360p flow queue and starter 
 
     // Prevent accidental overwrite on second init.
     await assert.rejects(() => initEpisode(dir, 'Duplicate'));
+    await assert.rejects(() => compileEpisode(dir), /continuity.cast/);
+    await directEpisode(init);
 
     const compiled = await compileEpisode(dir);
     assert.ok(existsSync(compiled.queuePath));
@@ -38,7 +55,14 @@ test('initEpisode and compileEpisode build Omni 1.2 360p flow queue and starter 
     assert.deepEqual(queue.shots.map(s => s.durationHint), [10, 10]);
     assert.equal(queue.shots[1].startFrameFrom, queue.shots[0].outputFile);
     const [setup, continuation] = queue.shots;
+    const { cast, props, geography, handoff, payoff } = init.starter.continuity;
+    assert.ok(!setup.prompt.includes(payoff));
+    assert.ok(continuation.prompt.includes(payoff));
+    assert.ok(setup.prompt.indexOf(handoff) > setup.prompt.indexOf('7.5–10s'));
+    assert.ok(continuation.prompt.indexOf(handoff) < continuation.prompt.indexOf('0–'));
+    assert.doesNotMatch(setup.prompt, /no collar/);
     for (const shot of queue.shots) {
+      for (const detail of [cast, props, geography, handoff]) assert.ok(shot.prompt.includes(detail));
       assert.match(shot.prompt, /coat length, markings and relative size/);
       assert.match(shot.prompt, /exact clothing, colors, patterns and accessories/);
     }
@@ -80,9 +104,27 @@ test('initEpisode and compileEpisode build Omni 1.2 360p flow queue and starter 
   });
 });
 
+test('incomplete direction cannot replace a queue and legacy shots keep their defaults', async () => {
+  await withTempDir(async dir => {
+    const init = await initEpisode(dir, 'Basket');
+    await directEpisode(init);
+    const { starter, shotsPath } = init;
+    starter.shots[1].beats[2].action = 'TODO: finish the gag';
+    await writeFile(shotsPath, JSON.stringify(starter));
+    await assert.rejects(() => compileEpisode(dir), /TODO directions in shot_02/);
+    assert.equal(existsSync(join(dir, 'flow-queue.json')), false);
+    delete starter.continuity;
+    for (const shot of starter.shots) delete shot.beats;
+    await writeFile(shotsPath, JSON.stringify(starter));
+    const { queue } = await compileEpisode(dir);
+    assert.match(queue.shots[0].prompt, /no collar/);
+    assert.match(queue.shots[1].prompt, /Lock the camera/);
+  });
+});
+
 test('flow-runner dry-run skips already downloaded clips and rejects non-Flow URLs', async () => {
   await withTempDir(async (dir) => {
-    await initEpisode(dir, 'Tiny bed standoff');
+    await directEpisode(await initEpisode(dir, 'Tiny bed standoff'));
     await compileEpisode(dir);
     await writeFile(join(dir, 'clips', 'shot_01.mp4'), Buffer.from('existing'));
 
@@ -109,6 +151,7 @@ test('paired GPU export preserves last frame, cut order and 600 frames', {
   await withTempDir(async dir => {
     const { starter, shotsPath } = await initEpisode(dir, 'test');
     delete starter.downloadResolution;
+    delete starter.continuity;
     for (const shot of starter.shots) delete shot.beats;
     await writeFile(shotsPath, JSON.stringify(starter));
     const { queue } = await compileEpisode(dir);
