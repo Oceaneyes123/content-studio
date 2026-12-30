@@ -5,7 +5,7 @@ const navy=0x3a546b;
 const chrome=0x788995;
 const grantStyle={jacket:0x775241,shirt:0xd0b69a,pants:0x594d47,hair:0x5d514b,hairAccent:0x867d77,skin:0xb1825e,beard:false};
 const neilStyle={jacket:0x39516a,shirt:0x435e75,pants:0x293647,skin:0xa57656,hair:0x2d2928,hairAccent:0x595950};
-const inspectorStyle={jacket:0xa85c55,shirt:0xd8b6a7,pants:0x6d5360,skin:0xcd9676,hair:0x503439,hairAccent:0x906e62};
+const inspectorStyle={jacket:0xcd7541,shirt:0xd8b6a7,pants:0x6d5360,skin:0xcd9676,hair:0x503439,hairAccent:0x906e62};
 
 function monitor(parent,x,y,z,w,label) {
   const item=group(parent,x,y,z);
@@ -22,9 +22,9 @@ function signal(parent,x,y,z) {
   box(light,0x3a4c54,0,0,0,.26,.13,.092);
   const face=box(light,0xdca84c,0,0,.049,.207,.085,.018);
   face.material=face.material.clone();
-  const glow=bulb(light,0,0,.12,0xffb75b,3.3,2.1);
+  const glow=bulb(light,0,0,.12,0x65a8e1,3.3,2.1);
   return {set(green,lit=true) {
-    const color=green?0x68c293:0xe5a83c;
+    const color=green?0x68c293:0x61a9e5;
     face.material.color.setHex(lit?color:0x526364);
     face.material.emissive.setHex(lit?color:0x111717);
     face.material.emissiveIntensity=lit?.93:.22;
@@ -56,8 +56,8 @@ export function station() {
   box(desk,0x3d5768,0,.47,.062,2.15,.68,.12);
   const guardChair=seat(world,-.89,.46,0x394c59);
   const primary=monitor(world,-.034,1.33,-.46,1.14,"CAM 01   •   OBSERVATION ROOM");
-  const left=monitor(world,-1.08,1.35,-.43,1.08,"DESK CAMERA   •   02:20");
-  const right=monitor(world,.036,1.35,-.43,1.08,"CORRIDOR CAMERA   •   02:20");
+  const left=monitor(world,-1.08,1.35,-.43,1.08,"DESK CAMERA");
+  const right=monitor(world,.036,1.35,-.43,1.08,"RELIEF DESK");
   const beacon=signal(world,-.49,2.08,-1.51);
   const direction=paper(world,-1.82,1.71,-1.597,.93,.30,["AMBER  •  FACE THE WALL","20 SECONDS"],"#465e68","#f5d594",66);
   direction.rotation.y=.05;
@@ -66,11 +66,11 @@ export function station() {
   const log=paper(world,-.75,1.11,.066,.54,.34,["RELIEF LOG","NIGHTS 1–5   G. COLE"],"#d6c9b3","#48433d",84);
   const unsigned=paper(world,-.59,1.12,.075,.64,.40,["ROOM CHECK","EMPTY ☑","G. COLE  •  BUTTON CHECK"],"#e5d6b8","#51423d",58);
   const signed=paper(world,-.59,1.12,.075,.69,.42,["ONE PERSON IN ROOM","RELIEF UNVERIFIED","N. WARD"],"#d6dbc9","#38534e",68);
-  const envelope=paper(world,-1.23,1.082,.026,.46,.275,["6-NIGHT BONUS"],"#cdb08a","#664a42",88);
+  const envelope=paper(world,-1.23,1.082,.026,.46,.275,["7-NIGHT BONUS"],"#cdb08a","#664a42",88);
   const folder=group(world,.93,1.12,-1.05);
   box(folder,0x805e43,0,0,0,.43,.32,.043);
   box(folder,0xbb9a75,-.164,.151,.025,.108,.052,.010);
-  const clock=sign(world,["02:20"],{x:.32,y:2.04,z:-1.58,w:.46,h:.20,bg:"#2b3a43",fg:"#d9deb0",font:165});
+  const clock=sign(world,["04:00"],{x:.32,y:2.04,z:-1.58,w:.46,h:.20,bg:"#2b3a43",fg:"#d9deb0",font:165});
   const neil=character(world,"guard",neilStyle);
   const grant=character(world,"dad",grantStyle);
   const inspector=character(world,"mom",inspectorStyle);
@@ -87,7 +87,7 @@ export function emptyRoom() {
   const wash=bulb(world,-.07,2.59,-.80,0xdcecff,17,4.8);
   box(world,0x768b8d,1.37,1.33,-1.708,.84,2.38,.064);
   box(world,0x627980,1.37,2.42,-1.666,.92,.13,.056);
-  const furniture=seat(world,.39,-.96,0x667580);
+  const furniture=seat(world,.39,-.96,0xd5d9d5);
   for(const z of [-1.25,-.65]) box(world,0xbdbf9d,.38,.016,z,.57,.01,.025);
   for(const x of [.09,.67]) box(world,0xbdbf9d,x,.016,-.95,.025,.01,.61);
   const lady=character(world,"mom",inspectorStyle);
@@ -135,7 +135,7 @@ export function home() {
   const bench=table(world,-.85,-.72,2.03,.73,0x8a6454,.90);
   bulb(world,-1.10,2.06,-1.00,0xffbb6d,17,4.4);
   cylinder(world,0xd0a378,-1.10,2.19,-1.01,.115,.29,.25,10);
-  const wishlist=paper(world,-.85,1.26,-.36,.66,.38,["JO'S BIKE COURSE","BASIC TOOL KIT","GREEN-HANDLED WRENCH"],"#eddbb1","#5f5748",64);
+  const wishlist=paper(world,-.85,1.26,-.36,.66,.38,["AIRCRAFT MAINTENANCE","JO’S TOOL LIST","BORROWED WRENCHES"],"#eddbb1","#5f5748",64);
   const wrench=group(world,-.79,.963,-.59);
   box(wrench,0x708b68,.04,0,0,.257,.039,.043);
   box(wrench,0x9a9e97,.179,0,0,.118,.028,.032);

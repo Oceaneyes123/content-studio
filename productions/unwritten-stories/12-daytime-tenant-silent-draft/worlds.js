@@ -1,4 +1,4 @@
-import { ease, mix, mount } from "../_silent-preview/player.js";
+import { ease, mix } from "../_silent-preview/player.js";
 import { hide, stick, walk } from "../_silent-preview/stage.js";
 import { rental, shiftStop } from "./sets.js";
 
@@ -237,4 +237,4 @@ function draw(state) {
   return {scene:room.world,frame:shot,evidence:landing?exterior(state):interior(state)};
 }
 
-await mount({shots,draw});
+export {room, shots, draw};
