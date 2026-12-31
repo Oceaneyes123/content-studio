@@ -11,6 +11,11 @@ import {
   calculateEpisodeMetadata as calculateAndoksMetadata,
 } from './videos/03-andoks-at-chooks-to-go/Episode';
 import andoksProps from './videos/03-andoks-at-chooks-to-go/preview.json';
+import {
+  Episode as Bakit10amBumubukasAngSM,
+  calculateEpisodeMetadata as calculateSm10amMetadata,
+} from './videos/04-bakit-10am-bumubukas-ang-sm/Episode';
+import sm10amProps from './videos/04-bakit-10am-bumubukas-ang-sm/preview.json';
 
 function Shot({ create }) {
   const ref = useRef(null);
@@ -36,6 +41,16 @@ function StorybookPreview() {
 
 registerRoot(() => (
   <>
+    <Composition
+      id="04-bakit-10am-bumubukas-ang-sm"
+      component={Bakit10amBumubukasAngSM}
+      width={1080}
+      height={1920}
+      fps={30}
+      durationInFrames={Math.ceil(sm10amProps.seconds * 30)}
+      defaultProps={sm10amProps}
+      calculateMetadata={calculateSm10amMetadata}
+    />
     <Composition
       id="AndoksAtChooksToGo"
       component={AndoksAtChooksToGo}

@@ -1,0 +1,62 @@
+{
+  "style": "warm",
+  "duration": 97.4315,
+  "sections": [
+    [0.0, 5.9, 96, [60, 64, 67], [60, null, 64, null, 67, null, null, 64], 0.56],
+    [5.9, 11.06, 102, [57, 60, 64], [64, null, 67, null, 69, null, 67, null], 0.68],
+    [11.06, 33.0, 104, [53, 57, 60], [60, null, 64, 65, null, 67, null, 64], 0.72],
+    [33.0, 42.4, 94, [57, 60, 64], [64, null, null, 62, null, 60, null, null], 0.54],
+    [42.4, 54.12, 90, [55, 59, 62], [62, null, null, 59, null, null, null, null], 0.42],
+    [54.12, 59.24, 102, [60, 64, 67], [64, null, 67, null, 72, null, 67, null], 0.66],
+    [59.24, 73.96, 108, [53, 57, 60], [65, null, 69, null, 72, null, 69, 65], 0.74],
+    [73.96, 82.74, 102, [55, 59, 62], [67, null, 71, null, 74, null, null, 71], 0.68],
+    [82.74, 97.4315, 104, [60, 64, 67], [64, null, 67, 72, null, 67, 64, null], 0.76]
+  ],
+  "events": [
+    {"sec": 1.2, "cue": "Shopper checks wristwatch", "type": "Woodblock", "vary": true, "mask": "bright", "duck_db": 3, "pan": -0.22},
+    {"sec": 2.2, "cue": "Light tap on locked glass door", "type": "metalTap", "vary": true, "mask": "bright", "duck_db": 3, "pan": 0.05},
+    {"sec": 3.7, "cue": "Guard taps 10:00 sign", "type": "Claves", "vary": true, "mask": "bright", "duck_db": 2, "pan": 0.28},
+    {"sec": 6.4, "cue": "Steel shutter rolls up", "type": "Ratchet", "dur": 0.8, "gain": 0.16, "duck_db": 3, "mask": "body"},
+    {"sec": 13.5, "cue": "Dolly wheels roll across atrium", "type": "Guiro", "dur": 0.9, "gain": 0.14, "pan": -0.15},
+    {"sec": 17.5, "cue": "Cardboard crate thud", "duck_db": 3, "mask": "body", "layers": [
+      {"type": "Cajon", "gain": 0.28, "dur": 0.24},
+      {"type": "Woodblock", "offset": 0.015, "gain": 0.16, "speed": 0.86}
+    ]},
+    {"sec": 21.5, "cue": "Broom sweeps clean tile", "type": "tapeSmooth", "dur": 0.65, "gain": 0.2, "pan": -0.25},
+    {"sec": 34.2, "cue": "Heavy breaker clunks ON", "duck_db": 4, "mask": "all", "layers": [
+      {"type": "metalTap", "gain": 0.48, "speed": 0.78},
+      {"type": "Frame Drum", "offset": 0.012, "gain": 0.3, "dur": 0.28}
+    ]},
+    {"sec": 45.2, "cue": "Rapid empty-atrium meter tick", "type": "Woodblock", "vary": true, "gain": 0.18, "mask": "bright"},
+    {"sec": 57.6, "cue": "Pre-cool gauge turns green", "type": "Hand Chimes", "bus": "accents", "gain": 0.22, "duck_db": 3, "mask": "bright"},
+    {"sec": 66.8, "cue": "Clock sweeps 8 AM to 10 AM traffic clears", "type": "tapeSmooth", "bus": "transitions", "dur": 0.7, "gain": 0.24},
+    {"sec": 77.1, "cue": "Door sign flips 10:00 to 11:00", "duck_db": 3, "mask": "bright", "layers": [
+      {"type": "Claves", "gain": 0.28},
+      {"type": "Hand Chimes", "bus": "accents", "offset": 0.04, "gain": 0.14}
+    ]},
+    {"sec": 84.8, "cue": "Glass doors unlock and slide open", "duck_db": 4, "mask": "all", "layers": [
+      {"type": "metalTap", "gain": 0.34, "speed": 1.18},
+      {"type": "tapeSmooth", "offset": 0.06, "dur": 0.75, "gain": 0.22},
+      {"type": "Hand Chimes", "bus": "accents", "offset": 0.12, "gain": 0.16}
+    ]}
+  ],
+  "ambience": [
+    [0.0, 6.1, "street", 0.008],
+    [5.7, 33.2, "room", 0.009],
+    [32.8, 42.6, "room", 0.012],
+    [42.2, 54.3, "room", 0.010],
+    [53.9, 59.4, "room", 0.010],
+    [59.0, 74.1, "street", 0.011],
+    [73.8, 97.4315, "street", 0.008]
+  ],
+  "mix": {
+    "lead": [-3, 5],
+    "bass": [0, 4],
+    "harmony": [-4, 5],
+    "rhythm": [-4, 4],
+    "foley": [2, 3],
+    "accents": [0, 4],
+    "ambience": [-2, 2],
+    "transitions": [0, 3]
+  }
+}

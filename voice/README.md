@@ -66,6 +66,20 @@ The batch settings above aim for roughly 30 seconds at sentence boundaries. The 
 
 The runner stops the session by default. To reuse a preview VM, pass `--preview --keep` on the preview and `--reuse` on the full run with the same session name and render arguments. If you abandon the audition or the session stays active after a failure, stop that specific session with `--stop-session $session` and check `--status` again.
 
+## Audition repeated Tagalog sentence patterns
+
+For BNB Pro Jim, start with the Jim Casual profile and its matching transcript. Use continuation, seed 4217, 32 steps and guidance 1.5. Keep the setup, reaction and consequence in one preview when they belong together. Dry-run with `--wpm 144 --min-seconds 28 --target-seconds 43 --max-seconds 50 --max-chars 770` and check that the passage fits. A single seed is reused at every batch boundary.
+
+Compare the same words at matched listening levels. In a separate TTS copy, try linking two scene-setting statements with a dash, leaving a beat before a reversal and keeping the consequence as a statement. Keep punctuation sparse. Listen for a carried thought, a pause that feels motivated, and a grounded final syllable. Check that Jim still sounds like himself. If the rhythm repeats inside one batch, try a different performance of that passage before editing pitch.
+
+For a diagnostic, align each preview against the same original punctuation in its own folder. Install optional `praat-parselmouth` and run:
+
+```powershell
+python -X utf8 -m voice.sentence_pitch "$take/narration.wav" "$take/timing.json" --limit 8
+```
+
+Compare the first and last 300 ms of voiced pitch per sentence. Short sentences use smaller windows. Check ASR punctuation and boundaries first. A higher spread can come from one odd rise or a pitch tracking error. Use the timestamps to audition repeated patterns, never as a target for automatic pitch changes.
+
 ## Review and hand off the selected take
 
 - Listen through the full WAV at normal playback speed. Check missing or repeated words, stressed syllables, the joins between batches, clipped consonants, level jumps, and the ending. If a problem stays within one sentence or batch, audition that portion before regenerating the rest. Review any replacement in context.

@@ -1,6 +1,6 @@
 ---
 name: facebook-page-replies
-description: Find unanswered comments on the Bakit Nga Ba Facebook Page and draft or post tailored replies through the Facebook Graph API. Use for Page comment replies, including requests for a CTA or CTR in each reply.
+description: Find unanswered comments on the Bakit Nga Ba Facebook Page and draft or post tailored replies through the Facebook Graph API. Include a call to action (CTA) in every reply.
 ---
 
 # Facebook Page replies
@@ -18,7 +18,9 @@ node --env-file=.env .agents/skills/facebook-page-replies/scripts/replies.mjs co
 
 Use the Page post ID returned by `posts`. Add the returned `after` cursor as the last argument to get another page of results. Prefer recent comments that invite a meaningful response. Choose comments with `comment_count: 0` and skip comments authored by the Page. For counts above zero, select another comment. A thread with replies may already have a Page response.
 
-Draft a reply tied to the actual comment and post. Use natural Tagalog or Taglish unless the user specifies a language. Treat “add a CTR” as a short call to action, such as a relevant follow-up question, an invitation to share an experience, or a prompt to follow the Page. Vary the CTA and avoid unsupported claims. “Hamburger war” under a Jollibee–McDonald’s post could get “Burger laban sa burger! Kapag magkatabi ang dalawang branch, ano ang nagpapapili sa iyo: lasa, presyo, o haba ng pila?”
+Draft a reply tied to the actual comment and post. Use natural Tagalog or Taglish unless the user specifies a language. Include one short, relevant CTA in every reply, even when the user does not explicitly request one. Treat “CTR” as a request for a CTA. Ask a follow-up question, invite readers to share an experience, or encourage them to follow the Page. Vary the CTA and avoid unsupported claims. “Hamburger war” under a Jollibee–McDonald’s post could get “Burger laban sa burger! Kapag magkatabi ang dalawang branch, ano ang nagpapapili sa iyo: lasa, presyo, o haba ng pila?”
+
+Before sharing drafts or posting, check each reply for a CTA that fits the conversation. Revise any reply missing one.
 
 ## Post authorized replies
 
