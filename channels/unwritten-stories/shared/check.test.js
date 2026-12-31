@@ -167,3 +167,20 @@ test("actor blink seeds differ by id/position and stillness attenuates idle sway
   assert(faceQ1.angleTo(faceQ2) < 1e-6);
   assert(Math.abs(chestX1 - chestX2) < 1e-6);
 });
+
+test("creative camera trace samples actual moving and held camera poses without mixing cuts", async () => {
+  const { captureCreativeCameraTrace } = await import("./creative-camera-trace.js");
+  const camera = new PerspectiveCamera();
+  const shots = [
+    { id: "move", start: 0, duration: 2, pos: [0, 1, 4], drift: [1, 0, 0], target: [0, 1, 0], motionTag: "MOTIVATED_MOVE" },
+    { id: "hold", start: 2, duration: 2, pos: [10, 1, 4], target: [0, 1, 0], trans: "cut", motionTag: "SHOCK_HOLD", exceptionReason: "Reaction hold" },
+  ];
+  const trace = captureCreativeCameraTrace({ production: "fixture", shots, duration: 4, camera,
+    evaluateAt: t => evaluateCameraShots(shots, t, camera) });
+  assert.equal(trace.shots.length, 2);
+  assert(trace.shots[0].samples[0].position[0] < trace.shots[0].samples.at(-1).position[0]);
+  assert(trace.shots[0].samples.at(-1).position[0] < 2);
+  assert(trace.shots[1].samples.every(s => s.position[0] === 10));
+  assert.equal(trace.shots[1].samples.at(-1).time, 2);
+  assert.equal(trace.shots[1].motionTag, "SHOCK_HOLD");
+});

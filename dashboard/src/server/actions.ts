@@ -8,6 +8,8 @@ import { Prisma } from "../generated/prisma/client";
 import { activity, changeStage, CommandError, createProduction, verifyEngine } from "./commands";
 import { briefSchema, channelSchema, engineSchema, ideaSchema, productionSchema, researchStatus, settingsSchema, sourceSchema, stageState } from "./validation";
 import { humanize } from "../domain/format";
+import { tasteSchema } from "../domain/creative-taste";
+import { archiveFeedback, captureFeedback, saveFeedback } from "./creative-feedback";
 
 export type FormState = { error?: string; success?: string };
 type Operation = (tx: Prisma.TransactionClient) => Promise<string | void>;
@@ -254,5 +256,34 @@ export async function savePublishDate(id: string, _previous: FormState, form: Fo
     const { publishAt } = parse(z.object({ publishAt: z.union([z.literal(""), z.iso.date()]) }), form);
     const production = await tx.production.update({ where: { id }, data: { publishAt: publishAt ? new Date(publishAt) : null } });
     await activity(tx, "production", id, `Updated the target publication date for “${production.title}”`);
+  });
+}
+
+// Creative feedback is document-backed; do not open a Prisma transaction for its writes.
+async function submitFeedback(channelId: string, operation: () => Promise<string | void>): Promise<FormState> {
+  try {
+    if (!await db.channel.findUnique({ where: { id: channelId }, select: { id: true } })) return { error: "Unknown channel." };
+    const success = await operation();
+    revalidatePath(`/channels/${channelId}/taste`);
+    return { success: success || "Saved to the feedback document." };
+  } catch (error) {
+    if (error instanceof CommandError) return { error: error.message };
+    return { error: "Could not save the feedback document. Check its path, permissions and format." };
+  }
+}
+export async function saveCreativeFeedback(channelId: string, id: string | null, _previous: FormState, form: FormData) {
+  return submitFeedback(channelId, async () => { await saveFeedback(channelId, id, parse(tasteSchema, form)); });
+}
+export async function archiveCreativeFeedback(channelId: string, id: string, archive: boolean) {
+  return submitFeedback(channelId, async () => { await archiveFeedback(channelId, id, archive); });
+}
+export async function importCreativeFeedback(channelId: string, _previous: FormState, form: FormData) {
+  const raw = String(form.get("packet") ?? "");
+  if (!raw || raw.length > 32_000) return { error: "Paste one feedback packet (up to 32 KB)." };
+  let packet: unknown;
+  try { packet = JSON.parse(raw); } catch { return { error: "Invalid JSON feedback packet." }; }
+  return submitFeedback(channelId, async () => {
+    const receipt = await captureFeedback(packet, channelId);
+    return `${receipt.status === "recorded" ? "Saved" : "Already recorded"}: ${receipt.feedbackId}${receipt.archived ? " (archived)" : ""}. Refresh to see the latest brief.`;
   });
 }

@@ -30,3 +30,6 @@ pawverse-flow-profile/
 /clipping-data/
 /clipping/models/*.onnx
 /clipping/models/*.onnx.tmp
+
+# Private channel creative feedback documents (never publish by default).
+/creative-feedback/

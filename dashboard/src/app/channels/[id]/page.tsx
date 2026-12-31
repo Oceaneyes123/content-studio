@@ -16,7 +16,7 @@ export default async function ChannelPage({ params }: { params: Promise<{ id: st
   return <>
     <Heading title={channel?.name ?? "Add Channel"} parent={{ href: "/channels", label: "All Channels" }}
       description={channel?.niche || "Configure a channel’s creative profile and production defaults."}
-      actions={channel && <ActionLink href={`/productions?channel=${id}`}>View productions</ActionLink>}
+      actions={channel && <><ActionLink href={`/channels/${id}/taste`}>Creative taste</ActionLink><ActionLink href={`/productions?channel=${id}`}>View productions</ActionLink></>}
       eyebrow={channel && <span className="heading-channel"><Dot color={channel.color} /> {channel.accounts.map(({ platform }) => platform).join(" / ")}</span>} />
     <Section title="Channel profile" className="form-section"><ChannelForm channel={channel ?? undefined} formats={formats} engines={engines} /></Section>
     {channel && <Section title="Remove channel" className="form-section">

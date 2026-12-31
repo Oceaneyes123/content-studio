@@ -18,7 +18,7 @@ test("Clipping Studio campaign creation, confirmation, and mobile navigation", a
   await expect(page.getByRole("heading", { name: "Pilot Creator Campaign" })).toBeVisible();
 
   await page.getByRole("link", { name: "Campaigns" }).first().click();
-  await expect(page.getByText("Pilot Creator Campaign")).toBeVisible();
+  await expect(page.getByRole("link", { name: "Pilot Creator Campaign", exact: true })).toBeVisible();
   await expect(page.getByText("$2.50/1k")).toBeVisible();
 
   await page.getByRole("link", { name: "Submissions & Earnings" }).click();

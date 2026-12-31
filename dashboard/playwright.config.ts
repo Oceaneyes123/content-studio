@@ -15,6 +15,7 @@ export default defineConfig({
     command: "npm run db:migrate && npm run db:seed && node --import ./tests/browser/google-fixture.mjs node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 4311",
     env: {
       CONTENT_STUDIO_DB: join(testDirectory, "test.sqlite"),
+      CONTENT_STUDIO_FEEDBACK_DIR: join(testDirectory, "feedback"),
       LOCALAPPDATA: testDirectory,
       YOUTUBE_OAUTH_CLIENT_ID: "fixture.apps.googleusercontent.com",
       YOUTUBE_OAUTH_CLIENT_SECRET: "fixture-client",

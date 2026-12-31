@@ -226,7 +226,7 @@ td small { display: block; }
 .checks label, .check { display: flex; align-items: center; gap: 6px; font-size: 12px; }
 input[type=checkbox] { accent-color: var(--accent); width: 15px; height: 15px; }
 .form-error, .form-success { margin-top: 6px; font-size: 12px; color: var(--danger); }
-.form-success { color: var(--success); }
+.form-success { color: var(--success); overflow-wrap: anywhere; }
 .spinner { animation: spin 1s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 .compact-form fieldset { display: flex; gap: 5px; align-items: center; }
