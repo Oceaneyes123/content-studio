@@ -4,6 +4,8 @@ import { Heading } from "@/components/ui";
 import { ClipWorkbench, type WorkbenchWord } from "@/features/clipping/workbench";
 import { assertContainedFile, getAllowedSourceRoots } from "@/server/clipping/paths";
 import { db } from "@/server/db";
+import { inspectClipContextAction } from "@/server/clipping/context-action";
+import { parseSegments } from "@/domain/clipping";
 
 export default async function ClipDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -67,6 +69,12 @@ export default async function ClipDetailPage({ params }: { params: Promise<{ id:
       ? (clip.captionOverridesJson as Record<string, string>)
       : {};
 
+  const contextSegments = parseSegments(clip.segmentsJson, clip.startMs, clip.endMs);
+  const initialContext = await inspectClipContextAction(clip.id, {
+    segments: contextSegments.length > 1 ? contextSegments : [{ inMs: clip.startMs, outMs: clip.endMs }],
+    title: clip.suggestedTitle || clip.title, hook: clip.hookBannerText, caption: clip.suggestedCaption, overrides: captionOverrides,
+  });
+
   return (
     <>
       <Heading
@@ -121,6 +129,7 @@ export default async function ClipDetailPage({ params }: { params: Promise<{ id:
             : null,
         }}
         words={words}
+        initialContext={initialContext}
       />
     </>
   );
