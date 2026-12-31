@@ -3,6 +3,8 @@
 import { startTransition, useActionState, useEffect, useRef, useState } from "react";
 import { CheckCircle2, LoaderCircle, Lock, ShieldAlert } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { ClipContextPanel } from "./context-panel";
+import type { inspectClipContextAction } from "@/server/clipping/context-action";
 import {
   CAPTION_TEMPLATES,
   FRAMING_MODES,
@@ -72,9 +74,11 @@ export type WorkbenchClipData = {
 export function ClipWorkbench({
   clip,
   words,
+  initialContext,
 }: {
   clip: WorkbenchClipData;
   words: WorkbenchWord[];
+  initialContext: Awaited<ReturnType<typeof inspectClipContextAction>>;
 }) {
   const sourceVideoRef = useRef<HTMLVideoElement>(null);
   const previewVideoRef = useRef<HTMLVideoElement>(null);
@@ -97,7 +101,6 @@ export function ClipWorkbench({
   const [suggestedCaption, setSuggestedCaption] = useState(clip.suggestedCaption);
   const [suggestedHashtags, setSuggestedHashtags] = useState(clip.suggestedHashtags);
   const [disclosureText, setDisclosureText] = useState(clip.disclosureText);
-  const [humanMeaningVerified, setHumanMeaningVerified] = useState(clip.humanMeaningVerified);
   const [overrides, setOverrides] = useState<Record<string, string>>(clip.captionOverrides);
   const [showSafeZones, setShowSafeZones] = useState(true);
   const [editingWordIdx, setEditingWordIdx] = useState<number | null>(null);
@@ -118,6 +121,16 @@ export function ClipWorkbench({
 
   const parsedSegments = parseSegments(clip.segmentsJson, startMs, endMs);
   const activeSegments = parsedSegments.length > 1 ? parsedSegments : [{ inMs: startMs, outMs: endMs }];
+  const contextInput = { segments: activeSegments, title: suggestedTitle || title, hook: hookBannerText, caption: suggestedCaption, overrides };
+  const meaningKey = JSON.stringify(contextInput);
+  const savedSegments = parseSegments(clip.segmentsJson, clip.startMs, clip.endMs);
+  const savedMeaningKey = JSON.stringify({
+    segments: savedSegments.length > 1 ? savedSegments : [{ inMs: clip.startMs, outMs: clip.endMs }],
+    title: clip.suggestedTitle || clip.title, hook: clip.hookBannerText, caption: clip.suggestedCaption, overrides: clip.captionOverrides,
+  });
+  const [approvedMeaningKey, setApprovedMeaningKey] = useState(clip.humanMeaningVerified ? savedMeaningKey : null);
+  const humanMeaningVerified = approvedMeaningKey === meaningKey;
+  const meaningSaved = meaningKey === savedMeaningKey && clip.humanMeaningVerified;
   const overlayCenterX =
     framingMode === "AUTO_ACTIVE_SPEAKER" && clip.detectedCenterX !== null
       ? clip.detectedCenterX
@@ -293,7 +306,7 @@ export function ClipWorkbench({
                   type="checkbox"
                   name="humanMeaningVerified"
                   checked={humanMeaningVerified}
-                  onChange={(e) => setHumanMeaningVerified(e.target.checked)}
+                  onChange={(e) => setApprovedMeaningKey(e.target.checked ? meaningKey : null)}
                 />
                 <strong>Verified clip preserves speaker meaning without misleading cuts</strong>
               </label>
@@ -312,6 +325,12 @@ export function ClipWorkbench({
           </fieldset>
           {saveState.error && <p role="alert" className="form-error">{saveState.error}</p>}
           {saveState.success && <p role="status" className="form-success">{saveState.success}</p>}
+
+          <ClipContextPanel clipId={clip.id}
+            input={contextInput}
+            initialResult={initialContext}
+            onSeek={(ms) => { if (sourceVideoRef.current) sourceVideoRef.current.currentTime = ms / 1000; }}
+          />
 
           {/* Interactive Word-Level Caption Typo Editor */}
           <div className="section" style={{ marginTop: 22 }}>
@@ -375,10 +394,11 @@ export function ClipWorkbench({
           </ul>
 
           <form action={exportSubmit} className="studio-form">
-            <Button type="submit" variant="primary" disabled={!compliance.passed || exporting}>
+            <Button type="submit" variant="primary" disabled={!compliance.passed || !meaningSaved || exporting}>
               {exporting ? <LoaderCircle size={14} className="spinner" aria-hidden /> : !compliance.passed ? <Lock size={14} aria-hidden /> : null}
               Render Final 1080p MP4
             </Button>
+            {!meaningSaved && humanMeaningVerified && <p className="muted">Save your edits and human approval before final export.</p>}
             {exportState.error && <p role="alert" className="form-error">{exportState.error}</p>}
             {exportState.success && <p role="status" className="form-success">{exportState.success}</p>}
           </form>

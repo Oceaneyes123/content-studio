@@ -11,6 +11,12 @@ const videos = [
 
 globalThis.fetch = async (input, options) => {
   const url = new URL(input instanceof Request ? input.url : input);
+  if (url.href === "http://127.0.0.1:11435/api/chat") {
+    const payload = JSON.parse(options.body);
+    const context = JSON.parse(payload.messages[1].content);
+    if (context.sections[0].before !== "I never") return Response.json({error:"Unexpected context"}, {status:400});
+    return Response.json({message:{content:JSON.stringify({verdict:"REVIEW",summary:"The clip excludes a negation.",findings:[{section:1,category:"QUALIFICATION",evidence:"I never",explanation:"The omitted phrase changes the meaning.",suggestion:"Include the first two words."}]})}});
+  }
   if (url.hostname === "oauth2.googleapis.com") {
     const body = new URLSearchParams(options?.body);
     if (url.pathname === "/revoke" && body.get("token") === "fixture-refresh") return new Response();
