@@ -1,0 +1,105 @@
+{
+  "skill": "bnb-himay",
+  "version": "0.1.0",
+  "reference_contact_sheet": "",
+  "cases": [
+    {
+      "id": "structure-and-contract",
+      "type": "static",
+      "description": "Reusable scene contract and floor reference",
+      "must_contain": [
+        "createScene",
+        "renderAt",
+        "y = 0",
+        "references/design-spec.md",
+        "270 × 480"
+      ]
+    },
+    {
+      "id": "turnaround",
+      "type": "render",
+      "description": "Phone-sized Three.js workshop smoke render",
+      "scene": "stickman-skill-creator/skills/bnb-himay/examples/turnaround.js",
+      "width": 360,
+      "height": 640,
+      "times": [
+        0,
+        2,
+        4.4
+      ],
+      "presets": [
+        "front",
+        "three-quarter",
+        "side",
+        "shot"
+      ],
+      "assertions": {
+        "max_console_errors": 0,
+        "min_non_blank_ratio": 0.1
+      }
+    },
+    {
+      "id": "mani",
+      "type": "render",
+      "description": "Phone-sized Three.js workshop smoke render",
+      "scene": "stickman-skill-creator/skills/bnb-himay/examples/mani.js",
+      "width": 360,
+      "height": 640,
+      "times": [
+        0.25,
+        2.9,
+        4.8,
+        8.4
+      ],
+      "presets": [
+        "shot"
+      ],
+      "assertions": {
+        "max_console_errors": 0,
+        "min_non_blank_ratio": 0.1
+      }
+    },
+    {
+      "id": "cashier",
+      "type": "render",
+      "description": "Phone-sized Three.js workshop smoke render",
+      "scene": "stickman-skill-creator/skills/bnb-himay/examples/cashier.js",
+      "width": 360,
+      "height": 640,
+      "times": [
+        0.25,
+        2.74,
+        4.87,
+        8.4
+      ],
+      "presets": [
+        "shot"
+      ],
+      "assertions": {
+        "max_console_errors": 0,
+        "min_non_blank_ratio": 0.1
+      }
+    },
+    {
+      "id": "fan",
+      "type": "render",
+      "description": "Phone-sized Three.js workshop smoke render",
+      "scene": "stickman-skill-creator/skills/bnb-himay/examples/fan.js",
+      "width": 360,
+      "height": 640,
+      "times": [
+        0.2,
+        2.75,
+        5.36,
+        6.96
+      ],
+      "presets": [
+        "shot"
+      ],
+      "assertions": {
+        "max_console_errors": 0,
+        "min_non_blank_ratio": 0.1
+      }
+    }
+  ]
+}
