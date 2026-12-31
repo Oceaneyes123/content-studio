@@ -11,6 +11,7 @@
     "postinstall": "prisma generate",
     "db:migrate": "tsx prisma/prepare.ts && prisma migrate deploy",
     "db:seed": "prisma db seed",
+    "taste": "node --import tsx scripts/creative-feedback.ts",
     "analytics:sync": "tsx scripts/sync-youtube.ts",
     "analytics:schedule": "powershell.exe -NoProfile -File scripts/register-youtube-sync.ps1",
     "lint": "eslint .",
