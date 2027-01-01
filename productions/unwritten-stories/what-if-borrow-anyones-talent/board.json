@@ -1,0 +1,6670 @@
+{
+  "title": "What If You Could Borrow Anyone’s TALENT?",
+  "status": "provisional-silent",
+  "wpm": 165,
+  "duration": 372.0,
+  "wordCount": 1023,
+  "scriptSha256": "c4b55a99ef4cc5da1ffb7ee9910bbc28c3f8dbc6517a64f2665a40eb7d59a88c",
+  "shots": [
+    {
+      "id": "S001",
+      "cycle": 1,
+      "set": "studio",
+      "pose": "play",
+      "text": "You hit the right note.",
+      "wordStart": 0,
+      "wordEnd": 5,
+      "start": 0.0,
+      "end": 1.8181818181818181,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "borrowed",
+      "ruleState": {
+        "day": 1,
+        "status": "active",
+        "donor": "Daniel",
+        "available": false,
+        "owner": "you",
+        "storyTime": "day 1 after borrow (cold-open replay)"
+      },
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lens_mm": 48,
+        "move": [
+          0.12,
+          0.015,
+          -0.06
+        ],
+        "target": "play"
+      },
+      "action": "Your left hand lands on a white key; right hand jumps across a key group.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S002",
+      "cycle": 1,
+      "set": "studio",
+      "pose": "play",
+      "text": "Then another.",
+      "wordStart": 5,
+      "wordEnd": 7,
+      "start": 1.8181818181818181,
+      "end": 2.5454545454545454,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "borrowed",
+      "ruleState": {
+        "day": 1,
+        "status": "active",
+        "donor": "Daniel",
+        "available": false,
+        "owner": "you",
+        "storyTime": "day 1 after borrow (cold-open replay)"
+      },
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lens_mm": 48,
+        "move": [
+          -0.12,
+          0.015,
+          -0.06
+        ],
+        "target": "play"
+      },
+      "action": "Hands travel in opposite directions and successive keys press.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S003",
+      "cycle": 1,
+      "set": "studio",
+      "pose": "play",
+      "text": "You have never played this well.",
+      "wordStart": 7,
+      "wordEnd": 13,
+      "start": 2.5454545454545454,
+      "end": 4.7272727272727275,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "borrowed",
+      "ruleState": {
+        "day": 1,
+        "status": "active",
+        "donor": "Daniel",
+        "available": false,
+        "owner": "you",
+        "storyTime": "day 1 after borrow (cold-open replay)"
+      },
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lens_mm": 48,
+        "move": [
+          0.12,
+          -0.02,
+          -0.06
+        ],
+        "target": "play"
+      },
+      "action": "Push in on your astonished clay face over the piano.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S004",
+      "cycle": 1,
+      "set": "studio",
+      "pose": "failed",
+      "text": "Across the room, your teacher misses his note.",
+      "wordStart": 13,
+      "wordEnd": 21,
+      "start": 4.7272727272727275,
+      "end": 7.636363636363637,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "paused-donor",
+      "ruleState": {
+        "day": 1,
+        "status": "active",
+        "donor": "Daniel",
+        "available": false,
+        "owner": "you",
+        "storyTime": "day 1 after borrow (cold-open replay)"
+      },
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lens_mm": 48,
+        "move": [
+          -0.12,
+          0.015,
+          -0.06
+        ],
+        "target": "failed"
+      },
+      "action": "Mentor presses a second small keyboard and looks down in confusion.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S005",
+      "cycle": 1,
+      "set": "studio",
+      "pose": "phone",
+      "text": "Your phone glows between you.",
+      "wordStart": 21,
+      "wordEnd": 26,
+      "start": 7.636363636363637,
+      "end": 9.454545454545455,
+      "screen": "BORROW ACTIVE|DANIEL • PIANO|59:50|DANIEL PAUSED",
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 1,
+        "status": "active",
+        "donor": "Daniel",
+        "available": false,
+        "owner": "you",
+        "storyTime": "day 1 after borrow (cold-open replay)"
+      },
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lens_mm": 60,
+        "move": [
+          0.12,
+          0.015,
+          -0.06
+        ],
+        "target": "phone"
+      },
+      "action": "The phone on the music stand lights up, both faces reflected.",
+      "clue": "C01 session rule",
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S006",
+      "cycle": 1,
+      "set": "studio",
+      "pose": "mentor",
+      "text": "His name is Daniel.",
+      "wordStart": 26,
+      "wordEnd": 30,
+      "start": 9.454545454545455,
+      "end": 10.909090909090908,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 1,
+        "status": "active",
+        "donor": "Daniel",
+        "available": false,
+        "owner": "you",
+        "storyTime": "day 1 after borrow (cold-open replay)"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 54,
+        "move": [
+          -0.045,
+          -0.02,
+          -0.025
+        ],
+        "target": "mentor"
+      },
+      "action": "Reveal the gray-haired mentor and his score folder.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S007",
+      "cycle": 1,
+      "set": "studio",
+      "pose": "mentor",
+      "text": "He teaches you for free.",
+      "wordStart": 30,
+      "wordEnd": 35,
+      "start": 10.909090909090908,
+      "end": 12.727272727272727,
+      "screen": null,
+      "paper": "BEGINNER EXERCISE|ONE BAR AT A TIME",
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 1,
+        "status": "active",
+        "donor": "Daniel",
+        "available": false,
+        "owner": "you",
+        "storyTime": "day 1 after borrow (cold-open replay)"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 54,
+        "move": [
+          0.045,
+          0.015,
+          -0.025
+        ],
+        "target": "mentor"
+      },
+      "action": "Daniel slides a beginner exercise across the bench to you.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S008",
+      "cycle": 1,
+      "set": "studio",
+      "pose": "worry",
+      "text": "You need a scholarship this week.",
+      "wordStart": 35,
+      "wordEnd": 41,
+      "start": 12.727272727272727,
+      "end": 14.909090909090908,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 1,
+        "status": "active",
+        "donor": "Daniel",
+        "available": false,
+        "owner": "you",
+        "storyTime": "day 1 after borrow (cold-open replay)"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 54,
+        "move": [
+          -0.045,
+          0.015,
+          -0.025
+        ],
+        "target": "worry"
+      },
+      "action": "Your attention moves to the youth scholarship flyer pinned beside the keyboard.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S009",
+      "cycle": 1,
+      "set": "studio",
+      "pose": "paper",
+      "text": "It pays for an entire year.",
+      "wordStart": 41,
+      "wordEnd": 47,
+      "start": 14.909090909090908,
+      "end": 17.09090909090909,
+      "screen": null,
+      "paper": "PIANO SCHOLARSHIP|ONE YEAR TUITION",
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 1,
+        "status": "active",
+        "donor": "Daniel",
+        "available": false,
+        "owner": "you",
+        "storyTime": "day 1 after borrow (cold-open replay)"
+      },
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lens_mm": 60,
+        "move": [
+          0.12,
+          -0.02,
+          -0.06
+        ],
+        "target": "paper"
+      },
+      "action": "Show one-year tuition award on the flyer, framed with your hand.",
+      "clue": "C02 price and deadline",
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S010",
+      "cycle": 1,
+      "set": "studio",
+      "pose": "worry",
+      "text": "But you can barely finish a piece.",
+      "wordStart": 47,
+      "wordEnd": 54,
+      "start": 17.09090909090909,
+      "end": 19.636363636363637,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 1,
+        "status": "active",
+        "donor": "Daniel",
+        "available": false,
+        "owner": "you",
+        "storyTime": "day 1 after borrow (cold-open replay)"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 54,
+        "move": [
+          -0.045,
+          0.015,
+          -0.025
+        ],
+        "target": "worry"
+      },
+      "action": "Your hand hesitates above the keyboard; shoulders sink.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S011",
+      "cycle": 1,
+      "set": "studio",
+      "pose": "phone",
+      "text": "The strange app still glows between you.",
+      "wordStart": 54,
+      "wordEnd": 61,
+      "start": 19.636363636363637,
+      "end": 22.181818181818183,
+      "screen": "TALENT EXCHANGE|ONE SESSION A DAY",
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 1,
+        "status": "active",
+        "donor": "Daniel",
+        "available": false,
+        "owner": "you",
+        "storyTime": "day 1 after borrow (rule overview)"
+      },
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lens_mm": 60,
+        "move": [
+          0.12,
+          0.015,
+          -0.06
+        ],
+        "target": "phone"
+      },
+      "action": "Match the still-glowing phone to its rule-explanation screen; both instruments remain in the studio.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S012",
+      "cycle": 1,
+      "set": "studio",
+      "pose": "phone",
+      "text": "It offers one impossible thing.",
+      "wordStart": 61,
+      "wordEnd": 66,
+      "start": 22.181818181818183,
+      "end": 24.0,
+      "screen": "TALENT EXCHANGE|CHOOSE AN ABILITY",
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 1,
+        "status": "active",
+        "donor": "Daniel",
+        "available": false,
+        "owner": "you",
+        "storyTime": "day 1 after borrow (rule overview)"
+      },
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lens_mm": 60,
+        "move": [
+          -0.12,
+          -0.02,
+          -0.06
+        ],
+        "target": "phone"
+      },
+      "action": "Thumb scrolls to the talent offer; Daniel leans into view.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S013",
+      "cycle": 1,
+      "set": "studio",
+      "pose": "phone",
+      "text": "Borrow a talent from anyone.",
+      "wordStart": 66,
+      "wordEnd": 71,
+      "start": 24.0,
+      "end": 25.818181818181817,
+      "screen": "BORROW TALENT|DANIEL • PIANO",
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 1,
+        "status": "active",
+        "donor": "Daniel",
+        "available": false,
+        "owner": "you",
+        "storyTime": "day 1 after borrow (rule overview)"
+      },
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lens_mm": 60,
+        "move": [
+          0.12,
+          0.015,
+          -0.06
+        ],
+        "target": "phone"
+      },
+      "action": "Phone displays BORROW TALENT with a portrait.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S014",
+      "cycle": 1,
+      "set": "studio",
+      "pose": "rule",
+      "text": "One hour every day.",
+      "wordStart": 71,
+      "wordEnd": 75,
+      "start": 25.818181818181817,
+      "end": 27.272727272727273,
+      "screen": "DAILY LIMIT|60:00|ONE SESSION",
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 1,
+        "status": "active",
+        "donor": "Daniel",
+        "available": false,
+        "owner": "you",
+        "storyTime": "day 1 after borrow (rule overview)"
+      },
+      "camera": {
+        "mode": "LOCKED_EVIDENCE",
+        "lens_mm": 60,
+        "move": [
+          0,
+          0,
+          0
+        ],
+        "target": "rule"
+      },
+      "action": "Phone shows 60:00 DAILY and a single empty session ring.",
+      "clue": "C01 session rule",
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S015",
+      "cycle": 1,
+      "set": "studio",
+      "pose": "rule",
+      "text": "You choose a person and ability.",
+      "wordStart": 75,
+      "wordEnd": 81,
+      "start": 27.272727272727273,
+      "end": 29.454545454545453,
+      "screen": "CHOOSE TALENT|DANIEL|PIANO PERFORMANCE",
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 1,
+        "status": "active",
+        "donor": "Daniel",
+        "available": false,
+        "owner": "you",
+        "storyTime": "day 1 after borrow (rule overview)"
+      },
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lens_mm": 60,
+        "move": [
+          0.12,
+          -0.02,
+          -0.06
+        ],
+        "target": "rule"
+      },
+      "action": "You select Daniel's portrait and piano performance.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S016",
+      "cycle": 1,
+      "set": "studio",
+      "pose": "rule",
+      "text": "They lose that ability while you have it.",
+      "wordStart": 81,
+      "wordEnd": 89,
+      "start": 29.454545454545453,
+      "end": 32.36363636363637,
+      "screen": "TALENT TRANSFER|DANIEL → YOU|60:00",
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 1,
+        "status": "active",
+        "donor": "Daniel",
+        "available": false,
+        "owner": "you",
+        "storyTime": "day 1 after borrow (rule overview)"
+      },
+      "camera": {
+        "mode": "LOCKED_EVIDENCE",
+        "lens_mm": 60,
+        "move": [
+          0,
+          0,
+          0
+        ],
+        "target": "rule"
+      },
+      "action": "A two-person rule diagram transfers the golden token from Daniel to you.",
+      "clue": "C01 session rule",
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S017",
+      "cycle": 1,
+      "set": "studio",
+      "pose": "rule",
+      "text": "There is no early return.",
+      "wordStart": 89,
+      "wordEnd": 94,
+      "start": 32.36363636363637,
+      "end": 34.18181818181818,
+      "screen": "NO EARLY RETURN|STOP LOCKED",
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 1,
+        "status": "active",
+        "donor": "Daniel",
+        "available": false,
+        "owner": "you",
+        "storyTime": "day 1 after borrow (rule overview)"
+      },
+      "camera": {
+        "mode": "LOCKED_EVIDENCE",
+        "lens_mm": 60,
+        "move": [
+          0,
+          0,
+          0
+        ],
+        "target": "rule"
+      },
+      "action": "The locked stop icon sits beside the sixty-minute timer.",
+      "clue": "C01 session rule",
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S018",
+      "cycle": 1,
+      "set": "studio",
+      "pose": "mentor",
+      "text": "You remember Daniel laughing at first.",
+      "wordStart": 94,
+      "wordEnd": 100,
+      "start": 34.18181818181818,
+      "end": 36.36363636363637,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 1,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 1 before borrow (flashback)"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 54,
+        "move": [
+          -0.045,
+          -0.02,
+          -0.025
+        ],
+        "target": "mentor"
+      },
+      "action": "Short memory insert begins: Daniel throws his head back, amused, and your posture opens before the first loan.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S019",
+      "cycle": 1,
+      "set": "studio",
+      "pose": "mentor",
+      "text": "He has watched you struggle for months.",
+      "wordStart": 100,
+      "wordEnd": 107,
+      "start": 36.36363636363637,
+      "end": 38.90909090909091,
+      "screen": null,
+      "paper": "PRACTICE BOOK|MARKED EXERCISES",
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 1,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 1 before borrow (flashback)"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 54,
+        "move": [
+          0.045,
+          0.015,
+          -0.025
+        ],
+        "target": "mentor"
+      },
+      "action": "Daniel looks over the large red circles covering your exercise pages.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S020",
+      "cycle": 1,
+      "set": "studio",
+      "pose": "paper",
+      "text": "Your practice book is covered in red circles.",
+      "wordStart": 107,
+      "wordEnd": 115,
+      "start": 38.90909090909091,
+      "end": 41.81818181818182,
+      "screen": null,
+      "paper": "PRACTICE BOOK|RED CIRCLES",
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 1,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 1 before borrow (flashback)"
+      },
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lens_mm": 60,
+        "move": [
+          -0.12,
+          0.015,
+          -0.06
+        ],
+        "target": "paper"
+      },
+      "action": "Track along the marked beginner score to a worn eraser.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S021",
+      "cycle": 1,
+      "set": "studio",
+      "pose": "mentor",
+      "text": "He offers to test it with you.",
+      "wordStart": 115,
+      "wordEnd": 122,
+      "start": 41.81818181818182,
+      "end": 44.36363636363637,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 1,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 1 before borrow (flashback)"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 54,
+        "move": [
+          0.045,
+          -0.02,
+          -0.025
+        ],
+        "target": "mentor"
+      },
+      "action": "Daniel draws his portrait toward you on the phone and opens the spare keyboard.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S022",
+      "cycle": 1,
+      "set": "studio",
+      "pose": "mentor",
+      "text": "He has nowhere to be today.",
+      "wordStart": 122,
+      "wordEnd": 128,
+      "start": 44.36363636363637,
+      "end": 46.54545454545455,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 1,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 1 before borrow (flashback)"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 54,
+        "move": [
+          -0.045,
+          0.015,
+          -0.025
+        ],
+        "target": "mentor"
+      },
+      "action": "He sets a closed folder on his chair and invites you to try.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S023",
+      "cycle": 1,
+      "set": "studio",
+      "pose": "mentor",
+      "text": "“Go on,” he says.",
+      "wordStart": 128,
+      "wordEnd": 132,
+      "start": 46.54545454545455,
+      "end": 48.0,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 1,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 1 before borrow (flashback)"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 54,
+        "move": [
+          0.045,
+          0.015,
+          -0.025
+        ],
+        "target": "mentor"
+      },
+      "action": "Daniel gestures toward your phone, smiling.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S024",
+      "cycle": 1,
+      "set": "studio",
+      "pose": "tap",
+      "text": "You press the button.",
+      "wordStart": 132,
+      "wordEnd": 136,
+      "start": 48.0,
+      "end": 49.45454545454545,
+      "screen": "BORROW NOW|DANIEL • PIANO|60:00",
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 1,
+        "status": "active",
+        "donor": "Daniel",
+        "available": false,
+        "owner": "you",
+        "storyTime": "day 1 authorized trial"
+      },
+      "camera": {
+        "mode": "LOCKED_EVIDENCE",
+        "lens_mm": 60,
+        "move": [
+          0,
+          0,
+          0
+        ],
+        "target": "tap"
+      },
+      "action": "Your finger makes deliberate contact on the approval button.",
+      "clue": "C01 session rule",
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S025",
+      "cycle": 1,
+      "set": "studio",
+      "pose": "play",
+      "text": "Something changes inside your hands.",
+      "wordStart": 136,
+      "wordEnd": 141,
+      "start": 49.45454545454545,
+      "end": 51.27272727272727,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "borrowed",
+      "ruleState": {
+        "day": 1,
+        "status": "active",
+        "donor": "Daniel",
+        "available": false,
+        "owner": "you",
+        "storyTime": "day 1 authorized trial"
+      },
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lens_mm": 48,
+        "move": [
+          0.12,
+          0.015,
+          -0.06
+        ],
+        "target": "play"
+      },
+      "action": "Your fingers spread with sudden confidence; the session token moves.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S026",
+      "cycle": 1,
+      "set": "studio",
+      "pose": "play",
+      "text": "Your wrists relax.",
+      "wordStart": 141,
+      "wordEnd": 144,
+      "start": 51.27272727272727,
+      "end": 52.36363636363637,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "borrowed",
+      "ruleState": {
+        "day": 1,
+        "status": "active",
+        "donor": "Daniel",
+        "available": false,
+        "owner": "you",
+        "storyTime": "day 1 authorized trial"
+      },
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lens_mm": 48,
+        "move": [
+          -0.12,
+          0.015,
+          -0.06
+        ],
+        "target": "play"
+      },
+      "action": "Close angle on loose wrists floating above the keys.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S027",
+      "cycle": 1,
+      "set": "studio",
+      "pose": "play",
+      "text": "A passage you hate becomes effortless.",
+      "wordStart": 144,
+      "wordEnd": 150,
+      "start": 52.36363636363637,
+      "end": 54.54545454545455,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "borrowed",
+      "ruleState": {
+        "day": 1,
+        "status": "active",
+        "donor": "Daniel",
+        "available": false,
+        "owner": "you",
+        "storyTime": "day 1 authorized trial"
+      },
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lens_mm": 48,
+        "move": [
+          0.12,
+          -0.02,
+          -0.06
+        ],
+        "target": "play"
+      },
+      "action": "Your two hands alternate key groups, with expressive posture.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S028",
+      "cycle": 1,
+      "set": "studio",
+      "pose": "failed",
+      "text": "Daniel turns to the smaller keyboard.",
+      "wordStart": 150,
+      "wordEnd": 156,
+      "start": 54.54545454545455,
+      "end": 56.72727272727273,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "paused-donor",
+      "ruleState": {
+        "day": 1,
+        "status": "active",
+        "donor": "Daniel",
+        "available": false,
+        "owner": "you",
+        "storyTime": "day 1 authorized trial"
+      },
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lens_mm": 48,
+        "move": [
+          -0.12,
+          0.015,
+          -0.06
+        ],
+        "target": "failed"
+      },
+      "action": "Daniel sits and leans toward his second instrument.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S029",
+      "cycle": 1,
+      "set": "studio",
+      "pose": "failed",
+      "text": "He tries the simplest exercise.",
+      "wordStart": 156,
+      "wordEnd": 161,
+      "start": 56.72727272727273,
+      "end": 58.54545454545455,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "paused-donor",
+      "ruleState": {
+        "day": 1,
+        "status": "active",
+        "donor": "Daniel",
+        "available": false,
+        "owner": "you",
+        "storyTime": "day 1 authorized trial"
+      },
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lens_mm": 48,
+        "move": [
+          0.12,
+          0.015,
+          -0.06
+        ],
+        "target": "failed"
+      },
+      "action": "His hesitant finger taps one neighboring key rather than the intended one.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S030",
+      "cycle": 1,
+      "set": "studio",
+      "pose": "failed",
+      "text": "He cannot get it right.",
+      "wordStart": 161,
+      "wordEnd": 166,
+      "start": 58.54545454545455,
+      "end": 60.36363636363637,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "paused-donor",
+      "ruleState": {
+        "day": 1,
+        "status": "active",
+        "donor": "Daniel",
+        "available": false,
+        "owner": "you",
+        "storyTime": "day 1 authorized trial"
+      },
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lens_mm": 48,
+        "move": [
+          -0.12,
+          -0.02,
+          -0.06
+        ],
+        "target": "failed"
+      },
+      "action": "He lifts his hands, opens them, and frowns.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S031",
+      "cycle": 1,
+      "set": "studio",
+      "pose": "look",
+      "text": "For a moment, neither of you speaks.",
+      "wordStart": 166,
+      "wordEnd": 173,
+      "start": 60.36363636363637,
+      "end": 62.90909090909091,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 1,
+        "status": "active",
+        "donor": "Daniel",
+        "available": false,
+        "owner": "you",
+        "storyTime": "day 1 authorized trial"
+      },
+      "camera": {
+        "mode": "SHOCK_HOLD",
+        "lens_mm": 54,
+        "move": [
+          0,
+          0,
+          0
+        ],
+        "target": "look"
+      },
+      "action": "Two-shot of both musicians staring across the instruments.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S032",
+      "cycle": 1,
+      "set": "studio",
+      "pose": "phone",
+      "text": "Then you watch the timer.",
+      "wordStart": 173,
+      "wordEnd": 178,
+      "start": 62.90909090909091,
+      "end": 64.72727272727273,
+      "screen": "BORROW ACTIVE|DANIEL • PIANO|38:00",
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 1,
+        "status": "active",
+        "donor": "Daniel",
+        "available": false,
+        "owner": "you",
+        "storyTime": "day 1 authorized trial"
+      },
+      "camera": {
+        "mode": "LOCKED_EVIDENCE",
+        "lens_mm": 60,
+        "move": [
+          0,
+          0,
+          0
+        ],
+        "target": "phone"
+      },
+      "action": "Frame the sixty-minute countdown on the stand.",
+      "clue": "C01 session rule",
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S033",
+      "cycle": 1,
+      "set": "studio",
+      "pose": "return",
+      "text": "An hour later, your gift disappears.",
+      "wordStart": 178,
+      "wordEnd": 184,
+      "start": 64.72727272727273,
+      "end": 66.9090909090909,
+      "screen": "SESSION ENDED|00:00|TALENT RETURNED",
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 1,
+        "status": "returned",
+        "donor": null,
+        "available": false,
+        "owner": "Daniel",
+        "storyTime": "day 1 authorized trial"
+      },
+      "camera": {
+        "mode": "LOCKED_EVIDENCE",
+        "lens_mm": 43,
+        "move": [
+          0,
+          0,
+          0
+        ],
+        "target": "return"
+      },
+      "action": "Wall clock advances one hour; your hand falls out of its confident pattern.",
+      "clue": "C01 session rule",
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S034",
+      "cycle": 1,
+      "set": "studio",
+      "pose": "failed",
+      "text": "Your old mistakes return.",
+      "wordStart": 184,
+      "wordEnd": 188,
+      "start": 66.9090909090909,
+      "end": 68.36363636363636,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 1,
+        "status": "returned",
+        "donor": null,
+        "available": false,
+        "owner": "Daniel",
+        "storyTime": "day 1 authorized trial"
+      },
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lens_mm": 48,
+        "move": [
+          -0.12,
+          0.015,
+          -0.06
+        ],
+        "target": "failed"
+      },
+      "action": "You hit one visibly displaced key and pull your fingers back.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S035",
+      "cycle": 1,
+      "set": "studio",
+      "pose": "playmentor",
+      "text": "Daniel plays without effort again.",
+      "wordStart": 188,
+      "wordEnd": 193,
+      "start": 68.36363636363636,
+      "end": 70.18181818181819,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "restored",
+      "ruleState": {
+        "day": 1,
+        "status": "returned",
+        "donor": null,
+        "available": false,
+        "owner": "Daniel",
+        "storyTime": "day 1 authorized trial"
+      },
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lens_mm": 48,
+        "move": [
+          0.12,
+          0.015,
+          -0.06
+        ],
+        "target": "playmentor"
+      },
+      "action": "The mentor's hands move smoothly over his keyboard and he smiles.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S036",
+      "cycle": 1,
+      "set": "studio",
+      "pose": "mentor",
+      "text": "So the app really works.",
+      "wordStart": 193,
+      "wordEnd": 198,
+      "start": 70.18181818181819,
+      "end": 72.0,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 1,
+        "status": "returned",
+        "donor": null,
+        "available": false,
+        "owner": "Daniel",
+        "storyTime": "day 1 authorized trial"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 54,
+        "move": [
+          -0.045,
+          -0.02,
+          -0.025
+        ],
+        "target": "mentor"
+      },
+      "action": "Daniel compares the two keyboards and you look at the now-expired phone.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S037",
+      "cycle": 1,
+      "set": "studio",
+      "pose": "mentor",
+      "text": "Daniel asks you to play the tricky bar.",
+      "wordStart": 198,
+      "wordEnd": 206,
+      "start": 72.0,
+      "end": 74.9090909090909,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 1,
+        "status": "returned",
+        "donor": null,
+        "available": false,
+        "owner": "Daniel",
+        "storyTime": "day 1 authorized trial"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 54,
+        "move": [
+          0.045,
+          0.015,
+          -0.025
+        ],
+        "target": "mentor"
+      },
+      "action": "He points at the pencil-marked bar on your score.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S038",
+      "cycle": 1,
+      "set": "studio",
+      "pose": "failed",
+      "text": "You try it with your own ability.",
+      "wordStart": 206,
+      "wordEnd": 213,
+      "start": 74.9090909090909,
+      "end": 77.45454545454545,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 1,
+        "status": "returned",
+        "donor": null,
+        "available": false,
+        "owner": "Daniel",
+        "storyTime": "day 1 authorized trial"
+      },
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lens_mm": 48,
+        "move": [
+          -0.12,
+          0.015,
+          -0.06
+        ],
+        "target": "failed"
+      },
+      "action": "You place your hand on two simple keys and miss the third.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S039",
+      "cycle": 1,
+      "set": "studio",
+      "pose": "mentor",
+      "text": "He circles the note you keep missing.",
+      "wordStart": 213,
+      "wordEnd": 220,
+      "start": 77.45454545454545,
+      "end": 80.0,
+      "screen": null,
+      "paper": "PRACTICE SCORE|CIRCLED NOTE",
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 1,
+        "status": "returned",
+        "donor": null,
+        "available": false,
+        "owner": "Daniel",
+        "storyTime": "day 1 authorized trial"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 54,
+        "move": [
+          0.045,
+          -0.02,
+          -0.025
+        ],
+        "target": "mentor"
+      },
+      "action": "Daniel turns the page toward camera and marks a single circle with his pencil.",
+      "clue": "C03 pencil-marked note",
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S040",
+      "cycle": 1,
+      "set": "studio",
+      "pose": "mentor",
+      "text": "“Slow down,” he tells you.",
+      "wordStart": 220,
+      "wordEnd": 225,
+      "start": 80.0,
+      "end": 81.81818181818181,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 1,
+        "status": "returned",
+        "donor": null,
+        "available": false,
+        "owner": "Daniel",
+        "storyTime": "day 1 authorized trial"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 54,
+        "move": [
+          -0.045,
+          0.015,
+          -0.025
+        ],
+        "target": "mentor"
+      },
+      "action": "The mentor raises one hand with a gentle slowing gesture.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S041",
+      "cycle": 1,
+      "set": "studio",
+      "pose": "play",
+      "text": "This time, you get one note right.",
+      "wordStart": 225,
+      "wordEnd": 232,
+      "start": 81.81818181818181,
+      "end": 84.36363636363636,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 1,
+        "status": "returned",
+        "donor": null,
+        "available": false,
+        "owner": "Daniel",
+        "storyTime": "day 1 authorized trial"
+      },
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lens_mm": 48,
+        "move": [
+          0.12,
+          0.015,
+          -0.06
+        ],
+        "target": "play"
+      },
+      "action": "You correct the adjacent key with one deliberate finger, then meet his eyes.",
+      "clue": "C03 pencil-marked note",
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S042",
+      "cycle": 1,
+      "set": "studio",
+      "pose": "paper",
+      "text": "You look at the scholarship flyer.",
+      "wordStart": 232,
+      "wordEnd": 238,
+      "start": 84.36363636363636,
+      "end": 86.54545454545455,
+      "screen": null,
+      "paper": "PIANO SCHOLARSHIP|PRELIMINARY TOMORROW",
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 1,
+        "status": "returned",
+        "donor": null,
+        "available": false,
+        "owner": "Daniel",
+        "storyTime": "day 1 authorized trial"
+      },
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lens_mm": 60,
+        "move": [
+          -0.12,
+          -0.02,
+          -0.06
+        ],
+        "target": "paper"
+      },
+      "action": "Your eyes lead to the scholarship poster, with the final date highlighted.",
+      "clue": "C02 price and deadline",
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S043",
+      "cycle": 1,
+      "set": "studio",
+      "pose": "worry",
+      "text": "Tomorrow is the preliminary round.",
+      "wordStart": 238,
+      "wordEnd": 243,
+      "start": 86.54545454545455,
+      "end": 88.36363636363636,
+      "screen": null,
+      "paper": "PIANO SCHOLARSHIP|PRELIMINARY TOMORROW",
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 1,
+        "status": "returned",
+        "donor": null,
+        "available": false,
+        "owner": "Daniel",
+        "storyTime": "day 1 authorized trial"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 54,
+        "move": [
+          0.045,
+          0.015,
+          -0.025
+        ],
+        "target": "worry"
+      },
+      "action": "You circle PRELIMINARY on the printed schedule.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S044",
+      "cycle": 1,
+      "set": "studio",
+      "pose": "worry",
+      "text": "You only need to impress three judges.",
+      "wordStart": 243,
+      "wordEnd": 250,
+      "start": 88.36363636363636,
+      "end": 90.9090909090909,
+      "screen": null,
+      "paper": "PRELIMINARY|THREE JUDGES",
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 1,
+        "status": "returned",
+        "donor": null,
+        "available": false,
+        "owner": "Daniel",
+        "storyTime": "day 1 authorized trial"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 54,
+        "move": [
+          -0.045,
+          0.015,
+          -0.025
+        ],
+        "target": "worry"
+      },
+      "action": "Three empty chairs and three silhouettes on the flyer fill the foreground.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S045",
+      "cycle": 1,
+      "set": "studio",
+      "pose": "phone",
+      "text": "One borrowed hour could change everything.",
+      "wordStart": 250,
+      "wordEnd": 256,
+      "start": 90.9090909090909,
+      "end": 93.0909090909091,
+      "screen": "DAILY SESSION USED|NEXT RESET: MIDNIGHT",
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 1,
+        "status": "returned",
+        "donor": null,
+        "available": false,
+        "owner": "Daniel",
+        "storyTime": "day 1 authorized trial"
+      },
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lens_mm": 60,
+        "move": [
+          0.12,
+          -0.02,
+          -0.06
+        ],
+        "target": "phone"
+      },
+      "action": "Your hand curls protectively around the phone.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S046",
+      "cycle": 2,
+      "set": "studio",
+      "pose": "morning",
+      "text": "The next morning, you visit Daniel.",
+      "wordStart": 256,
+      "wordEnd": 262,
+      "start": 93.0909090909091,
+      "end": 95.27272727272727,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 2,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 2 before borrow"
+      },
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lens_mm": 35,
+        "move": [
+          -0.12,
+          0.015,
+          -0.06
+        ],
+        "target": "morning"
+      },
+      "action": "Warm morning light crosses the studio threshold; you enter carrying a folder.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S047",
+      "cycle": 2,
+      "set": "studio",
+      "pose": "mentor",
+      "text": "He is wearing his best jacket.",
+      "wordStart": 262,
+      "wordEnd": 268,
+      "start": 95.27272727272727,
+      "end": 97.45454545454545,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 2,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 2 before borrow"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 54,
+        "move": [
+          0.045,
+          0.015,
+          -0.025
+        ],
+        "target": "mentor"
+      },
+      "action": "Daniel straightens the neat dark jacket in the small mirror.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S048",
+      "cycle": 2,
+      "set": "studio",
+      "pose": "paper",
+      "text": "He carries a blue audition folder.",
+      "wordStart": 268,
+      "wordEnd": 274,
+      "start": 97.45454545454545,
+      "end": 99.63636363636364,
+      "screen": null,
+      "paper": "CITY ORCHESTRA|AUDITION FOLDER",
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 2,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 2 before borrow"
+      },
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lens_mm": 60,
+        "move": [
+          -0.12,
+          -0.02,
+          -0.06
+        ],
+        "target": "paper"
+      },
+      "action": "The folded blue score sits under his arm; tilt to the audition notice.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S049",
+      "cycle": 2,
+      "set": "studio",
+      "pose": "mentor",
+      "text": "The city orchestra needs a pianist.",
+      "wordStart": 274,
+      "wordEnd": 280,
+      "start": 99.63636363636364,
+      "end": 101.81818181818181,
+      "screen": null,
+      "paper": "CITY ORCHESTRA|PIANO VACANCY",
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 2,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 2 before borrow"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 54,
+        "move": [
+          0.045,
+          0.015,
+          -0.025
+        ],
+        "target": "mentor"
+      },
+      "action": "Daniel points to the orchestra's audition invitation on the music stand.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S050",
+      "cycle": 2,
+      "set": "studio",
+      "pose": "mentor",
+      "text": "This is his chance to join.",
+      "wordStart": 280,
+      "wordEnd": 286,
+      "start": 101.81818181818181,
+      "end": 104.0,
+      "screen": null,
+      "paper": "CITY ORCHESTRA|AUDITION INVITATION",
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 2,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 2 before borrow"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 54,
+        "move": [
+          -0.045,
+          0.015,
+          -0.025
+        ],
+        "target": "mentor"
+      },
+      "action": "He stands a little taller, clasping the invitation.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S051",
+      "cycle": 2,
+      "set": "studio",
+      "pose": "paper",
+      "text": "His audition begins at eleven.",
+      "wordStart": 286,
+      "wordEnd": 291,
+      "start": 104.0,
+      "end": 105.81818181818181,
+      "screen": null,
+      "paper": "DANIEL • ORCHESTRA|11:00 AM",
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 2,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 2 before borrow"
+      },
+      "camera": {
+        "mode": "LOCKED_EVIDENCE",
+        "lens_mm": 60,
+        "move": [
+          0,
+          0,
+          0
+        ],
+        "target": "paper"
+      },
+      "action": "The notice shows 11:00 AM clearly.",
+      "clue": "C02 price and deadline",
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S052",
+      "cycle": 2,
+      "set": "studio",
+      "pose": "paper",
+      "text": "Yours begins at ten thirty.",
+      "wordStart": 291,
+      "wordEnd": 296,
+      "start": 105.81818181818181,
+      "end": 107.63636363636364,
+      "screen": null,
+      "paper": "CONTESTANT 17|10:30 AM",
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 2,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 2 before borrow"
+      },
+      "camera": {
+        "mode": "LOCKED_EVIDENCE",
+        "lens_mm": 60,
+        "move": [
+          0,
+          0,
+          0
+        ],
+        "target": "paper"
+      },
+      "action": "Your preliminary ticket shows 10:30 AM next to his notice.",
+      "clue": "C02 price and deadline",
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S053",
+      "cycle": 2,
+      "set": "studio",
+      "pose": "worry",
+      "text": "You do the math.",
+      "wordStart": 296,
+      "wordEnd": 300,
+      "start": 107.63636363636364,
+      "end": 109.0909090909091,
+      "screen": null,
+      "paper": "YOUR ROUND 10:30|DANIEL 11:00",
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 2,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 2 before borrow"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 54,
+        "move": [
+          0.045,
+          0.015,
+          -0.025
+        ],
+        "target": "worry"
+      },
+      "action": "Your gaze goes between 10:30 and 11:00, lips tense.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S054",
+      "cycle": 2,
+      "set": "studio",
+      "pose": "rule",
+      "text": "If you borrow at ten fifteen, he loses until eleven fifteen.",
+      "wordStart": 300,
+      "wordEnd": 311,
+      "start": 109.0909090909091,
+      "end": 113.0909090909091,
+      "screen": "PLAN SESSION|10:15 – 11:15|AUDITION 11:00|TIME CONFLICT",
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 2,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 2 before borrow"
+      },
+      "camera": {
+        "mode": "LOCKED_EVIDENCE",
+        "lens_mm": 60,
+        "move": [
+          0,
+          0,
+          0
+        ],
+        "target": "rule"
+      },
+      "action": "Phone timeline fills from 10:15 to 11:15, overlapping 11:00.",
+      "clue": "C01 session rule",
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S055",
+      "cycle": 2,
+      "set": "studio",
+      "pose": "mentor",
+      "text": "You could leave him alone.",
+      "wordStart": 311,
+      "wordEnd": 316,
+      "start": 113.0909090909091,
+      "end": 114.9090909090909,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 2,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 2 before borrow"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 54,
+        "move": [
+          0.045,
+          0.015,
+          -0.025
+        ],
+        "target": "mentor"
+      },
+      "action": "Daniel waits at the door, unaware; your phone remains in your pocket.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S056",
+      "cycle": 2,
+      "set": "studio",
+      "pose": "paper",
+      "text": "But you look at the award.",
+      "wordStart": 316,
+      "wordEnd": 322,
+      "start": 114.9090909090909,
+      "end": 117.0909090909091,
+      "screen": null,
+      "paper": "PIANO SCHOLARSHIP|ONE YEAR TUITION",
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 2,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 2 before borrow"
+      },
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lens_mm": 60,
+        "move": [
+          -0.12,
+          0.015,
+          -0.06
+        ],
+        "target": "paper"
+      },
+      "action": "You unpack the tuition award flyer.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S057",
+      "cycle": 2,
+      "set": "studio",
+      "pose": "worry",
+      "text": "You cannot afford the lessons.",
+      "wordStart": 322,
+      "wordEnd": 327,
+      "start": 117.0909090909091,
+      "end": 118.9090909090909,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 2,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 2 before borrow"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 54,
+        "move": [
+          0.045,
+          -0.02,
+          -0.025
+        ],
+        "target": "worry"
+      },
+      "action": "You open a small wallet with a single coin and a receipt.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S058",
+      "cycle": 2,
+      "set": "studio",
+      "pose": "worry",
+      "text": "You can picture the new practice room.",
+      "wordStart": 327,
+      "wordEnd": 334,
+      "start": 118.9090909090909,
+      "end": 121.45454545454545,
+      "screen": null,
+      "paper": "SCHOLARSHIP|PRACTICE ROOM",
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 2,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 2 before borrow"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 54,
+        "move": [
+          -0.045,
+          0.015,
+          -0.025
+        ],
+        "target": "worry"
+      },
+      "action": "Tilt from the empty wallet to the photo of a dedicated practice room on the flyer.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S059",
+      "cycle": 2,
+      "set": "studio",
+      "pose": "paper",
+      "text": "A real teacher, every single day.",
+      "wordStart": 334,
+      "wordEnd": 340,
+      "start": 121.45454545454545,
+      "end": 123.63636363636364,
+      "screen": null,
+      "paper": "TUITION|5 DAYS / WEEK",
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 2,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 2 before borrow"
+      },
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lens_mm": 60,
+        "move": [
+          0.12,
+          0.015,
+          -0.06
+        ],
+        "target": "paper"
+      },
+      "action": "The award includes a week of scheduled tuition boxes, not a luxury prize.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S060",
+      "cycle": 2,
+      "set": "studio",
+      "pose": "mentor",
+      "text": "Daniel can only see you once a week.",
+      "wordStart": 340,
+      "wordEnd": 348,
+      "start": 123.63636363636364,
+      "end": 126.54545454545455,
+      "screen": null,
+      "paper": "PRACTICE CALENDAR|ONE VISIT / WEEK",
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 2,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 2 before borrow"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 54,
+        "move": [
+          -0.045,
+          -0.02,
+          -0.025
+        ],
+        "target": "mentor"
+      },
+      "action": "Daniel turns a worn weekly calendar around and points to one marked visit.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S061",
+      "cycle": 2,
+      "set": "studio",
+      "pose": "mentor",
+      "text": "Daniel tells you to trust yourself.",
+      "wordStart": 348,
+      "wordEnd": 354,
+      "start": 126.54545454545455,
+      "end": 128.72727272727272,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 2,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 2 before borrow"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 54,
+        "move": [
+          0.045,
+          0.015,
+          -0.025
+        ],
+        "target": "mentor"
+      },
+      "action": "He rests a hand briefly on your shoulder.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S062",
+      "cycle": 2,
+      "set": "studio",
+      "pose": "mentor",
+      "text": "Even with the wrong notes.",
+      "wordStart": 354,
+      "wordEnd": 359,
+      "start": 128.72727272727272,
+      "end": 130.54545454545453,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 2,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 2 before borrow"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 54,
+        "move": [
+          -0.045,
+          0.015,
+          -0.025
+        ],
+        "target": "mentor"
+      },
+      "action": "He taps the pencil mark on your beginner score and smiles.",
+      "clue": "C03 pencil-marked note",
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S063",
+      "cycle": 2,
+      "set": "studio",
+      "pose": "look",
+      "text": "You promise you will.",
+      "wordStart": 359,
+      "wordEnd": 363,
+      "start": 130.54545454545453,
+      "end": 132.0,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 2,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 2 before borrow"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 54,
+        "move": [
+          0.045,
+          -0.02,
+          -0.025
+        ],
+        "target": "look"
+      },
+      "action": "You nod while avoiding his gaze.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S064",
+      "cycle": 2,
+      "set": "hall",
+      "pose": "walk",
+      "text": "Then you walk into the competition hall.",
+      "wordStart": 363,
+      "wordEnd": 370,
+      "start": 132.0,
+      "end": 134.54545454545453,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 2,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 2 before borrow"
+      },
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lens_mm": 35,
+        "move": [
+          -0.12,
+          0.015,
+          -0.06
+        ],
+        "target": "walk"
+      },
+      "action": "Moving low-angle as you enter a bright small recital hall with a grand piano.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S065",
+      "cycle": 2,
+      "set": "hall",
+      "pose": "worry",
+      "text": "The other students sound incredible.",
+      "wordStart": 370,
+      "wordEnd": 375,
+      "start": 134.54545454545453,
+      "end": 136.36363636363637,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 2,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 2 before borrow"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 54,
+        "move": [
+          0.045,
+          0.015,
+          -0.025
+        ],
+        "target": "worry"
+      },
+      "action": "A confident student plays onstage; your fingers clutch the paper backstage.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S066",
+      "cycle": 2,
+      "set": "hall",
+      "pose": "phone",
+      "text": "You open the app again.",
+      "wordStart": 375,
+      "wordEnd": 380,
+      "start": 136.36363636363637,
+      "end": 138.1818181818182,
+      "screen": "DAILY SESSION|60:00 AVAILABLE",
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 2,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 2 before borrow"
+      },
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lens_mm": 60,
+        "move": [
+          -0.12,
+          -0.02,
+          -0.06
+        ],
+        "target": "phone"
+      },
+      "action": "You hide the phone behind the program.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S067",
+      "cycle": 2,
+      "set": "hall",
+      "pose": "phone",
+      "text": "Daniel's name is still there.",
+      "wordStart": 380,
+      "wordEnd": 385,
+      "start": 138.1818181818182,
+      "end": 140.0,
+      "screen": "DANIEL|PIANO PERFORMANCE|60:00 AVAILABLE",
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 2,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 2 before borrow"
+      },
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lens_mm": 60,
+        "move": [
+          0.12,
+          0.015,
+          -0.06
+        ],
+        "target": "phone"
+      },
+      "action": "His portrait is framed on the screen above PIANO.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S068",
+      "cycle": 2,
+      "set": "hall",
+      "pose": "clock",
+      "text": "It is ten fifteen.",
+      "wordStart": 385,
+      "wordEnd": 389,
+      "start": 140.0,
+      "end": 141.45454545454547,
+      "screen": "10:15 AM|60:00 AVAILABLE",
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 2,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 2 before borrow"
+      },
+      "camera": {
+        "mode": "LOCKED_EVIDENCE",
+        "lens_mm": 60,
+        "move": [
+          0,
+          0,
+          0
+        ],
+        "target": "clock"
+      },
+      "action": "The backstage clock and phone display 10:15.",
+      "clue": "C01 session rule",
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S069",
+      "cycle": 2,
+      "set": "hall",
+      "pose": "tap",
+      "text": "You know exactly what this means.",
+      "wordStart": 389,
+      "wordEnd": 395,
+      "start": 141.45454545454547,
+      "end": 143.63636363636363,
+      "screen": "DANIEL • PIANO|AUDITION 11:00|BORROW?",
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 2,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 2 10:15 - 11:15"
+      },
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lens_mm": 60,
+        "move": [
+          0.12,
+          -0.02,
+          -0.06
+        ],
+        "target": "tap"
+      },
+      "action": "Your eyes stay on the overlap marker, then drop.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S070",
+      "cycle": 2,
+      "set": "hall",
+      "pose": "tap",
+      "text": "You borrow anyway.",
+      "wordStart": 395,
+      "wordEnd": 398,
+      "start": 143.63636363636363,
+      "end": 144.72727272727272,
+      "screen": "SESSION ACTIVE|10:15 – 11:15|60:00",
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 2,
+        "status": "active",
+        "donor": "Daniel",
+        "available": false,
+        "owner": "you",
+        "storyTime": "day 2 10:15 - 11:15"
+      },
+      "camera": {
+        "mode": "LOCKED_EVIDENCE",
+        "lens_mm": 60,
+        "move": [
+          0,
+          0,
+          0
+        ],
+        "target": "tap"
+      },
+      "action": "Your thumb confirms the single daily session.",
+      "clue": "C01 session rule",
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S071",
+      "cycle": 2,
+      "set": "hall",
+      "pose": "phone",
+      "text": "His audition time flashes beneath his name.",
+      "wordStart": 398,
+      "wordEnd": 405,
+      "start": 144.72727272727272,
+      "end": 147.27272727272728,
+      "screen": "SESSION ACTIVE|10:15 – 11:15|AUDITION 11:00",
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 2,
+        "status": "active",
+        "donor": "Daniel",
+        "available": false,
+        "owner": "you",
+        "storyTime": "day 2 10:15 - 11:15"
+      },
+      "camera": {
+        "mode": "LOCKED_EVIDENCE",
+        "lens_mm": 60,
+        "move": [
+          0,
+          0,
+          0
+        ],
+        "target": "phone"
+      },
+      "action": "The 11:00 conflict marker and 10:15–11:15 range are held legibly.",
+      "clue": "C01 session rule",
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S072",
+      "cycle": 2,
+      "set": "hall",
+      "pose": "worry",
+      "text": "You tell yourself you will make it up to him.",
+      "wordStart": 405,
+      "wordEnd": 415,
+      "start": 147.27272727272728,
+      "end": 150.9090909090909,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 2,
+        "status": "active",
+        "donor": "Daniel",
+        "available": false,
+        "owner": "you",
+        "storyTime": "day 2 10:15 - 11:15"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 54,
+        "move": [
+          -0.045,
+          -0.02,
+          -0.025
+        ],
+        "target": "worry"
+      },
+      "action": "You tuck the phone behind the folder and force a reassuring breath.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S073",
+      "cycle": 2,
+      "set": "hall",
+      "pose": "play",
+      "text": "Onstage, your fingers fly.",
+      "wordStart": 415,
+      "wordEnd": 419,
+      "start": 150.9090909090909,
+      "end": 152.36363636363637,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "borrowed",
+      "ruleState": {
+        "day": 2,
+        "status": "active",
+        "donor": "Daniel",
+        "available": false,
+        "owner": "you",
+        "storyTime": "day 2 10:15 - 11:15"
+      },
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lens_mm": 48,
+        "move": [
+          0.12,
+          0.015,
+          -0.06
+        ],
+        "target": "play"
+      },
+      "action": "You take the bench and move both wrists across the keys.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S074",
+      "cycle": 2,
+      "set": "hall",
+      "pose": "play",
+      "text": "You play every difficult passage.",
+      "wordStart": 419,
+      "wordEnd": 424,
+      "start": 152.36363636363637,
+      "end": 154.1818181818182,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "borrowed",
+      "ruleState": {
+        "day": 2,
+        "status": "active",
+        "donor": "Daniel",
+        "available": false,
+        "owner": "you",
+        "storyTime": "day 2 10:15 - 11:15"
+      },
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lens_mm": 48,
+        "move": [
+          -0.12,
+          0.015,
+          -0.06
+        ],
+        "target": "play"
+      },
+      "action": "Lateral tracking on multiple finger contacts in a long sequence.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S075",
+      "cycle": 2,
+      "set": "hall",
+      "pose": "play",
+      "text": "The piece no longer scares you.",
+      "wordStart": 424,
+      "wordEnd": 430,
+      "start": 154.1818181818182,
+      "end": 156.36363636363637,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "borrowed",
+      "ruleState": {
+        "day": 2,
+        "status": "active",
+        "donor": "Daniel",
+        "available": false,
+        "owner": "you",
+        "storyTime": "day 2 10:15 - 11:15"
+      },
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lens_mm": 48,
+        "move": [
+          0.12,
+          -0.02,
+          -0.06
+        ],
+        "target": "play"
+      },
+      "action": "Camera trucks past your relaxed upright torso to the fast hands.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S076",
+      "cycle": 2,
+      "set": "hall",
+      "pose": "play",
+      "text": "You barely need to look down.",
+      "wordStart": 430,
+      "wordEnd": 436,
+      "start": 156.36363636363637,
+      "end": 158.54545454545453,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "borrowed",
+      "ruleState": {
+        "day": 2,
+        "status": "active",
+        "donor": "Daniel",
+        "available": false,
+        "owner": "you",
+        "storyTime": "day 2 10:15 - 11:15"
+      },
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lens_mm": 48,
+        "move": [
+          -0.12,
+          0.015,
+          -0.06
+        ],
+        "target": "play"
+      },
+      "action": "Your eyes remain on the score while alternating keys move visibly.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S077",
+      "cycle": 2,
+      "set": "hall",
+      "pose": "judge",
+      "text": "One judge lowers her pen.",
+      "wordStart": 436,
+      "wordEnd": 441,
+      "start": 158.54545454545453,
+      "end": 160.36363636363637,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "borrowed",
+      "ruleState": {
+        "day": 2,
+        "status": "active",
+        "donor": "Daniel",
+        "available": false,
+        "owner": "you",
+        "storyTime": "day 2 10:15 - 11:15"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 43,
+        "move": [
+          0.045,
+          0.015,
+          -0.025
+        ],
+        "target": "judge"
+      },
+      "action": "The central judge stops writing and lifts her eyes.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S078",
+      "cycle": 2,
+      "set": "hall",
+      "pose": "judge",
+      "text": "Another begins to smile.",
+      "wordStart": 441,
+      "wordEnd": 445,
+      "start": 160.36363636363637,
+      "end": 161.8181818181818,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "borrowed",
+      "ruleState": {
+        "day": 2,
+        "status": "active",
+        "donor": "Daniel",
+        "available": false,
+        "owner": "you",
+        "storyTime": "day 2 10:15 - 11:15"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 43,
+        "move": [
+          -0.045,
+          -0.02,
+          -0.025
+        ],
+        "target": "judge"
+      },
+      "action": "Side judge's expression softens; pen stops.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S079",
+      "cycle": 2,
+      "set": "hall",
+      "pose": "play",
+      "text": "The final chord rings out.",
+      "wordStart": 445,
+      "wordEnd": 450,
+      "start": 161.8181818181818,
+      "end": 163.63636363636363,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "borrowed",
+      "ruleState": {
+        "day": 2,
+        "status": "active",
+        "donor": "Daniel",
+        "available": false,
+        "owner": "you",
+        "storyTime": "day 2 10:15 - 11:15"
+      },
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lens_mm": 48,
+        "move": [
+          0.12,
+          0.015,
+          -0.06
+        ],
+        "target": "play"
+      },
+      "action": "Both hands land on keys, then lift; silent visual payoff.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S080",
+      "cycle": 2,
+      "set": "hall",
+      "pose": "applause",
+      "text": "Everyone rises to applaud.",
+      "wordStart": 450,
+      "wordEnd": 454,
+      "start": 163.63636363636363,
+      "end": 165.0909090909091,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "borrowed",
+      "ruleState": {
+        "day": 2,
+        "status": "active",
+        "donor": "Daniel",
+        "available": false,
+        "owner": "you",
+        "storyTime": "day 2 10:15 - 11:15"
+      },
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lens_mm": 35,
+        "move": [
+          -0.12,
+          0.015,
+          -0.06
+        ],
+        "target": "applause"
+      },
+      "action": "Three judge/audience rows rise and clap.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S081",
+      "cycle": 2,
+      "set": "hall",
+      "pose": "paper",
+      "text": "You advance to the final.",
+      "wordStart": 454,
+      "wordEnd": 459,
+      "start": 165.0909090909091,
+      "end": 166.9090909090909,
+      "screen": null,
+      "paper": "FINALIST|CONTESTANT 17",
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 2,
+        "status": "active",
+        "donor": "Daniel",
+        "available": false,
+        "owner": "you",
+        "storyTime": "day 2 10:15 - 11:15"
+      },
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lens_mm": 60,
+        "move": [
+          0.12,
+          -0.02,
+          -0.06
+        ],
+        "target": "paper"
+      },
+      "action": "The adjudicator hands you a green FINALIST envelope.",
+      "clue": "C02 price and deadline",
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S082",
+      "cycle": 2,
+      "set": "hall",
+      "pose": "paper",
+      "text": "Your name is at the top.",
+      "wordStart": 459,
+      "wordEnd": 465,
+      "start": 166.9090909090909,
+      "end": 169.0909090909091,
+      "screen": null,
+      "paper": "FINALISTS|17  •  09  •  03",
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 2,
+        "status": "active",
+        "donor": "Daniel",
+        "available": false,
+        "owner": "you",
+        "storyTime": "day 2 10:15 - 11:15"
+      },
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lens_mm": 60,
+        "move": [
+          -0.12,
+          0.015,
+          -0.06
+        ],
+        "target": "paper"
+      },
+      "action": "Your contestant number 17 appears first on the finalist notice.",
+      "clue": "C02 price and deadline",
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S083",
+      "cycle": 2,
+      "set": "hall",
+      "pose": "worry",
+      "text": "You feel taller than everyone.",
+      "wordStart": 465,
+      "wordEnd": 470,
+      "start": 169.0909090909091,
+      "end": 170.9090909090909,
+      "screen": null,
+      "paper": "FINALIST|CONTESTANT 17",
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 2,
+        "status": "active",
+        "donor": "Daniel",
+        "available": false,
+        "owner": "you",
+        "storyTime": "day 2 10:15 - 11:15"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 54,
+        "move": [
+          0.045,
+          0.015,
+          -0.025
+        ],
+        "target": "worry"
+      },
+      "action": "You raise the green folder, radiant.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S084",
+      "cycle": 2,
+      "set": "hall",
+      "pose": "phone",
+      "text": "Then a message appears.",
+      "wordStart": 470,
+      "wordEnd": 474,
+      "start": 170.9090909090909,
+      "end": 172.36363636363637,
+      "screen": "MESSAGE • DANIEL|1 NEW MESSAGE",
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 2,
+        "status": "active",
+        "donor": "Daniel",
+        "available": false,
+        "owner": "you",
+        "storyTime": "day 2 10:15 - 11:15"
+      },
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lens_mm": 60,
+        "move": [
+          -0.12,
+          -0.02,
+          -0.06
+        ],
+        "target": "phone"
+      },
+      "action": "Your phone vibrates beside the folder.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S085",
+      "cycle": 2,
+      "set": "hall",
+      "pose": "phone",
+      "text": "It is from Daniel.",
+      "wordStart": 474,
+      "wordEnd": 478,
+      "start": 172.36363636363637,
+      "end": 173.8181818181818,
+      "screen": "DANIEL|1 NEW MESSAGE",
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 2,
+        "status": "active",
+        "donor": "Daniel",
+        "available": false,
+        "owner": "you",
+        "storyTime": "day 2 10:15 - 11:15"
+      },
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lens_mm": 60,
+        "move": [
+          0.12,
+          0.015,
+          -0.06
+        ],
+        "target": "phone"
+      },
+      "action": "The notification shows DANIEL and an incoming message.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S086",
+      "cycle": 2,
+      "set": "hall",
+      "pose": "phone",
+      "text": "Something is wrong with my hands.",
+      "wordStart": 478,
+      "wordEnd": 484,
+      "start": 173.8181818181818,
+      "end": 176.0,
+      "screen": "DANIEL • 11:01|Something is wrong|with my hands.",
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 2,
+        "status": "active",
+        "donor": "Daniel",
+        "available": false,
+        "owner": "you",
+        "storyTime": "day 2 10:15 - 11:15"
+      },
+      "camera": {
+        "mode": "LOCKED_EVIDENCE",
+        "lens_mm": 60,
+        "move": [
+          0,
+          0,
+          0
+        ],
+        "target": "phone"
+      },
+      "action": "Show the message on a stable readable phone screen.",
+      "clue": "C01 session rule",
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S087",
+      "cycle": 2,
+      "set": "hall",
+      "pose": "look",
+      "text": "You stop smiling.",
+      "wordStart": 484,
+      "wordEnd": 487,
+      "start": 176.0,
+      "end": 177.0909090909091,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 2,
+        "status": "active",
+        "donor": "Daniel",
+        "available": false,
+        "owner": "you",
+        "storyTime": "day 2 10:15 - 11:15"
+      },
+      "camera": {
+        "mode": "SHOCK_HOLD",
+        "lens_mm": 54,
+        "move": [
+          0,
+          0,
+          0
+        ],
+        "target": "look"
+      },
+      "action": "Close on your eyes as the smile fades.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S088",
+      "cycle": 3,
+      "set": "orch",
+      "pose": "clock",
+      "text": "It is eleven o'clock.",
+      "wordStart": 487,
+      "wordEnd": 491,
+      "start": 177.0909090909091,
+      "end": 178.54545454545453,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 2,
+        "status": "active",
+        "donor": "Daniel",
+        "available": false,
+        "owner": "you",
+        "storyTime": "day 2 10:15 - 11:15"
+      },
+      "camera": {
+        "mode": "LOCKED_EVIDENCE",
+        "lens_mm": 60,
+        "move": [
+          0,
+          0,
+          0
+        ],
+        "target": "clock"
+      },
+      "action": "Orchestra audition room clock reads 11:00.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S089",
+      "cycle": 3,
+      "set": "orch",
+      "pose": "mentor",
+      "text": "Daniel sits before the panel.",
+      "wordStart": 491,
+      "wordEnd": 496,
+      "start": 178.54545454545453,
+      "end": 180.36363636363637,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "paused-donor",
+      "ruleState": {
+        "day": 2,
+        "status": "active",
+        "donor": "Daniel",
+        "available": false,
+        "owner": "you",
+        "storyTime": "day 2 10:15 - 11:15"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 54,
+        "move": [
+          0.045,
+          0.015,
+          -0.025
+        ],
+        "target": "mentor"
+      },
+      "action": "Daniel settles at the second grand piano, blue folder open.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S090",
+      "cycle": 3,
+      "set": "orch",
+      "pose": "playmentor",
+      "text": "He lifts his fingers.",
+      "wordStart": 496,
+      "wordEnd": 500,
+      "start": 180.36363636363637,
+      "end": 181.8181818181818,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "paused-donor",
+      "ruleState": {
+        "day": 2,
+        "status": "active",
+        "donor": "Daniel",
+        "available": false,
+        "owner": "you",
+        "storyTime": "day 2 10:15 - 11:15"
+      },
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lens_mm": 48,
+        "move": [
+          -0.12,
+          -0.02,
+          -0.06
+        ],
+        "target": "playmentor"
+      },
+      "action": "A slow push across his wrists and the empty keys.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S091",
+      "cycle": 3,
+      "set": "orch",
+      "pose": "failed",
+      "text": "Nothing feels familiar.",
+      "wordStart": 500,
+      "wordEnd": 503,
+      "start": 181.8181818181818,
+      "end": 182.9090909090909,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "paused-donor",
+      "ruleState": {
+        "day": 2,
+        "status": "active",
+        "donor": "Daniel",
+        "available": false,
+        "owner": "you",
+        "storyTime": "day 2 10:15 - 11:15"
+      },
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lens_mm": 48,
+        "move": [
+          0.12,
+          0.015,
+          -0.06
+        ],
+        "target": "failed"
+      },
+      "action": "Daniel scans the keyboard and taps uncertainly.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S092",
+      "cycle": 3,
+      "set": "orch",
+      "pose": "failed",
+      "text": "He misses the opening note.",
+      "wordStart": 503,
+      "wordEnd": 508,
+      "start": 182.9090909090909,
+      "end": 184.72727272727272,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "paused-donor",
+      "ruleState": {
+        "day": 2,
+        "status": "active",
+        "donor": "Daniel",
+        "available": false,
+        "owner": "you",
+        "storyTime": "day 2 10:15 - 11:15"
+      },
+      "camera": {
+        "mode": "LOCKED_EVIDENCE",
+        "lens_mm": 48,
+        "move": [
+          0,
+          0,
+          0
+        ],
+        "target": "failed"
+      },
+      "action": "His index lands on the near wrong key rather than the marked one.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S093",
+      "cycle": 3,
+      "set": "orch",
+      "pose": "judge",
+      "text": "The judges glance at each other.",
+      "wordStart": 508,
+      "wordEnd": 514,
+      "start": 184.72727272727272,
+      "end": 186.9090909090909,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 2,
+        "status": "active",
+        "donor": "Daniel",
+        "available": false,
+        "owner": "you",
+        "storyTime": "day 2 10:15 - 11:15"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 43,
+        "move": [
+          0.045,
+          -0.02,
+          -0.025
+        ],
+        "target": "judge"
+      },
+      "action": "The two assessors exchange a worried look.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S094",
+      "cycle": 3,
+      "set": "orch",
+      "pose": "failed",
+      "text": "He starts again.",
+      "wordStart": 514,
+      "wordEnd": 517,
+      "start": 186.9090909090909,
+      "end": 188.0,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "paused-donor",
+      "ruleState": {
+        "day": 2,
+        "status": "active",
+        "donor": "Daniel",
+        "available": false,
+        "owner": "you",
+        "storyTime": "day 2 10:15 - 11:15"
+      },
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lens_mm": 48,
+        "move": [
+          -0.12,
+          0.015,
+          -0.06
+        ],
+        "target": "failed"
+      },
+      "action": "Daniel resets and tries the marked passage once more.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S095",
+      "cycle": 3,
+      "set": "orch",
+      "pose": "failed",
+      "text": "His hands stumble over each other.",
+      "wordStart": 517,
+      "wordEnd": 523,
+      "start": 188.0,
+      "end": 190.1818181818182,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "paused-donor",
+      "ruleState": {
+        "day": 2,
+        "status": "active",
+        "donor": "Daniel",
+        "available": false,
+        "owner": "you",
+        "storyTime": "day 2 10:15 - 11:15"
+      },
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lens_mm": 48,
+        "move": [
+          0.12,
+          0.015,
+          -0.06
+        ],
+        "target": "failed"
+      },
+      "action": "Two hesitant hands converge on adjacent keys, then retreat.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S096",
+      "cycle": 3,
+      "set": "orch",
+      "pose": "mentor",
+      "text": "He has played this piece for years.",
+      "wordStart": 523,
+      "wordEnd": 530,
+      "start": 190.1818181818182,
+      "end": 192.72727272727272,
+      "screen": null,
+      "paper": "DANIEL|WORN SCORE",
+      "performerSkill": "paused-donor",
+      "ruleState": {
+        "day": 2,
+        "status": "active",
+        "donor": "Daniel",
+        "available": false,
+        "owner": "you",
+        "storyTime": "day 2 10:15 - 11:15"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 54,
+        "move": [
+          -0.045,
+          -0.02,
+          -0.025
+        ],
+        "target": "mentor"
+      },
+      "action": "Daniel looks at the worn score covered with pencil notes.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S097",
+      "cycle": 3,
+      "set": "orch",
+      "pose": "judge",
+      "text": "The panel ends the audition.",
+      "wordStart": 530,
+      "wordEnd": 535,
+      "start": 192.72727272727272,
+      "end": 194.54545454545453,
+      "screen": null,
+      "paper": "AUDITION ENDED|DANIEL",
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 2,
+        "status": "active",
+        "donor": "Daniel",
+        "available": false,
+        "owner": "you",
+        "storyTime": "day 2 10:15 - 11:15"
+      },
+      "camera": {
+        "mode": "LOCKED_EVIDENCE",
+        "lens_mm": 43,
+        "move": [
+          0,
+          0,
+          0
+        ],
+        "target": "judge"
+      },
+      "action": "The lead judge closes the assessment folder and raises a palm.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S098",
+      "cycle": 3,
+      "set": "orch",
+      "pose": "paper",
+      "text": "His application is marked incomplete.",
+      "wordStart": 535,
+      "wordEnd": 540,
+      "start": 194.54545454545453,
+      "end": 196.36363636363637,
+      "screen": null,
+      "paper": "DANIEL • AUDITION|INCOMPLETE",
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 2,
+        "status": "active",
+        "donor": "Daniel",
+        "available": false,
+        "owner": "you",
+        "storyTime": "day 2 10:15 - 11:15"
+      },
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lens_mm": 60,
+        "move": [
+          -0.12,
+          0.015,
+          -0.06
+        ],
+        "target": "paper"
+      },
+      "action": "The representative stamps INCOMPLETE beside Daniel's contestant number.",
+      "clue": "C02 price and deadline",
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S099",
+      "cycle": 3,
+      "set": "orch",
+      "pose": "mentor",
+      "text": "Daniel asks for just five more minutes.",
+      "wordStart": 540,
+      "wordEnd": 547,
+      "start": 196.36363636363637,
+      "end": 198.9090909090909,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 2,
+        "status": "active",
+        "donor": "Daniel",
+        "available": false,
+        "owner": "you",
+        "storyTime": "day 2 10:15 - 11:15"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 54,
+        "move": [
+          0.045,
+          -0.02,
+          -0.025
+        ],
+        "target": "mentor"
+      },
+      "action": "He raises an open hand to request time; the assessor shakes her head.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S100",
+      "cycle": 3,
+      "set": "orch",
+      "pose": "judge",
+      "text": "The next candidate is already waiting.",
+      "wordStart": 547,
+      "wordEnd": 553,
+      "start": 198.9090909090909,
+      "end": 201.0909090909091,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 2,
+        "status": "active",
+        "donor": "Daniel",
+        "available": false,
+        "owner": "you",
+        "storyTime": "day 2 10:15 - 11:15"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 43,
+        "move": [
+          -0.045,
+          0.015,
+          -0.025
+        ],
+        "target": "judge"
+      },
+      "action": "A musician in a muted burgundy jacket stands near the doorway with the next score.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S101",
+      "cycle": 3,
+      "set": "orch",
+      "pose": "mentor",
+      "text": "Daniel closes his music and stands.",
+      "wordStart": 553,
+      "wordEnd": 559,
+      "start": 201.0909090909091,
+      "end": 203.27272727272728,
+      "screen": null,
+      "paper": "CITY ORCHESTRA|AUDITION FOLDER",
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 2,
+        "status": "active",
+        "donor": "Daniel",
+        "available": false,
+        "owner": "you",
+        "storyTime": "day 2 10:15 - 11:15"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 54,
+        "move": [
+          0.045,
+          0.015,
+          -0.025
+        ],
+        "target": "mentor"
+      },
+      "action": "He lifts the blue folder from the music rest, shoulders slumped.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S102",
+      "cycle": 3,
+      "set": "orch",
+      "pose": "walk",
+      "text": "He walks past the next musician.",
+      "wordStart": 559,
+      "wordEnd": 565,
+      "start": 203.27272727272728,
+      "end": 205.45454545454547,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 2,
+        "status": "active",
+        "donor": "Daniel",
+        "available": false,
+        "owner": "you",
+        "storyTime": "day 2 10:15 - 11:15"
+      },
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lens_mm": 35,
+        "move": [
+          -0.12,
+          -0.02,
+          -0.06
+        ],
+        "target": "walk"
+      },
+      "action": "Low tracking as he leaves, passes the candidate without looking up.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S103",
+      "cycle": 3,
+      "set": "hall",
+      "pose": "phone",
+      "text": "You read his message backstage.",
+      "wordStart": 565,
+      "wordEnd": 570,
+      "start": 205.45454545454547,
+      "end": 207.27272727272728,
+      "screen": "DANIEL • 11:01|Something is wrong|with my hands.",
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 2,
+        "status": "active",
+        "donor": "Daniel",
+        "available": false,
+        "owner": "you",
+        "storyTime": "day 2 10:15 - 11:15"
+      },
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lens_mm": 60,
+        "move": [
+          0.12,
+          0.015,
+          -0.06
+        ],
+        "target": "phone"
+      },
+      "action": "Back in the hall, you clutch the green folder and phone.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S104",
+      "cycle": 3,
+      "set": "hall",
+      "pose": "phone",
+      "text": "The timer still has thirteen minutes.",
+      "wordStart": 570,
+      "wordEnd": 576,
+      "start": 207.27272727272728,
+      "end": 209.45454545454547,
+      "screen": "11:02 AM|13:00 LEFT|STOP LOCKED",
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 2,
+        "status": "active",
+        "donor": "Daniel",
+        "available": false,
+        "owner": "you",
+        "storyTime": "day 2 10:15 - 11:15"
+      },
+      "camera": {
+        "mode": "LOCKED_EVIDENCE",
+        "lens_mm": 60,
+        "move": [
+          0,
+          0,
+          0
+        ],
+        "target": "phone"
+      },
+      "action": "At 11:02, the session timer displays 13:00.",
+      "clue": "C01 session rule",
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S105",
+      "cycle": 3,
+      "set": "hall",
+      "pose": "tap",
+      "text": "You search for a stop button.",
+      "wordStart": 576,
+      "wordEnd": 582,
+      "start": 209.45454545454547,
+      "end": 211.63636363636363,
+      "screen": "SESSION LOCKED|13:00 LEFT|NO EARLY RETURN",
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 2,
+        "status": "active",
+        "donor": "Daniel",
+        "available": false,
+        "owner": "you",
+        "storyTime": "day 2 10:15 - 11:15"
+      },
+      "camera": {
+        "mode": "LOCKED_EVIDENCE",
+        "lens_mm": 60,
+        "move": [
+          0,
+          0,
+          0
+        ],
+        "target": "tap"
+      },
+      "action": "You drag the app, find the disabled red stop control.",
+      "clue": "C01 session rule",
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S106",
+      "cycle": 3,
+      "set": "hall",
+      "pose": "worry",
+      "text": "There is no way out.",
+      "wordStart": 582,
+      "wordEnd": 587,
+      "start": 211.63636363636363,
+      "end": 213.45454545454547,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 2,
+        "status": "active",
+        "donor": "Daniel",
+        "available": false,
+        "owner": "you",
+        "storyTime": "day 2 10:15 - 11:15"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 54,
+        "move": [
+          -0.045,
+          0.015,
+          -0.025
+        ],
+        "target": "worry"
+      },
+      "action": "Your hand falls and the locked timer remains.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S107",
+      "cycle": 3,
+      "set": "hall",
+      "pose": "phone",
+      "text": "You wait for every minute.",
+      "wordStart": 587,
+      "wordEnd": 592,
+      "start": 213.45454545454547,
+      "end": 215.27272727272728,
+      "screen": "TIME PASSING|13:00 → 00:00|STOP LOCKED",
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 2,
+        "status": "active",
+        "donor": "Daniel",
+        "available": false,
+        "owner": "you",
+        "storyTime": "day 2 10:15 - 11:15"
+      },
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lens_mm": 60,
+        "move": [
+          0.12,
+          0.015,
+          -0.06
+        ],
+        "target": "phone"
+      },
+      "action": "A wall clock and time-lapse of your tightly clasped hands.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S108",
+      "cycle": 3,
+      "set": "hall",
+      "pose": "return",
+      "text": "At eleven fifteen, the gift leaves you.",
+      "wordStart": 592,
+      "wordEnd": 599,
+      "start": 215.27272727272728,
+      "end": 217.8181818181818,
+      "screen": "11:15 AM|00:00|TALENT RETURNED",
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 2,
+        "status": "returned",
+        "donor": null,
+        "available": false,
+        "owner": "Daniel",
+        "storyTime": "day 2 10:15 - 11:15"
+      },
+      "camera": {
+        "mode": "LOCKED_EVIDENCE",
+        "lens_mm": 43,
+        "move": [
+          0,
+          0,
+          0
+        ],
+        "target": "return"
+      },
+      "action": "Timer 00:00, the token returns to Daniel's portrait.",
+      "clue": "C01 session rule",
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S109",
+      "cycle": 3,
+      "set": "hall",
+      "pose": "failed",
+      "text": "Your hands feel ordinary again.",
+      "wordStart": 599,
+      "wordEnd": 604,
+      "start": 217.8181818181818,
+      "end": 219.63636363636363,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 2,
+        "status": "returned",
+        "donor": null,
+        "available": false,
+        "owner": "Daniel",
+        "storyTime": "day 2 later"
+      },
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lens_mm": 48,
+        "move": [
+          0.12,
+          0.015,
+          -0.06
+        ],
+        "target": "failed"
+      },
+      "action": "Your fingers rest and hesitate above a practice keyboard.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S110",
+      "cycle": 3,
+      "set": "hall",
+      "pose": "phone",
+      "text": "Daniel sends another message.",
+      "wordStart": 604,
+      "wordEnd": 608,
+      "start": 219.63636363636363,
+      "end": 221.0909090909091,
+      "screen": "MESSAGE • DANIEL|11:15",
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 2,
+        "status": "returned",
+        "donor": null,
+        "available": false,
+        "owner": "Daniel",
+        "storyTime": "day 2 later"
+      },
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lens_mm": 60,
+        "move": [
+          -0.12,
+          0.015,
+          -0.06
+        ],
+        "target": "phone"
+      },
+      "action": "His portrait reappears on the bright phone screen.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S111",
+      "cycle": 3,
+      "set": "hall",
+      "pose": "phone",
+      "text": "My hands work now.",
+      "wordStart": 608,
+      "wordEnd": 612,
+      "start": 221.0909090909091,
+      "end": 222.54545454545453,
+      "screen": "DANIEL • 11:15|My hands work now.",
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 2,
+        "status": "returned",
+        "donor": null,
+        "available": false,
+        "owner": "Daniel",
+        "storyTime": "day 2 later"
+      },
+      "camera": {
+        "mode": "LOCKED_EVIDENCE",
+        "lens_mm": 60,
+        "move": [
+          0,
+          0,
+          0
+        ],
+        "target": "phone"
+      },
+      "action": "Text shows those exact words, with the time 11:15.",
+      "clue": "C01 session rule",
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S112",
+      "cycle": 3,
+      "set": "hall",
+      "pose": "phone",
+      "text": "Too late.",
+      "wordStart": 612,
+      "wordEnd": 614,
+      "start": 222.54545454545453,
+      "end": 223.27272727272728,
+      "screen": "DANIEL • 11:15|Too late.",
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 2,
+        "status": "returned",
+        "donor": null,
+        "available": false,
+        "owner": "Daniel",
+        "storyTime": "day 2 later"
+      },
+      "camera": {
+        "mode": "LOCKED_EVIDENCE",
+        "lens_mm": 60,
+        "move": [
+          0,
+          0,
+          0
+        ],
+        "target": "phone"
+      },
+      "action": "Your phone reveals the second message beneath the first.",
+      "clue": "C01 session rule",
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S113",
+      "cycle": 3,
+      "set": "hall",
+      "pose": "worry",
+      "text": "You hide the finalist envelope.",
+      "wordStart": 614,
+      "wordEnd": 619,
+      "start": 223.27272727272728,
+      "end": 225.0909090909091,
+      "screen": null,
+      "paper": "FINALIST|CONTESTANT 17",
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 2,
+        "status": "returned",
+        "donor": null,
+        "available": false,
+        "owner": "Daniel",
+        "storyTime": "day 2 later"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 54,
+        "move": [
+          0.045,
+          0.015,
+          -0.025
+        ],
+        "target": "worry"
+      },
+      "action": "You push the green folder under the paper program.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S114",
+      "cycle": 3,
+      "set": "hall",
+      "pose": "paper",
+      "text": "Just minutes ago, it felt like a prize.",
+      "wordStart": 619,
+      "wordEnd": 627,
+      "start": 225.0909090909091,
+      "end": 228.0,
+      "screen": null,
+      "paper": "FINALIST|CONTESTANT 17",
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 2,
+        "status": "returned",
+        "donor": null,
+        "available": false,
+        "owner": "Daniel",
+        "storyTime": "day 2 later"
+      },
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lens_mm": 60,
+        "move": [
+          -0.12,
+          -0.02,
+          -0.06
+        ],
+        "target": "paper"
+      },
+      "action": "Your hand rests uneasily on the green envelope edge.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S115",
+      "cycle": 3,
+      "set": "hall",
+      "pose": "worry",
+      "text": "Now you cannot look at it.",
+      "wordStart": 627,
+      "wordEnd": 633,
+      "start": 228.0,
+      "end": 230.1818181818182,
+      "screen": null,
+      "paper": "FINALIST|CONTESTANT 17",
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 2,
+        "status": "returned",
+        "donor": null,
+        "available": false,
+        "owner": "Daniel",
+        "storyTime": "day 2 later"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 54,
+        "move": [
+          0.045,
+          0.015,
+          -0.025
+        ],
+        "target": "worry"
+      },
+      "action": "You turn the envelope face down and stare at the empty keyboard bench.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S116",
+      "cycle": 3,
+      "set": "studio",
+      "pose": "mentor",
+      "text": "That evening, you return to his studio.",
+      "wordStart": 633,
+      "wordEnd": 640,
+      "start": 230.1818181818182,
+      "end": 232.72727272727272,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 2,
+        "status": "returned",
+        "donor": null,
+        "available": false,
+        "owner": "Daniel",
+        "storyTime": "day 2 later"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 54,
+        "move": [
+          -0.045,
+          0.015,
+          -0.025
+        ],
+        "target": "mentor"
+      },
+      "action": "You enter the darker studio; Daniel sits alone in the light.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S117",
+      "cycle": 3,
+      "set": "studio",
+      "pose": "look",
+      "text": "The blue folder lies unopened.",
+      "wordStart": 640,
+      "wordEnd": 645,
+      "start": 232.72727272727272,
+      "end": 234.54545454545453,
+      "screen": null,
+      "paper": "CITY ORCHESTRA|AUDITION FOLDER",
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 2,
+        "status": "returned",
+        "donor": null,
+        "available": false,
+        "owner": "Daniel",
+        "storyTime": "day 2 later"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 54,
+        "move": [
+          0.045,
+          -0.02,
+          -0.025
+        ],
+        "target": "look"
+      },
+      "action": "The blue audition folder rests closed on the smaller keyboard.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S118",
+      "cycle": 3,
+      "set": "studio",
+      "pose": "look",
+      "text": "You put your phone on the table.",
+      "wordStart": 645,
+      "wordEnd": 652,
+      "start": 234.54545454545453,
+      "end": 237.0909090909091,
+      "screen": "SESSION HISTORY|DANIEL • PIANO",
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 2,
+        "status": "returned",
+        "donor": null,
+        "available": false,
+        "owner": "Daniel",
+        "storyTime": "day 2 later"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 54,
+        "move": [
+          -0.045,
+          0.015,
+          -0.025
+        ],
+        "target": "look"
+      },
+      "action": "You place the phone screen up between you.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S119",
+      "cycle": 3,
+      "set": "studio",
+      "pose": "worry",
+      "text": "You could invent an excuse.",
+      "wordStart": 652,
+      "wordEnd": 657,
+      "start": 237.0909090909091,
+      "end": 238.9090909090909,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 2,
+        "status": "returned",
+        "donor": null,
+        "available": false,
+        "owner": "Daniel",
+        "storyTime": "day 2 later"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 54,
+        "move": [
+          0.045,
+          0.015,
+          -0.025
+        ],
+        "target": "worry"
+      },
+      "action": "Your lips part then close; fingers rub together.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S120",
+      "cycle": 3,
+      "set": "studio",
+      "pose": "talk",
+      "text": "Instead, you tell him everything.",
+      "wordStart": 657,
+      "wordEnd": 662,
+      "start": 238.9090909090909,
+      "end": 240.72727272727272,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 2,
+        "status": "returned",
+        "donor": null,
+        "available": false,
+        "owner": "Daniel",
+        "storyTime": "day 2 later"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 43,
+        "move": [
+          -0.045,
+          -0.02,
+          -0.025
+        ],
+        "target": "talk"
+      },
+      "action": "You slide the purchase history into the center and gesture from phone to yourself.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S121",
+      "cycle": 3,
+      "set": "studio",
+      "pose": "phone",
+      "text": "You show him the ten fifteen stamp.",
+      "wordStart": 662,
+      "wordEnd": 669,
+      "start": 240.72727272727272,
+      "end": 243.27272727272728,
+      "screen": "SESSION HISTORY|DANIEL • PIANO|10:15 – 11:15",
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 2,
+        "status": "returned",
+        "donor": null,
+        "available": false,
+        "owner": "Daniel",
+        "storyTime": "day 2 later"
+      },
+      "camera": {
+        "mode": "LOCKED_EVIDENCE",
+        "lens_mm": 60,
+        "move": [
+          0,
+          0,
+          0
+        ],
+        "target": "phone"
+      },
+      "action": "The history reads 10:15–11:15, with Daniel's name.",
+      "clue": "C01 session rule",
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S122",
+      "cycle": 3,
+      "set": "studio",
+      "pose": "mentor",
+      "text": "He does not raise his voice.",
+      "wordStart": 669,
+      "wordEnd": 675,
+      "start": 243.27272727272728,
+      "end": 245.45454545454547,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 2,
+        "status": "returned",
+        "donor": null,
+        "available": false,
+        "owner": "Daniel",
+        "storyTime": "day 2 later"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 54,
+        "move": [
+          -0.045,
+          0.015,
+          -0.025
+        ],
+        "target": "mentor"
+      },
+      "action": "Daniel remains still with both hands on the table, head tilted downward.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S123",
+      "cycle": 3,
+      "set": "studio",
+      "pose": "mentor",
+      "text": "He just looks at his hands.",
+      "wordStart": 675,
+      "wordEnd": 681,
+      "start": 245.45454545454547,
+      "end": 247.63636363636363,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 2,
+        "status": "returned",
+        "donor": null,
+        "available": false,
+        "owner": "Daniel",
+        "storyTime": "day 2 later"
+      },
+      "camera": {
+        "mode": "SHOCK_HOLD",
+        "lens_mm": 54,
+        "move": [
+          0,
+          0,
+          0
+        ],
+        "target": "mentor"
+      },
+      "action": "Daniel turns his palms over, then examines each finger.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S124",
+      "cycle": 3,
+      "set": "studio",
+      "pose": "mentor",
+      "text": "“You knew the time,” he says.",
+      "wordStart": 681,
+      "wordEnd": 687,
+      "start": 247.63636363636363,
+      "end": 249.8181818181818,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 2,
+        "status": "returned",
+        "donor": null,
+        "available": false,
+        "owner": "Daniel",
+        "storyTime": "day 2 later"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 54,
+        "move": [
+          -0.045,
+          0.015,
+          -0.025
+        ],
+        "target": "mentor"
+      },
+      "action": "He raises his eyes directly toward you; no smile.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S125",
+      "cycle": 3,
+      "set": "studio",
+      "pose": "worry",
+      "text": "You nod.",
+      "wordStart": 687,
+      "wordEnd": 689,
+      "start": 249.8181818181818,
+      "end": 250.54545454545453,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 2,
+        "status": "returned",
+        "donor": null,
+        "available": false,
+        "owner": "Daniel",
+        "storyTime": "day 2 later"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 54,
+        "move": [
+          0.045,
+          0.015,
+          -0.025
+        ],
+        "target": "worry"
+      },
+      "action": "You lower your gaze and nod once.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S126",
+      "cycle": 3,
+      "set": "studio",
+      "pose": "worry",
+      "text": "You cannot give him the job back.",
+      "wordStart": 689,
+      "wordEnd": 696,
+      "start": 250.54545454545453,
+      "end": 253.0909090909091,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 2,
+        "status": "returned",
+        "donor": null,
+        "available": false,
+        "owner": "Daniel",
+        "storyTime": "day 2 later"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 54,
+        "move": [
+          -0.045,
+          -0.02,
+          -0.025
+        ],
+        "target": "worry"
+      },
+      "action": "The blue folder sits between your open hands and Daniel.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S127",
+      "cycle": 3,
+      "set": "studio",
+      "pose": "mentor",
+      "text": "You cannot promise he will forgive you.",
+      "wordStart": 696,
+      "wordEnd": 703,
+      "start": 253.0909090909091,
+      "end": 255.63636363636363,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 2,
+        "status": "returned",
+        "donor": null,
+        "available": false,
+        "owner": "Daniel",
+        "storyTime": "day 2 later"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 54,
+        "move": [
+          0.045,
+          0.015,
+          -0.025
+        ],
+        "target": "mentor"
+      },
+      "action": "Daniel looks away from you toward his silent keyboard.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S128",
+      "cycle": 3,
+      "set": "studio",
+      "pose": "mentor",
+      "text": "He folds the blue folder shut.",
+      "wordStart": 703,
+      "wordEnd": 709,
+      "start": 255.63636363636363,
+      "end": 257.8181818181818,
+      "screen": null,
+      "paper": "CITY ORCHESTRA|AUDITION FOLDER",
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 2,
+        "status": "returned",
+        "donor": null,
+        "available": false,
+        "owner": "Daniel",
+        "storyTime": "day 2 later"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 54,
+        "move": [
+          -0.045,
+          0.015,
+          -0.025
+        ],
+        "target": "mentor"
+      },
+      "action": "Daniel closes the folder more firmly and removes it from the piano.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S129",
+      "cycle": 3,
+      "set": "studio",
+      "pose": "mentor",
+      "text": "“Tomorrow,” he says, “you play alone.”",
+      "wordStart": 709,
+      "wordEnd": 715,
+      "start": 257.8181818181818,
+      "end": 260.0,
+      "screen": null,
+      "paper": "FINAL ROUND|TOMORROW",
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 2,
+        "status": "returned",
+        "donor": null,
+        "available": false,
+        "owner": "Daniel",
+        "storyTime": "day 2 later"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 54,
+        "move": [
+          0.045,
+          -0.02,
+          -0.025
+        ],
+        "target": "mentor"
+      },
+      "action": "Daniel points to the finalist envelope, then to the empty bench.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S130",
+      "cycle": 3,
+      "set": "studio",
+      "pose": "worry",
+      "text": "You stand at the door.",
+      "wordStart": 715,
+      "wordEnd": 720,
+      "start": 260.0,
+      "end": 261.8181818181818,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 2,
+        "status": "returned",
+        "donor": null,
+        "available": false,
+        "owner": "Daniel",
+        "storyTime": "day 2 later"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 54,
+        "move": [
+          -0.045,
+          0.015,
+          -0.025
+        ],
+        "target": "worry"
+      },
+      "action": "Your body turns toward the doorway; you look back once.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S131",
+      "cycle": 3,
+      "set": "studio",
+      "pose": "worry",
+      "text": "The scholarship still needs a winner.",
+      "wordStart": 720,
+      "wordEnd": 726,
+      "start": 261.8181818181818,
+      "end": 264.0,
+      "screen": null,
+      "paper": "FINAL ROUND|TOMORROW",
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 2,
+        "status": "returned",
+        "donor": null,
+        "available": false,
+        "owner": "Daniel",
+        "storyTime": "day 2 later"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 54,
+        "move": [
+          0.045,
+          0.015,
+          -0.025
+        ],
+        "target": "worry"
+      },
+      "action": "The finalist envelope in your hand shows FINAL TOMORROW.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S132",
+      "cycle": 3,
+      "set": "studio",
+      "pose": "phone",
+      "text": "The app resets at midnight.",
+      "wordStart": 726,
+      "wordEnd": 731,
+      "start": 264.0,
+      "end": 265.8181818181818,
+      "screen": "MIDNIGHT RESET|60:00 TOMORROW",
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 2,
+        "status": "returned",
+        "donor": null,
+        "available": false,
+        "owner": "Daniel",
+        "storyTime": "day 2 later"
+      },
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lens_mm": 60,
+        "move": [
+          -0.12,
+          -0.02,
+          -0.06
+        ],
+        "target": "phone"
+      },
+      "action": "A new daily ring at midnight appears beside the notification.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S133",
+      "cycle": 3,
+      "set": "studio",
+      "pose": "worry",
+      "text": "And you know another brilliant pianist.",
+      "wordStart": 731,
+      "wordEnd": 737,
+      "start": 265.8181818181818,
+      "end": 268.0,
+      "screen": "CHOOSE TALENT|MAYA • PIANO|AVAILABLE TOMORROW",
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 2,
+        "status": "returned",
+        "donor": null,
+        "available": false,
+        "owner": "Daniel",
+        "storyTime": "day 2 later"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 54,
+        "move": [
+          0.045,
+          0.015,
+          -0.025
+        ],
+        "target": "worry"
+      },
+      "action": "Your eyes move to a second portrait in the phone's candidate list.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S134",
+      "cycle": 4,
+      "set": "final",
+      "pose": "morning",
+      "text": "The final arrives the next afternoon.",
+      "wordStart": 737,
+      "wordEnd": 743,
+      "start": 268.0,
+      "end": 270.1818181818182,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 3,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 3 final"
+      },
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lens_mm": 35,
+        "move": [
+          -0.12,
+          0.015,
+          -0.06
+        ],
+        "target": "morning"
+      },
+      "action": "Sunlight brightens the grand piano and final-round banner.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S135",
+      "cycle": 4,
+      "set": "final",
+      "pose": "paper",
+      "text": "You are contestant seventeen.",
+      "wordStart": 743,
+      "wordEnd": 747,
+      "start": 270.1818181818182,
+      "end": 271.6363636363636,
+      "screen": null,
+      "paper": "CONTESTANT|17",
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 3,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 3 final"
+      },
+      "camera": {
+        "mode": "LOCKED_EVIDENCE",
+        "lens_mm": 60,
+        "move": [
+          0,
+          0,
+          0
+        ],
+        "target": "paper"
+      },
+      "action": "You pin the 17 number to your chest.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S136",
+      "cycle": 4,
+      "set": "final",
+      "pose": "look",
+      "text": "The empty chair beside the stage bothers you.",
+      "wordStart": 747,
+      "wordEnd": 755,
+      "start": 271.6363636363636,
+      "end": 274.54545454545456,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 3,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 3 final"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 54,
+        "move": [
+          -0.045,
+          0.015,
+          -0.025
+        ],
+        "target": "look"
+      },
+      "action": "You glance at a conspicuously empty seat marked Daniel's reservation.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S137",
+      "cycle": 4,
+      "set": "final",
+      "pose": "phone",
+      "text": "You open the app one last time.",
+      "wordStart": 755,
+      "wordEnd": 762,
+      "start": 274.54545454545456,
+      "end": 277.09090909090907,
+      "screen": "NEW DAY|60:00 AVAILABLE",
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 3,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 3 final"
+      },
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lens_mm": 60,
+        "move": [
+          0.12,
+          0.015,
+          -0.06
+        ],
+        "target": "phone"
+      },
+      "action": "The new-day phone shows 60:00 AVAILABLE.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S138",
+      "cycle": 4,
+      "set": "final",
+      "pose": "phone",
+      "text": "A different pianist appears on your screen.",
+      "wordStart": 762,
+      "wordEnd": 769,
+      "start": 277.09090909090907,
+      "end": 279.6363636363636,
+      "screen": "MAYA|PIANO PERFORMANCE|60:00 AVAILABLE",
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 3,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 3 final"
+      },
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lens_mm": 60,
+        "move": [
+          -0.12,
+          -0.02,
+          -0.06
+        ],
+        "target": "phone"
+      },
+      "action": "A second portrait named MAYA appears with PIANO selected.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S139",
+      "cycle": 4,
+      "set": "final",
+      "pose": "rule",
+      "text": "You could take her hour instead.",
+      "wordStart": 769,
+      "wordEnd": 775,
+      "start": 279.6363636363636,
+      "end": 281.8181818181818,
+      "screen": "BORROW MAYA?|60:00 AVAILABLE",
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 3,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 3 final"
+      },
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lens_mm": 60,
+        "move": [
+          0.12,
+          0.015,
+          -0.06
+        ],
+        "target": "rule"
+      },
+      "action": "Your hand pauses over the gold session token.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S140",
+      "cycle": 4,
+      "set": "final",
+      "pose": "worry",
+      "text": "Maybe she has nothing to lose.",
+      "wordStart": 775,
+      "wordEnd": 781,
+      "start": 281.8181818181818,
+      "end": 284.0,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 3,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 3 final"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 54,
+        "move": [
+          -0.045,
+          0.015,
+          -0.025
+        ],
+        "target": "worry"
+      },
+      "action": "You consider the portrait, uneasily.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S141",
+      "cycle": 4,
+      "set": "final",
+      "pose": "worry",
+      "text": "Maybe she does.",
+      "wordStart": 781,
+      "wordEnd": 784,
+      "start": 284.0,
+      "end": 285.09090909090907,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 3,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 3 final"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 54,
+        "move": [
+          0.045,
+          -0.02,
+          -0.025
+        ],
+        "target": "worry"
+      },
+      "action": "The same portrait remains unfamiliar while you pull your thumb away.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S142",
+      "cycle": 4,
+      "set": "final",
+      "pose": "phone",
+      "text": "Your thumb hovers over the button.",
+      "wordStart": 784,
+      "wordEnd": 790,
+      "start": 285.09090909090907,
+      "end": 287.27272727272725,
+      "screen": "MAYA • PIANO|BORROW   × CLOSE",
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 3,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 3 final"
+      },
+      "camera": {
+        "mode": "LOCKED_EVIDENCE",
+        "lens_mm": 60,
+        "move": [
+          0,
+          0,
+          0
+        ],
+        "target": "phone"
+      },
+      "action": "Deliberate close-up on finger above BORROW.",
+      "clue": "C01 session rule",
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S143",
+      "cycle": 4,
+      "set": "final",
+      "pose": "look",
+      "text": "Then the announcer calls your number.",
+      "wordStart": 790,
+      "wordEnd": 796,
+      "start": 287.27272727272725,
+      "end": 289.45454545454544,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 3,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 3 final"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 54,
+        "move": [
+          0.045,
+          0.015,
+          -0.025
+        ],
+        "target": "look"
+      },
+      "action": "You turn in response; a staff member gestures toward the stage.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S144",
+      "cycle": 4,
+      "set": "final",
+      "pose": "tap",
+      "text": "You press the small close icon.",
+      "wordStart": 796,
+      "wordEnd": 802,
+      "start": 289.45454545454544,
+      "end": 291.6363636363636,
+      "screen": "SESSION UNUSED|60:00 AVAILABLE",
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 3,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 3 final"
+      },
+      "camera": {
+        "mode": "LOCKED_EVIDENCE",
+        "lens_mm": 60,
+        "move": [
+          0,
+          0,
+          0
+        ],
+        "target": "tap"
+      },
+      "action": "The finger hits CLOSE rather than BORROW; availability remains 60:00.",
+      "clue": "C01 session rule",
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S145",
+      "cycle": 4,
+      "set": "final",
+      "pose": "walk",
+      "text": "You walk out with your own hands.",
+      "wordStart": 802,
+      "wordEnd": 809,
+      "start": 291.6363636363636,
+      "end": 294.1818181818182,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 3,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 3 final"
+      },
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lens_mm": 35,
+        "move": [
+          0.12,
+          0.015,
+          -0.06
+        ],
+        "target": "walk"
+      },
+      "action": "Tracking as you carry the paper score to the grand piano.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S146",
+      "cycle": 4,
+      "set": "final",
+      "pose": "judge",
+      "text": "The judges open their scorecards.",
+      "wordStart": 809,
+      "wordEnd": 814,
+      "start": 294.1818181818182,
+      "end": 296.0,
+      "screen": null,
+      "paper": "SCORE SHEET|CONTESTANT 17",
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 3,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 3 final"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 43,
+        "move": [
+          -0.045,
+          0.015,
+          -0.025
+        ],
+        "target": "judge"
+      },
+      "action": "Three judges lift blank scoring sheets.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S147",
+      "cycle": 4,
+      "set": "final",
+      "pose": "worry",
+      "text": "Without the app, your wrists feel stiff.",
+      "wordStart": 814,
+      "wordEnd": 821,
+      "start": 296.0,
+      "end": 298.54545454545456,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 3,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 3 final"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 54,
+        "move": [
+          0.045,
+          -0.02,
+          -0.025
+        ],
+        "target": "worry"
+      },
+      "action": "Your shoulders tighten and fingertips hesitate above the white keys.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S148",
+      "cycle": 4,
+      "set": "final",
+      "pose": "look",
+      "text": "You see the empty score sheet clearly.",
+      "wordStart": 821,
+      "wordEnd": 828,
+      "start": 298.54545454545456,
+      "end": 301.09090909090907,
+      "screen": null,
+      "paper": "SCORE SHEET|CONTESTANT 17",
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 3,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 3 final"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 54,
+        "move": [
+          -0.045,
+          0.015,
+          -0.025
+        ],
+        "target": "look"
+      },
+      "action": "The contestant scorecard in judge foreground remains blank; your hands behind it.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S149",
+      "cycle": 4,
+      "set": "final",
+      "pose": "play",
+      "text": "You begin slowly.",
+      "wordStart": 828,
+      "wordEnd": 831,
+      "start": 301.09090909090907,
+      "end": 302.1818181818182,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 3,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 3 final"
+      },
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lens_mm": 48,
+        "move": [
+          0.12,
+          0.015,
+          -0.06
+        ],
+        "target": "play"
+      },
+      "action": "You sit and deliberately place both hands on the keyboard.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S150",
+      "cycle": 4,
+      "set": "final",
+      "pose": "failed",
+      "text": "The wrong note comes immediately.",
+      "wordStart": 831,
+      "wordEnd": 836,
+      "start": 302.1818181818182,
+      "end": 304.0,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 3,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 3 final"
+      },
+      "camera": {
+        "mode": "LOCKED_EVIDENCE",
+        "lens_mm": 48,
+        "move": [
+          0,
+          0,
+          0
+        ],
+        "target": "failed"
+      },
+      "action": "One adjacent key visibly depresses; you flinch.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S151",
+      "cycle": 4,
+      "set": "final",
+      "pose": "worry",
+      "text": "Your stomach drops.",
+      "wordStart": 836,
+      "wordEnd": 839,
+      "start": 304.0,
+      "end": 305.09090909090907,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 3,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 3 final"
+      },
+      "camera": {
+        "mode": "SHOCK_HOLD",
+        "lens_mm": 54,
+        "move": [
+          0,
+          0,
+          0
+        ],
+        "target": "worry"
+      },
+      "action": "Close on tight lips and rounded shoulders.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S152",
+      "cycle": 4,
+      "set": "final",
+      "pose": "look",
+      "text": "You glance at the doorway.",
+      "wordStart": 839,
+      "wordEnd": 844,
+      "start": 305.09090909090907,
+      "end": 306.90909090909093,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 3,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 3 final"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 54,
+        "move": [
+          -0.045,
+          0.015,
+          -0.025
+        ],
+        "target": "look"
+      },
+      "action": "Point-of-view to the open door at the back of the hall.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S153",
+      "cycle": 4,
+      "set": "final",
+      "pose": "mentor",
+      "text": "Daniel is standing there.",
+      "wordStart": 844,
+      "wordEnd": 848,
+      "start": 306.90909090909093,
+      "end": 308.3636363636364,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 3,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 3 final"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 54,
+        "move": [
+          0.045,
+          -0.02,
+          -0.025
+        ],
+        "target": "mentor"
+      },
+      "action": "Daniel leans quietly at the door holding his blue folder.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S154",
+      "cycle": 4,
+      "set": "final",
+      "pose": "mentor",
+      "text": "He does not smile.",
+      "wordStart": 848,
+      "wordEnd": 852,
+      "start": 308.3636363636364,
+      "end": 309.8181818181818,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 3,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 3 final"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 54,
+        "move": [
+          -0.045,
+          0.015,
+          -0.025
+        ],
+        "target": "mentor"
+      },
+      "action": "He watches with a guarded, tired expression.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S155",
+      "cycle": 4,
+      "set": "final",
+      "pose": "mentor",
+      "text": "But he nods once.",
+      "wordStart": 852,
+      "wordEnd": 856,
+      "start": 309.8181818181818,
+      "end": 311.27272727272725,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 3,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 3 final"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 54,
+        "move": [
+          0.045,
+          0.015,
+          -0.025
+        ],
+        "target": "mentor"
+      },
+      "action": "A small deliberate nod gives you permission to continue.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S156",
+      "cycle": 4,
+      "set": "final",
+      "pose": "play",
+      "text": "You remember yesterday's pencil mark.",
+      "wordStart": 856,
+      "wordEnd": 861,
+      "start": 311.27272727272725,
+      "end": 313.09090909090907,
+      "screen": null,
+      "paper": "PRACTICE SCORE|CIRCLED NOTE",
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 3,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 3 final"
+      },
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lens_mm": 48,
+        "move": [
+          -0.12,
+          -0.02,
+          -0.06
+        ],
+        "target": "play"
+      },
+      "action": "You see the annotated beginner score, with Daniel's simple circle.",
+      "clue": "C03 pencil-marked note",
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S157",
+      "cycle": 4,
+      "set": "final",
+      "pose": "play",
+      "text": "You slow the difficult passage down.",
+      "wordStart": 861,
+      "wordEnd": 867,
+      "start": 313.09090909090907,
+      "end": 315.27272727272725,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 3,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 3 final"
+      },
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lens_mm": 48,
+        "move": [
+          0.12,
+          0.015,
+          -0.06
+        ],
+        "target": "play"
+      },
+      "action": "Your two hands press individual keys in a measured deliberate pattern.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S158",
+      "cycle": 4,
+      "set": "final",
+      "pose": "play",
+      "text": "The audience can hear the hesitation.",
+      "wordStart": 867,
+      "wordEnd": 873,
+      "start": 315.27272727272725,
+      "end": 317.45454545454544,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 3,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 3 final"
+      },
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lens_mm": 48,
+        "move": [
+          -0.12,
+          0.015,
+          -0.06
+        ],
+        "target": "play"
+      },
+      "action": "The camera drifts from your slower fingers to three listening faces.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S159",
+      "cycle": 4,
+      "set": "final",
+      "pose": "play",
+      "text": "Your hands are not remarkable anymore.",
+      "wordStart": 873,
+      "wordEnd": 879,
+      "start": 317.45454545454544,
+      "end": 319.6363636363636,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 3,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 3 final"
+      },
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lens_mm": 48,
+        "move": [
+          0.12,
+          -0.02,
+          -0.06
+        ],
+        "target": "play"
+      },
+      "action": "Your palms release and reset, carefully and awkwardly.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S160",
+      "cycle": 4,
+      "set": "final",
+      "pose": "play",
+      "text": "But each corrected note belongs to you.",
+      "wordStart": 879,
+      "wordEnd": 886,
+      "start": 319.6363636363636,
+      "end": 322.1818181818182,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 3,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 3 final"
+      },
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lens_mm": 48,
+        "move": [
+          -0.12,
+          0.015,
+          -0.06
+        ],
+        "target": "play"
+      },
+      "action": "Your finger lifts and deliberately finds the marked key.",
+      "clue": "C03 pencil-marked note",
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S161",
+      "cycle": 4,
+      "set": "final",
+      "pose": "play",
+      "text": "You leave space for the mistakes.",
+      "wordStart": 886,
+      "wordEnd": 892,
+      "start": 322.1818181818182,
+      "end": 324.3636363636364,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 3,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 3 final"
+      },
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lens_mm": 48,
+        "move": [
+          0.12,
+          0.015,
+          -0.06
+        ],
+        "target": "play"
+      },
+      "action": "You regroup your fingers between smaller key groups without hiding.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S162",
+      "cycle": 4,
+      "set": "final",
+      "pose": "play",
+      "text": "And you finish the piece.",
+      "wordStart": 892,
+      "wordEnd": 897,
+      "start": 324.3636363636364,
+      "end": 326.1818181818182,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 3,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 3 final"
+      },
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lens_mm": 48,
+        "move": [
+          -0.12,
+          -0.02,
+          -0.06
+        ],
+        "target": "play"
+      },
+      "action": "Both hands press one final key group, then settle in your lap.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S163",
+      "cycle": 4,
+      "set": "final",
+      "pose": "applause",
+      "text": "A few people clap.",
+      "wordStart": 897,
+      "wordEnd": 901,
+      "start": 326.1818181818182,
+      "end": 327.6363636363636,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 3,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 3 final"
+      },
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lens_mm": 35,
+        "move": [
+          0.12,
+          0.015,
+          -0.06
+        ],
+        "target": "applause"
+      },
+      "action": "Scattered audience and one judge give measured applause.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S164",
+      "cycle": 4,
+      "set": "final",
+      "pose": "judge",
+      "text": "The judges choose someone better.",
+      "wordStart": 901,
+      "wordEnd": 906,
+      "start": 327.6363636363636,
+      "end": 329.45454545454544,
+      "screen": null,
+      "paper": "SCHOLARSHIP WINNER|CONTESTANT 09",
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 3,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 3 final"
+      },
+      "camera": {
+        "mode": "LOCKED_EVIDENCE",
+        "lens_mm": 43,
+        "move": [
+          0,
+          0,
+          0
+        ],
+        "target": "judge"
+      },
+      "action": "The green scholarship card goes to the other student at the podium.",
+      "clue": "C02 price and deadline",
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S165",
+      "cycle": 4,
+      "set": "final",
+      "pose": "paper",
+      "text": "You receive no tuition award.",
+      "wordStart": 906,
+      "wordEnd": 911,
+      "start": 329.45454545454544,
+      "end": 331.27272727272725,
+      "screen": null,
+      "paper": "PARTICIPANT|CONTESTANT 17",
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 3,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 3 final"
+      },
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lens_mm": 60,
+        "move": [
+          0.12,
+          -0.02,
+          -0.06
+        ],
+        "target": "paper"
+      },
+      "action": "Your score sheet shows PARTICIPANT, not winner.",
+      "clue": "C02 price and deadline",
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S166",
+      "cycle": 4,
+      "set": "final",
+      "pose": "paper",
+      "text": "The winner opens an envelope of promises.",
+      "wordStart": 911,
+      "wordEnd": 918,
+      "start": 331.27272727272725,
+      "end": 333.8181818181818,
+      "screen": null,
+      "paper": "SCHOLARSHIP WINNER|CONTESTANT 09",
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 3,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 3 final"
+      },
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lens_mm": 60,
+        "move": [
+          -0.12,
+          0.015,
+          -0.06
+        ],
+        "target": "paper"
+      },
+      "action": "The other contestant holds the green award and stands beside the podium.",
+      "clue": "C02 price and deadline",
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S167",
+      "cycle": 4,
+      "set": "final",
+      "pose": "worry",
+      "text": "You put your empty wallet away.",
+      "wordStart": 918,
+      "wordEnd": 924,
+      "start": 333.8181818181818,
+      "end": 336.0,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 3,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 3 final"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 54,
+        "move": [
+          0.045,
+          0.015,
+          -0.025
+        ],
+        "target": "worry"
+      },
+      "action": "Your closed wallet returns to your pocket; no money is added.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S168",
+      "cycle": 4,
+      "set": "final",
+      "pose": "worry",
+      "text": "It hurts.",
+      "wordStart": 924,
+      "wordEnd": 926,
+      "start": 336.0,
+      "end": 336.72727272727275,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 3,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 3 final"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 54,
+        "move": [
+          -0.045,
+          -0.02,
+          -0.025
+        ],
+        "target": "worry"
+      },
+      "action": "Your face drops and your hand gently closes on the folded score.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S169",
+      "cycle": 4,
+      "set": "final",
+      "pose": "mentor",
+      "text": "Daniel meets you by the piano.",
+      "wordStart": 926,
+      "wordEnd": 932,
+      "start": 336.72727272727275,
+      "end": 338.90909090909093,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 3,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 3 final"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 54,
+        "move": [
+          0.045,
+          0.015,
+          -0.025
+        ],
+        "target": "mentor"
+      },
+      "action": "He walks down the aisle, stopping beside the bench.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S170",
+      "cycle": 4,
+      "set": "final",
+      "pose": "mentor",
+      "text": "He asks to hear that passage again.",
+      "wordStart": 932,
+      "wordEnd": 939,
+      "start": 338.90909090909093,
+      "end": 341.45454545454544,
+      "screen": null,
+      "paper": "PRACTICE SCORE|CIRCLED NOTE",
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 3,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 3 final"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 54,
+        "move": [
+          -0.045,
+          0.015,
+          -0.025
+        ],
+        "target": "mentor"
+      },
+      "action": "Daniel points to the pencil circle on the score.",
+      "clue": "C03 pencil-marked note",
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S171",
+      "cycle": 4,
+      "set": "final",
+      "pose": "mentor",
+      "text": "“Not today,” he says.",
+      "wordStart": 939,
+      "wordEnd": 943,
+      "start": 341.45454545454544,
+      "end": 342.90909090909093,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 3,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 3 final"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 54,
+        "move": [
+          0.045,
+          -0.02,
+          -0.025
+        ],
+        "target": "mentor"
+      },
+      "action": "He gently closes the score.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S172",
+      "cycle": 4,
+      "set": "final",
+      "pose": "mentor",
+      "text": "“Next week.”",
+      "wordStart": 943,
+      "wordEnd": 945,
+      "start": 342.90909090909093,
+      "end": 343.6363636363636,
+      "screen": null,
+      "paper": "LESSON|NEXT WEEK",
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 3,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 3 final"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 54,
+        "move": [
+          -0.045,
+          0.015,
+          -0.025
+        ],
+        "target": "mentor"
+      },
+      "action": "He places an appointment card beside the pencil circle.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S173",
+      "cycle": 4,
+      "set": "final",
+      "pose": "look",
+      "text": "You know what that means.",
+      "wordStart": 945,
+      "wordEnd": 950,
+      "start": 343.6363636363636,
+      "end": 345.45454545454544,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 3,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 3 final"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 54,
+        "move": [
+          0.045,
+          0.015,
+          -0.025
+        ],
+        "target": "look"
+      },
+      "action": "Your eyes brighten; he is still willing to teach.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S174",
+      "cycle": 4,
+      "set": "final",
+      "pose": "mentor",
+      "text": "You ask about his audition.",
+      "wordStart": 950,
+      "wordEnd": 955,
+      "start": 345.45454545454544,
+      "end": 347.27272727272725,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 3,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 3 final"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 54,
+        "move": [
+          -0.045,
+          -0.02,
+          -0.025
+        ],
+        "target": "mentor"
+      },
+      "action": "You look toward his blue folder, concern returning.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S175",
+      "cycle": 4,
+      "set": "final",
+      "pose": "mentor",
+      "text": "He says the job is gone.",
+      "wordStart": 955,
+      "wordEnd": 961,
+      "start": 347.27272727272725,
+      "end": 349.45454545454544,
+      "screen": null,
+      "paper": "AUDITION|POSITION FILLED",
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 3,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 3 final"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 54,
+        "move": [
+          0.045,
+          0.015,
+          -0.025
+        ],
+        "target": "mentor"
+      },
+      "action": "Daniel sets the closed blue folder beside your score.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S176",
+      "cycle": 4,
+      "set": "final",
+      "pose": "talk",
+      "text": "You say you are sorry again.",
+      "wordStart": 961,
+      "wordEnd": 967,
+      "start": 349.45454545454544,
+      "end": 351.6363636363636,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 3,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 3 final"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 43,
+        "move": [
+          -0.045,
+          0.015,
+          -0.025
+        ],
+        "target": "talk"
+      },
+      "action": "You look directly at Daniel, palms open, without defensive gestures.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S177",
+      "cycle": 4,
+      "set": "final",
+      "pose": "mentor",
+      "text": "He tells you it will take time.",
+      "wordStart": 967,
+      "wordEnd": 974,
+      "start": 351.6363636363636,
+      "end": 354.1818181818182,
+      "screen": null,
+      "paper": "LESSON|NEXT WEEK",
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 3,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 3 final"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 54,
+        "move": [
+          0.045,
+          -0.02,
+          -0.025
+        ],
+        "target": "mentor"
+      },
+      "action": "Daniel gives a guarded look and taps the next-week card.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S178",
+      "cycle": 4,
+      "set": "final",
+      "pose": "look",
+      "text": "This is not forgiveness in an instant.",
+      "wordStart": 974,
+      "wordEnd": 981,
+      "start": 354.1818181818182,
+      "end": 356.72727272727275,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 3,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 3 final"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 54,
+        "move": [
+          -0.045,
+          0.015,
+          -0.025
+        ],
+        "target": "look"
+      },
+      "action": "Neither reaches for a hug; sit quietly with the two score folders.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S179",
+      "cycle": 4,
+      "set": "final",
+      "pose": "worry",
+      "text": "Nothing you do can replace it.",
+      "wordStart": 981,
+      "wordEnd": 987,
+      "start": 356.72727272727275,
+      "end": 358.90909090909093,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 3,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 3 final"
+      },
+      "camera": {
+        "mode": "SHOCK_HOLD",
+        "lens_mm": 54,
+        "move": [
+          0,
+          0,
+          0
+        ],
+        "target": "worry"
+      },
+      "action": "You hold a quiet moment, hands open, not reaching for the phone.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S180",
+      "cycle": 4,
+      "set": "final",
+      "pose": "play",
+      "text": "You turn back to the keys.",
+      "wordStart": 987,
+      "wordEnd": 993,
+      "start": 358.90909090909093,
+      "end": 361.09090909090907,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 3,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 3 final"
+      },
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lens_mm": 48,
+        "move": [
+          -0.12,
+          -0.02,
+          -0.06
+        ],
+        "target": "play"
+      },
+      "action": "You settle both hands back onto the piano.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S181",
+      "cycle": 4,
+      "set": "final",
+      "pose": "failed",
+      "text": "You hit the wrong note.",
+      "wordStart": 993,
+      "wordEnd": 998,
+      "start": 361.09090909090907,
+      "end": 362.90909090909093,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 3,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 3 final"
+      },
+      "camera": {
+        "mode": "LOCKED_EVIDENCE",
+        "lens_mm": 48,
+        "move": [
+          0,
+          0,
+          0
+        ],
+        "target": "failed"
+      },
+      "action": "Match opening framing; your own finger lands on the adjacent key.",
+      "clue": null,
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S182",
+      "cycle": 4,
+      "set": "final",
+      "pose": "play",
+      "text": "Then you correct it yourself.",
+      "wordStart": 998,
+      "wordEnd": 1003,
+      "start": 362.90909090909093,
+      "end": 364.72727272727275,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 3,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 3 final"
+      },
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lens_mm": 48,
+        "move": [
+          -0.12,
+          0.015,
+          -0.06
+        ],
+        "target": "play"
+      },
+      "action": "Your finger lifts and presses the intended key; Daniel watches.",
+      "clue": "C03 pencil-marked note",
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S183",
+      "cycle": 4,
+      "set": "final",
+      "pose": "look",
+      "text": "Daniel sits beside you.",
+      "wordStart": 1003,
+      "wordEnd": 1007,
+      "start": 364.72727272727275,
+      "end": 366.1818181818182,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 3,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 3 final"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 54,
+        "move": [
+          0.045,
+          -0.02,
+          -0.025
+        ],
+        "target": "look"
+      },
+      "action": "Mentor moves onto the small bench beside you, shoulders easing.",
+      "clue": "C03 pencil-marked note",
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S184",
+      "cycle": 4,
+      "set": "final",
+      "pose": "phone",
+      "text": "The borrowed hour stays untouched.",
+      "wordStart": 1007,
+      "wordEnd": 1012,
+      "start": 366.1818181818182,
+      "end": 368.0,
+      "screen": "DAILY SESSION UNUSED|60:00 AVAILABLE",
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 3,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 3 final"
+      },
+      "camera": {
+        "mode": "LOCKED_EVIDENCE",
+        "lens_mm": 60,
+        "move": [
+          0,
+          0,
+          0
+        ],
+        "target": "phone"
+      },
+      "action": "Phone rests face up, 60:00 AVAILABLE, as the pair stay in view.",
+      "clue": "C01 session rule",
+      "cue": null,
+      "silent": true
+    },
+    {
+      "id": "S185",
+      "cycle": 4,
+      "set": "final",
+      "pose": "look",
+      "text": "If greatness required stealing someone else's chance, would you take it?",
+      "wordStart": 1012,
+      "wordEnd": 1023,
+      "start": 368.0,
+      "end": 372.0,
+      "screen": null,
+      "paper": null,
+      "performerSkill": "own",
+      "ruleState": {
+        "day": 3,
+        "status": "available",
+        "donor": null,
+        "available": true,
+        "owner": "Daniel",
+        "storyTime": "day 3 final"
+      },
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lens_mm": 54,
+        "move": [
+          0.045,
+          0.015,
+          -0.025
+        ],
+        "target": "look"
+      },
+      "action": "Final pull back through piano, hands, mentor and untapped phone, holding the moral question.",
+      "clue": "C03 pencil-marked note",
+      "cue": null,
+      "silent": true
+    }
+  ]
+}
