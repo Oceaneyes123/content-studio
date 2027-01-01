@@ -271,11 +271,11 @@ async function submitFeedback(channelId: string, operation: () => Promise<string
     return { error: "Could not save the feedback document. Check its path, permissions and format." };
   }
 }
-export async function saveCreativeFeedback(channelId: string, id: string | null, _previous: FormState, form: FormData) {
-  return submitFeedback(channelId, async () => { await saveFeedback(channelId, id, parse(tasteSchema, form)); });
+export async function saveCreativeFeedback(channelId: string, id: string | null, expected: string | undefined, _previous: FormState, form: FormData) {
+  return submitFeedback(channelId, async () => { await saveFeedback(channelId, id, parse(tasteSchema, form), expected); });
 }
-export async function archiveCreativeFeedback(channelId: string, id: string, archive: boolean) {
-  return submitFeedback(channelId, async () => { await archiveFeedback(channelId, id, archive); });
+export async function archiveCreativeFeedback(channelId: string, id: string, archive: boolean, expected: string) {
+  return submitFeedback(channelId, async () => { await archiveFeedback(channelId, id, archive, expected); });
 }
 export async function importCreativeFeedback(channelId: string, _previous: FormState, form: FormData) {
   const raw = String(form.get("packet") ?? "");

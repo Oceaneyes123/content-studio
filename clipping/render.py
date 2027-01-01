@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
@@ -171,6 +172,7 @@ def render_clip(
     end_ms: int,
     *,
     words_json_path: str | Path | None = None,
+    words_sha256: str | None = None,
     framing_data_path: str | Path | None = None,
     framing_mode: str = "AUTO_ACTIVE_SPEAKER",
     manual_framing_json: dict[str, Any] | None = None,
@@ -187,6 +189,18 @@ def render_clip(
     src = Path(source_video_path)
     dst = Path(output_path)
     ensure_dir(dst.parent)
+
+    words: list[dict[str, Any]] = []
+    if words_sha256 is not None:
+        if not words_json_path or not re.fullmatch(r"[0-9a-f]{64}", words_sha256):
+            raise RuntimeError("Final render requires a reviewed transcript identity. Review and queue the clip again.")
+        with Path(words_json_path).open("rb") as transcript:
+            raw = transcript.read(40_000_001)
+        if len(raw) > 40_000_000 or hashlib.sha256(raw).hexdigest() != words_sha256:
+            raise RuntimeError("Final render transcript changed after review. Restore the pinned transcript and review again.")
+        words = json.loads(raw)["words"]
+    elif words_json_path and Path(words_json_path).is_file():
+        words = json.loads(Path(words_json_path).read_text(encoding="utf-8")).get("words", [])
 
     wm_path: Path | None = None
     if watermark_asset_path and str(watermark_asset_path).strip():
@@ -207,10 +221,6 @@ def render_clip(
     if framing_data_path and Path(framing_data_path).is_file():
         framing_data = json.loads(Path(framing_data_path).read_text(encoding="utf-8"))
 
-    words: list[dict[str, Any]] = []
-    if words_json_path and Path(words_json_path).is_file():
-        w_payload = json.loads(Path(words_json_path).read_text(encoding="utf-8"))
-        words = w_payload.get("words", [])
     clip_words = map_words_to_clip_time(words, segments, caption_overrides_json or {})
 
     encoder = detect_encoder(ffmpeg_bin)

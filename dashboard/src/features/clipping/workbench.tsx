@@ -4,14 +4,14 @@ import { startTransition, useActionState, useEffect, useRef, useState } from "re
 import { CheckCircle2, LoaderCircle, Lock, ShieldAlert } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ClipContextPanel } from "./context-panel";
-import type { inspectClipContextAction } from "@/server/clipping/context-action";
+import { reviewInput, reviewKey, reviewSegments } from "@/domain/clip-review";
+import type { ContextResult } from "@/server/clipping/review";
 import {
   CAPTION_TEMPLATES,
   FRAMING_MODES,
   evaluateClipCompliance,
   formatDurationSeconds,
   formatMs,
-  parseSegments,
 } from "@/domain/clipping";
 import type { FormState } from "@/server/actions";
 import {
@@ -30,6 +30,7 @@ export type WorkbenchWord = {
 export type WorkbenchClipData = {
   id: string;
   sourceId: string;
+  sourceAuthorized: boolean;
   title: string;
   startMs: number;
   endMs: number;
@@ -47,12 +48,17 @@ export type WorkbenchClipData = {
   suggestedHashtags: string;
   disclosureText: string;
   humanMeaningVerified: boolean;
-  previewVideoPath: string;
-  exportVideoPath: string;
+  previewRevision: number;
+  previewCurrent: boolean;
+  previewAvailable: boolean;
+  exportAvailable: boolean;
   exportRevision: number;
+  submissionReady: boolean;
+  exportSha256: string;
   watermarkExists: boolean;
   status: string;
   revision: number;
+  renderInputSha256: string;
   campaign: {
     id: string;
     name: string;
@@ -71,14 +77,42 @@ export type WorkbenchClipData = {
   } | null;
 };
 
-export function ClipWorkbench({
-  clip,
-  words,
-  initialContext,
-}: {
+type WorkbenchProps = {
   clip: WorkbenchClipData;
   words: WorkbenchWord[];
-  initialContext: Awaited<ReturnType<typeof inspectClipContextAction>>;
+  initialContext: ContextResult;
+};
+
+export function ClipWorkbench(props: WorkbenchProps) {
+  const { clip } = props;
+  const [base, setBase] = useState(props);
+  const [saveState, saveSubmit, saving] = useActionState(
+    saveClipEditsAction.bind(null, clip.id),
+    {},
+  );
+  const revisionChanged = base.clip.revision !== clip.revision;
+  if (revisionChanged && "revision" in saveState && saveState.revision === clip.revision) {
+    setBase(props);
+  }
+  const editorProps = revisionChanged ? base : props;
+  return <>
+    {revisionChanged && <div className="notice" role="alert">
+      Revision {clip.revision} is available. Your draft still uses revision {base.clip.revision}.
+      Copy your unsaved edits before loading the latest revision.
+      <Button type="button" variant="secondary" onClick={() => {
+        if (window.confirm("Discard the local draft and load the latest revision?")) setBase(props);
+      }}>Load latest revision</Button>
+    </div>}
+    <ClipEditor key={`${clip.id}:${editorProps.clip.revision}`} {...editorProps}
+      stale={revisionChanged} saveState={saveState} saveSubmit={saveSubmit} saving={saving} />
+  </>;
+}
+
+function ClipEditor({ clip, words, initialContext, stale, saveState, saveSubmit, saving }: WorkbenchProps & {
+  stale: boolean;
+  saveState: FormState;
+  saveSubmit: (form: FormData) => void;
+  saving: boolean;
 }) {
   const sourceVideoRef = useRef<HTMLVideoElement>(null);
   const previewVideoRef = useRef<HTMLVideoElement>(null);
@@ -106,31 +140,34 @@ export function ClipWorkbench({
   const [editingWordIdx, setEditingWordIdx] = useState<number | null>(null);
   const [renderPreviewFlag, setRenderPreviewFlag] = useState<"0" | "1">("0");
 
-  const [saveState, saveSubmit, saving] = useActionState<FormState, FormData>(
-    saveClipEditsAction.bind(null, clip.id),
-    {},
-  );
   const [exportState, exportSubmit, exporting] = useActionState<FormState, FormData>(
-    () => approveAndExportClipAction(clip.id),
+    (_, form) => approveAndExportClipAction(clip.id, form),
     {},
   );
   const [subState, subSubmit, creatingSubs] = useActionState<FormState, FormData>(
-    () => createDefaultSubmissionsForClipAction(clip.id),
+    () => createDefaultSubmissionsForClipAction(clip.id, clip.exportRevision, clip.exportSha256),
     {},
   );
 
-  const parsedSegments = parseSegments(clip.segmentsJson, startMs, endMs);
-  const activeSegments = parsedSegments.length > 1 ? parsedSegments : [{ inMs: startMs, outMs: endMs }];
-  const contextInput = { segments: activeSegments, title: suggestedTitle || title, hook: hookBannerText, caption: suggestedCaption, overrides };
-  const meaningKey = JSON.stringify(contextInput);
-  const savedSegments = parseSegments(clip.segmentsJson, clip.startMs, clip.endMs);
-  const savedMeaningKey = JSON.stringify({
-    segments: savedSegments.length > 1 ? savedSegments : [{ inMs: clip.startMs, outMs: clip.endMs }],
-    title: clip.suggestedTitle || clip.title, hook: clip.hookBannerText, caption: clip.suggestedCaption, overrides: clip.captionOverrides,
-  });
-  const [approvedMeaningKey, setApprovedMeaningKey] = useState(clip.humanMeaningVerified ? savedMeaningKey : null);
-  const humanMeaningVerified = approvedMeaningKey === meaningKey;
-  const meaningSaved = meaningKey === savedMeaningKey && clip.humanMeaningVerified;
+  const activeSegments = reviewSegments(clip.segmentsJson, startMs, endMs);
+  const contextInput = reviewInput(
+    { title, suggestedTitle, suggestedCaption, suggestedHashtags, disclosureText, hookBannerText },
+    activeSegments, overrides,
+  );
+  const meaningKey = reviewKey(contextInput);
+  const savedMeaningKey = reviewKey(reviewInput(clip,
+    reviewSegments(clip.segmentsJson, clip.startMs, clip.endMs), clip.captionOverrides,
+  ));
+  const [inspected, setInspected] = useState<{ key: string; data: ContextResult }>();
+  const context = inspected?.key === meaningKey ? inspected.data :
+    meaningKey === savedMeaningKey ? initialContext : undefined;
+  const [approvedSha, setApprovedSha] = useState(clip.humanMeaningVerified ? initialContext.reviewSha256 : undefined);
+  const humanMeaningVerified = !!context?.reviewSha256 && approvedSha === context.reviewSha256;
+  const meaningSaved = humanMeaningVerified && clip.humanMeaningVerified &&
+    approvedSha === initialContext.reviewSha256;
+  const renderSaved = framingMode === clip.framingMode && manualCropX === clip.manualCropX &&
+    captionTemplate === clip.captionTemplate && denoiseAudio === clip.denoiseAudio && targetLufs === clip.targetLufs &&
+    startMs === clip.startMs && endMs === clip.endMs;
   const overlayCenterX =
     framingMode === "AUTO_ACTIVE_SPEAKER" && clip.detectedCenterX !== null
       ? clip.detectedCenterX
@@ -155,7 +192,7 @@ export function ClipWorkbench({
 
   function seekBoth(sourceMs: number) {
     if (sourceVideoRef.current) sourceVideoRef.current.currentTime = Math.max(0, sourceMs / 1000);
-    if (previewVideoRef.current) previewVideoRef.current.currentTime = Math.max(0, (sourceMs - startMs) / 1000);
+    if (previewVideoRef.current && clip.previewCurrent) previewVideoRef.current.currentTime = Math.max(0, (sourceMs - startMs) / 1000);
   }
 
   return (
@@ -168,7 +205,9 @@ export function ClipWorkbench({
             <small>{formatMs(startMs)} – {formatMs(endMs)} ({formatDurationSeconds(endMs - startMs)})</small>
           </div>
           <div className="clipping-stage-16x9">
-            <video ref={sourceVideoRef} controls preload="metadata" src={`/api/clipping/media/source/${clip.sourceId}`} />
+            {clip.sourceAuthorized
+              ? <video ref={sourceVideoRef} controls preload="metadata" src={`/api/clipping/media/source/${clip.sourceId}`} />
+              : <p>Source rights are required to play this video.</p>}
             {framingMode !== "CENTER_CARD_16_9" && (
               <div
                 className="clipping-crop-box"
@@ -182,17 +221,18 @@ export function ClipWorkbench({
         <div className="clipping-monitor-card">
           <div className="clipping-monitor-head">
             <strong>Preview Monitor (9:16)</strong>
+            {clip.previewAvailable && !clip.previewCurrent && <small>Previous preview · Revision {clip.previewRevision}</small>}
             <label className="check">
               <input type="checkbox" checked={showSafeZones} onChange={(e) => setShowSafeZones(e.target.checked)} />
               Safe zones
             </label>
           </div>
           <div className="clipping-stage-9x16">
-            {clip.previewVideoPath ? (
-              <video ref={previewVideoRef} controls preload="metadata" src={`/api/clipping/media/preview/${clip.id}?r=${clip.revision}`} />
+            {clip.previewAvailable ? (
+              <video ref={previewVideoRef} controls preload="metadata" src={`/api/clipping/media/preview/${clip.id}?r=${clip.previewRevision}`} />
             ) : (
               <div className="clipping-preview-empty">
-                <p>No 540p proxy rendered yet.</p>
+                <p>No verified 540p preview available.</p>
                 <small>Save &amp; Queue Preview or run the local Python worker.</small>
               </div>
             )}
@@ -219,6 +259,9 @@ export function ClipWorkbench({
             const elapsedSec = Math.max(0, Math.min(3600, Math.round((now - started) / 1000)));
             sessionStartRef.current = now;
             data.set("elapsedSeconds", String(elapsedSec));
+            data.set("revision", String(clip.revision));
+            if (humanMeaningVerified && approvedSha) data.set("reviewSha256", approvedSha);
+            data.set("hookBannerText", hookBannerText);
             data.set("renderPreview", renderPreviewFlag);
             startTransition(() => saveSubmit(data));
           }}
@@ -306,7 +349,8 @@ export function ClipWorkbench({
                   type="checkbox"
                   name="humanMeaningVerified"
                   checked={humanMeaningVerified}
-                  onChange={(e) => setApprovedMeaningKey(e.target.checked ? meaningKey : null)}
+                  disabled={!context?.reviewSha256}
+                  onChange={(e) => setApprovedSha(e.target.checked ? context?.reviewSha256 : undefined)}
                 />
                 <strong>Verified clip preserves speaker meaning without misleading cuts</strong>
               </label>
@@ -328,8 +372,15 @@ export function ClipWorkbench({
 
           <ClipContextPanel clipId={clip.id}
             input={contextInput}
-            initialResult={initialContext}
-            onSeek={(ms) => { if (sourceVideoRef.current) sourceVideoRef.current.currentTime = ms / 1000; }}
+            result={context}
+            onResult={(data) => setInspected({ key: meaningKey, data })}
+            approved={humanMeaningVerified}
+            onSeek={(ms) => {
+              const video = sourceVideoRef.current;
+              if (!video) return;
+              video.currentTime = ms / 1000;
+              void video.play().catch(() => { /* Native controls remain available. */ });
+            }}
           />
 
           {/* Interactive Word-Level Caption Typo Editor */}
@@ -394,27 +445,31 @@ export function ClipWorkbench({
           </ul>
 
           <form action={exportSubmit} className="studio-form">
-            <Button type="submit" variant="primary" disabled={!compliance.passed || !meaningSaved || exporting}>
+            <input type="hidden" name="revision" value={clip.revision} />
+            <input type="hidden" name="reviewSha256" value={approvedSha ?? ""} />
+            <input type="hidden" name="renderInputSha256" value={clip.renderInputSha256} />
+            <Button type="submit" variant="primary" disabled={stale || !compliance.passed || !meaningSaved || !renderSaved || saving || exporting}>
               {exporting ? <LoaderCircle size={14} className="spinner" aria-hidden /> : !compliance.passed ? <Lock size={14} aria-hidden /> : null}
               Render Final 1080p MP4
             </Button>
-            {!meaningSaved && humanMeaningVerified && <p className="muted">Save your edits and human approval before final export.</p>}
+            {(!meaningSaved || !renderSaved) && humanMeaningVerified && <p className="muted">Save your edits and human approval before final export.</p>}
             {exportState.error && <p role="alert" className="form-error">{exportState.error}</p>}
             {exportState.success && <p role="status" className="form-success">{exportState.success}</p>}
           </form>
 
-          {clip.exportVideoPath && (
+          {clip.exportAvailable && (
             <div className="notice" style={{ marginTop: 12 }}>
-              <strong className="form-success">1080×1920 Export Ready</strong>
+              <strong className="form-success">{clip.submissionReady && compliance.passed
+                ? "1080×1920 Export Ready" : `Previous export · Revision ${clip.exportRevision}`}</strong>
               <div className="actions" style={{ marginTop: 8 }}>
                 <a className="button secondary" href={`/api/clipping/media/export/${clip.id}?r=${clip.exportRevision}`} download>
                   Download MP4
                 </a>
-                <form action={subSubmit}>
+                {!stale && clip.submissionReady && compliance.passed && <form action={subSubmit}>
                   <Button type="submit" variant="secondary" disabled={creatingSubs}>
                     Send to Submissions Desk
                   </Button>
-                </form>
+                </form>}
               </div>
               {subState.error && <p role="alert" className="form-error">{subState.error}</p>}
             </div>

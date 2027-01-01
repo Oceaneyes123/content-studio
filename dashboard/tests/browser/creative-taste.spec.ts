@@ -110,7 +110,50 @@ test("camera feedback activates a measured regression check and archive disables
   await expect(page.getByText("Result: REVIEW")).toBeVisible();
   await expect(page.getByText(/Clue comparison/)).toBeVisible();
   await card.getByRole("button", { name: "Archive decision" }).click();
+  await expect(card.getByRole("button", { name: "Restore decision" })).toBeVisible();
   await field.fill(JSON.stringify(report));
   await page.getByRole("button", { name: "Run creative checks" }).click();
   await expect(page.getByText("Result: No active camera rule")).toBeVisible();
+});
+
+test("preserves a stale draft and clears the camera rule when changing category", async ({ page, context }) => {
+  await page.goto("/channels/unwritten-stories/taste");
+  const form = page.getByRole("button", { name: "Record creative decision" }).locator("xpath=ancestor::form");
+  const rule = form.getByLabel("Creative regression check");
+  await expect(rule).toBeDisabled();
+  await form.getByLabel("Decision title").fill("Concurrent camera review");
+  await form.getByLabel("Category", { exact: true }).selectOption("Camera");
+  await form.getByLabel("Why", { exact: true }).fill("Original reason");
+  await form.getByLabel("Guidance for future work").fill("Original guidance");
+  await rule.selectOption("CONTINUOUS_CAMERA");
+  await form.getByRole("button", { name: "Record creative decision" }).click();
+
+  const other = await context.newPage();
+  await other.goto("/channels/unwritten-stories/taste");
+  const card = page.getByRole("article", { name: "Concurrent camera review" });
+  const staleCard = other.getByRole("article", { name: "Concurrent camera review" });
+  await card.getByText("Edit decision", { exact: true }).click();
+  await staleCard.getByText("Edit decision", { exact: true }).click();
+  await staleCard.getByLabel("Guidance for future work").fill("Unsaved guidance");
+  await card.getByLabel("Why", { exact: true }).fill("New reason");
+  await card.getByRole("button", { name: "Save decision" }).click();
+  await expect(page.getByRole("textbox", { name: "Creative direction brief" })).toHaveValue(/New reason/);
+
+  await staleCard.getByRole("button", { name: "Save decision" }).click();
+  await expect(staleCard.getByRole("alert")).toContainText("changed in another editor");
+  await expect(staleCard.getByLabel("Guidance for future work")).toHaveValue("Unsaved guidance");
+  await staleCard.getByRole("button", { name: "Archive decision" }).click();
+  await expect(staleCard.getByRole("alert").filter({ hasText: "changed in another editor" })).toHaveCount(2);
+
+  await card.getByText("Edit decision", { exact: true }).click();
+  await card.getByLabel("Category", { exact: true }).selectOption("Lighting");
+  const updatedRule = card.getByLabel("Creative regression check");
+  await expect(updatedRule).toBeDisabled();
+  await card.getByLabel("Category", { exact: true }).selectOption("Camera");
+  await expect(updatedRule).toHaveValue("");
+  await card.getByLabel("Category", { exact: true }).selectOption("Lighting");
+  await card.getByRole("button", { name: "Save decision" }).click();
+  await expect(card.getByText("Lighting · Rejected")).toBeVisible();
+  await expect(card.getByText("Regression check:", { exact: true })).toHaveCount(0);
+  await expect(card.getByText("Future guidance: Original guidance")).toBeVisible();
 });

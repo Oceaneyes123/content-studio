@@ -176,12 +176,18 @@ export const workerFailSchema = z.object({
 });
 
 export const workerLlmSchema = z.object({
+  jobId: str(120).min(1),
+  leaseId: str(120).min(1),
   systemPrompt: str(8000).min(1),
   userPrompt: str(120_000).min(1),
 });
 
 export const submissionCreateSchema = z.object({
-  clipProjectId: str(120).min(1),
+  clipExport: str(200).regex(/^[^:]+:[1-9][0-9]{0,9}:[a-f0-9]{64}$/, "Select a current verified export.")
+    .transform(value => {
+      const [clipProjectId, revision, sha256] = value.split(":");
+      return { clipProjectId, revision: Number(revision), sha256 };
+    }),
   platform: z.enum(CLIPPING_PLATFORMS),
   accountHandle: str(120).default(""),
   notes: str(1000).default(""),

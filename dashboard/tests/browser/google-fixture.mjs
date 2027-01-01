@@ -1,3 +1,5 @@
+import { appendFileSync } from "node:fs";
+import { join } from "node:path";
 import { analyticsReportFixture } from "../google-report-fixture.mjs";
 
 const originalFetch = globalThis.fetch;
@@ -14,8 +16,12 @@ globalThis.fetch = async (input, options) => {
   if (url.href === "http://127.0.0.1:11435/api/chat") {
     const payload = JSON.parse(options.body);
     const context = JSON.parse(payload.messages[1].content);
+    appendFileSync(join(process.env.CLIPPING_MEDIA_ROOT, "ai-requests.jsonl"), JSON.stringify({
+      model: payload.model, context: payload.messages[1].content,
+    }) + "\n");
+    if (context.title === "Mock provider failure") return Response.json({}, { status: 503 });
     if (context.sections[0].before !== "I never") return Response.json({error:"Unexpected context"}, {status:400});
-    return Response.json({message:{content:JSON.stringify({verdict:"REVIEW",summary:"The clip excludes a negation.",findings:[{section:1,category:"QUALIFICATION",evidence:"I never",explanation:"The omitted phrase changes the meaning.",suggestion:"Include the first two words."}]})}});
+    return Response.json({message:{content:JSON.stringify({verdict:"REVIEW",summary:"The clip excludes a negation.",findings:[{section:1,category:"QUALIFICATION",evidenceField:"before",evidence:"I never",explanation:"The omitted phrase changes the meaning.",suggestion:"Include the first two words."}]})}});
   }
   if (url.hostname === "oauth2.googleapis.com") {
     const body = new URLSearchParams(options?.body);

@@ -72,25 +72,35 @@ async function mutate<T>(channelId: string, operation: (cards: CreativeFeedback[
     await rmdir(lock);
   }
 }
-export async function saveFeedback(channelId: string, id: string | null, values: z.infer<typeof tasteSchema>) {
+const nextUpdate = (card: CreativeFeedback) => new Date(Math.max(Date.now(), Date.parse(card.updatedAt) + 1)).toISOString();
+
+export const feedbackVersion = (card: CreativeFeedback) => digest(card);
+
+function requireFeedbackVersion(card: CreativeFeedback | undefined, expected: string | undefined): asserts card is CreativeFeedback {
+  if (!card || feedbackVersion(card) !== expected) {
+    throw new CommandError("This decision changed in another editor. Your draft is still here. Copy your edits, then reload and reconcile with the latest decision.");
+  }
+}
+
+export async function saveFeedback(channelId: string, id: string | null, values: z.infer<typeof tasteSchema>, expected?: string) {
   const feedback = tasteSchema.parse(values);
   return mutate(channelId, cards => {
     const now = new Date().toISOString();
     if (id) {
       const card = cards.find(c => c.id === id && !c.archivedAt);
-      if (!card) throw new CommandError("This active decision no longer exists for this channel.");
-      Object.assign(card, feedback, { updatedAt: now });
+      requireFeedbackVersion(card, expected);
+      Object.assign(card, feedback, { regressionCheck: feedback.regressionCheck ?? "", updatedAt: nextUpdate(card) });
     } else {
       cards.push(creativeFeedbackSchema.parse({ id: randomUUID(), channelId, ...feedback, createdAt: now, updatedAt: now, archivedAt: null }));
     }
     return { result: undefined, changed: true };
   });
 }
-export async function archiveFeedback(channelId: string, id: string, archive: boolean) {
+export async function archiveFeedback(channelId: string, id: string, archive: boolean, expected: string) {
   return mutate(channelId, cards => {
     const card = cards.find(c => c.id === id && !!c.archivedAt !== archive);
-    if (!card) throw new CommandError("This decision changed. Refresh and try again.");
-    const now = new Date().toISOString();
+    requireFeedbackVersion(card, expected);
+    const now = nextUpdate(card);
     card.archivedAt = archive ? now : null;
     card.updatedAt = now;
     return { result: undefined, changed: true };

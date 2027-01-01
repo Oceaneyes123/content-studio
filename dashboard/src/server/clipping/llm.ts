@@ -30,12 +30,17 @@ export class LlmConfigError extends Error {
   }
 }
 
-export async function resolveLlmConfig(): Promise<{ provider: LlmProvider; model: string; apiKey: string | null }> {
+export async function getContextModel() {
   const settings = await db.settings.findUnique({ where: { id: "workspace" } });
   const providerRaw = (process.env.CLIPPING_LLM_PROVIDER || settings?.defaultLlmProvider || "gemini").toLowerCase();
   const provider = (["gemini", "openai", "anthropic", "ollama"].includes(providerRaw) ? providerRaw : "gemini") as LlmProvider;
   const model = process.env.CLIPPING_LLM_MODEL || settings?.defaultLlmModel || DEFAULT_MODELS[provider];
 
+  return { provider, model };
+}
+
+export async function resolveLlmConfig(): Promise<{ provider: LlmProvider; model: string; apiKey: string | null }> {
+  const { provider, model } = await getContextModel();
   if (provider === "ollama") return { provider, model, apiKey: null };
 
   const envName = ENV_KEYS[provider];
@@ -94,8 +99,9 @@ Required JSON shape:
 export async function callJsonLlmWithMeta(
   systemPrompt: string,
   userPrompt: string,
+  config?: Awaited<ReturnType<typeof resolveLlmConfig>>,
 ): Promise<{ text: string; provider: LlmProvider; model: string }> {
-  const { provider, model, apiKey } = await resolveLlmConfig();
+  const { provider, model, apiKey } = config ?? await resolveLlmConfig();
   if (provider !== "ollama" && !apiKey) {
     throw new LlmConfigError(
       `No API key configured for ${provider}. Save it in Clipping Studio → Settings (encrypted via Windows DPAPI) or enter campaign fields manually.`,

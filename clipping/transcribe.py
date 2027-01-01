@@ -3,14 +3,17 @@
 from __future__ import annotations
 
 import gc
+import hashlib
 import json
 import os
 import time
 from pathlib import Path
 from typing import Any, Callable
+from uuid import uuid4
 
 from .config import add_nvidia_dll_directories, ensure_dir, probe_gpu_status
 from .ingest import sha256_file
+from .verified_inputs import MAX_TRANSCRIPT_BYTES
 
 
 def normalize_words(raw_segments: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -44,27 +47,50 @@ def normalize_words(raw_segments: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return words
 
 
-def load_cached_transcript(
-    words_path: Path,
-    audio_sha256: str,
-    model_name: str,
-) -> dict[str, Any] | None:
-    if not words_path.is_file():
-        return None
-    try:
-        payload = json.loads(words_path.read_text(encoding="utf-8"))
-        if payload.get("audioSha256") == audio_sha256 and payload.get("asrModel") == model_name:
-            return payload
-    except Exception:
-        return None
-    return None
-
-
 def _write_json_atomic(path: Path, payload: dict[str, Any]) -> None:
     ensure_dir(path.parent)
-    tmp = path.with_suffix(path.suffix + ".tmp")
-    tmp.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
-    os.replace(tmp, path)
+    tmp = path.with_name(f"{path.name}.{uuid4().hex}.tmp")
+    try:
+        tmp.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+        os.replace(tmp, path)
+    finally:
+        tmp.unlink(missing_ok=True)
+
+
+def _cached_artifact(cache_path: Path, artifacts: Path, request: dict[str, Any]) -> dict[str, Any] | None:
+    try:
+        with cache_path.open("rb") as file:
+            receipt = json.loads(file.read(16_385))
+        version = receipt["version"]
+        if receipt["request"] != request or not isinstance(version, str) or len(version) != 32 or any(c not in "0123456789abcdef" for c in version):
+            return None
+        directory = artifacts.resolve() / version
+        words_path = directory / "words.json"
+        segments_path = directory / "segments.json"
+        if words_path.resolve(strict=True) != words_path or segments_path.resolve(strict=True) != segments_path:
+            return None
+        hashes = {}
+        for key, path in (("wordsSha256", words_path), ("segmentsSha256", segments_path)):
+            with path.open("rb") as file:
+                raw = file.read(MAX_TRANSCRIPT_BYTES + 1)
+            if len(raw) > MAX_TRANSCRIPT_BYTES or hashlib.sha256(raw).hexdigest() != receipt[key]:
+                return None
+            data = json.loads(raw)
+            if data["audioSha256"] != request["audioSha256"] or data["asrModel"] != request["asrModel"]:
+                return None
+            if key == "wordsSha256":
+                words = data
+            hashes[key] = receipt[key]
+        compute_type = words["computeType"]
+        if compute_type not in (["cuda/int8_float16", "cpu/int8"] if request["useGpu"] else ["cpu/int8"]):
+            return None
+        return {
+            "version": version, "audioSha256": request["audioSha256"], "asrModel": request["asrModel"],
+            "computeType": compute_type, "language": words["language"], "wordCount": len(words["words"]),
+            "wordsJsonPath": str(words_path), "segmentsJsonPath": str(segments_path), **hashes,
+        }
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
 
 
 def transcribe_audio(
@@ -79,9 +105,9 @@ def transcribe_audio(
     if not wav.is_file():
         raise FileNotFoundError(f"Audio WAV not found: {wav}")
     target_dir = ensure_dir(Path(out_dir))
-    words_path = target_dir / "words.json"
-    segments_path = target_dir / "segments.json"
-    wav_hash = audio_sha256 or sha256_file(wav)
+    wav_hash = sha256_file(wav)
+    if audio_sha256 is not None and wav_hash != audio_sha256:
+        raise RuntimeError("Extracted audio digest changed before transcription.")
 
     add_nvidia_dll_directories()
     gpu = probe_gpu_status()
@@ -92,20 +118,15 @@ def transcribe_audio(
         else "Systran/faster-whisper-medium"
     )
 
-    cached = load_cached_transcript(words_path, wav_hash, chosen_model)
+    artifacts = target_dir / "transcripts"
+    request = {"version": 2, "audioSha256": wav_hash, "asrModel": chosen_model, "language": language, "useGpu": use_gpu}
+    key = hashlib.sha256(json.dumps(request, sort_keys=True).encode()).hexdigest()
+    cache_path = artifacts / "cache" / f"{key}.json"
+    cached = _cached_artifact(cache_path, artifacts, request)
     if cached is not None:
         if on_progress:
             on_progress(100, "Loaded cached transcript")
-        return {
-            "audioSha256": wav_hash,
-            "asrModel": cached["asrModel"],
-            "computeType": cached.get("computeType", "cached"),
-            "language": cached.get("language", "en"),
-            "wordCount": len(cached.get("words", [])),
-            "wordsJsonPath": str(words_path.resolve()),
-            "segmentsJsonPath": str(segments_path.resolve()),
-            "cached": True,
-        }
+        return {**cached, "cached": True}
 
     from faster_whisper import WhisperModel
 
@@ -162,6 +183,11 @@ def transcribe_audio(
                     last_report = now
 
             words = normalize_words(raw_segments)
+            version = uuid4().hex
+            artifact = artifacts / version
+            artifact.mkdir(parents=True, exist_ok=False)
+            words_path = artifact / "words.json"
+            segments_path = artifact / "segments.json"
             _write_json_atomic(
                 words_path,
                 {
@@ -186,7 +212,8 @@ def transcribe_audio(
             )
             if on_progress:
                 on_progress(100, f"Transcribed {len(words)} words")
-            return {
+            receipt = {
+                "version": version,
                 "audioSha256": wav_hash,
                 "asrModel": chosen_model,
                 "computeType": f"{device}/{compute_type}",
@@ -194,8 +221,11 @@ def transcribe_audio(
                 "wordCount": len(words),
                 "wordsJsonPath": str(words_path.resolve()),
                 "segmentsJsonPath": str(segments_path.resolve()),
-                "cached": False,
+                "wordsSha256": sha256_file(words_path),
+                "segmentsSha256": sha256_file(segments_path),
             }
+            _write_json_atomic(cache_path, {**receipt, "request": request})
+            return {**receipt, "cached": False}
         except Exception as exc:
             last_error = exc
             if device == "cpu":

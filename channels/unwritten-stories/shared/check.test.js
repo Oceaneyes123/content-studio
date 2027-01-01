@@ -184,3 +184,61 @@ test("creative camera trace samples actual moving and held camera poses without 
   assert.equal(trace.shots[1].samples.at(-1).time, 2);
   assert.equal(trace.shots[1].motionTag, "SHOCK_HOLD");
 });
+
+test("real Three.js zoom-only trace passes the taste CLI and a stationary camera warns", async () => {
+  const { mkdtempSync, rmSync, writeFileSync } = await import("node:fs");
+  const { tmpdir } = await import("node:os");
+  const { join } = await import("node:path");
+  const { spawnSync } = await import("node:child_process");
+  const { fileURLToPath } = await import("node:url");
+  const { OrthographicCamera } = await import("three");
+  const { captureCreativeCameraTrace } = await import("./creative-camera-trace.js");
+  const cwd = fileURLToPath(new URL("../../../dashboard/", import.meta.url));
+  const directory = mkdtempSync(join(tmpdir(), "taste-camera-"));
+  const env = { ...process.env, CONTENT_STUDIO_FEEDBACK_DIR: directory };
+  const channel = "unwritten-stories";
+  const cli = (...args) => spawnSync(process.execPath, ["--import", "tsx", "scripts/creative-feedback.ts", ...args],
+    { cwd, env, encoding: "utf8" });
+  try {
+    const packet = {
+      version: 1, channelId: channel, sourceTool: "test", sourceSession: "test", sourceEvent: "zoom",
+      ownerExcerpt: "Keep movement going.",
+      feedback: { category: "Lighting", decision: "REJECTED", title: "Avoid frozen shots",
+        reason: "Static shot", guidance: "Keep movement going", regressionCheck: "CONTINUOUS_CAMERA" },
+    };
+    const file = join(directory, "packet.json");
+    writeFileSync(file, JSON.stringify(packet));
+    const rejected = cli("record", channel, file);
+    assert.equal(rejected.status, 1);
+    assert.match(rejected.stderr, /only for Camera/);
+    packet.feedback.category = "Camera";
+    writeFileSync(file, JSON.stringify(packet));
+    const recorded = cli("record", channel, file);
+    assert.equal(recorded.status, 0, recorded.stderr);
+
+    const input = { production: "fixture", shots: [{ start: 0, id: "zoom", motionTag: "MOTIVATED_MOVE" }], duration: 2 };
+    const camera = new PerspectiveCamera(50);
+    const report = (animate) => {
+      const trace = captureCreativeCameraTrace({ ...input, camera, evaluateAt: time => {
+        camera.zoom = animate ? 1 + time : 1;
+        camera.updateProjectionMatrix();
+      } });
+      assert.equal(camera.fov, 50);
+      const path = join(directory, "trace.json");
+      writeFileSync(path, JSON.stringify(trace));
+      const result = cli("check", channel, path);
+      return { status: result.status, report: JSON.parse(result.stdout), trace };
+    };
+    const zoom = report(true);
+    assert.equal(zoom.status, 0);
+    assert.equal(zoom.report.status, "PASS");
+    assert.equal(zoom.trace.shots[0].samples[0].fov, 50);
+    assert(Math.abs(zoom.trace.shots[0].samples.at(-1).fov - 17.67) < 0.01);
+    const held = report(false);
+    assert.equal(held.status, 2);
+    assert.equal(held.report.status, "WARN");
+    assert.throws(() => captureCreativeCameraTrace({ ...input, camera: new OrthographicCamera(), evaluateAt() {} }), /PerspectiveCamera/);
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
+});
