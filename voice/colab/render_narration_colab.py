@@ -649,7 +649,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         action="store_true",
         help="Clone from reference audio only without prompt_text continuation",
     )
-    p.add_argument("--instruct", help="Optional VoxCPM2 style instruction")
+    p.add_argument("--instruct", help="Design a new voice from text alone, or direct a supplied voice")
     p.add_argument("--seed", type=int, default=None, help="Shared RNG seed across batches")
     p.add_argument("--vary-seed", action="store_true", help="Allow unseeded per-batch variation")
     p.add_argument("--num-step", type=int, default=24, help="VoxCPM2 inference_timesteps (1-64, default: 24)")
@@ -758,14 +758,18 @@ def _resolve_voice_settings(args: argparse.Namespace) -> dict[str, Any]:
             ref_text = prof.get("ref_text") or None
         if instruct is None:
             instruct = prof.get("instruct") or None
+        if ref_audio_path is None:
+            raise SystemExit("Selected voice has no reference audio. For voice design use --instruct alone.")
     else:
-        raise SystemExit("Select a narrator with --profile, --ref-audio, or --voice.")
+        if args.ref_text is not None or args.no_ref_text:
+            raise SystemExit("--ref-text and --no-ref-text require a reference voice.")
+        if not (instruct or "").strip("() \t\r\n"):
+            raise SystemExit("Describe a new voice with --instruct or select --profile, --ref-audio, or --voice.")
+        voice_name = "voice-design"
 
     if args.no_ref_text:
         ref_text = None
-    if ref_audio_path is None:
-        raise SystemExit("Colab VoxCPM2 worker requires a reference audio file (clone profile or --ref-audio).")
-    if not ref_audio_path.is_file():
+    if ref_audio_path is not None and not ref_audio_path.is_file():
         raise SystemExit(f"Reference audio not found: {ref_audio_path}")
 
     use_prompt_continuation = bool(ref_text and not (instruct and instruct.strip()))
@@ -944,6 +948,7 @@ def _write_manifest(
         "voice_id": voice_cfg["voice_id"],
         "voice_name": voice_cfg["voice_name"],
         "profile_id": voice_cfg["voice_id"],
+        "instruct": voice_cfg["instruct"],
         "shared_seed": job.shared_seed,
         "num_step": args.num_step,
         "guidance_scale": args.guidance_scale,
@@ -1011,18 +1016,18 @@ def main(argv: list[str] | None = None) -> int:
         raise SystemExit("Provide one or more script paths, '-', or --text (or --status / --list-voices / --stop-session).")
 
     voice_cfg = _resolve_voice_settings(args)
-    ref_audio_path: Path = voice_cfg["ref_audio_path"]
+    ref_audio_path: Path | None = voice_cfg["ref_audio_path"]
     log(
         f"Voice={voice_cfg['voice_name']}"
         + (f" ({voice_cfg['voice_id']})" if voice_cfg["voice_id"] else "")
-        + f" | ref={ref_audio_path.name}"
+        + f" | ref={ref_audio_path.name if ref_audio_path else 'none'}"
         + f" | continuation={'on' if voice_cfg['use_prompt_continuation'] else 'off'}"
         + f" | steps={args.num_step} | cfg={args.guidance_scale}"
     )
 
     jobs = [_prepare_job(src, is_text=is_text, args=args, wps=wps, voice_cfg=voice_cfg) for src, is_text in sources]
     outputs = {job.output_path.resolve() for job in jobs}
-    if ref_audio_path.resolve() in outputs:
+    if ref_audio_path and ref_audio_path.resolve() in outputs:
         raise SystemExit("Narration output would overwrite the reference audio. Choose another output path.")
     if len(outputs) != len(jobs):
         raise SystemExit("Each input script requires its own output WAV path.")
@@ -1063,15 +1068,18 @@ def main(argv: list[str] | None = None) -> int:
 
             shared_dir = f"/content/{REMOTE_DIR}_shared"
             remote_worker = f"{shared_dir}/colab_narrate_worker.py"
-            remote_ref = f"{shared_dir}/{ref_audio_path.name}"
             cli.exec_code(
                 session,
                 f"from pathlib import Path; Path('{shared_dir}').mkdir(parents=True, exist_ok=True)",
                 timeout=60.0,
             )
-            log(f"Uploading worker and reference audio ({ref_audio_path.name}) to Colab...")
+            log("Uploading worker to Colab...")
             cli.upload(session, worker_script, remote_worker)
-            cli.upload(session, ref_audio_path, remote_ref)
+            reference_arg = ""
+            if ref_audio_path:
+                remote_ref = f"{shared_dir}/{ref_audio_path.name}"
+                cli.upload(session, ref_audio_path, remote_ref)
+                reference_arg = f"--reference {shlex.quote(remote_ref)} "
             _ensure_remote_deps(cli, session)
 
             for job_idx, job in enumerate(pending_jobs, start=1):
@@ -1082,6 +1090,7 @@ def main(argv: list[str] | None = None) -> int:
                 remote_out = f"{remote_job_dir}/out"
 
                 plan_payload = {
+                    "voice_design": ref_audio_path is None,
                     "model": DEFAULT_MODEL,
                     "voice_id": voice_cfg["voice_id"],
                     "voice_name": voice_cfg["voice_name"],
@@ -1108,7 +1117,7 @@ def main(argv: list[str] | None = None) -> int:
                 run_cmd = (
                     f"%run {remote_worker} "
                     f"--plan {remote_plan} "
-                    f"--reference {shlex.quote(remote_ref)} "
+                    f"{reference_arg}"
                     f"--out {remote_out}"
                 )
                 if args.preview:

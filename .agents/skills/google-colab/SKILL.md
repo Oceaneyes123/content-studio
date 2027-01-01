@@ -1,13 +1,38 @@
 ---
 name: google-colab
-description: Clone and compare new voices, preview and render Content Studio narration with VoxCPM2 on Google Colab, and manage Colab sessions. Use for Bakit Nga Ba and Unwritten Stories delivery.
+description: Design original voices from scripts and instructions alone, clone reference voices, compare takes and render VoxCPM2 narration on Google Colab. Use for Bakit Nga Ba and Unwritten Stories delivery.
 ---
 
 # Google Colab narration
 
 Run from the Content Studio root. Use the [voice workflow guide](../../../voice/README.md#preview-and-render-on-colab) for CLI setup, render commands, and session reuse.
 
-## Calibrate a voice before its first episode preview
+## Choose the voice source first
+
+Use **voice design** when given only a script and direction or asked for an original narrator. Work directly from the script without consulting recordings, profiles or prior episodes. Skip clone calibration and channel audio examples. If the user wants a specific speaker's identity, use **cloning** with their authorized reference. Never silently substitute a designed voice for a missing named speaker. A request for a similar delivery can use voice design by describing the performance in words.
+
+### Voice design from script and instructions alone
+
+1. Read the spoken text. Identify who is speaking, who is listening, what changes and where the thought lands. Infer a simple delivery from context when the brief is sparse. Keep names of real speakers, production notes and directions out of the spoken copy.
+2. Write one short instruction in plain language. Start with stable traits such as language, accent, register, texture and relationship to the listener. Follow with one performance change motivated by the script. For an explainer, move from curiosity to a clear answer. For a personal story, let the speaker hesitate at the turn and settle into the consequence. Avoid asking for a pitch change on every sentence.
+3. Pass the instruction without surrounding parentheses. The worker formats it for VoxCPM2 on every batch. Omit all voice, profile and reference options. Use a fresh take directory containing only the spoken script as `tts-input.txt`. Example from the studio root, replacing the example path with the actual take:
+
+```powershell
+$take = 'productions/bnb-pro/my-episode/design-a'
+$direction = 'Adult Filipino man with a warm mid-low register speaking conversational Tagalog to a friend. Start matter-of-factly, pause at the surprise, then soften the last thought.'
+$design = @(
+  "$take/tts-input.txt", '--instruct', $direction,
+  '--seed', '4217', '--num-step', '32', '--guidance-scale', '1.5',
+  '--wpm', '150', '--min-seconds', '15', '--target-seconds', '24', '--max-seconds', '32'
+)
+python -X utf8 -m voice.colab.render_narration_colab @design --dry-run
+python -X utf8 -m voice.colab.render_narration_colab @design --preview
+```
+
+4. Verify `Voice=voice-design | ref=none | continuation=off` before previewing. Listen to `narration_batches/batch_001.wav` for a believable speaker, accent, complete words and changes in emphasis. For Tagalog, check stress, code-switches, linked clauses and statement endings. If a direction is spoken aloud, simplify it and retry. Use the same excerpt and seed to compare wording, then vary only the seed to audition another voice.
+5. Test the chosen instruction on a different passage. Keep its voice description, model and seed fixed. Compare adjacent batches for speaker drift. A seed cannot guarantee identity across texts. If drift persists, try keeping related lines together and audition again. Stay reference-free unless the user chooses cloning. Record the instruction, seed, settings, listener choice and remaining issues beside the take. Apply the delivery checks below using the script and intended performance as the benchmark.
+
+## Calibrate a reference clone before its first episode preview
 
 Check the voice-specific decisions below and any `<profile>.calibration.md` beside the profile. Reuse the listener's choice for the same recording, transcript, language and model. An episode sample alone does not establish a same-script comparison. For a new or untested voice, or a changed reference, run this comparison first. If samples already exist and the choice is pending, present them again without rerendering. Honor explicit requests for a specific mode or sample scope.
 
@@ -19,11 +44,31 @@ Check the voice-specific decisions below and any `<profile>.calibration.md` besi
 4. Share the individual WAVs and a volume-matched listening copy in **original → continuation → directed** order, with one-second gaps and start times. Keep the masters at their generated speed. Include a sentence pitch chart when comparing delivery. Release the Colab session before waiting for feedback. If the user is checking samples, stop there.
 5. Record the listener's selection beside the profile in `<profile>.calibration.md`, including the reference filename and SHA-256, transcript source, language, model, exact settings, winning prompt if applicable, and comparison paths. Reuse that choice for the next preview on fresh episode text. Verify the delivery transfers before full narration.
 
-### Jim Casual · Bakit Nga Ba
+## Test delivery on fresh text for every voice
+
+After designing a voice or calibrating a clone, audition a short passage in the target language with several consecutive statements, a change of thought and a consequence. Include a question only if the script calls for one. A same-transcript clone can reproduce the reference melody yet repeat one pattern on new material.
+
+1. **Listen for the pattern.** Play the passage straight through. Mark where each sentence starts, which word carries emphasis, how the last syllable lands and how long the next thought waits. Check for repeated rises, identical drops, rushed reactions and changes in speaker likeness. Compare similar sentences across takes. For clones, also listen to the reference.
+2. **Test phrasing first.** Keep connected thoughts in one batch. Split at a genuine change of intent. Check the dry run because the runner restarts a fixed seed at each batch. In a TTS-only copy, try a comma for a small break, a dash to carry one thought into the next or an ellipsis before a reaction. Use punctuation natural to the language. Preserve the spoken words, approved script and subtitle spelling. Listen for unintended questions, altered stress or exaggerated pauses.
+3. **Isolate the cause.** Keep a baseline and change one variable per audition when diagnosing a problem. Try boundaries or punctuation, then a different recorded seed for the affected passage. For voice design, adjust the performance instruction while keeping the speaker description stable. For clones, if the reference itself lacks the desired expression, recalibrate with a more expressive authorized recording and its exact transcript. Recheck likeness after each change.
+4. **Finish the best performance.** Regenerate missing syllables or consistently flat delivery. If only pacing or emphasis needs work, insert short pauses at quiet gaps and use subtle phrase gain with smooth fades. Preserve breaths, consonants and the raw take. Listen across joins and check peaks. Derive edits from the new performance. Avoid applying the example's timings or a fixed pitch curve to other voices.
+5. **Compare at equal loudness.** Play the baseline, raw alternative and paced edit with labeled start times and one-second gaps. Judge likeness, intelligibility, emotional movement and natural rhythm. Save the winning input, settings, edit list and listener choice. Verify on another passage before a full render. Align the exact selected WAV after edits.
+
+For repeated openings or endings, use the [sentence pitch check](../../../voice/README.md#audition-repeated-tagalog-sentence-patterns) on each aligned take with the same script punctuation. Inspect flagged timestamps by ear. Pitch spread can reflect one unusual syllable or an alignment error. Never optimize for a percentage increase.
+
+## Jim Casual · Bakit Nga Ba
 
 The listener chose **continuation** for [Jim Casual](../../../voice/voice-profiles/bakit-nga-ba/jim-casual.json) in the [same-script comparison](../../../productions/bnb-pro/03-andoks-at-chooks-to-go/pinoy-narrator-5min/jim-casual/reference-comparison/). Use the profile's Tagalog transcript with `jim-casual.mp3` (SHA-256 `6843a7efd0c726f172d89d28a757797e8fa86f3575bb344c89ac183f91dcec4c`) and VoxCPM2. Leave `--instruct` unset and confirm `continuation=on`. Use `--seed 4217 --num-step 32 --guidance-scale 1.5`. The reference audition used `--wpm 144 --min-seconds 28 --target-seconds 43 --max-seconds 50 --max-chars 770`. This preference applies to Jim. Evaluate other voices independently.
 
-#### Approved storytelling approach
+### Preferred BNB Pro opening
+
+The listener preferred the second read at 27.094 s in the [level-matched comparison](../../../productions/bnb-pro/03-andoks-at-chooks-to-go/pinoy-narrator-5min/jim-casual/dynamics-preview/Jim-original-vs-paced.wav). Use [Jim-paced.wav](../../../productions/bnb-pro/03-andoks-at-chooks-to-go/pinoy-narrator-5min/jim-casual/dynamics-preview/Jim-paced.wav) as a delivery reference for future previews. The existing episode master remains separate.
+
+- Use the Jim Casual continuation settings above. The [71-word TTS copy](../../../productions/bnb-pro/03-andoks-at-chooks-to-go/pinoy-narrator-5min/jim-casual/dynamics-preview/tts-input.txt) kept all eight sentences in one batch. “Highway — nakatayo” carried the scene forward. “Nagtagpo ang mata ninyo… pero umiwas” left room for the reaction. “Kahit mainit sa labas — nanlamig ang dibdib mo” emphasized the contrast.
+- The raw take ran 24.47 s. Eight pauses of 80–350 ms, selective phrase reductions of 0.5–2 dB, 5 ms fades and a 250 ms tail brought it to 26.34 s. Pitch and playback speed stayed unchanged. Both comparison excerpts were matched to −22 LUFS integrated. See the [edit list](../../../productions/bnb-pro/03-andoks-at-chooks-to-go/pinoy-narrator-5min/jim-casual/dynamics-preview/NOTES.md).
+- The reference, seed, phrasing, batch boundaries and finishing changed together. The preference covers the combined performance. Recheck “Tirik” and the short final “mo” before any production use.
+
+### Approved storytelling approach
 
 Use [Andok’s Act 1 V5](../../../productions/bnb-pro/03-andoks-at-chooks-to-go/pinoy-narrator-5min/jim-casual/storytelling-v5/NOTES.md) as the delivery example. The listener preferred gentle, conversational narration with clear changes of emotion. V5 combines Jim continuation with the listener's supplied performance of “tahimik siyang bumulong” and Tatay’s question. The approval covers that edited performance.
 
@@ -36,7 +81,7 @@ Use [Andok’s Act 1 V5](../../../productions/bnb-pro/03-andoks-at-chooks-to-go/
 - Align against the assembled WAV. For Tagalog spelling, numbers and brand names, compare free transcription with script-constrained alignment. Inspect waveform boundaries around calls and pauses. Keep uncertain pronunciations listed for listening even when the constrained text matches perfectly.
 - When assembling around a locked excerpt, copy its exact PCM samples into a matching-format master, with pauses and fades outside its boundaries. Verify the embedded slice against the approved WAV. Keep an edit list with source files and measured offsets. Generate timing from the assembled master and verify its audio hash. Review flags at joins and quiet lines before animation.
 
-## Instruction-based delivery
+## Instruction-based delivery for reference clones
 
 When the baseline sounds monotone or a passage needs a specific change in delivery, audition a style-guided take with `--instruct`. Give the model concrete direction on emphasis, pauses, and how the energy changes across the passage. Tailor the direction to the channel and scene. For example:
 
@@ -63,7 +108,7 @@ For Tagalog narration, use the [shared stress dictionary and preparation command
 
 ## Preview, render, and hand off
 
-1. Check calibration above first. Use the selected voice settings and a fresh output folder for each take. Run the shared runner with `--dry-run`, then `--preview`. Listen to the episode preview WAV for voice likeness, natural emphasis, pronunciation, and pace. If the delivery misses the channel benchmark, adjust the pronunciation or audition a reference passage from the same authorized speaker with the intended delivery.
+1. Follow the chosen voice source above. Use a fresh output folder for each take. Run the shared runner with `--dry-run`, then `--preview`. Listen for consistent identity, natural emphasis, pronunciation and pace. For voice design, refine the instruction. For cloning, check likeness against the authorized speaker.
 2. Render the full take after the preview passes review. Listen through the stitched WAV and check joins, missing or repeated words, phrasing, and the ending.
 3. Verify shutdown with `--status`. If the take's session remains active and is no longer needed, use `--stop-session <session>` and check status again.
 4. Record the take and settings. Generate timing from the exact selected narration WAV against the approved script and review flagged words and timestamps before handing it to animation.

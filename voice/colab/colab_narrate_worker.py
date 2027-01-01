@@ -57,7 +57,7 @@ def _resolve_sample_rate(model) -> int:
 def _build_generate_kwargs(
     text: str,
     *,
-    reference_path: Path,
+    reference_path: Path | None,
     ref_text: str | None,
     instruct: str | None,
     num_step: int,
@@ -81,23 +81,26 @@ def _build_generate_kwargs(
     steps = max(1, min(64, int(num_step)))
     max_len = min(4096, max(256, len(text) * 6))
 
-    return {
+    kwargs = {
         "text": f"({control}){text}" if control else text,
         "cfg_value": float(guidance_scale),
         "max_len": max_len,
         "inference_timesteps": steps,
         "retry_badcase": False,
         "retry_badcase_max_times": 1,
-        "reference_wav_path": str(reference_path),
-        "prompt_wav_path": str(reference_path) if continuation else None,
-        "prompt_text": clean_ref_text if continuation else None,
     }
+    if reference_path:
+        kwargs["reference_wav_path"] = str(reference_path)
+        if continuation:
+            kwargs["prompt_wav_path"] = str(reference_path)
+            kwargs["prompt_text"] = clean_ref_text
+    return kwargs
 
 
-def _plan_fingerprint(plan: dict, reference_bytes: bytes) -> bytes:
+def _plan_fingerprint(plan: dict, reference_bytes: bytes | None) -> bytes:
     payload = {
         "model": plan.get("model", DEFAULT_MODEL),
-        "reference_sha256": hashlib.sha256(reference_bytes).hexdigest(),
+        "reference_sha256": hashlib.sha256(reference_bytes).hexdigest() if reference_bytes else None,
         "ref_text": plan.get("ref_text") or "",
         "instruct": plan.get("instruct") or "",
         "seed": plan.get("seed"),
@@ -125,7 +128,7 @@ def _show_progress(completed: int, total: int, status: str) -> None:
 
 def render(
     plan_path: Path,
-    reference_path: Path,
+    reference_path: Path | None,
     output_dir: Path,
     *,
     preview: bool = False,
@@ -139,12 +142,17 @@ def render(
     if not batches:
         raise ValueError("Plan contains no batches.")
 
-    ref_info = sf.info(reference_path)
-    if not ref_info.frames:
+    if plan.get("voice_design", False) != (reference_path is None):
+        raise ValueError("Reference audio does not match the planned voice mode.")
+    if reference_path is None and (
+        not (plan.get("instruct") or "").strip() or plan.get("ref_text") or plan.get("use_prompt_continuation")
+    ):
+        raise ValueError("Voice design requires an instruction without reference text or continuation.")
+    if reference_path and not sf.info(reference_path).frames:
         raise ValueError(f"Reference recording is empty: {reference_path}")
 
     output_dir.mkdir(parents=True, exist_ok=True)
-    fingerprint = _plan_fingerprint(plan, reference_path.read_bytes())
+    fingerprint = _plan_fingerprint(plan, reference_path.read_bytes() if reference_path else None)
     fp_path = output_dir / "plan_hash.json"
     if force or not fp_path.exists():
         if not force and any(output_dir.glob("batch_*.wav")):
@@ -170,7 +178,7 @@ def render(
     results: list[dict] = []
 
     print(
-        f"{reference_path.stem} | {model_id} | {len(batches)} planned batch(es) "
+        f"{reference_path.stem if reference_path else 'voice-design'} | {model_id} | {len(batches)} planned batch(es) "
         f"| steps={num_step} cfg={guidance_scale} seed={seed}",
         flush=True,
     )
@@ -299,7 +307,7 @@ def render(
 def main() -> int:
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--plan", type=Path, required=True, help="Path to plan.json")
-    cli.add_argument("--reference", type=Path, required=True, help="Path to reference audio")
+    cli.add_argument("--reference", type=Path, help="Reference audio for cloning only")
     cli.add_argument("--out", type=Path, required=True, help="Remote output directory")
     cli.add_argument("--preview", action="store_true", help="Render only the first batch")
     cli.add_argument("--force", action="store_true", help="Ignore cached WAVs and plan hash")

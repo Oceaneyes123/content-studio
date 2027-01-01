@@ -1,8 +1,10 @@
-# Voice-cloning guide
+# Voice design and cloning guide
 
 Use the same process for every Content Studio channel. For Tagalog narration, check phrasing and syllable stress before committing to a full take.
 
-## Prepare the reference
+For an original voice, skip reference preparation. Follow the [script and instruction workflow](../.agents/skills/google-colab/SKILL.md#voice-design-from-script-and-instructions-alone).
+
+## Prepare the reference for cloning
 
 1. Use your own voice or a recording the speaker has authorized for cloning. Check that the permission covers Google Colab when using the cloud workflow.
 2. Pick a clean, single-speaker WAV or MP3 in the target language. Choose a passage with the conversational energy and phrasing you want in the episode. Avoid background music, heavy effects, and overlapping voices. Jesse’s existing Tagalog reference is about 14 seconds.
@@ -13,6 +15,7 @@ Use the same process for every Content Studio channel. For Tagalog narration, ch
 
 | Mode | When to use it | Runner settings |
 | --- | --- | --- |
+| Voice design | Create an original narrator from a script and description. Speaker identity can vary across passages. | Use `--instruct` alone with the script. Check `Voice=voice-design`, `ref=none` and `continuation=off`. |
 | Transcript continuation | Start here for natural Tagalog rhythm when you have a reference that already sounds right. | Supply `ref_text` in the profile or via `--ref-text`. Leave `instruct` empty. The dry run should report `continuation=on`. |
 | Style-guided cloning | Audition it when you want a different delivery, such as a curious opening or a deliberate pause before a reveal. | Supply a short `--instruct` or set `instruct` in the profile. A style instruction switches off transcript continuation in this runner. |
 
