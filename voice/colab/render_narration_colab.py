@@ -379,6 +379,7 @@ def stitch_batches(
     gap_ms: float,
     crossfade_ms: float,
     wav_bits: int,
+    batch_lengths: list[int] | None = None,
 ) -> tuple[float, int]:
     """Load all batch WAVs, align format, concatenate, and write output_path."""
     clips: list[np.ndarray] = []
@@ -391,6 +392,8 @@ def stitch_batches(
         audio = convert_channels(audio, target_channels)
         audio = resample_audio(audio, sr, chosen_sr)
         clips.append(audio)
+        if batch_lengths is not None:
+            batch_lengths.append(len(audio))
 
     if not clips:
         raise RuntimeError("No audio clips to stitch.")
@@ -665,6 +668,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
 
     p.add_argument("-o", "--output", type=Path, help="Final stitched WAV path (single input; default: narration.wav next to input)")
     p.add_argument("--batches-dir", type=Path, help="Directory for batch WAVs and manifest.json (single input)")
+    p.add_argument("--skip-join-qa", action="store_true", help="Skip automatic CPU join scan (still save the stitch receipt)")
     p.add_argument("--no-concat", action="store_true", help="Keep batch WAVs without stitching final WAV")
     p.add_argument("--gap-ms", type=float, default=180.0, help="Silence gap (ms) between stitched batches (default: 180)")
     p.add_argument("--crossfade-ms", type=float, default=25.0, help="Crossfade (ms) when --gap-ms is 0 (default: 25)")
@@ -965,6 +969,7 @@ def _stitch_job_if_ready(job: _NarrationJob, args: argparse.Namespace) -> None:
     if args.preview or args.no_concat:
         return
     batch_wav_paths = [job.batches_dir / f"batch_{b.index:03d}.wav" for b in job.batches]
+    batch_lengths: list[int] = []
     total_dur, final_sr = stitch_batches(
         batch_wav_paths,
         job.output_path,
@@ -973,6 +978,7 @@ def _stitch_job_if_ready(job: _NarrationJob, args: argparse.Namespace) -> None:
         gap_ms=args.gap_ms,
         crossfade_ms=args.crossfade_ms,
         wav_bits=int(args.wav_bits),
+        batch_lengths=batch_lengths,
     )
     if args.clean_output:
         clean_wav_ffmpeg(job.output_path, wav_bits=int(args.wav_bits))
@@ -981,6 +987,21 @@ def _stitch_job_if_ready(job: _NarrationJob, args: argparse.Namespace) -> None:
         f"Stitched {len(batch_wav_paths)} batch(es) -> {job.output_path} "
         f"({total_dur:.3f}s, {final_sr} Hz, {args.channels}ch, {args.wav_bits}-bit)"
     )
+    # Local QA runs on the finished WAV, never invokes the Colab runtime.
+    from voice.join_qa import qa_dir, scan, write_receipt
+    try:
+        # Invalidate previous results before trying to publish a new receipt.
+        for name in ("report.json", "review.wav", "stitch.json"):
+            (qa_dir(job.output_path) / name).unlink(missing_ok=True)
+        receipt = write_receipt(job.output_path, final_sr, batch_lengths,
+                                [b.word_count for b in job.batches],
+                                args.gap_ms, args.crossfade_ms)
+        if not args.skip_join_qa:
+            report = scan(job.output_path, receipt)
+            log(f"Narration join QA: {report['flagged_count']}/{report['join_count']} flagged -> "
+                f"{qa_dir(job.output_path) / 'report.json'}")
+    except (OSError, ValueError, TypeError, KeyError) as exc:
+        log(f"Warning: narration saved, but join QA incomplete: {exc}. Re-run the local QA command.")
 
 
 def main(argv: list[str] | None = None) -> int:

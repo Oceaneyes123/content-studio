@@ -193,6 +193,16 @@ def main() -> int:
 
     print(f"Draft timing: {len(content['words'])} words, {len(content['segments'])} cues, "
           f"{len(content['mismatches'])} script mismatch spans, {len(content['word_timing_issues'])} timing issues")
+    # Enrich an existing automatic join scan with script mismatch locations.
+    # A standalone aligner still works without the optional voice dependencies.
+    qa_root = args.audio.with_name(args.audio.stem + "-join-qa")
+    if (qa_root / "stitch.json").is_file() and (qa_root / "report.json").is_file():
+        try:
+            from voice.join_qa import scan
+            qa = scan(args.audio, timing_path=outputs[0])
+            print(f"Narration join QA: {qa['flagged_count']}/{qa['join_count']} flagged including alignment mismatches")
+        except (OSError, ValueError, KeyError, TypeError, ImportError) as exc:
+            print(f"Warning: timing saved, but join QA was not refreshed: {exc}")
     return 0
 
 

@@ -31,8 +31,8 @@ The [skill catalog](skills/README.md) lists the renamed local skills from both s
 ## Script to timing
 
 1. Create `productions/<channel>/<episode>/SCRIPT.md`. Use `## Narration` or `## Salaysay` for spoken text. Keep research and visual notes in separate sections. Plain spoken-text files also work.
-2. Preview the selected voice on Colab, then render the full `narration.wav`. The runner stores the batch WAVs and a resumable manifest beside it.
-3. Align the final narration WAV. Listen through the result and review script mismatches, word boundaries, and subtitle breaks before using the timing in animation.
+2. Preview the selected voice on Colab, then render the full `narration.wav`. The runner stores the batch WAVs and a resumable manifest beside it, plus a [local CPU join QA report and flagged-section review WAV](voice/README.md#automatic-cpu-join-qa).
+3. Align the final narration WAV. The join report refreshes with near-join word mismatch hints. Listen through the result and review script mismatches, word boundaries, and subtitle breaks before using the timing in animation.
 
 Run from the studio root with Python 3.12+ and an authenticated `colab` CLI. On Windows the runner can call the CLI through WSL. The alignment command uses a local multilingual Whisper model on CPU.
 
