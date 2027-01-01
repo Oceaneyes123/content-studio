@@ -3,14 +3,22 @@ name: bnb-pro-animation
 description: Start Bakit Nga Ba Pro (bnb-pro) episodes using the storybook-toon-stickman 3D style, animate characters and continuous drone cameras, and render captioned cuts with synchronized music and Foley in Remotion.
 ---
 
-Use [StorybookPreview](../../animation/src/videos/00-storybook-preview/film.js) for a working example of mounting the [storybook-toon-stickman](../storybook-toon-stickman/SKILL.md) 3D style in Remotion. Always read [storybook-toon-stickman](../storybook-toon-stickman/SKILL.md), its [design spec](../storybook-toon-stickman/references/design-spec.md), and [camera choreography](../storybook-toon-stickman/references/CAMERA_CHOREOGRAPHY.md) before authoring scenes.
+## Standalone workflow
+
+Build a 1.85 m hero facing +Z. Place soles at y=0, a 0.34 m wide rounded tunic between 0.64 and 1.13 m, shoulders at 1.06 m and a cream egg-shaped head between 1.15 and 1.65 m. Use thin rounded limbs of about 0.02 m radius, mitten hands, matte eyes and a broad straw hat with a red band. Add #12131A inverted hulls, warm rim light and ground contact shadow. Set the camera on a smooth timed path with a separate gaze target. Keep terrain, layered buildings and horizon visible around every turn. Travel continuously within a setting, cutting only between different locations.
+
+The project starter, named modules, board template and examples below are optional. When absent, create a Remotion composition with Three.js. For each shot record start/end seconds, spoken phrase, action, camera, prop state, contact time, caption and sound. Use reviewed word times from the selected WAV. Compute duration as ceil(audio seconds × fps), evaluate at frame/fps, reconstruct pose and camera from absolute time and release GPU resources on unmount. Use provisional timing only for a labeled animatic.
+
+Build cast records from stable IDs, proportions, colors and accessories. Check front, profile and turn before reusing a design. If captions are requested, group 1–2 words, aim for 18 characters, split at punctuation or gaps over 0.22 s, keep whole words and place heavy outlined white text at 76% height with 9% side margins. Align Foley to visible contact within one frame. Listen for masking and check the loudest moment and tail. Compare sequential playback to random seeks and inspect at phone size. Apply project-specific commands only in a matching checkout.
+
+Use [StorybookPreview](../../animation/src/videos/00-storybook-preview/film.js) for a working example of mounting the [storybook-toon-stickman](../storybook-toon-stickman/SKILL.md) 3D style in Remotion. When available, consult [storybook-toon-stickman](../storybook-toon-stickman/SKILL.md), its [design spec](../storybook-toon-stickman/references/design-spec.md), and [camera choreography](../storybook-toon-stickman/references/CAMERA_CHOREOGRAPHY.md) before authoring scenes.
 
 ## Preview before rendering
 
 - Do **not** render the video (MP4 or final export) unless the user explicitly asks to render it.
 - Only show the preview using the **Remotion player** (`npm run studio` in `channels/bnb-pro/animation/`).
 
-## Start an episode
+## Start an episode with the studio project
 
 1. Copy the [scene board](assets/BOARD.md) into `productions/bnb-pro/<number-slug>/BOARD.md`. Start with a visible consequence, give the lead one recurring prop, and show the mechanism through an action or comparison. Keep the supplied script and its closing line intact.
 2. For a narrated cut, use the [channel voice workflow](../../README.md#default-narrator) and the [shared Tagalog stress dictionary](../../../../voice/README.md#prepare-pronunciation). Start from the selected narration WAV and reviewed alignment (`--language tl`). Use the exact WAV duration and choose shot starts at audible phrase onsets.

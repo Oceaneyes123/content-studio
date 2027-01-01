@@ -10,6 +10,10 @@ description: >-
 
 # Storybook Toon Stickman 3D Skill (bnb-pro)
 
+## Standalone workflow
+
+The reference video, shared library and linked implementation are optional. Build a 1.85 m hero facing +Z. Place soles at y=0, a 0.34 m wide rounded tunic between 0.64 and 1.13 m, shoulders at 1.06 m and a cream egg-shaped head between 1.15 and 1.65 m. Use thin rounded limbs of about 0.02 m radius, mitten hands, matte eyes and a broad straw hat with a red band. Add #12131A inverted hulls, warm rim light and ground contact shadow. Set the camera on a smooth timed path with a separate gaze target. Keep terrain, layered buildings and horizon visible around every turn. Travel continuously within a setting, cutting only between different locations. Build neutral, curious, happy and worried poses by varying brows, eyelid openness, gaze and mouth independently. Hold each silhouette long enough to read on a phone. Test the same gesture from opposite seek directions and compare foot contacts and camera framing.
+
 Self-contained copy for `channels/bnb-pro/`. Originated from `stickman-skill-creator/skills/storybook-toon-stickman`.
 
 ## Visual Identity

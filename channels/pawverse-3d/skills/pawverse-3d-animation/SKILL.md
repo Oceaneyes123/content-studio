@@ -3,6 +3,14 @@ name: pawverse-3d-animation
 description: Start Pawverse 3D episodes, animate dogs, cats and camera in Three.js and Remotion, and render captioned cuts with synchronized music and Foley.
 ---
 
+## Standalone workflow
+
+Keep the pet's size, markings and ear shape stable. Build articulated shoulder and hip pairs, paws, muzzle, ears and tail. Stage intention through gaze and ear angle before shifting weight. During a walk, plant each loaded paw in world space and release it before its swing. Carry objects with believable muzzle or paw contact. Check the clue, reaction and payoff without narration.
+
+The project starter, named modules, board template and examples below are optional. When absent, create a Remotion composition with Three.js. For each shot record start/end seconds, spoken phrase, action, camera, prop state, contact time, caption and sound. Use reviewed word times from the selected WAV. Compute duration as ceil(audio seconds × fps), evaluate at frame/fps, reconstruct pose and camera from absolute time and release GPU resources on unmount. Use provisional timing only for a labeled animatic.
+
+Build cast records from stable IDs, proportions, colors and accessories. Check front, profile and turn before reusing a design. If captions are requested, group 1–2 words, aim for 18 characters, split at punctuation or gaps over 0.22 s, keep whole words and place heavy outlined white text at 76% height with 9% side margins. Align Foley to visible contact within one frame. Listen for masking and check the loudest moment and tail. Compare sequential playback to random seeks and inspect at phone size. Apply project-specific commands only in a matching checkout.
+
 Use [PorchRainPreview](../../animation/src/videos/00-porch-rain-preview/film.js) for a working example of frame-driven pet animation. Keep the original Pawverse Google Flow workflow independent.
 
 ## Preview before rendering
@@ -10,7 +18,7 @@ Use [PorchRainPreview](../../animation/src/videos/00-porch-rain-preview/film.js)
 - Do **not** render the video (MP4 or final export) unless the user explicitly asks to render it.
 - Only show the preview using the **Remotion player**.
 
-## Start an episode
+## Start an episode with the studio project
 
 1. Copy the [scene board](assets/BOARD.md) into `productions/pawverse-3d/<number-slug>/BOARD.md`. Start with a visible behavior or prop, give the lead pet one recurring object, and let the reveal land through physical action. Keep the supplied script and its closing line intact.
 2. For a narrated cut, use the [channel voice workflow](../../README.md#default-narrator) with Jesse (`voice/voice-profiles/bakit-nga-ba/jesse.json`) and English alignment (`--language en`). Start from the selected narration WAV and reviewed alignment. Use the exact WAV duration and choose shot starts at audible phrase onsets.

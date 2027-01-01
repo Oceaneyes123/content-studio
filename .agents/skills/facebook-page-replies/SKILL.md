@@ -5,7 +5,11 @@ description: Find unanswered comments on the Bakit Nga Ba Facebook Page and draf
 
 # Facebook Page replies
 
-Use the Facebook Graph API from the Content Studio repository root. Browser and computer use are out of scope for this skill, including when API access fails.
+## Standalone workflow
+
+For supplied comments, draft from the actual post and conversation without a checkout. The commands below are optional helpers. For live work use an authorized Graph API client with credentials from the environment or a secret store. Verify the Page identity first. Paginate posts, comments and nested replies, excluding Page-authored and already answered threads. Before an authorized write, fetch the exact target again and compare its text, parent and reply state. Post only to that comment's replies and verify the returned ID, parent, Page author and text. Stop on an uncertain write. Without API access, label drafts unposted and thread status unknown. Never use a browser fallback.
+
+Run the optional helper commands from the Content Studio repository root. Browser and computer use are out of scope for this skill, including when API access fails.
 
 The helper reads `FACEBOOK_PAGE_ACCESS_TOKEN` and `FACEBOOK_PAGE_ID` from the root `.env`. It verifies the token belongs to Bakit Nga Ba (Page ID `1461463447052349`). Keep credentials out of output and files created for the task.
 

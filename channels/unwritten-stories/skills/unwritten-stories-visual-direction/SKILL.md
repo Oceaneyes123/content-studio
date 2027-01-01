@@ -5,6 +5,10 @@ description: Design stylized 3D art, camera language, lighting, captions and gra
 
 # Unwritten Stories — visual direction
 
+## Standalone workflow
+
+Treat library names, worksheets and examples as optional. Rebuild a clay miniature from bevelled solid forms, matte rough surfaces, glossy eyes with a single readable catchlight, sculpted noses and articulated four-finger hands. Distinguish cast through silhouettes before color. Stage a foreground edge, middle action and quiet background. Use motivated key light, soft bounce and contact shadows. Deliver a scale lineup, set plan, palette and matching wide, action and clue frames. At phone size check where the eye lands first, whether evidence is readable at its intended reveal and whether faces separate from the background.
+
 Use the [urban-clay-diorama](../../../../stickman-skill-creator/skills/urban-clay-diorama/SKILL.md) 3D style engine (`stickman-skill-creator/skills/urban-clay-diorama/lib/`) by default, adapted to **16:9 widescreen (`1920x1080`)** for long-form YouTube. Render actual preset variations for the proposed clay cast (`createUrbanClayCharacter`) and check their scale alongside the diorama set (`createUrbanClayEnvironment`). Keep new characters distinct from previous episode roles through hair, wardrobe palette, props, and proportions.
 
 Approve silhouettes, turnarounds, materials and reference frames at phone size. Follow `urban-clay-diorama` surface language: clean Cycles-like soft-matte vinyl/clay PBR (`MeshStandardMaterial`, `PCFSoftShadowMap`, ACES Filmic tone mapping, warm hemisphere bounce, soft directional key, gentle rim light) with **zero black ink outlines** (`BackSide` hulls are strictly omitted). Maintain at least a **2-stop key-to-fill contrast ratio** and grounded contact shadows/AO rather than flat ambient fills. Spend detail on tactile miniature props, surface textures, wear, and light spill. Link changing sources to nearby surfaces. Motivate dust, reflections, fans and rain. Compare clean versus graded exposure, bloom, grain, vignette, focus, supported motion blur and surveillance treatment.
@@ -15,7 +19,7 @@ Use 36 mm horizontal gate with verticalFov. Try 18–24 mm geography, 28–35 en
 
 Prefer physical screens and tactile diorama props; use `createHudCard` and `createHoloRing` (`urban-clay-diorama/lib/graphics.js`) selectively when visualizing countable rule-economy numbers, timers, prices, or status bars. Use maps, evidence, comparisons and time inserts only to clarify. Default to cinematic phrase captions aligned to Visual Identity v1 (`~64–73px` Arial bold at `1920x1080`, parchment `#FFF3DC` on near-opaque ink bed `#08141F`, max two short lines, `9%` bottom baseline measured to the bed). Use emphasis for selective stress, kinetic for promos or clean for external subtitles. Preserve approved words, punctuation and pauses. Split before protected words, avoid flashes, faces, clues and end cards. **Forbid caption beds from overlapping hero prop lettering or actor faces**—shift the caption card to the upper safe zone for that cue or frame the prop `15%` higher. Export SRT even with burned captions. Design hero props and on-screen UI to read as real physical or digital objects rather than primitive placeholders: maps need layered terrain/contours, water, road hierarchy, spline-aligned routes, and app chrome; clocks need bezels, legible dials, and accurately angled hands; devices and chat interfaces need rounded housings, status/nav chrome, natural message bubbles or waveforms, and framing that keeps captions clear of key UI text.
 
-Use the [working reference](reference.md) and [channel workflow](../../README.md).
+For optional examples, see the [working reference](reference.md) and [channel workflow](../../README.md).
 
 For a thumbnail, require **at least one front or three-quarter expressive face paired with one unmistakable anomaly**—reject rear-head or faceless doorway crops. Try the image without copy first. If needed, add two to four words that change the viewer’s interpretation. Match the actual cast, set and evidence. Test at `320 × 180` against **both dark and light YouTube mobile backgrounds** with the bottom-right duration area covered. Check the approved title and each variant for false implications or spoilers. When testing titles alone, hold the thumbnail constant. For a concept request, describe the test and mark it pending until an image exists.
 
@@ -27,8 +31,8 @@ When developing a full YouTube package, sketch two distinct ways to show the sam
 
 ## Production handoff
 
-Read the field guide above. Copy the [worksheet](template.md) into the episode notes for production work. See [The Return Slot](example.md) for the expected depth. Use only the relevant sections for a targeted revision.
+If available, consult the field guide and copy the [worksheet](template.md) into the episode notes for production work. See [The Return Slot](example.md) for the expected depth. Use only the relevant sections for a targeted revision.
 
 Deliver an approved look sheet, character and set references, lens and light plans, graphics and caption tests. Resolve illegible clues and premature disclosures before locking coverage.
 
-Follow the [channel handoff rules](../unwritten-stories-quality-review/handoffs.md).
+When available, apply the [channel handoff rules](../unwritten-stories-quality-review/handoffs.md).

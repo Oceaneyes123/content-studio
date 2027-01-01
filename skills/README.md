@@ -1,10 +1,17 @@
 # Content Studio skills
 
+## Using a skill outside this checkout
+
+Copy the desired folder's `SKILL.md` from `.agents/skills/`. Start with its standalone workflow. Project links, example episodes and helper commands provide additional context when available. Keep the same acceptance criteria when using another implementation. Source-specific edits, named voice clones, authenticated actions and playback checks still need their actual inputs or tools. Report any checks that could not run.
+
+For the channel and storytelling guides below, edit the linked source, then run `python skills/sync_skills.py --write` from the studio root to refresh discovery copies. This replaces mirrored bodies and preserves their discovery metadata. Edit unmirrored skills directly. Run `python skills/sync_skills.py` to check for drift without writing.
+
 | Skill | Use it for |
 | --- | --- |
+| [clay-video-animation](../stickman-skill-creator/skills/clay-video-animation/SKILL.md) | Direct character-driven clay stories through expressive acting, physical choices, cinematic shots and emotional payoffs. |
 | [pawverse](../.agents/skills/pawverse/SKILL.md) | Pitch everyday dog sitcoms and produce a finished Pawverse Reel with Google Flow and local editing. |
 | [unwritten-stories](../.agents/skills/unwritten-stories/SKILL.md) | Start here to create or resume an episode from scriptwriting through quality review. |
-| [google-colab](../.agents/skills/google-colab/SKILL.md) | Preview and render expressive narration on Google Colab and verify session shutdown. |
+| [google-colab](../.agents/skills/google-colab/SKILL.md) | Design a voice from text or clone an authorized speaker, preview narration and verify session shutdown. |
 | [character-from-image](../.agents/skills/character-from-image/SKILL.md) | Reconstruct and verify editable Three.js characters against artwork. |
 | [unwritten-stories-scriptwriting](scriptwriting/storytelling/unwritten-stories-scriptwriting/SKILL.md) | Outline, draft, and revise Unwritten Stories narration. |
 | [unwritten-stories-storyboarding](../channels/unwritten-stories/skills/unwritten-stories-storyboarding/SKILL.md) | Plan shots against the recorded narration and reviewed word timing. |

@@ -5,6 +5,10 @@ description: Audit Unwritten Stories exports for storytelling, choreography, con
 
 # Unwritten Stories — quality review
 
+## Standalone workflow
+
+Use the rubric below without the channel tools or worksheet. Identify the exact export, duration, frame rate and approved inputs. Log each finding as timestamp, shot, expected behavior, observed evidence, severity, correction and retest result. Extract frames around contacts, cuts and reveals. Compare the same timestamps after correction. For camera and foot measurements use actual evaluated transforms when available. Label unmeasured values unverified. Inspect captions on a phone, listen to the mix in stereo and mono and watch continuously before release approval. If given only a board or selected frames, limit conclusions to those materials.
+
 For `urban-clay-diorama` characters, compare against the approved in-engine clay cast (soft-matte vinyl/clay PBR, zero black ink outlines, glossy catchlight oval eyes, FK joint integrity, grounded contact shadows). Check facial expression resets, clothing, feet and 4-fingered clay hands at contacts, including reverse seeks.
 
 Compare the actual export with the approved board. Run shared tests and HyperFrames check. Record dependency versions, timing hashes, exact render and missing checks. Test forward, backward and random seeks. Inspect every shot, adjacent cut frames, before/contact/after frames, and mandatory **24fps burst strips (`0.5–1.0s` windows)** covering walk starts/stops, turns, seated transitions, and prop contacts (never rely on single shot-midpoint stills `u = 0.5` alone). Project critical targets and test declared bounds, hand distances, planted feet and ownership. Review intersections visually even when proxies pass. Inspect rendered contact sheets by eye for hero prop readability, device/UI occlusion, character headroom, caption clearance, and walk-path obstacle clearance; treat passing automated scripts as necessary but not sufficient.
@@ -19,7 +23,7 @@ Explicit rejection gates:
 
 Block approval on open P0/P1 or unperformed required reviews. Retest each correction with paired evidence.
 
-Use the [working reference](reference.md) and [channel workflow](../../README.md).
+For optional examples, see the [working reference](reference.md) and [channel workflow](../../README.md).
 
 Review the first 15 seconds at normal speed before consulting the solution when possible. Record the question raised and the evidence a viewer could actually see or hear. Compare the title, thumbnail and opening with the delivered resolution. Flag an inaccurate location, misleading identity or unsupported outcome with the precise source and timestamp. If packaging is pending, mark that comparison unchecked.
 
@@ -39,4 +43,4 @@ For analytics alone, use the available reports and identify missing evidence. Fu
 
 Deliver a timestamped report tied to the exact export. Block release for open P0/P1 issues or missing required evidence. Track creative approval separately.
 
-Use the [worksheet](template.md), [worked example](example.md) and [handoff rules](../unwritten-stories-quality-review/handoffs.md).
+For optional details, see the [worksheet](template.md), [worked example](example.md) and [handoff rules](../unwritten-stories-quality-review/handoffs.md).

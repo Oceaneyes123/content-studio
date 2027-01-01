@@ -5,7 +5,13 @@ description: Plan an AI production week, review YouTube performance or guide an 
 
 # Unwritten Stories
 
-Follow the [channel workflow](../../../channels/unwritten-stories/README.md) and [handoff rules](../../../channels/unwritten-stories/skills/unwritten-stories-quality-review/handoffs.md). Open the specialist for the current task and use its relevant worksheet. Keep the conversation focused on the decision in front of the user.
+## Standalone workflow
+
+Use the stages below directly when specialist files or worksheets are unavailable. For each stage record input version, decision, output, evidence and unresolved questions. Start a new story with one impossible rule, one benefit and one accumulating cost. Write in second-person present tense. Show the contradiction within 15 seconds, let the viewer anticipate a test, then make the final choice pay off a visible clue. Keep narration separate from the rule ledger and shot directions.
+
+For each shot record time, spoken range, action, viewpoint, clue visibility, prop owner, sound event and outgoing state. Check against the exact approved recording, then review the animatic muted and the final mix at normal speed. Reopen downstream work after source changes. Linked project paths are optional aids. Require actual source versions for continuation and actual playback for release claims.
+
+When present, consult the [channel workflow](../../../channels/unwritten-stories/README.md) and [handoff rules](../../../channels/unwritten-stories/skills/unwritten-stories-quality-review/handoffs.md). Use the current specialist and worksheet if available. Keep the conversation focused on the decision in front of the user.
 
 ## Start or resume
 

@@ -5,6 +5,10 @@ description: Direct shot-level animatics from approved narration, reviewed timin
 
 # Unwritten Stories — storyboarding
 
+## Standalone workflow
+
+Use a plain shot table when guides and templates are absent. Each row carries shot ID, time in/out, word range, screen direction, camera mode and path, subject action, clue state, incoming and outgoing prop owner, contact time and sound ID. Sketch a top view for each set. Mark fixed landmarks, focus distances and axis crossings. Test the board as a muted sequence for cause and effect, then against the exact recording for coverage. Preserve the first and last frames of each transfer. Without reviewed audio, deliver provisional beats and leave timing approval open.
+
 Map scenes by situation, beats by change of meaning and shots by viewpoint—staged for **16:9 widescreen `urban-clay-diorama` 3D sets** ([urban-clay-diorama](../../../../stickman-skill-creator/skills/urban-clay-diorama/SKILL.md): tactile miniature/cutaway dioramas, interiors, streets, studio desks, chunky vinyl/clay characters with glossy catchlight eyes, and `createHudCard`/`createHoloRing` rule-economy counters when needed). Use timing.json word indices and seconds. Check script and WAV hashes and reviewed flags. CSV belongs to legacy imports. SRT permits rough planning only. Cover every spoken word exactly once, assign pauses and final tail explicitly. Target one sentence per shot whenever possible (two short paired sentences max); split longer passages into inserts, listener reactions or environment cutaways instead of multi-sentence static holds. Assign every boarded shot one explicit camera motion tag from the 4-mode contract:
 - `LOCKED_EVIDENCE` (`0.0` drift; identical lens/transform across baseline and payoff)
 - `SHOCK_HOLD` (`0.0` drift; intentional stillness after recognition)
@@ -15,7 +19,7 @@ Draw overhead plans with measurements, actor routes, furniture, door swing, ligh
 
 Preview timed silhouettes, rough light, camera and temporary cues against reviewed audio. Reject geography errors, idle exposition or early spoilers before building assets.
 
-Use the [working reference](reference.md) and [channel workflow](../../README.md).
+For optional examples, see the [working reference](reference.md) and [channel workflow](../../README.md).
 
 Board the opening disturbance (`0:00–0:15`) before coverage: require Shots `S01–S03` to show **both halves of the promised contradiction visually** (inside one split-depth frame or one matched A/B cut) within the first `10–15 seconds`, understandable with audio muted. Test the opening once muted for action and once audio-only for the question. For each decisive clue, link the ordinary state, changed detail, test, reaction and eventual payoff to shot IDs. Allow time to notice the change before explaining it. Match framing when viewers must compare two states. Vary repeated screen beats through physical consequences.
 
@@ -27,8 +31,8 @@ For long-form YouTube stories, preview the first 30 seconds against measured nar
 
 ## Production handoff
 
-Read the field guide above. Copy the [worksheet](template.md) into the episode notes for production work. See [The Return Slot](example.md) for the expected depth. Use only the relevant sections for a targeted revision.
+If available, consult the field guide and copy the [worksheet](template.md) into the episode notes for production work. See [The Return Slot](example.md) for the expected depth. Use only the relevant sections for a targeted revision.
 
 Deliver a spatial bible, timed shot list, asset list and animatic review. Reconcile word coverage, reveal order and physical continuity before detailed animation.
 
-Follow the [channel handoff rules](../unwritten-stories-quality-review/handoffs.md).
+When available, apply the [channel handoff rules](../unwritten-stories-quality-review/handoffs.md).

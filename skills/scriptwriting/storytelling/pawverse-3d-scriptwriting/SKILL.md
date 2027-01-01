@@ -5,6 +5,10 @@ description: Develop and revise wholesome, emotional English shorts about dogs a
 
 # Pawverse 3D
 
+## Standalone workflow
+
+The example and folder convention are optional. Draft a sequence of visible pet behaviors, the observer's first interpretation, an overlooked clue and a second interpretation that explains every action. For instance, a cat keeps pulling one towel off a chair. The camera finally follows the towel to a sleeping puppy on cold tiles. Let the ending change what the observer does. Read the English aloud, then remove the dialogue and check that the behavior still communicates the turn. Flag invented material and avoid claiming a pet's motive as established fact.
+
 Use only for `pawverse-3d`. Write like someone telling a friend a warm, vivid story about a dog or cat. Use conversational English in close third person, voiced by Jesse (`voice/voice-profiles/bakit-nga-ba/jesse.json`). Keep the original `pawverse` Google Flow sitcom workflow separate. Start in motion and end on a complete, earned line.
 
 ## Choose the story

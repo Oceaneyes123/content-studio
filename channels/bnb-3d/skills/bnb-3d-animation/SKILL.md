@@ -3,6 +3,14 @@ name: bnb-3d-animation
 description: Start Bakit Nga Ba 3D episodes, animate characters and camera, and render captioned cuts with synchronized music and Foley.
 ---
 
+## Standalone workflow
+
+Block one Filipino protagonist in a familiar setting. Build the figure in full volume with pelvis, spine, joint pivots, separate gaze, brows and grasp controls. Lead a reach with the eyes, shift weight to the supporting foot, close the grip at contact, then move the object with the hand until release. Check the mechanism from a second angle and verify the reversal still reads muted.
+
+The project starter, named modules, board template and examples below are optional. When absent, create a Remotion composition with Three.js. For each shot record start/end seconds, spoken phrase, action, camera, prop state, contact time, caption and sound. Use reviewed word times from the selected WAV. Compute duration as ceil(audio seconds × fps), evaluate at frame/fps, reconstruct pose and camera from absolute time and release GPU resources on unmount. Use provisional timing only for a labeled animatic.
+
+Build cast records from stable IDs, proportions, colors and accessories. Check front, profile and turn before reusing a design. If captions are requested, group 1–2 words, aim for 18 characters, split at punctuation or gaps over 0.22 s, keep whole words and place heavy outlined white text at 76% height with 9% side margins. Align Foley to visible contact within one frame. Listen for masking and check the loudest moment and tail. Compare sequential playback to random seeks and inspect at phone size. Apply project-specific commands only in a matching checkout.
+
 Use [Bakery](../../animation/src/videos/bakery/bakery.js) for a working example of frame-driven animation. Keep the original Bakit Nga Ba project independent.
 
 ## Preview before rendering
@@ -10,7 +18,7 @@ Use [Bakery](../../animation/src/videos/bakery/bakery.js) for a working example 
 - Do **not** render the video (MP4 or final export) unless the user explicitly asks to render it.
 - Only show the preview using the **Remotion player**.
 
-## Start an episode
+## Start an episode with the studio project
 
 1. Copy the [scene board](assets/BOARD.md) into `productions/bnb-3d/<number-slug>/BOARD.md`. Start with a visible consequence, give the lead one recurring prop, and show the mechanism through an action or comparison. Keep the supplied script and its closing line intact.
 2. For a narrated cut, use the [channel voice workflow](../../README.md#default-narrator) and the [shared Tagalog stress dictionary](../../../../voice/README.md#prepare-pronunciation). Start from the selected narration WAV and reviewed alignment. Use the exact WAV duration and choose shot starts at audible phrase onsets.

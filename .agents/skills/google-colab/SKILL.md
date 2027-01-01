@@ -5,7 +5,41 @@ description: Design original voices from scripts and instructions alone, clone r
 
 # Google Colab narration
 
-Run from the Content Studio root. Use the [voice workflow guide](../../../voice/README.md#preview-and-render-on-colab) for CLI setup, render commands, and session reuse.
+## Standalone workflow
+
+The studio runner, previous takes, profiles and pitch helper are optional. With just a script and directions, use voice design below. Without the runner, use an authorized Colab GPU session with the VoxCPM2 Python package, PyTorch and SoundFile installed. Supply `spoken` as one clean passage and `direction` as the voice description. For cloning only, supply an authorized audio path and optionally its exact transcript. Preview one passage before continuing.
+
+```python
+import soundfile as sf
+import torch
+from voxcpm import VoxCPM
+
+model = VoxCPM.from_pretrained("openbmb/VoxCPM2", device="cuda",
+                               load_denoiser=False, optimize=False)
+
+def preview(spoken, direction, output, reference=None, transcript=None, seed=4217):
+    from pathlib import Path
+    if not spoken.strip() or not (reference or direction.strip()):
+        raise ValueError("Supply speech and a voice description or reference")
+    if transcript and (not reference or direction.strip()):
+        raise ValueError("Continuation needs reference audio and no direction")
+    if Path(output).exists():
+        raise FileExistsError(output)
+    options = {}
+    if reference:
+        options["reference_wav_path"] = str(reference)
+    if transcript:
+        options.update(prompt_wav_path=str(reference), prompt_text=transcript)
+    control = direction.strip()
+    text = f"({control}){spoken}" if control else spoken
+    torch.manual_seed(seed)
+    wav = model.generate(text=text, inference_timesteps=32, cfg_value=1.5, **options)
+    sf.write(output, wav, model.tts_model.sample_rate, subtype="PCM_24")
+```
+
+Use a new WAV path per take. Download and verify each file before releasing the session. For a full read, group linked thoughts, trim only confirmed dead air, join at quiet boundaries and listen across each join. Align the exact result with a language-appropriate word aligner. Without a pitch helper, listen to the first and last stressed syllables in consecutive lines. If measuring, compare medians of the first and last 300 ms of voiced frames, shortening windows to avoid overlap. Flag pronunciation and alignment doubts separately. Without a runtime, deliver the prompt, passage boundaries and listening plan and mark synthesis untested. The remaining studio commands and named recordings are optional examples.
+
+For the optional studio runner, work from the Content Studio root. See the [voice workflow guide](../../../voice/README.md#preview-and-render-on-colab) for CLI setup, render commands, and session reuse.
 
 ## Choose the voice source first
 
@@ -96,8 +130,8 @@ An instruction switches off reference-text continuation in this runner. Compare 
 For Tagalog narration, use the [shared stress dictionary and preparation command](../../../voice/README.md#prepare-pronunciation) to create the take-local TTS input.
 
 - Default to lively, conversational delivery with audible syllable stress, natural pauses, and changes in emphasis. Listen for a curious question, a grounded explanation, and a clear change in energy at the reveal. Redo a preview if it sounds flat or the stress sounds forced.
-- Use Video 42's [Jesse-stress take](../../../productions/bakit-nga-ba/42-butas-ng-donut-at-skyflakes/jesse-stress/narration.wav) as the delivery reference. For a Jesse take, use the [Jesse profile](../../../voice/voice-profiles/bakit-nga-ba/jesse.json) with its matching reference transcript and leave `--instruct` unset. Check that the dry run reports `continuation=on`. When the episode specifies another voice, keep that voice and use Jesse-stress as a delivery benchmark.
-- Make a take-local `tts-input.txt` from the approved script. Add selective tuldik to guide pronunciation, such as `bútas`, `butás`, `hiláw`, and `mantikà`. Avoid adding middle-syllable acute marks to common *malumay* words that VoxCPM2 already reads naturally (e.g., `kalaban`, `nagutom`): extra internal accents can disrupt tokenization and push stress onto the final syllable (`ka-la-BÁN`, `na-gu-TÓM`). Reserve tuldik mainly for final-syllable *mabilis*/*maragsa* cues, glottal stops, or ambiguous pairs (`kíta` vs `kitá`), and remove the mark first if a marked word shifts stress. Keep the approved script and subtitle spelling intact. Use the [Episode 42 TTS input](../../../productions/bakit-nga-ba/42-butas-ng-donut-at-skyflakes/jesse-stress/tts-input.txt) as an example.
+- If available, use Video 42’s Jesse-stress take to hear the conversational phrasing described above. For a Jesse take, use the [Jesse profile](../../../voice/voice-profiles/bakit-nga-ba/jesse.json) with its matching reference transcript and leave `--instruct` unset. Check that the dry run reports `continuation=on`. When the episode specifies another voice, keep that voice and judge it against the delivery criteria above.
+- Make a take-local `tts-input.txt` from the approved script. Add selective tuldik to guide pronunciation, such as `bútas`, `butás`, `hiláw`, and `mantikà`. Avoid adding middle-syllable acute marks to common *malumay* words that VoxCPM2 already reads naturally (e.g., `kalaban`, `nagutom`): extra internal accents can disrupt tokenization and push stress onto the final syllable (`ka-la-BÁN`, `na-gu-TÓM`). Reserve tuldik mainly for final-syllable *mabilis*/*maragsa* cues, glottal stops, or ambiguous pairs (`kíta` vs `kitá`), and remove the mark first if a marked word shifts stress. Keep the approved script and subtitle spelling intact.
 - For the Video 42 starting settings, use VoxCPM2 with `--seed 4217 --num-step 24 --guidance-scale 1.75 --wpm 152 --min-seconds 25 --target-seconds 32 --max-seconds 36 --max-chars 560`. The WPM value plans batch boundaries. Judge actual pace from the audio.
 
 ## Unwritten Stories · Untold Stories Video 4

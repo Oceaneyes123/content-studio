@@ -5,6 +5,10 @@ description: Develop and revise character-led Tagalog shorts for Bakit Nga Ba 3D
 
 # Bakit Nga Ba 3D
 
+## Standalone workflow
+
+The example and folder convention are optional. Begin with a visible everyday problem. Plan the protagonist's goal, reasonable wrong guess, fair clue, attempted fix, physical result and changed choice. For example, a vendor notices only one box stays dry, swaps their positions and traces the wet seam to a dripping pipe. Let the test answer the question. Separate invented characters from factual mechanisms, verify the latter and keep citations outside the spoken Tagalog. Read aloud and remove any explanation the action already proves.
+
 Use only for bnb-3d. Write like someone telling a friend what happened to a particular person. Use conversational Tagalog in close third person. Keep the original Bakit Nga Ba workflow separate. The 3D story can start in motion and end on a complete line.
 
 ## Choose the story

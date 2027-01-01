@@ -5,9 +5,15 @@ description: Create, revise or review Bakit Nga Ba vertical cartoon shorts using
 
 # Bakit Nga Ba animation
 
+## Standalone workflow
+
+Use the linked guides and engine helpers only when present. For a new explainer, open on a familiar Filipino puzzle, show a failed assumption, isolate one cause in a matched comparison and return to the original prop to prove the answer. Check factual claims against reliable sources. Write conversational Tagalog with short speakable clauses. Put sources and stage directions outside the spoken section.
+
+Without the project rig, mount layered inked facial features, torso and limbs on joint pivots in a painted Three.js environment. Anchor feet, separate near and far limbs and adjust the drawn view on turns. Keep the camera inside the supported viewing angles. Drive each Remotion frame from seconds using the selected WAV and reviewed words. For every shot record phrase, setup, action, result, camera, contact sound and end pose. Inspect transitions, mouth timing, object ownership and caption clearance at phone size. Watch muted for causality and with audio for sync. For an existing edit require the actual source and compare affected shots before and after.
+
 ## 1. Choose one task
 
-Read the user request first. Follow one row. Open only the guide needed for the current step.
+Read the user request first. Follow one row. Consult relevant optional guides only when available.
 
 | Request | First action | Finish when |
 |---|---|---|
@@ -75,4 +81,4 @@ Use [diagrams](references/EDUCATIONAL_GRAPHICS.md) only when they clarify the ex
 
 ## 4. Check and report
 
-Use [QA gates](references/QA_GATES.md) before delivery. If blocked, follow [recovery](references/RECOVERY.md) and continue independent work. Report the episode, changed files or output path, checks actually run, and any missing evidence. Never claim playback, listening or approval without evidence.
+Check opening clarity, continuity, contact, sync and the final frame before delivery. Apply the [QA gates](references/QA_GATES.md) when available. If blocked, consult [recovery](references/RECOVERY.md) where available and continue independent work. Report the episode, changed files or output path, checks actually run, and any missing evidence. Never claim playback, listening or approval without evidence.

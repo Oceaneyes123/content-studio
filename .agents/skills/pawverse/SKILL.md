@@ -5,7 +5,13 @@ description: Pitch, write, produce, resume or review Pawverse Facebook Reels sta
 
 # Pawverse
 
-Start at the requested stage. For ideas or scripts, use the [comedy guide](../../../skills/scriptwriting/comedy/pawverse.md) and stop at the requested deliverable. For a full episode, follow that guide through the selected premise, then continue below. A request for a finished video ends with a local playable Reel. Draft uploads, scheduling and publishing require separate explicit instructions.
+## Standalone workflow
+
+Local guides, the cast bible and compiler are optional for new concepts. Start with a tiny fawn Chihuahua and a massive black-and-tan Rottweiler. Give one a familiar human excuse and let a visible prop betray it. The other reacts deadpan. Use expressive dog faces and natural paws. For pitches give title, timed actions, payoff and a short caption that leaves the reveal intact. Stop at the requested stage.
+
+Without the scaffold, write two ten-second prompts directly. Record cast markings, wardrobe, set layout, prop state, screen direction and final pose for each. Carry the first ending into the second opening. At 0–2 s show the problem, by 10 s establish the excuse, then escalate, expose the contradiction and hold the reaction. Include angle, acting and sound per beat. If the editor is absent, join the approved 720×1280 clips in order, Lanczos scale to 1080×1920 at 30 fps, normalize audio and encode H.264 with stereo AAC. Verify 600 frames, sync and the cut by playback. Flow access and actual footage are needed for generation and verification. The project commands below apply when available.
+
+Start at the requested stage. For ideas or scripts, consult the optional [comedy guide](../../../skills/scriptwriting/comedy/pawverse.md) and stop at the requested deliverable. For a full episode, follow that guide through the selected premise, then continue below. A request for a finished video ends with a local playable Reel. Draft uploads, scheduling and publishing require separate explicit instructions.
 
 ## Prepare the episode
 
@@ -24,7 +30,7 @@ Start with the frame that proves the joke without sound. Work backward to the pr
 
 Plan A's last second as a stable view of both dogs, the entire key prop, its support and the trigger. Leave the departing dog visible in the background when it returns for the payoff. If a close-up matters, place it earlier or just after the frame match. Avoid introducing a new angle, prop or transformation at the join.
 
-Use the [story rhythm](../../../skills/scriptwriting/comedy/pawverse.md) for pitches and production. Plan a meaningful visual change every 2–3 seconds where possible. Before generating, map time, visible action, framing, transition, audio cue and what the viewer learns. A longer silent stare is fine if cutting would bury the punchline. Vary the pattern from the previous episode.
+When present, use the [story rhythm](../../../skills/scriptwriting/comedy/pawverse.md) for pitches and production. Plan a meaningful visual change every 2–3 seconds where possible. Before generating, map time, visible action, framing, transition, audio cue and what the viewer learns. A longer silent stare is fine if cutting would bury the punchline. Vary the pattern from the previous episode.
 
 Fill both actions and audio cues in `shots.json`. Replace every generic beat with this episode's specific acting and sound. The shot action summarizes the clip. Reset seconds to zero for each clip. Aim for 3–4 major beats, 2–4 cuts, at most two complex interactions and one major transformation per clip. Leave 1.5–2 seconds for the last reaction where possible. Preserve user-specified timing and dialogue. Simplify competing gestures before dropping a story beat. See the [camera controls](../../../channels/pawverse/README.md#timed-camera-controls).
 

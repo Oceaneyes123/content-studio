@@ -131,6 +131,10 @@
     "review": {"kíta": "earnings or visible", "kitá": "pronoun in phrases such as 'mahal kita'"},
     "source": "https://diksiyonaryo.ph/search/kita"
   },
+  "knob": {
+    "apply": "nob",
+    "source": "https://diksiyonaryo.ph/search/knob"
+  },
   "laba": {
     "review": {"labá": "laundry or washing clothes", "labâ": "growth or excessive interest"},
     "source": "https://diksiyonaryo.ph/search/laba"
@@ -235,6 +239,10 @@
     "review": {"pasò": "burn or scald", "pasó": "clay pot or expired", "páso": "pace or mountain pass"},
     "source": "https://diksiyonaryo.ph/search/paso"
   },
+  "patis": {
+    "apply": "patís",
+    "source": "https://diksiyonaryo.ph/search/patis"
+  },
   "pito": {
     "review": {"píto": "whistle", "pitó": "seven"},
     "source": "https://diksiyonaryo.ph/search/pito"
@@ -258,6 +266,10 @@
   "saka": {
     "review": {"sakâ": "and also or later", "sáka": "farming or farm"},
     "source": "https://diksiyonaryo.ph/search/saka"
+  },
+  "sachet": {
+    "apply": "sashey",
+    "source": "https://diksiyonaryo.ph/search/sachet"
   },
   "sakit": {
     "review": {"sakít": "pain or illness", "sákit": "patient endurance or empathy"},
@@ -310,6 +322,10 @@
   "sunog": {
     "review": {"súnog": "fire (destructive)", "sunóg": "burned or burnt"},
     "source": "https://diksiyonaryo.ph/search/sunog"
+  },
+  "suspek": {
+    "apply": "suspect",
+    "source": "https://diksiyonaryo.ph/search/suspek"
   },
   "taba": {
     "review": {"tabâ": "fat or chubbiness", "tabà": "clearing trees for planting"},

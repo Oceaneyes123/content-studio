@@ -5,6 +5,10 @@ description: Reconstruct or refine an editable, rigged Three.js character from r
 
 # Character From Image
 
+## Standalone workflow
+
+Use the supplied artwork itself as the identity standard. The shared example and librarian project are optional. If the rig is absent, build a neutral joint hierarchy from measured landmarks, separate face controls from head pose and compare transparent overlays at the source camera angle. Label unseen surfaces as inferred. Check a blink, smile, three-quarter turn and weight shift for lost likeness or deformation. Without the actual subject image, prepare the measurement plan and leave likeness unverified.
+
 Adapted from the [shared workflow](https://chatgpt.com/share/6b1f22ab-dac4-83ec-ae18-a3e48cf19cf9). Use original or authorized reference art. Keep the approved reference immutable. Preserve local edits and the existing renderer and rig contracts.
 
 ## Gather evidence first
@@ -39,4 +43,4 @@ Return the editable source, comparison sheet, renders, measurements per view, re
 
 ## Project recipe
 
-For the librarian follow the [approved identity](../../../channels/unwritten-stories/visual-identity/v1/README.md) and [comparison recipe](../../../channels/unwritten-stories/performance/MATCH.md). For other characters define their own view crops and calibration before using this rig's measurements. Keep validation artifacts in the appropriate production folder.
+For the librarian, when available, consult the [approved identity](../../../channels/unwritten-stories/visual-identity/v1/README.md) and use the overlay checks above. For other characters define their own view crops and calibration before using this rig's measurements. Keep validation artifacts in the appropriate production folder.

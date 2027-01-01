@@ -16,6 +16,11 @@ import {
   calculateEpisodeMetadata as calculateSm10amMetadata,
 } from './videos/04-bakit-10am-bumubukas-ang-sm/Episode';
 import sm10amProps from './videos/04-bakit-10am-bumubukas-ang-sm/preview.json';
+import {
+  Episode as MagicSarapVsAjinomoto,
+  calculateEpisodeMetadata as calculateMagicSarapMetadata,
+} from './videos/05-magic-sarap-vs-ajinomoto/Episode';
+import magicSarapProps from './videos/05-magic-sarap-vs-ajinomoto/preview.json';
 
 function Shot({ create }) {
   const ref = useRef(null);
@@ -41,6 +46,16 @@ function StorybookPreview() {
 
 registerRoot(() => (
   <>
+    <Composition
+      id="05-magic-sarap-vs-ajinomoto"
+      component={MagicSarapVsAjinomoto}
+      width={1080}
+      height={1920}
+      fps={30}
+      durationInFrames={Math.ceil(magicSarapProps.seconds * 30)}
+      defaultProps={magicSarapProps}
+      calculateMetadata={calculateMagicSarapMetadata}
+    />
     <Composition
       id="04-bakit-10am-bumubukas-ang-sm"
       component={Bakit10amBumubukasAngSM}

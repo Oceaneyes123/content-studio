@@ -10,8 +10,12 @@ description: >-
 
 # Storybook Toon Stickman 3D Skill
 
+## Standalone workflow
+
+The reference video, design files and helper modules are optional. Build the proportions below from rounded meshes and articulated joints. Anchor the soles at ground level. Use black inverted hulls for contours, matte eyes, a warm key and soft contact shadows. Fly through a continuous foreground, action plane and horizon. Within one setting, interpolate camera position and aim through timed anchors without cuts. Reset the path only at a location change. Check a turnaround, blink, planted step and prop transfer at phone size. Sample camera and actor transforms from absolute seconds in both playback and random seeks.
+
 ## Visual Identity
-- **Reference:** `stickman-skill-creator/artifacts/ref-video.mp4` (`contact_sheet.png`, `frame_001.png`, `frame_004.png`, `frame_005.png`, `frame_008.png`, `frame_010.png`, `frame_014.png`, `frame_016.png`)
+- **Optional reference:** `stickman-skill-creator/artifacts/ref-video.mp4` (`contact_sheet.png`, `frame_001.png`, `frame_004.png`, `frame_005.png`, `frame_008.png`, `frame_010.png`, `frame_014.png`, `frame_016.png`)
 - **Aspect Ratio & FPS:** `9:16` vertical (`720x1280` preview / `1080x1920` production), `30 fps`
 - **Character Archetype:** Cartoon-PBR hybrid stickman (`~1.85` units tall) pairing a large porcelain-cream egg head, striped boater hat, chunky royal-purple tunic, and crisp `#12131A` inverted-hull ink outlines with ultra-thin dark noodle limbs.
 - **Full Visual Spec:** See [references/design-spec.md](./references/design-spec.md) for proportions, hex palette, ink-outline and Fresnel rim shaders, all 8 expression presets, 3 lighting/environment moods (**Makulay**, **Malambot ang Ilaw**, **Sunset Fiesta**), camera grammar, and caption typography.
@@ -37,7 +41,7 @@ description: >-
 8. **Zero-Cut Continuous Setting:** Within one setting, choreograph a single unbroken drone segment via `lib/camera.js` (`createCameraTrack`); cut between segments only when switching to a totally different setting.
 
 ## Quick Build Procedure
-1. Load proportions, hex palette, expressions, and environment specs from [references/design-spec.md](./references/design-spec.md), and camera rules from [references/CAMERA_CHOREOGRAPHY.md](./references/CAMERA_CHOREOGRAPHY.md).
+1. When available, load proportions, hex palette, expressions, and environment specs from [references/design-spec.md](./references/design-spec.md), and camera rules from [references/CAMERA_CHOREOGRAPHY.md](./references/CAMERA_CHOREOGRAPHY.md).
 2. Import `createStorybookStickman` from `stickman-skill-creator/sandbox/storybook-toon-stickman.js`, expressions from `./lib/expressions.js`, sets from `./lib/environments.js`, and camera splines from `./lib/camera.js`.
 3. Drive deterministic expressions with `hero.applyExpression(...)` or `evaluateExpressionTimeline(...)`, animate the world via `env.update(t)`, and apply drone trajectories via `applyCamera(camera, track.camAt(t))`.
 4. Render turnaround, expression, environment, material/foliage close-up, and continuous drone QA contact sheets:

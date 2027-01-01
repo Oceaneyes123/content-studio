@@ -10,8 +10,12 @@ description: >-
 
 # Urban Clay Diorama 3D Skill
 
+## Standalone workflow
+
+Treat the reference images, library, adapters and evaluation files as optional. Reconstruct the figure from the proportions below using rounded meshes with broad bevels, soft matte diffuse surfaces, a sculpted wedge nose, glossy oval eyes and separate four-finger hands. Parent controls at real pivots. Pose eyes and brows before the action, lock feet under load and align palms to the object. Frame a foreground edge, a readable action plane and a lived-in background. Check the silhouette, catchlights, grip clearance and contact shadow at phone scale. Evaluate each pose from absolute seconds and compare repeated seeks.
+
 ## Visual Identity
-- **References:** `stickman-skill-creator/artifacts/references/us1-ref/contact_sheet.png` and `stickman-skill-creator/artifacts/references/us2-ref/contact_sheet.png`
+- **Optional references:** `stickman-skill-creator/artifacts/references/us1-ref/contact_sheet.png` and `stickman-skill-creator/artifacts/references/us2-ref/contact_sheet.png`
 - **Aspect Ratio & FPS:** `9:16` vertical (`720x1280` preview / `1080x1920` production), `30 fps`
 - **Surface Language:** Clean Cycles-like soft-matte vinyl/clay PBR shading (`MeshStandardMaterial`, `PCFSoftShadowMap`, ACES Filmic tone mapping, warm hemisphere bounce, soft directional key, gentle rim light). **Zero black ink outlines** (`BackSide` hulls are strictly omitted).
 - **Character Archetype:** Chunky stylized Filipino vinyl/clay humans (adult `~1.74` units, child `~1.28` units) with large rounded egg heads (`~1:3.5` adult / `~1:3.0` child), short visible neck with collar rim, soft side ears, sculpted rounded-wedge nose, tall glossy dark oval eyes (`#1B1C22`) with white upper-left catchlights, floating curved brows (`#231A15`), matte espresso clay hair (`#2B1E17`), flared cotton shirts, sculpted palms with 4 rounded fingers + thumb, and grounded footwear (`tsinelas`, sneakers, slip-ons).
@@ -37,7 +41,7 @@ description: >-
 6. **Explicit Grounding:** Stage floor sits at `y = 0` (or elevated desk/sidewalk surface when explicitly placed). Planted footwear rests flush with soft contact shadow discs anchored beneath soles.
 
 ## Quick Build Procedure
-1. Consult [references/design-spec.md](./references/design-spec.md) for palette, proportions, lighting, and set layouts.
+1. When available, consult [references/design-spec.md](./references/design-spec.md) for palette, proportions, lighting, and set layouts.
 2. Build scenes by importing `createUrbanClayCharacter` (`./lib/character.js`), `createUrbanClayEnvironment` (`./lib/environments.js`), `createHudCard` / `createHoloRing` / vehicles (`./lib/graphics.js`), and `evaluateExpressionTimeline` (`./lib/expressions.js`).
 3. Animate deterministically via `env.update(t)` and `char.applyExpression(...)` inside `renderAt(t)`.
 4. Render visual QA contact sheets:

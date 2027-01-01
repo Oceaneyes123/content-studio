@@ -10,6 +10,12 @@ description: >-
 
 # Stickman Skill Creator
 
+## Standalone workflow
+
+The directory tree, workshop commands and linked templates below describe an optional implementation. Start from supplied material or a written design brief. Measure normalized head, torso, limb and prop ratios, palette, material response, camera height and motion over time. Separate observations from guesses. Describe the style in text so another artist can rebuild it without the example.
+
+Define a neutral rig, joint pivots, expression controls, set layers and a pure pose-at-seconds function. Demonstrate a turnaround, a contact action and a camera move. For each test record input, timestamp, expected silhouette or contact, measured result and evidence. Seek out of order and compare the same pose. If source footage is unavailable, validate against the written brief and leave source fidelity open.
+
 Workshop for authoring, modifying, and testing engine-agnostic **Three.js 3D stickman skills** with fast Playwright visual previews and **HyperFrames** / **Remotion** export adapters.
 
 ## Directory Layout
@@ -39,7 +45,7 @@ stickman-skill-creator/
 ## Core Workflows
 
 ### 1. Video-to-Skill (Match a Reference Video)
-Follow [VIDEO_TO_SKILL_WORKFLOW.md](./references/VIDEO_TO_SKILL_WORKFLOW.md):
+When available, follow [VIDEO_TO_SKILL_WORKFLOW.md](./references/VIDEO_TO_SKILL_WORKFLOW.md):
 1. Extract reference frames, metadata, and a contact sheet:
    ```powershell
    python stickman-skill-creator/scripts/extract_reference.py <video-path> --slug <style-name>

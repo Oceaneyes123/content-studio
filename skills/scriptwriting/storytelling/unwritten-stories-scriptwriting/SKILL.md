@@ -5,6 +5,12 @@ description: Develop high-concept, second-person ("You") present-tense "What If"
 
 # Unwritten Stories — scriptwriting
 
+## Standalone workflow
+
+The field guide, examples and worksheets are optional. For each pitch supply hook, rule, measurable limit, beneficiary, personal cost, visible test, irreversible choice and final image. Rank by how quickly a stranger can grasp the bargain, how clearly its cost escalates and whether the ending changes the opening's meaning. Cite real research for market claims and label untested ideas.
+
+For the chosen story keep a table of scene, starting balance, action, change, ending balance and relationship consequence. Recalculate every transition. Show one ordinary use before an exception. Plant the solution before the crisis, make it cost something and close on the opening object used differently. Read the narration aloud without production notes. Check that a listener can explain the rule and name who gets hurt.
+
 Write a blueprint before prose. Build high-concept, second-person (`"You"`), present-tense `"What If You..."` narratives—impossible rules, hidden social systems, extreme bargains, training escalations, curses, or abilities lived from the inside out. The premise earns the click; a countable **rule economy** locks in the first two minutes; a **human relationship and emotional wound** underneath the premise holds retention to the end.
 
 Open cold inside a concrete, sensory crisis or offer—never repeat `"What if..."`, never deliver a `"Rule one..."` essay briefing, and never stall with slice-of-life warmup. Keep the plot clean and linear so a casual listener follows every beat on one listen without rewinding. Write in ultra-short, visual, camera-cut sentences (`5–8 words/sentence` average; `>= 50%` at `<= 6 words`), while preserving total clarity of who, where, and why.
@@ -13,9 +19,9 @@ Give every story a clear four-act arc: cold-open hook and rule lock, escalation 
 
 Write `SCRIPT.md` with `## Narration`. Inside that section use spoken prose only. Put the rule ledger, speaker cues, and direction outside it. Read aloud for breath, cut filler exposition, verify every number and payoff, and preserve approved wording. Estimate at `155–170 WPM` (`timing.estimated.json`) for draft pacing checks and silent proxy animatics only. Never lock final shot counts or choreography timing before real PCM WAV alignment (`timing.json` + `timing.srt`). Preview the explicit reference voice and pacing before final narration. Align the final WAV, listen through flagged spans, and regenerate after edits.
 
-Use the [working reference](reference.md) and [channel workflow](../../../../channels/unwritten-stories/README.md).
+For optional examples, see the [working reference](reference.md) and [channel workflow](../../../../channels/unwritten-stories/README.md).
 
-For research or a pitch, use the opening sections of the field guide and stop at the requested scope. For script development, resolve the pitch's core rule, emotional bond, and ending before drafting. Use the current episode's approved facts when evaluating a title or thumbnail.
+For research or a pitch, use the pitch criteria above, consult the field guide if available and stop at the requested scope. For script development, resolve the pitch's core rule, emotional bond, and ending before drafting. Use the current episode's approved facts when evaluating a title or thumbnail.
 
 ## Long-form "What If" storytelling
 
@@ -29,8 +35,8 @@ Check the first minute without the title. Can a new viewer name the exact rule, 
 
 ## Production handoff
 
-Read the field guide above. Copy the [worksheet](template.md) into the episode notes for production work. See [Paid to Keep You Calm — example](example.md) for the expected depth and prose rhythm. Use only the relevant sections for a targeted revision.
+If available, consult the field guide and copy the [worksheet](template.md) into the episode notes for production work. See [Paid to Keep You Calm — example](example.md) for the expected depth and prose rhythm. Use only the relevant sections for a targeted revision.
 
 Deliver a blueprint, rule & payoff ledger, and reviewed `SCRIPT.md`. Resolve logic, clarity, and read-aloud failures before requesting script approval. Keep casting and pronunciation notes outside narration.
 
-Follow the [channel handoff rules](../../../../channels/unwritten-stories/skills/unwritten-stories-quality-review/handoffs.md).
+When available, apply the [channel handoff rules](../../../../channels/unwritten-stories/skills/unwritten-stories-quality-review/handoffs.md).
