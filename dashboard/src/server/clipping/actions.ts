@@ -6,19 +6,24 @@ import { z } from "zod";
 import {
   CLIPPING_PLATFORMS,
   estimateClipPayoutCents,
-  evaluateClipCompliance,
-  parseSegments,
   splitCsv,
 } from "../../domain/clipping";
 import type { Prisma } from "../../generated/prisma/client";
+import { contextInputSchema } from "../../domain/clip-context";
+import { reviewInput, reviewSegments } from "../../domain/clip-review";
 import type { FormState } from "../actions";
 import { activity, CommandError } from "../commands";
 import { databasePath } from "../database-path";
 import { db } from "../db";
 import { clippingSecretVault, type ClippingSecretKey } from "../vault";
-import { enqueueClipJob, getOrCreateWorkerToken } from "./jobs";
+import { enqueueClipJob, getOrCreateWorkerToken, hashJobInput } from "./jobs";
+import { renderInputSha256, reviewSnapshot, savedReviewInput } from "./review";
+import { pinRenderFile, verifySourceVideo } from "./media-file";
+import { matchesSubmissionExport, requireSubmissionExport } from "./submission-export";
+import { loadClipTranscript, sha256Pattern } from "./transcript";
+import { clipInput, clipRenderInput, currentCompliance, recommendationInput, renderArtifactIdentity, sourceInput, sourceIdentity } from "./pipeline";
 import { extractCampaignBriefWithLlm, LlmConfigError } from "./llm";
-import { assertContainedFile, getAllowedSourceRoots, PathBoundaryError } from "./paths";
+import { assertContainedFile, getAllowedSourceRoots, PathBoundaryError, resolveClippingMediaRoot } from "./paths";
 import {
   campaignFormSchema,
   clipEditsSchema,
@@ -38,10 +43,12 @@ function parseOrThrow<T extends z.ZodType>(schema: T, raw: unknown): z.output<T>
   return result.data;
 }
 
-async function runTx(operation: (tx: Prisma.TransactionClient) => Promise<string | void>, success = "Saved."): Promise<FormState> {
-  let destination: string | void;
+type ClipFormState = FormState & { revision?: number };
+
+async function runTx(operation: (tx: Prisma.TransactionClient) => Promise<string | number | void>, success = "Saved."): Promise<ClipFormState> {
+  let result: string | number | void;
   try {
-    destination = await db.$transaction(operation);
+    result = await db.$transaction(operation);
   } catch (error) {
     if (error instanceof CommandError || error instanceof PathBoundaryError) return { error: error.message };
     console.error(JSON.stringify({ event: "clipping_mutation_failed", type: error instanceof Error ? error.name : "Unknown" }));
@@ -49,8 +56,8 @@ async function runTx(operation: (tx: Prisma.TransactionClient) => Promise<string
   }
   revalidatePath("/clipping", "layout");
   revalidatePath("/activity");
-  if (destination) redirect(destination);
-  return { success };
+  if (typeof result === "string") redirect(result);
+  return typeof result === "number" ? { success, revision: result } : { success };
 }
 
 export async function extractCampaignBriefAction(rawBriefText: string): Promise<{ data?: ExtractedBrief; error?: string }> {
@@ -262,6 +269,7 @@ export async function ingestSourceAction(_prev: FormState, form: FormData): Prom
         priority: 30,
         payload: {
           localFilePath: containedPath,
+          expectedSourceSha256: placeholderHash,
           autoRecommend: values.autoRecommend,
           campaignId,
         },
@@ -276,54 +284,40 @@ export async function ingestSourceAction(_prev: FormState, form: FormData): Prom
 }
 
 export async function requeueSourcePipelineAction(sourceId: string): Promise<FormState> {
+  return queueSourcePipeline(sourceId, false);
+}
+
+export async function reingestSourceAction(sourceId: string): Promise<FormState> {
+  return queueSourcePipeline(sourceId, true);
+}
+
+async function queueSourcePipeline(sourceId: string, reingest: boolean): Promise<FormState> {
   return runTx(async (tx) => {
     const source = await tx.clippingSource.findUniqueOrThrow({ where: { id: sourceId } });
     if (!source.rightsAttested) throw new CommandError("Rights attestation is required before processing.");
-    if (source.activeTranscriptId) {
-      const transcript = await tx.clippingTranscript.findUniqueOrThrow({ where: { id: source.activeTranscriptId } });
-      const campaign = source.defaultCampaignId
-        ? await tx.clippingCampaign.findUnique({ where: { id: source.defaultCampaignId } })
-        : null;
+    const transcript = source.activeTranscriptId && !reingest
+      ? await tx.clippingTranscript.findUnique({ where: { id: source.activeTranscriptId } }) : null;
+    const campaign = source.defaultCampaignId
+      ? await tx.clippingCampaign.findUnique({ where: { id: source.defaultCampaignId } }) : null;
+    const options = { autoRecommend: true, campaignId: source.defaultCampaignId };
+    if (transcript?.sourceId === source.id && transcript.sourceFileSha256 === source.fileSha256 && transcript.wordsSha256) {
       await enqueueClipJob(tx, {
-        type: "RECOMMEND_CANDIDATES",
-        entityType: "source",
-        entityId: source.id,
-        priority: 40,
-        idempotencyKey: `RECOMMEND_CANDIDATES:${source.id}:${Date.now()}`,
-        payload: {
-          transcriptId: transcript.id,
-          wordsJsonPath: transcript.wordsJsonPath,
-          audioWavPath: source.audioWavPath,
-          campaignId: campaign?.id ?? null,
-          campaignRules: campaign
-            ? {
-                name: campaign.name,
-                brand: campaign.brand,
-                niche: campaign.niche,
-                minDurationMs: campaign.minDurationMs,
-                maxDurationMs: campaign.maxDurationMs,
-                allowJumpCuts: campaign.allowJumpCuts,
-                editingRestrictions: campaign.editingRestrictions,
-              }
-            : null,
-        },
+        type: "RECOMMEND_CANDIDATES", entityType: "source", entityId: source.id, priority: 40,
+        payload: recommendationInput(source, transcript, campaign),
+      });
+    } else if (!reingest && sha256Pattern.test(source.fileSha256)) {
+      await enqueueClipJob(tx, {
+        type: "EXTRACT_TRANSCRIBE", entityType: "source", entityId: source.id, priority: 40,
+        payload: { ...sourceInput(source), ...options },
       });
     } else {
       await enqueueClipJob(tx, {
-        type: "INGEST_PROBE",
-        entityType: "source",
-        entityId: source.id,
-        priority: 30,
-        idempotencyKey: `INGEST_PROBE:${source.id}:${Date.now()}`,
-        payload: {
-          localFilePath: source.localFilePath,
-          autoRecommend: true,
-          campaignId: source.defaultCampaignId,
-        },
+        type: "INGEST_PROBE", entityType: "source", entityId: source.id, priority: 30,
+        payload: { localFilePath: source.localFilePath, expectedSourceSha256: source.fileSha256, ...options },
       });
     }
-    await activity(tx, "clippingSource", source.id, `Re-queued pipeline for “${source.title}”`);
-  }, "Job added to worker queue.");
+    await activity(tx, "clippingSource", source.id, `Queued source processing for “${source.title}”`);
+  }, "Source pipeline queued.");
 }
 
 export async function triageCandidateAction(input: {
@@ -396,13 +390,7 @@ export async function triageCandidateAction(input: {
       entityType: "clip",
       entityId: clip.id,
       priority: 20,
-      payload: {
-        sourceVideoPath: candidate.source.localFilePath,
-        wordsJsonPath: candidate.transcript.wordsJsonPath,
-        startMs,
-        endMs,
-        enqueuePreview: true,
-      },
+      payload: { ...clipInput({ ...clip, source: candidate.source, campaign: candidate.campaign }, candidate.transcript), enqueuePreview: true },
     });
 
     await activity(tx, "clipProject", clip.id, `Promoted candidate #${candidate.rankOrder} to review queue`);
@@ -428,12 +416,30 @@ export async function reorderCandidateAction(sourceId: string, candidateId: stri
   }, "Candidate order updated.");
 }
 
-export async function saveClipEditsAction(clipId: string, _prev: FormState, form: FormData): Promise<FormState> {
+async function verifyClipVideo(clipId: string, roots: string[]) {
+  const clip = await db.clipProject.findUnique({ where: { id: clipId }, include: { source: true } });
+  if (!clip) throw new CommandError("The clip no longer exists.");
+  await verifySourceVideo(clip.source, roots);
+  return sourceIdentity(clip.source);
+}
+
+const staleClip = "This clip changed in another editor. Reload to review the latest revision. Copy any unsaved edits first.";
+
+export async function saveClipEditsAction(clipId: string, _prev: FormState, form: FormData): Promise<ClipFormState> {
+  const roots = await getAllowedSourceRoots();
+  let verifiedSource: string | undefined;
+  if (form.has("humanMeaningVerified") || form.get("renderPreview") === "1") {
+    try { verifiedSource = await verifyClipVideo(clipId, roots); } catch (error) {
+      return { error: error instanceof CommandError ? error.message : "Could not verify the source video." };
+    }
+  }
   return runTx(async (tx) => {
     const existing = await tx.clipProject.findUniqueOrThrow({
       where: { id: clipId },
       include: { source: true, campaign: true },
     });
+    if (form.get("revision") !== String(existing.revision) ||
+        (verifiedSource && verifiedSource !== sourceIdentity(existing.source))) throw new CommandError(staleClip);
     const values = parseOrThrow(clipEditsSchema, {
       ...Object.fromEntries(form),
       denoiseAudio: form.has("denoiseAudio"),
@@ -446,19 +452,29 @@ export async function saveClipEditsAction(clipId: string, _prev: FormState, form
     let segments = [{ inMs: values.startMs, outMs: values.endMs }];
     if (values.segmentsJson?.trim()) {
       try {
-        segments = parseSegments(JSON.parse(values.segmentsJson), values.startMs, values.endMs);
+        segments = reviewSegments(JSON.parse(values.segmentsJson), values.startMs, values.endMs);
       } catch {
         throw new CommandError("Invalid segment cut JSON.");
       }
     }
 
-    let captionOverrides: Prisma.InputJsonValue | undefined;
+    let captionOverrides = savedReviewInput(existing).overrides;
     if (values.captionOverridesJson?.trim()) {
       try {
-        captionOverrides = JSON.parse(values.captionOverridesJson) as Prisma.InputJsonValue;
+        captionOverrides = contextInputSchema.shape.overrides.parse(JSON.parse(values.captionOverridesJson));
       } catch {
         throw new CommandError("Invalid caption overrides JSON.");
       }
+    }
+    const renderPreview = form.get("renderPreview") === "1";
+    const transcript = values.humanMeaningVerified || renderPreview ? await loadClipTranscript(tx, existing, roots) : null;
+    let meaningReviewSha256: string | null = null;
+    if (values.humanMeaningVerified && transcript) {
+      const snapshot = reviewSnapshot(transcript, reviewInput(values, segments, captionOverrides), existing.source.durationMs);
+      if (form.get("reviewSha256") !== snapshot.reviewSha256) {
+        throw new CommandError("The draft or transcript changed. Refresh transcript context, verify speaker meaning again, and save.");
+      }
+      meaningReviewSha256 = snapshot.reviewSha256;
     }
 
     const manualFraming = values.manualCropX !== undefined
@@ -466,21 +482,28 @@ export async function saveClipEditsAction(clipId: string, _prev: FormState, form
       : existing.manualFramingJson ?? undefined;
 
     const windowChanged = existing.startMs !== values.startMs || existing.endMs !== values.endMs;
-    const timelineChanged =
+    const changed =
       windowChanged ||
       JSON.stringify(existing.segmentsJson) !== JSON.stringify(segments) ||
       existing.framingMode !== values.framingMode ||
       existing.captionTemplate !== values.captionTemplate ||
       existing.hookBannerText !== values.hookBannerText ||
       existing.denoiseAudio !== values.denoiseAudio ||
+      existing.targetLufs !== values.targetLufs ||
       JSON.stringify(existing.manualFramingJson) !== JSON.stringify(manualFraming) ||
-      (captionOverrides !== undefined && JSON.stringify(existing.captionOverridesJson) !== JSON.stringify(captionOverrides));
+      JSON.stringify(existing.captionOverridesJson) !== JSON.stringify(captionOverrides) ||
+      existing.title !== values.title ||
+      existing.suggestedTitle !== values.suggestedTitle ||
+      existing.suggestedCaption !== values.suggestedCaption ||
+      existing.suggestedHashtags !== values.suggestedHashtags ||
+      existing.disclosureText !== values.disclosureText ||
+      existing.meaningReviewSha256 !== meaningReviewSha256 ||
+      existing.humanMeaningVerified !== !!meaningReviewSha256;
 
-    const nextRevision = timelineChanged ? existing.revision + 1 : existing.revision;
-    const renderPreview = form.get("renderPreview") === "1";
+    const nextRevision = changed ? existing.revision + 1 : existing.revision;
 
     const updated = await tx.clipProject.update({
-      where: { id: clipId },
+      where: { id: clipId, revision: existing.revision },
       data: {
         title: values.title,
         startMs: values.startMs,
@@ -489,7 +512,7 @@ export async function saveClipEditsAction(clipId: string, _prev: FormState, form
         framingMode: values.framingMode,
         manualFramingJson: manualFraming as Prisma.InputJsonValue | undefined,
         captionTemplate: values.captionTemplate,
-        captionOverridesJson: captionOverrides ?? existing.captionOverridesJson ?? undefined,
+        captionOverridesJson: captionOverrides,
         hookBannerText: values.hookBannerText,
         denoiseAudio: values.denoiseAudio,
         targetLufs: values.targetLufs,
@@ -497,97 +520,81 @@ export async function saveClipEditsAction(clipId: string, _prev: FormState, form
         suggestedCaption: values.suggestedCaption,
         suggestedHashtags: values.suggestedHashtags,
         disclosureText: values.disclosureText,
-        humanMeaningVerified: values.humanMeaningVerified,
+        humanMeaningVerified: !!meaningReviewSha256,
+        meaningReviewSha256,
         framingDataPath: windowChanged ? "" : existing.framingDataPath,
+        framingSha256: windowChanged ? null : existing.framingSha256,
         activeEditSeconds: { increment: values.elapsedSeconds },
         revision: nextRevision,
-        complianceApprovedAt: timelineChanged ? null : existing.complianceApprovedAt,
-        status: renderPreview ? "PREVIEW_QUEUED" : existing.status,
+        complianceApprovedAt: changed ? null : existing.complianceApprovedAt,
+        status: existing.status === "ARCHIVED" ? "ARCHIVED"
+          : renderPreview && (changed || !["EXPORTED", "EXPORT_QUEUED"].includes(existing.status)) ? "PREVIEW_QUEUED"
+          : changed ? "DRAFT" : existing.status,
       },
     });
 
-    if (renderPreview) {
-      const transcript = await tx.clippingTranscript.findUnique({ where: { id: updated.transcriptVersionId } });
-      if (windowChanged || !updated.framingDataPath) {
+    if (changed) {
+      await tx.clipJob.updateMany({
+        where: { type: { in: ["RENDER_FINAL", "RENDER_PREVIEW", "ANALYZE_SCENES_FACES"] },
+          entityType: "clip", entityId: clipId, status: "QUEUED" },
+        data: { status: "CANCELLED", activeKey: null, stageLabel: "Clip changed. Queue the current revision.", finishedAt: new Date() },
+      });
+    }
+    if (renderPreview && transcript) {
+      const current = { ...updated, source: existing.source, campaign: existing.campaign };
+      const pinned = await tx.clippingTranscript.findUniqueOrThrow({ where: { id: updated.transcriptVersionId } });
+      const framing = updated.framingMode !== "STATIC_MANUAL" && updated.framingSha256 && updated.framingDataPath
+        ? await pinRenderFile(updated.framingDataPath, roots).catch(() => null) : null;
+      if (updated.framingMode !== "STATIC_MANUAL" && (!framing || framing.sha256 !== updated.framingSha256)) {
+        const cleared = await tx.clipProject.update({
+          where: { id: updated.id }, data: { framingDataPath: "", framingSha256: null },
+        });
         await enqueueClipJob(tx, {
-          type: "ANALYZE_SCENES_FACES",
-          entityType: "clip",
-          entityId: updated.id,
-          priority: 15,
-          idempotencyKey: `ANALYZE_SCENES_FACES:${updated.id}:r${nextRevision}:${Date.now()}`,
-          payload: {
-            sourceVideoPath: existing.source.localFilePath,
-            wordsJsonPath: transcript?.wordsJsonPath ?? "",
-            startMs: updated.startMs,
-            endMs: updated.endMs,
-            enqueuePreview: true,
-          },
+          type: "ANALYZE_SCENES_FACES", entityType: "clip", entityId: updated.id, priority: 15,
+          payload: { ...clipInput({ ...current, ...cleared }, pinned), enqueuePreview: true },
         });
       } else {
         await enqueueClipJob(tx, {
-          type: "RENDER_PREVIEW",
-          entityType: "clip",
-          entityId: updated.id,
-          priority: 15,
-          idempotencyKey: `RENDER_PREVIEW:${updated.id}:r${nextRevision}:${Date.now()}`,
-          payload: {
-            sourceVideoPath: existing.source.localFilePath,
-            wordsJsonPath: transcript?.wordsJsonPath ?? "",
-            framingDataPath: updated.framingDataPath,
-            framingMode: updated.framingMode,
-            manualFramingJson: updated.manualFramingJson,
-            startMs: updated.startMs,
-            endMs: updated.endMs,
-            segmentsJson: updated.segmentsJson,
-            captionTemplate: updated.captionTemplate,
-            captionOverridesJson: updated.captionOverridesJson,
-            hookBannerText: updated.hookBannerText,
-            denoiseAudio: updated.denoiseAudio,
-            targetLufs: updated.targetLufs,
-            watermarkAssetPath: existing.campaign?.watermarkAssetPath ?? "",
-            revision: nextRevision,
-          },
+          type: "RENDER_PREVIEW", entityType: "clip", entityId: updated.id, priority: 15,
+          payload: await clipRenderInput(current, pinned, roots),
         });
       }
     }
 
     await activity(tx, "clipProject", clipId, `Updated clip “${updated.title}” (rev ${nextRevision})`);
+    return nextRevision;
   }, form.get("renderPreview") === "1" ? "Saved edits and queued preview render." : "Clip edits saved.");
 }
 
-export async function approveAndExportClipAction(clipId: string): Promise<FormState> {
+export async function approveAndExportClipAction(clipId: string, form: FormData): Promise<FormState> {
   const allowedRoots = await getAllowedSourceRoots();
+  let verifiedSource: string;
+  try { verifiedSource = await verifyClipVideo(clipId, allowedRoots); } catch (error) {
+    return { error: error instanceof CommandError ? error.message : "Could not verify the source video." };
+  }
   return runTx(async (tx) => {
     const clip = await tx.clipProject.findUniqueOrThrow({
       where: { id: clipId },
       include: { source: true, campaign: true },
     });
-    const wmPath = clip.campaign?.watermarkAssetPath?.trim() ?? "";
-    let watermarkExists = false;
-    if (wmPath) {
-      try {
-        await assertContainedFile(wmPath, allowedRoots);
-        watermarkExists = true;
-      } catch {
-        watermarkExists = false;
-      }
+    if (form.get("revision") !== String(clip.revision) || verifiedSource !== sourceIdentity(clip.source) ||
+        form.get("renderInputSha256") !== renderInputSha256(clip, clip.source)) {
+      throw new CommandError(staleClip);
     }
-    const segments = parseSegments(clip.segmentsJson, clip.startMs, clip.endMs);
-    const result = evaluateClipCompliance({
-      segments,
-      suggestedCaption: clip.suggestedCaption,
-      suggestedHashtags: clip.suggestedHashtags,
-      disclosureText: clip.disclosureText,
-      hookBannerText: clip.hookBannerText,
-      humanMeaningVerified: clip.humanMeaningVerified,
-      watermarkExists,
-      campaign: clip.campaign,
-    });
+    const transcript = await loadClipTranscript(tx, clip, allowedRoots);
+    const input = savedReviewInput(clip);
+    const snapshot = reviewSnapshot(transcript, input, clip.source.durationMs);
+    if (form.get("reviewSha256") !== snapshot.reviewSha256) {
+      throw new CommandError("The reviewed cut or transcript changed. Reload and review the latest revision before exporting.");
+    }
+    const pinned = await tx.clippingTranscript.findUniqueOrThrow({ where: { id: clip.transcriptVersionId } });
+    const renderInput = await clipRenderInput(clip, pinned, allowedRoots);
+    const result = currentCompliance(clip, clip.humanMeaningVerified && clip.meaningReviewSha256 === snapshot.reviewSha256,
+      !!renderInput.watermarkSha256, new Date());
     if (!result.passed) {
       throw new CommandError(`Compliance gate blocked export: ${result.blockers[0]}`);
     }
 
-    const transcript = await tx.clippingTranscript.findUnique({ where: { id: clip.transcriptVersionId } });
     await tx.clipProject.update({
       where: { id: clip.id },
       data: {
@@ -596,43 +603,41 @@ export async function approveAndExportClipAction(clipId: string): Promise<FormSt
         status: "EXPORT_QUEUED",
       },
     });
+    const payload = { ...renderInput, reviewSha256: snapshot.reviewSha256 };
+    const inputHash = hashJobInput({ type: "RENDER_FINAL", entityId: clip.id, payload });
+    const activeKey = `final:${clip.id}:${clip.revision}:${hashJobInput([snapshot.reviewSha256, renderArtifactIdentity(renderInput)])}`;
+    await tx.clipJob.updateMany({
+      where: { type: "RENDER_FINAL", entityType: "clip", entityId: clip.id,
+        status: { in: ["QUEUED", "CLAIMED", "RUNNING"] }, OR: [{ activeKey: null }, { activeKey: { not: activeKey } }, { inputHash: { not: inputHash } }] },
+      data: { status: "CANCELLED", activeKey: null, leaseId: null, leaseUntil: null,
+        stageLabel: "Replaced by export with current dependencies.", finishedAt: new Date() },
+    });
     await enqueueClipJob(tx, {
       type: "RENDER_FINAL",
       entityType: "clip",
       entityId: clip.id,
       priority: 10,
-      idempotencyKey: `RENDER_FINAL:${clip.id}:r${clip.revision}:${Date.now()}`,
-      payload: {
-        sourceVideoPath: clip.source.localFilePath,
-        wordsJsonPath: transcript?.wordsJsonPath ?? "",
-        framingDataPath: clip.framingDataPath,
-        framingMode: clip.framingMode,
-        manualFramingJson: clip.manualFramingJson,
-        startMs: clip.startMs,
-        endMs: clip.endMs,
-        segmentsJson: clip.segmentsJson,
-        captionTemplate: clip.captionTemplate,
-        captionOverridesJson: clip.captionOverridesJson,
-        hookBannerText: clip.hookBannerText,
-        denoiseAudio: clip.denoiseAudio,
-        targetLufs: clip.targetLufs,
-        watermarkAssetPath: clip.campaign?.watermarkAssetPath ?? "",
-        revision: clip.revision,
-      },
+      activeKey,
+      payload,
     });
     await activity(tx, "clipProject", clip.id, `Passed compliance gate & queued 1080×1920 export for “${clip.title}”`);
   }, "Compliance passed! Final 1080×1920 MP4 export queued.");
 }
 
 export async function createSubmissionAction(_prev: FormState, form: FormData): Promise<FormState> {
+  const [roots, mediaRoot] = await Promise.all([getAllowedSourceRoots(), resolveClippingMediaRoot()]);
   return runTx(async (tx) => {
     const values = parseOrThrow(submissionCreateSchema, Object.fromEntries(form));
-    const clip = await tx.clipProject.findUniqueOrThrow({ where: { id: values.clipProjectId }, include: { campaign: true } });
+    const clip = await tx.clipProject.findUniqueOrThrow({ where: { id: values.clipExport.clipProjectId }, include: { campaign: true, source: true } });
+    const artifact = await requireSubmissionExport(tx, clip, roots, mediaRoot);
+    if (!matchesSubmissionExport({
+      exportRevision: values.clipExport.revision, exportArtifactSha256: values.clipExport.sha256,
+    }, artifact)) throw new CommandError(staleClip);
     const sub = await tx.clipSubmission.create({
       data: {
         clipProjectId: clip.id,
         campaignId: clip.campaignId,
-        exportRevision: clip.exportRevision || clip.revision,
+        ...artifact,
         platform: values.platform,
         accountHandle: values.accountHandle,
         approvalStatus: clip.campaign?.submissionMode === "DRAFT_APPROVAL_FIRST" ? "DRAFT_SUBMITTED" : "READY_TO_POST",
@@ -644,6 +649,7 @@ export async function createSubmissionAction(_prev: FormState, form: FormData): 
 }
 
 export async function updateSubmissionAction(_prev: FormState, form: FormData): Promise<FormState> {
+  const [roots, mediaRoot] = await Promise.all([getAllowedSourceRoots(), resolveClippingMediaRoot()]);
   return runTx(async (tx) => {
     const values = parseOrThrow(submissionUpdateSchema, {
       ...Object.fromEntries(form),
@@ -653,9 +659,19 @@ export async function updateSubmissionAction(_prev: FormState, form: FormData): 
     });
     const existing = await tx.clipSubmission.findUniqueOrThrow({
       where: { id: values.submissionId },
-      include: { campaign: true, clipProject: true },
+      include: { campaign: true, clipProject: { include: { campaign: true, source: true } } },
     });
 
+    const prePost = ["READY_TO_POST", "DRAFT_SUBMITTED"];
+    const enablingPosting = values.approvalStatus !== existing.approvalStatus && prePost.includes(values.approvalStatus);
+    const recordingFirstPost = prePost.includes(existing.approvalStatus) && !existing.postedAt &&
+      (values.markPostedNow || !!values.postUrl || values.approvalStatus === "POSTED_UNSUBMITTED");
+    if (enablingPosting || recordingFirstPost) {
+      const artifact = await requireSubmissionExport(tx, existing.clipProject, roots, mediaRoot);
+      if (!matchesSubmissionExport(existing, artifact)) {
+        throw new CommandError("This is a historical submission. Create a new slot for the current export.");
+      }
+    }
     const now = new Date();
     const postedAt = values.markPostedNow || (values.postUrl && !existing.postedAt) ? now : existing.postedAt;
     const submitWindow = existing.campaign?.submitWindowMinutes ?? null;
@@ -720,21 +736,21 @@ export async function updateSubmissionAction(_prev: FormState, form: FormData): 
   }, "Submission updated.");
 }
 
-export async function createDefaultSubmissionsForClipAction(clipId: string): Promise<FormState> {
+export async function createDefaultSubmissionsForClipAction(clipId: string, revision: number, sha256: string): Promise<FormState> {
+  const [roots, mediaRoot] = await Promise.all([getAllowedSourceRoots(), resolveClippingMediaRoot()]);
   return runTx(async (tx) => {
-    const clip = await tx.clipProject.findUniqueOrThrow({ where: { id: clipId }, include: { campaign: true } });
+    const clip = await tx.clipProject.findUniqueOrThrow({ where: { id: clipId }, include: { campaign: true, source: true } });
+    const artifact = await requireSubmissionExport(tx, clip, roots, mediaRoot);
+    if (artifact.exportRevision !== revision || artifact.exportArtifactSha256 !== sha256) throw new CommandError(staleClip);
     const platforms = clip.campaign ? splitCsv(clip.campaign.targetPlatforms) : ["TikTok", "Instagram", "YouTube"];
-    const existing = await tx.clipSubmission.findMany({ where: { clipProjectId: clip.id }, select: { platform: true } });
+    const existing = await tx.clipSubmission.findMany({ where: { clipProjectId: clip.id, ...artifact }, select: { platform: true } });
     const known = new Set(existing.map((e) => e.platform));
     let created = 0;
     for (const platform of platforms) {
       if (known.has(platform)) continue;
       await tx.clipSubmission.create({
         data: {
-          clipProjectId: clip.id,
-          campaignId: clip.campaignId,
-          exportRevision: clip.exportRevision || clip.revision,
-          platform,
+          clipProjectId: clip.id, campaignId: clip.campaignId, ...artifact, platform,
           approvalStatus: clip.campaign?.submissionMode === "DRAFT_APPROVAL_FIRST" ? "DRAFT_SUBMITTED" : "READY_TO_POST",
         },
       });

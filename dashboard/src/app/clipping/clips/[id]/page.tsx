@@ -1,11 +1,16 @@
-import { readFile } from "node:fs/promises";
+import { requireSubmissionExport } from "@/server/clipping/submission-export";
 import { notFound } from "next/navigation";
 import { Heading } from "@/components/ui";
 import { ClipWorkbench, type WorkbenchWord } from "@/features/clipping/workbench";
-import { assertContainedFile, getAllowedSourceRoots } from "@/server/clipping/paths";
+import { assertContainedFile, getAllowedSourceRoots, resolveClippingMediaRoot } from "@/server/clipping/paths";
 import { db } from "@/server/db";
-import { inspectClipContextAction } from "@/server/clipping/context-action";
-import { parseSegments } from "@/domain/clipping";
+import { renderInputSha256, reviewSnapshot, savedReviewInput, type ContextResult } from "@/server/clipping/review";
+import { loadClipTranscript } from "@/server/clipping/transcript";
+import { clipRenderInput, renderArtifactIdentity, sourceIdentity } from "@/server/clipping/pipeline";
+import { readPinnedRenderJson } from "@/server/clipping/media-file";
+import { JobPoller } from "@/features/clipping/job-poller";
+import { getContextModel } from "@/server/clipping/llm";
+import { CommandError } from "@/server/commands";
 
 export default async function ClipDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -15,26 +20,40 @@ export default async function ClipDetailPage({ params }: { params: Promise<{ id:
   });
   if (!clip) notFound();
 
-  const transcript = await db.clippingTranscript.findUnique({
-    where: { id: clip.transcriptVersionId },
-  });
-
+  const [roots, latestJob, activeJobs] = await Promise.all([
+    getAllowedSourceRoots(),
+    db.clipJob.findFirst({ where: { entityType: "clip", entityId: clip.id }, orderBy: { updatedAt: "desc" } }),
+    db.clipJob.count({ where: { entityType: "clip", entityId: clip.id, status: { in: ["QUEUED", "CLAIMED", "RUNNING"] } } }),
+  ]);
+  const identity = sourceIdentity(clip.source);
+  const input = savedReviewInput(clip);
   let words: WorkbenchWord[] = [];
-  if (transcript?.wordsJsonPath) {
+  let initialContext: ContextResult;
+  try {
+    const transcript = await loadClipTranscript(db, clip, roots);
+    words = transcript.words.filter(
+      w => w.endMs >= clip.startMs - 500 && w.startMs <= clip.endMs + 500,
+    );
+    const { context, reviewSha256 } = reviewSnapshot(transcript, input, clip.source.durationMs);
+    initialContext = { context, reviewSha256, transcriptVersion: transcript.version, ...await getContextModel() };
+  } catch (error) {
+    initialContext = { error: error instanceof CommandError ? error.message : "Could not review this transcript or cut." };
+  }
+
+  let currentRenderIdentity: string | null = null;
+  if (clip.source.rightsAttested && (clip.previewRenderIdentity || clip.exportRenderIdentity)) {
     try {
-      const raw = JSON.parse(await readFile(transcript.wordsJsonPath, "utf8")) as { words?: WorkbenchWord[] };
-      words = (raw.words ?? []).filter(
-        (w) => w.endMs >= clip.startMs - 500 && w.startMs <= clip.endMs + 500,
-      );
+      const transcript = await db.clippingTranscript.findUniqueOrThrow({ where: { id: clip.transcriptVersionId } });
+      currentRenderIdentity = renderArtifactIdentity(await clipRenderInput(clip, transcript, roots));
     } catch {
-      words = [];
+      // An unavailable dependency can only leave a historical artifact.
     }
   }
 
   let detectedCenterX: number | null = null;
-  if (clip.framingDataPath) {
+  if (clip.source.rightsAttested && clip.framingDataPath && clip.framingSha256) {
     try {
-      const framing = JSON.parse(await readFile(clip.framingDataPath, "utf8")) as {
+      const framing = await readPinnedRenderJson(clip.framingDataPath, clip.framingSha256, roots) as {
         shots?: { centerXNorm?: number }[];
       };
       const firstCx = framing.shots?.[0]?.centerXNorm;
@@ -48,7 +67,6 @@ export default async function ClipDetailPage({ params }: { params: Promise<{ id:
   const wmPath = clip.campaign?.watermarkAssetPath?.trim() ?? "";
   if (wmPath) {
     try {
-      const roots = await getAllowedSourceRoots();
       await assertContainedFile(wmPath, roots);
       watermarkExists = true;
     } catch {
@@ -64,28 +82,33 @@ export default async function ClipDetailPage({ params }: { params: Promise<{ id:
       ? clip.manualFramingJson.cropX
       : 0.5;
 
-  const captionOverrides =
-    clip.captionOverridesJson && typeof clip.captionOverridesJson === "object" && !Array.isArray(clip.captionOverridesJson)
-      ? (clip.captionOverridesJson as Record<string, string>)
-      : {};
-
-  const contextSegments = parseSegments(clip.segmentsJson, clip.startMs, clip.endMs);
-  const initialContext = await inspectClipContextAction(clip.id, {
-    segments: contextSegments.length > 1 ? contextSegments : [{ inMs: clip.startMs, outMs: clip.endMs }],
-    title: clip.suggestedTitle || clip.title, hook: clip.hookBannerText, caption: clip.suggestedCaption, overrides: captionOverrides,
-  });
+  const previewCurrent = !!currentRenderIdentity && clip.previewRenderIdentity === currentRenderIdentity && clip.previewRevision === clip.revision;
+  const exportCurrent = !!currentRenderIdentity && clip.exportRenderIdentity === currentRenderIdentity && clip.exportRevision === clip.revision;
+  const submissionReady = exportCurrent && !!await requireSubmissionExport(db, clip, roots, await resolveClippingMediaRoot()).catch(() => undefined);
+  const shownStatus = clip.status === "EXPORTED" && !exportCurrent ? "Previous export" :
+    clip.status === "PREVIEW_READY" && !previewCurrent ? "Previous preview" : clip.status;
 
   return (
     <>
+      <JobPoller active={activeJobs > 0} />
+      {latestJob?.errorSanitized && ["FAILED", "CANCELLED"].includes(latestJob.status) && (
+        <p className="form-error">{latestJob.errorSanitized}</p>
+      )}
       <Heading
         title={clip.title}
         parent={{ href: "/clipping/clips", label: "Review Queue" }}
-        description={`${clip.source.title} · Revision ${clip.revision} · Status: ${clip.status}`}
+        description={`${clip.source.title} · Revision ${clip.revision} · Status: ${shownStatus}`}
       />
+      {clip.source.rightsAttested && ((clip.exportVideoPath && !clip.exportSourceIdentity) ||
+        (clip.previewVideoPath && !clip.previewSourceIdentity)) && (
+        <p className="muted">Earlier renders without a verified source identity are retained on disk. Render a verified copy for playback or download.</p>
+      )}
       <ClipWorkbench
+        key={clip.id}
         clip={{
           id: clip.id,
           sourceId: clip.sourceId,
+          sourceAuthorized: clip.source.rightsAttested,
           title: clip.title,
           startMs: clip.startMs,
           endMs: clip.endMs,
@@ -94,7 +117,7 @@ export default async function ClipDetailPage({ params }: { params: Promise<{ id:
           detectedCenterX,
           manualCropX,
           captionTemplate: clip.captionTemplate,
-          captionOverrides,
+          captionOverrides: input.overrides,
           hookBannerText: clip.hookBannerText,
           denoiseAudio: clip.denoiseAudio,
           targetLufs: clip.targetLufs,
@@ -102,13 +125,19 @@ export default async function ClipDetailPage({ params }: { params: Promise<{ id:
           suggestedCaption: clip.suggestedCaption,
           suggestedHashtags: clip.suggestedHashtags,
           disclosureText: clip.disclosureText,
-          humanMeaningVerified: clip.humanMeaningVerified,
-          previewVideoPath: clip.previewVideoPath,
-          exportVideoPath: clip.exportVideoPath,
+          humanMeaningVerified: clip.humanMeaningVerified && !!initialContext.reviewSha256 &&
+            initialContext.reviewSha256 === clip.meaningReviewSha256,
+          previewRevision: clip.previewRevision,
+          previewCurrent,
+          previewAvailable: !!clip.previewVideoPath && clip.source.rightsAttested && clip.previewSourceIdentity === identity,
+          exportAvailable: !!clip.exportVideoPath && clip.source.rightsAttested && clip.exportSourceIdentity === identity,
           exportRevision: clip.exportRevision,
+          submissionReady,
+          exportSha256: clip.exportSha256,
           watermarkExists,
           status: clip.status,
           revision: clip.revision,
+          renderInputSha256: renderInputSha256(clip, clip.source),
           campaign: clip.campaign
             ? {
                 id: clip.campaign.id,

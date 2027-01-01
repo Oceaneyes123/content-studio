@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, rmSync } from "node:fs";
+import { closeSync, mkdtempSync, openSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { PrismaBetterSqlite3 } from "@prisma/adapter-better-sqlite3";
@@ -16,7 +16,7 @@ const service=sceneReviewService(db,{snapshot:()=>db.analyticsConnection.findUni
 const manifest={schemaVersion:1,productionId:"p1",videoId:"episode0001",revision:"r1",timingBasis:"published-cut",durationSeconds:100,source:{timingRevision:"t1",cameraRevision:"c1"},shots:[{id:"a",sceneId:"s",start:0,end:100}]};
 const note={shotId:"a",elapsedRatio:.3,sourceStart:"2025-01-01",sourceEnd:"2025-01-31",body:"Revisit this."};
 const key={connectionId:"unwritten-stories",videoId:"episode0001"};
-beforeAll(async()=>{execFileSync(process.execPath,[resolve("node_modules/prisma/build/index.js"),"migrate","deploy"],{env:{...process.env,CONTENT_STUDIO_DB:database},stdio:"pipe"}); await db.channel.create({data:{id:"unwritten-stories",name:"Test channel",color:"#000"}}); await db.contentFormat.create({data:{id:"format",name:"Test format"}}); await db.production.create({data:{id:"p1",title:"Synthetic",channelId:"unwritten-stories",platform:"YouTube",formatId:"format"}});});
+beforeAll(async()=>{closeSync(openSync(database,"a")); execFileSync(process.execPath,[resolve("node_modules/prisma/build/index.js"),"migrate","deploy"],{env:{...process.env,CONTENT_STUDIO_DB:database},stdio:"pipe"}); await db.channel.create({data:{id:"unwritten-stories",name:"Test channel",color:"#000"}}); await db.contentFormat.create({data:{id:"format",name:"Test format"}}); await db.production.create({data:{id:"p1",title:"Synthetic",channelId:"unwritten-stories",platform:"YouTube",formatId:"format"}});});
 beforeEach(async()=>{await db.analyticsConnection.deleteMany(); await db.analyticsConnection.create({data:{channelId:"unwritten-stories",youtubeChannelId:"synthetic",credentialRef:"synthetic"}}); await db.youTubeVideo.create({data:{...key,title:"Synthetic",publishedAt:new Date("2025-01-01Z"),durationSeconds:100,privacyStatus:"public",analysis:{create:{retention:{start:note.sourceStart,end:note.sourceEnd,samples:[{elapsedRatio:.3,watchRatio:1.2}]}}},productionLink:{create:{productionId:"p1"}}}});});
 afterEach(()=>vi.unstubAllGlobals());
 afterAll(async()=>{await db.$disconnect();rmSync(folder,{recursive:true,force:true});});

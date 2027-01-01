@@ -2,7 +2,7 @@ import { z } from "zod";
 
 export const tasteCategories = ["Character", "Environment", "Lighting", "Camera", "Animation", "Typography", "Other"] as const;
 export const tasteDecisions = ["APPROVED", "REJECTED"] as const;
-export const tasteSchema = z.object({
+const tasteFields = z.object({
   category: z.enum(tasteCategories),
   decision: z.enum(tasteDecisions),
   title: z.string().trim().min(1).max(160),
@@ -12,6 +12,10 @@ export const tasteSchema = z.object({
   afterReference: z.string().trim().max(1000).default(""),
   regressionCheck: z.enum(["", "CONTINUOUS_CAMERA"]).optional(),
 });
+export const tasteSchema = tasteFields.refine(
+  ({ category, regressionCheck }) => !regressionCheck || category === "Camera",
+  { path: ["regressionCheck"], message: "Continuous camera motion is available only for Camera decisions." },
+);
 export const feedbackChannelId = z.string().trim().regex(/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,159}$/, "Use an exact channel ID.");
 export const feedbackPacketSchema = z.object({
   version: z.literal(1),
@@ -24,7 +28,7 @@ export const feedbackPacketSchema = z.object({
 }).strict();
 export type FeedbackPacket = z.infer<typeof feedbackPacketSchema>;
 
-export const creativeFeedbackSchema = tasteSchema.extend({
+export const creativeFeedbackSchema = tasteFields.extend({
   id: z.string().min(1).max(160),
   channelId: feedbackChannelId,
   sourceTool: z.string().max(100).default(""),
@@ -43,7 +47,7 @@ type TasteCard = z.infer<typeof tasteSchema> & { archivedAt: Date | string | nul
 export function creativeBrief(channel: string, cards: readonly TasteCard[], category?: typeof tasteCategories[number]) {
   const active = cards.filter((card) => !card.archivedAt && (!category || card.category === category));
   const rows = active.map(({ category, decision, title, reason, guidance, beforeReference, afterReference, regressionCheck }) => (
-    { category, decision, title, reason, guidance, beforeReference, afterReference, regressionCheck }
+    { category, decision, title, reason, guidance, beforeReference, afterReference, regressionCheck: category === "Camera" ? regressionCheck : undefined }
   ));
   return [
     `Creative direction for ${channel}`,

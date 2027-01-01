@@ -4,7 +4,7 @@ import { Empty, Heading, Section } from "@/components/ui";
 import { JOB_STATUS_LABELS, JOB_TYPE_LABELS, formatDurationSeconds } from "@/domain/clipping";
 import { CandidateTriage } from "@/features/clipping/candidate-triage";
 import { JobPoller } from "@/features/clipping/job-poller";
-import { requeueSourcePipelineAction } from "@/server/clipping/actions";
+import { reingestSourceAction, requeueSourcePipelineAction } from "@/server/clipping/actions";
 import { db } from "@/server/db";
 
 export default async function SourceDetailPage({ params }: { params: Promise<{ id: string }> }) {
@@ -43,12 +43,14 @@ export default async function SourceDetailPage({ params }: { params: Promise<{ i
             : "Queued for local FFprobe metadata scan and 16 kHz WAV extraction."
         }
         actions={
-          <StudioForm
-            action={requeueSourcePipelineAction.bind(null, source.id)}
-            label={activeTranscript ? "Re-rank candidates" : "Re-queue pipeline"}
-            variant="secondary"
-            compact
-          />
+          <>
+            <StudioForm action={requeueSourcePipelineAction.bind(null, source.id)}
+              label={activeTranscript?.sourceFileSha256 === source.fileSha256 ? "Re-rank candidates" : "Re-queue pipeline"}
+              variant="secondary" compact />
+            <StudioForm action={reingestSourceAction.bind(null, source.id)} label="Re-ingest source"
+              confirm="Verify the current video bytes and transcribe again. A replaced video requires a new clip and review."
+              variant="secondary" compact />
+          </>
         }
       />
 

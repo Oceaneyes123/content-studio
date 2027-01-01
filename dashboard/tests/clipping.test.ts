@@ -213,17 +213,19 @@ describe("Clipping Studio path containment & SQLite job queue", () => {
         type: "INGEST_PROBE",
         entityType: "source",
         entityId: source.id,
-        payload: { localFilePath: source.localFilePath, autoRecommend: false },
+        payload: { localFilePath: source.localFilePath, expectedSourceSha256: source.fileSha256, autoRecommend: false },
       });
     });
 
-    const t0 = new Date("2026-12-27T10:00:00.000Z");
-    const claim1 = await claimNextClipJob("worker-a", t0);
+    const t0 = new Date();
+    const capabilities = ["verified-clipping-v3"];
+    const realHash = "a".repeat(64);
+    const claim1 = await claimNextClipJob("worker-a", t0, capabilities);
     expect(claim1).not.toBeNull();
     expect(claim1?.job.type).toBe("INGEST_PROBE");
 
     // Second worker cannot claim active lease
-    const claimBlocked = await claimNextClipJob("worker-b", new Date(t0.getTime() + 5_000));
+    const claimBlocked = await claimNextClipJob("worker-b", new Date(t0.getTime() + 5_000), capabilities);
     expect(claimBlocked).toBeNull();
 
     // Retryable failure requeues with backoff
@@ -237,7 +239,7 @@ describe("Clipping Studio path containment & SQLite job queue", () => {
     expect(failRes?.status).toBe("QUEUED");
 
     // Reclaim after backoff expires
-    const claim2 = await claimNextClipJob("worker-b", new Date(t0.getTime() + 20_000));
+    const claim2 = await claimNextClipJob("worker-b", new Date(t0.getTime() + 20_000), capabilities);
     expect(claim2?.job.id).toBe(claim1!.job.id);
     expect(claim2?.job.attempt).toBe(2);
 
@@ -246,7 +248,7 @@ describe("Clipping Studio path containment & SQLite job queue", () => {
       jobId: claim2!.job.id,
       leaseId: claim2!.leaseId,
       result: {
-        fileSha256: "realhash",
+        fileSha256: realHash,
         fileSizeBytes: 123456,
         durationMs: 60000,
         width: 1920,
@@ -281,17 +283,17 @@ describe("Clipping Studio path containment & SQLite job queue", () => {
         entityType: "source",
         entityId: dupSource.id,
         priority: 10,
-        payload: { localFilePath: dupSource.localFilePath, autoRecommend: false },
+        payload: { localFilePath: dupSource.localFilePath, expectedSourceSha256: dupSource.fileSha256, autoRecommend: false },
       });
     });
-    const dupClaim = await claimNextClipJob("worker-c", new Date(t0.getTime() + 30_000));
+    const dupClaim = await claimNextClipJob("worker-c", new Date(t0.getTime() + 30_000), capabilities);
     expect(dupClaim?.job.entityId).toBe(dupSource.id);
     const dupRes = await completeClipJob({
       jobId: dupClaim!.job.id,
       leaseId: dupClaim!.leaseId,
-      result: { fileSha256: "realhash", durationMs: 60000, width: 1920, height: 1080, fps: 30 },
+      result: { fileSha256: realHash, durationMs: 60000, width: 1920, height: 1080, fps: 30 },
     });
-    expect(dupRes?.duplicateOf).toBe(source.id);
+    expect(dupRes).toMatchObject({ duplicateOf: source.id });
     const failedJob = await db.clipJob.findUniqueOrThrow({ where: { id: dupClaim!.job.id } });
     expect(failedJob.status).toBe("FAILED");
     expect(failedJob.errorSanitized).toContain("Duplicate file");

@@ -621,6 +621,8 @@ model ClippingTranscript {
   language         String
   wordCount        Int
   wordsJsonPath    String
+  wordsSha256      String?
+  sourceFileSha256 String?
   segmentsJsonPath String
   createdAt        DateTime        @default(now())
   candidates       ClipCandidate[]
@@ -687,6 +689,7 @@ model ClipProject {
   segmentsJson         Json
   framingMode          FramingMode       @default(AUTO_ACTIVE_SPEAKER)
   framingDataPath      String            @default("")
+  framingSha256        String?
   manualFramingJson    Json?
   captionTemplate      String            @default("hormozi-pop")
   captionOverridesJson Json?
@@ -695,16 +698,22 @@ model ClipProject {
   targetLufs           Float             @default(-14.0)
   previewVideoPath     String            @default("")
   previewRevision      Int               @default(0)
+  previewSha256        String?
+  previewSourceIdentity String?
+  previewRenderIdentity String?
   exportVideoPath      String            @default("")
   exportSha256         String            @default("")
   exportDurationMs     Int               @default(0)
   exportRevision       Int               @default(0)
+  exportSourceIdentity String?
+  exportRenderIdentity String?
   suggestedTitle       String            @default("")
   suggestedCaption     String            @default("")
   suggestedHashtags    String            @default("")
   disclosureText       String            @default("#ad")
   complianceSnapshot   Json?
   humanMeaningVerified Boolean           @default(false)
+  meaningReviewSha256  String?
   complianceApprovedAt DateTime?
   activeEditSeconds    Int               @default(0)
   status               ClipProjectStatus @default(DRAFT)
@@ -723,6 +732,7 @@ model ClipSubmission {
   campaignId          String?
   campaign            ClippingCampaign?  @relation(fields: [campaignId], references: [id], onDelete: SetNull)
   exportRevision      Int
+  exportArtifactSha256 String?
   platform            String
   accountHandle       String             @default("")
   draftSubmittedAt    DateTime?
@@ -762,6 +772,8 @@ model ClipJob {
   entityType     String
   entityId       String
   idempotencyKey String        @unique
+  activeKey      String?       @unique
+  completedLeaseId String?
   inputHash      String
   payload        Json
   priority       Int           @default(50)

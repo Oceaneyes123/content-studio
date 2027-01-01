@@ -28,10 +28,10 @@ from clipping.highlights import (
     sliding_windows,
     verify_and_ground_candidates,
 )
-from clipping.ingest import extract_audio_wav, probe_media
+from clipping.ingest import extract_audio_wav, probe_media, sha256_file
 from clipping.render import build_crop_x_expression, render_clip
 from clipping.transcribe import normalize_words
-from clipping.worker import _assert_allowed
+from clipping.worker import _assert_allowed, _execute_job
 
 
 def test_normalize_words_monotonic_and_integer_ms() -> None:
@@ -225,17 +225,25 @@ def test_synthetic_ffmpeg_pipeline_end_to_end(tmp_path: Path) -> None:
         encoding="utf-8",
     )
 
-    rendered = render_clip(
-        src,
-        tmp_path / "out_final.mp4",
-        0,
-        5000,
-        words_json_path=words_file,
-        framing_data_path=framing["framingDataPath"],
-        framing_mode=framing["recommendedFramingMode"],
-        denoise_audio=True,
-        is_preview=False,
-    )
+    rendered = _execute_job({
+        "type": "RENDER_FINAL",
+        "entityId": "synthetic",
+        "id": "job-synthetic",
+        "payload": {
+            "sourceId": "source-synthetic",
+            "sourceSha256": sha256_file(src),
+            "transcriptVersionId": "transcript-synthetic",
+            "sourceVideoPath": str(src),
+            "startMs": 0,
+            "endMs": 5000,
+            "wordsJsonPath": str(words_file),
+            "wordsSha256": sha256_file(words_file),
+            "framingDataPath": framing["framingDataPath"],
+            "framingSha256": sha256_file(framing["framingDataPath"]),
+            "framingMode": framing["recommendedFramingMode"],
+            "denoiseAudio": True,
+        },
+    }, tmp_path, [], lambda *_: None, lease_id="lease-synthetic")
     out_meta = probe_media(rendered["outputPath"])
     assert out_meta["width"] == 1080
     assert out_meta["height"] == 1920

@@ -1,38 +1,54 @@
 "use server";
 
-import { readFile, stat } from "node:fs/promises";
 import { z } from "zod";
-import { buildClipContext, contextInputSchema, CONTEXT_SYSTEM_PROMPT, parseContextAssessment, transcriptSchema, type ClipContext, type ContextAssessment } from "../../domain/clip-context";
+import { CONTEXT_SYSTEM_PROMPT, parseContextAssessment } from "../../domain/clip-context";
+import { CommandError } from "../commands";
 import { db } from "../db";
-import { callJsonLlmWithMeta, LlmConfigError } from "./llm";
-import { assertContainedFile, getAllowedSourceRoots } from "./paths";
+import { callJsonLlmWithMeta, getContextModel, LlmConfigError, resolveLlmConfig } from "./llm";
+import { getAllowedSourceRoots } from "./paths";
+import { reviewSnapshot, type ContextResult } from "./review";
+import { verifySourceVideo } from "./media-file";
+import { loadClipTranscript } from "./transcript";
 
-type ContextResult = { context?: ClipContext; assessment?: ContextAssessment; model?: string; error?: string };
-export async function inspectClipContextAction(clipId: string, input: unknown, analyze = false): Promise<ContextResult> {
+export async function inspectClipContextAction(
+  clipId: string,
+  input: unknown,
+  analysis?: { reviewSha256: string; provider: string; model: string },
+): Promise<ContextResult> {
   try {
-    const valid = contextInputSchema.parse(input);
-    const clip = await db.clipProject.findUnique({ where: { id: z.string().min(1).max(100).parse(clipId) }, include: { source: true } });
-    if (!clip || !clip.source.rightsAttested) return { error: "An authorized source is required for transcript review." };
-    if (clip.source.durationMs > 0 && valid.segments.some(s => s.outMs > clip.source.durationMs)) {
-      return { error: "A cut exceeds the source duration." };
+    const clip = await db.clipProject.findUnique({
+      where: { id: z.string().min(1).max(100).parse(clipId) },
+      include: { source: true },
+    });
+    if (!clip) return { error: "The clip no longer exists." };
+    const roots = await getAllowedSourceRoots();
+    const transcript = await loadClipTranscript(db, clip, roots);
+    const { context, reviewSha256, payload } = reviewSnapshot(transcript, input, clip.source.durationMs);
+    const result = { context, reviewSha256, transcriptVersion: transcript.version, ...await getContextModel() };
+    if (analysis === undefined) return result;
+    if (analysis?.reviewSha256 !== reviewSha256 || analysis.provider !== result.provider || analysis.model !== result.model) {
+      return { error: "The transcript, draft, or AI configuration changed. Refresh context and check the outbound excerpts before analyzing." };
     }
-    const transcript = await db.clippingTranscript.findUnique({ where: { id: clip.transcriptVersionId } });
-    if (!transcript || transcript.sourceId !== clip.sourceId) return { error: "The clip's original transcript version is unavailable." };
-    const path = await assertContainedFile(transcript.wordsJsonPath, await getAllowedSourceRoots());
-    if ((await stat(path)).size > 40_000_000) return { error: "Transcript is too large for interactive review." };
-    const words = transcriptSchema.parse(JSON.parse(await readFile(path, "utf8"))).words;
-    const context = buildClipContext(words, valid);
-    const payload = JSON.stringify(context);
-    if (payload.length > 50_000) return { error: "Too much transcript data for interactive review. Narrow the cut and inspect the audio manually." };
-    if (!analyze) return { context };
-    if (!context.sections.some(s => s.included)) return { context, error: "Insufficient transcript data for AI review. Inspect the audio manually." };
+    if (!context.sections.some(s => s.included)) {
+      return { ...result, error: "Insufficient transcript data for AI review. Inspect the audio manually." };
+    }
+    await verifySourceVideo(clip.source, roots);
+    const current = await db.clippingSource.findUnique({ where: { id: clip.sourceId } });
+    if (!current?.rightsAttested || current.fileSha256 !== clip.source.fileSha256 ||
+        current.localFilePath !== clip.source.localFilePath) {
+      return { error: "Source authorization or identity changed. Reload this clip before analyzing." };
+    }
     try {
-      const response = await callJsonLlmWithMeta(CONTEXT_SYSTEM_PROMPT, payload);
-      return { context, assessment: parseContextAssessment(response.text, context), model: `${response.provider} / ${response.model}` };
+      const config = await resolveLlmConfig();
+      if (analysis.provider !== config.provider || analysis.model !== config.model) {
+        return { error: "The AI configuration changed. Refresh context before analyzing." };
+      }
+      const response = await callJsonLlmWithMeta(CONTEXT_SYSTEM_PROMPT, payload, config);
+      return { ...result, assessment: parseContextAssessment(response.text, context) };
     } catch (error) {
-      return { context, error: error instanceof LlmConfigError ? error.message : "AI assessment unavailable or unverified. Review source context manually." };
+      return { ...result, error: error instanceof LlmConfigError ? error.message : "AI assessment unavailable or unverified. Review source context manually." };
     }
-  } catch {
-    return { error: "Could not review this transcript or cut. Check timing and source transcript availability." };
+  } catch (error) {
+    return { error: error instanceof CommandError ? error.message : "Could not review this transcript or cut. Check timing and source transcript availability." };
   }
 }

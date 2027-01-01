@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { defineConfig, devices } from "@playwright/test";
 
 const baseURL = "http://127.0.0.1:4311";
-const testDirectory = mkdtempSync(join(tmpdir(), "studio-browser-"));
+const testDirectory = process.env.CONTENT_STUDIO_BROWSER_FIXTURE_DIR ??= mkdtempSync(join(tmpdir(), "studio-browser-"));
 
 export default defineConfig({
   testDir: "./tests/browser",
@@ -18,6 +18,7 @@ export default defineConfig({
       CONTENT_STUDIO_FEEDBACK_DIR: join(testDirectory, "feedback"),
       LOCALAPPDATA: testDirectory,
       CLIPPING_MEDIA_ROOT: join(testDirectory, "clipping"),
+      CLIPPING_WORKER_TOKEN: "browser-fixture-worker-token",
       CLIPPING_LLM_PROVIDER: "ollama",
       OLLAMA_BASE_URL: "http://127.0.0.1:11435",
       CLIPPING_LLM_MODEL: "context-fixture",
