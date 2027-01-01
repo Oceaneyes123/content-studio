@@ -1,9 +1,27 @@
-import React, { useLayoutEffect, useMemo, useRef } from 'react';
-import { AbsoluteFill, Audio, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import {
+  AbsoluteFill,
+  Audio,
+  continueRender,
+  delayRender,
+  staticFile,
+  useCurrentFrame,
+  useVideoConfig,
+} from 'remotion';
 import { createFilm } from './film.js';
 import { groupWordsToCards, StudioSubtitles } from '../../Subtitles';
 
 const noWords = [];
+
+function loadImage(src) {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => resolve(img);
+    img.onerror = () => resolve(null);
+    img.src = src;
+  });
+}
 
 export function calculateEpisodeMetadata({ props }) {
   const { seconds } = props;
@@ -26,6 +44,25 @@ export function Episode({
   const frame = useCurrentFrame();
   const { width, height, fps } = useVideoConfig();
   const canvasHeight = Math.round((canvasWidth * height) / width);
+  const [logos, setLogos] = useState(null);
+  const [logoHandle] = useState(() => delayRender('Load official Chooks & Andoks logos'));
+
+  useEffect(() => {
+    let alive = true;
+    Promise.all([
+      loadImage(staticFile('03-andoks-at-chooks-to-go/logos/chooks-logo.png')),
+      loadImage(staticFile('03-andoks-at-chooks-to-go/logos/andoks-logo-clean.png')),
+    ]).then(([chooksImg, andoksImg]) => {
+      if (alive) {
+        setLogos({ chooksImg, andoksImg });
+        continueRender(logoHandle);
+      }
+    });
+    return () => {
+      alive = false;
+    };
+  }, [logoHandle]);
+
   const captions = useMemo(
     () =>
       groupWordsToCards(captionWords, {
@@ -38,14 +75,20 @@ export function Episode({
   );
 
   useLayoutEffect(() => {
-    const rig = createFilm(canvas.current, starts);
+    if (!logos) return undefined;
+    const rig = createFilm(canvas.current, starts, logos);
     film.current = rig;
-    return () => rig.dispose();
-  }, [starts, canvasWidth, canvasHeight]);
+    return () => {
+      rig.dispose();
+      film.current = null;
+    };
+  }, [starts, canvasWidth, canvasHeight, logos]);
 
   useLayoutEffect(() => {
-    film.current.draw(frame / fps);
-  }, [frame, fps, starts, canvasWidth, canvasHeight]);
+    if (film.current) {
+      film.current.draw(frame / fps);
+    }
+  }, [frame, fps, starts, canvasWidth, canvasHeight, logos]);
 
   return (
     <AbsoluteFill>

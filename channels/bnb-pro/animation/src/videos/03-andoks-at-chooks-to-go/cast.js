@@ -46,6 +46,14 @@ export function createEp03Cast(THREE) {
   );
   umbCanopy.position.y = 1.82;
   umbrella.position.set(0.18, 0, 0);
+  // Visible cast shade circle on concrete beneath open blue umbrella during scorching rescue!
+  const umbShade = new THREE.Mesh(
+    new THREE.CircleGeometry(0.95, 22),
+    new THREE.MeshBasicMaterial({ color: 0x1a1e2e, transparent: true, opacity: 0.34, depthWrite: false }),
+  );
+  umbShade.rotation.x = -Math.PI / 2;
+  umbShade.position.set(0, 0.025, 0);
+  umbrella.add(umbShade);
   umbrella.visible = false;
   lead.root.add(umbrella);
 
@@ -74,6 +82,37 @@ export function createEp03Cast(THREE) {
   chickenBag.add(bagHandle);
   chickenBag.visible = false;
   lead.joints.leftArm.handGroup.add(chickenBag);
+
+  // Glossy translucent tear drops sliding down Lead's cheeks (Act 5 "Tumulo ang luha mo")
+  const leadTears = [];
+  for (const sx of [-0.115, 0.115]) {
+    const tear = new THREE.Mesh(
+      new THREE.SphereGeometry(0.024, 8, 8),
+      new THREE.MeshBasicMaterial({ color: 0x7fd4ff, transparent: true, opacity: 0.88 }),
+    );
+    tear.scale.set(0.85, 1.35, 0.75);
+    tear.position.set(sx, 0.0, 0.235);
+    tear.visible = false;
+    lead.joints.headGroup.add(tear);
+    leadTears.push(tear);
+  }
+
+  // Drumstick prop helper for childhood dipping & shared Act 5 laugh!
+  function makeDrumstick() {
+    const d = new THREE.Group();
+    const meat = addWithFx(THREE, d, new THREE.SphereGeometry(0.068, 10, 8), new THREE.MeshStandardMaterial({ color: 0xc26c22, roughness: 0.36 }), { outlineWidth: 0.004 });
+    meat.scale.set(1.25, 0.85, 0.85);
+    meat.position.set(0.04, -0.02, 0.04);
+    const bone = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.10, 6), new THREE.MeshStandardMaterial({ color: 0xf4efe6, roughness: 0.6 }));
+    bone.rotation.z = Math.PI / 2;
+    bone.position.set(-0.04, -0.02, 0.04);
+    d.add(bone);
+    d.visible = false;
+    return d;
+  }
+
+  const leadShareDrum = makeDrumstick();
+  lead.joints.leftArm.handGroup.add(leadShareDrum);
 
   const leadAO = createGroundContactAO(THREE, 0.016);
 
@@ -147,9 +186,33 @@ export function createEp03Cast(THREE) {
   brownBag.visible = false;
   tatay.joints.leftArm.handGroup.add(brownBag);
 
+  // Cyan sweat bead on Tatay's forehead during scorching Act 3 & Act 4!
+  const tataySweat = new THREE.Mesh(
+    new THREE.SphereGeometry(0.032, 8, 8),
+    new THREE.MeshBasicMaterial({ color: 0x7fd4ff, transparent: true, opacity: 0.9 }),
+  );
+  tataySweat.scale.set(0.85, 1.35, 0.75);
+  tataySweat.position.set(0.16, 0.14, 0.21);
+  tataySweat.visible = false;
+  tatay.joints.headGroup.add(tataySweat);
+
+  // Heavy stainless steel tray loaded with roasted meat slabs, held cleanly between Tatay's hands in Act 4!
+  const carriedTray = new THREE.Group();
+  const ctPan = addWithFx(THREE, carriedTray, new THREE.BoxGeometry(0.76, 0.09, 0.46), new THREE.MeshStandardMaterial({ color: 0xbec5d1, metalness: 0.78, roughness: 0.28 }), { outlineWidth: 0.007 });
+  ctPan.position.set(0, 0, 0);
+  for (const sx of [-0.18, 0.18]) {
+    const slab = addWithFx(THREE, carriedTray, new THREE.BoxGeometry(0.28, 0.12, 0.28), new THREE.MeshStandardMaterial({ color: 0xb55d1c, roughness: 0.36 }), { outlineWidth: 0.005 });
+    slab.position.set(sx, 0.10, 0);
+  }
+  carriedTray.position.set(0, 0.94, 0.44);
+  carriedTray.visible = false;
+  tatay.root.add(carriedTray);
+
+  const tatayShareDrum = makeDrumstick();
+  tatay.joints.rightArm.handGroup.add(tatayShareDrum);
   const tatayAO = createGroundContactAO(THREE, 0.016);
 
-  // Nanay (Act 1 flashback)
+  // Nanay (Act 1 flashback) with visible white recovery arm sling ("Kakaopera lang kay nanay")
   const nanay = createStorybookStickman(THREE, {
     gender: 'female',
     hat: 'none',
@@ -159,6 +222,9 @@ export function createEp03Cast(THREE) {
     lowerStyle: 'skirt',
     skirtColor: '#3B4258',
   });
+  const nanaySling = addWithFx(THREE, nanay.joints.chest, new THREE.BoxGeometry(0.24, 0.09, 0.08), new THREE.MeshStandardMaterial({ color: 0xf5f5f7, roughness: 0.75 }), { outlineWidth: 0.004 });
+  nanaySling.position.set(-0.04, -0.02, 0.14);
+  nanaySling.rotation.z = 0.22;
   const nanayAO = createGroundContactAO(THREE, 0.016);
 
   // Impatient customer (Act 2 rainy queue outburst)
@@ -212,14 +278,24 @@ export function createEp03Cast(THREE) {
   sibling.root.scale.setScalar(0.60);
   const siblingAO = createGroundContactAO(THREE, 0.016);
 
+  const childDrum = makeDrumstick();
+  childLead.joints.rightArm.handGroup.add(childDrum);
+  const sibDrum = makeDrumstick();
+  sibling.joints.leftArm.handGroup.add(sibDrum);
+
   return {
     lead,
     leadAO,
+    leadTears,
+    leadShareDrum,
     umbrella,
     chickenBag,
     receipt,
     tatay,
     tatayAO,
+    tataySweat,
+    carriedTray,
+    tatayShareDrum,
     sauceCup,
     sauceSteam,
     brownBag,
@@ -232,8 +308,10 @@ export function createEp03Cast(THREE) {
     extras,
     childLead,
     childLeadAO,
+    childDrum,
     sibling,
     siblingAO,
+    sibDrum,
   };
 }
 
@@ -376,4 +454,85 @@ export function posePullShutter(rig, t) {
   j(rig).rightArm.shoulder.rotation.set(-1.55 + tug, 0, 0.20);
   j(rig).leftArm.elbow.rotation.set(-0.22, 0, 0);
   j(rig).rightArm.elbow.rotation.set(-0.22, 0, 0);
+}
+
+export function poseWipeSweat(rig, t) {
+  j(rig).rightArm.shoulder.rotation.set(-1.65, -0.18, 0.35 + Math.sin(t * 4.0) * 0.08);
+  j(rig).rightArm.elbow.rotation.set(-1.1 + Math.sin(t * 4.0) * 0.18, 0, 0);
+}
+
+export function poseDipAndLaugh(rig, t) {
+  const laugh = Math.sin(t * 7.2) * 0.065;
+  j(rig).spine.rotation.x = 0.14 + laugh;
+  j(rig).spine.rotation.z = Math.sin(t * 3.8) * 0.04;
+  j(rig).headGroup.rotation.x = -0.06 + laugh * 1.4;
+  j(rig).rightArm.shoulder.rotation.set(-1.05 + Math.sin(t * 3.6) * 0.18, -0.18, 0.22);
+  j(rig).rightArm.elbow.rotation.set(-0.35 + Math.cos(t * 3.6) * 0.15, 0, 0);
+  j(rig).leftArm.shoulder.rotation.set(-0.52, 0, -0.28 - laugh * 1.2);
+}
+
+export function poseWipeCounter(rig, t) {
+  const sw = Math.sin(t * 5.2);
+  j(rig).spine.rotation.x = 0.16;
+  j(rig).headGroup.rotation.x = 0.14;
+  j(rig).rightArm.shoulder.rotation.set(-0.85, sw * 0.36, 0.28);
+  j(rig).rightArm.elbow.rotation.set(-0.38, 0, sw * 0.12);
+  j(rig).leftArm.shoulder.rotation.set(-0.62, 0, -0.26);
+}
+
+export function poseFanCoals(rig, t) {
+  const f = Math.sin(t * 6.8);
+  j(rig).spine.rotation.x = 0.14;
+  j(rig).headGroup.rotation.x = 0.16;
+  j(rig).rightArm.shoulder.rotation.set(-0.85 + f * 0.22, -0.14, 0.36 + f * 0.16);
+  j(rig).rightArm.elbow.rotation.set(-0.55 + f * 0.28, 0, 0);
+  j(rig).leftArm.shoulder.rotation.set(-0.72, 0.12, -0.22);
+}
+
+export function poseHangBanner(rig, t) {
+  const reach = Math.sin(t * 4.2) * 0.08;
+  j(rig).spine.rotation.x = -0.06;
+  j(rig).headGroup.rotation.x = -0.24;
+  j(rig).leftArm.shoulder.rotation.set(-2.25 + reach, 0, -0.35);
+  j(rig).rightArm.shoulder.rotation.set(-2.25 - reach, 0, 0.35);
+  j(rig).leftArm.elbow.rotation.set(-0.18, 0, 0);
+  j(rig).rightArm.elbow.rotation.set(-0.18, 0, 0);
+}
+
+export function poseWipeTears(rig, t) {
+  const d = Math.sin(t * 4.5) * 0.08;
+  j(rig).spine.rotation.x = 0.16;
+  j(rig).headGroup.rotation.x = 0.2 + d * 0.4;
+  j(rig).rightArm.shoulder.rotation.set(-1.55, -0.28, 0.26);
+  j(rig).rightArm.elbow.rotation.set(-1.18 + d, 0, 0);
+  j(rig).leftArm.shoulder.rotation.set(-0.35, 0, -0.22);
+}
+
+export function poseCheckWatch(rig, t) {
+  const tap = Math.sin(t * 6.5) * 0.08;
+  j(rig).spine.rotation.x = 0.08;
+  j(rig).headGroup.rotation.x = 0.18;
+  j(rig).leftArm.shoulder.rotation.set(-1.05, 0.25, -0.28);
+  j(rig).leftArm.elbow.rotation.set(-0.85, 0, 0);
+  j(rig).rightArm.shoulder.rotation.set(-0.35, 0, 0.28);
+  j(rig).leftLeg.hip.rotation.x = tap * 0.35;
+}
+
+export function poseCarryCrate(rig, t) {
+  const bob = Math.sin(t * 9.0) * 0.04;
+  poseWalk(rig, t, 8.8, 0.52);
+  j(rig).spine.rotation.x = 0.16 + bob;
+  j(rig).leftArm.shoulder.rotation.set(-1.02, 0.12, -0.24);
+  j(rig).rightArm.shoulder.rotation.set(-1.02, -0.12, 0.24);
+  j(rig).leftArm.elbow.rotation.set(-0.32, 0, 0);
+  j(rig).rightArm.elbow.rotation.set(-0.32, 0, 0);
+}
+
+export function poseJumpJoy(rig, t) {
+  const b = Math.abs(Math.sin(t * 6.2));
+  j(rig).hips.position.y = rig.hipHeight + b * 0.12;
+  j(rig).leftLeg.knee.rotation.x = (1 - b) * 0.25;
+  j(rig).rightLeg.knee.rotation.x = (1 - b) * 0.25;
+  j(rig).leftArm.shoulder.rotation.set(-0.85 - b * 0.6, 0, -0.45);
+  j(rig).rightArm.shoulder.rotation.set(-0.85 - b * 0.6, 0, 0.45);
 }

@@ -34,24 +34,12 @@ function makeAsphaltTexture(THREE) {
   c.height = s;
   const ctx = c.getContext('2d');
   const rand = mulberry32(3031);
-  ctx.fillStyle = '#252936';
+  ctx.fillStyle = '#4B505C';
   ctx.fillRect(0, 0, s, s);
-  for (let i = 0; i < 4200; i++) {
-    const v = 28 + Math.floor(rand() * 26);
-    ctx.fillStyle = `rgb(${v},${v + 2},${v + 8})`;
+  for (let i = 0; i < 4800; i++) {
+    const v = 58 + Math.floor(rand() * 34);
+    ctx.fillStyle = `rgb(${v},${v + 2},${v + 6})`;
     ctx.fillRect(rand() * s, rand() * s, 2 + rand() * 3, 2 + rand() * 3);
-  }
-  // Subtle wet puddle patches
-  for (let i = 0; i < 12; i++) {
-    const x = rand() * s;
-    const y = rand() * s;
-    const g = ctx.createRadialGradient(x, y, 4, x, y, 36 + rand() * 44);
-    g.addColorStop(0, 'rgba(65, 85, 130, 0.35)');
-    g.addColorStop(1, 'rgba(37, 41, 54, 0)');
-    ctx.fillStyle = g;
-    ctx.beginPath();
-    ctx.arc(x, y, 80, 0, Math.PI * 2);
-    ctx.fill();
   }
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
@@ -61,36 +49,99 @@ function makeAsphaltTexture(THREE) {
   return tex;
 }
 
-function makeSkyDome(THREE) {
+function makeSkyCanvasTex(THREE, stops) {
   const c = document.createElement('canvas');
   c.width = 512;
   c.height = 512;
   const ctx = c.getContext('2d');
   const g = ctx.createLinearGradient(0, 0, 0, 512);
-  g.addColorStop(0.0, '#0B122A');
-  g.addColorStop(0.32, '#1A244A');
-  g.addColorStop(0.56, '#483862');
-  g.addColorStop(0.76, '#A45F57');
-  g.addColorStop(1.0, '#222638');
+  stops.forEach(([pos, col]) => g.addColorStop(pos, col));
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, 512, 512);
-  const rand = mulberry32(9901);
-  for (let i = 0; i < 180; i++) {
-    const x = rand() * 512;
-    const y = rand() * 210;
-    const r = 0.8 + rand() * 1.5;
-    ctx.fillStyle = `rgba(255,248,230,${0.35 + rand() * 0.55})`;
-    ctx.beginPath();
-    ctx.arc(x, y, r, 0, Math.PI * 2);
-    ctx.fill();
-  }
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
-  const dome = new THREE.Mesh(
+  return tex;
+}
+
+function makeSkyDomes(THREE) {
+  // Bright Sunday noon sky ("makulay-day")
+  const noonTex = makeSkyCanvasTex(THREE, [
+    [0.0, '#1D5EC2'],
+    [0.36, '#4F9BF5'],
+    [0.62, '#A9D6FF'],
+    [0.78, '#E4F2FF'],
+    [1.0, '#CBE2CE'],
+  ]);
+  const noonDome = new THREE.Mesh(
     new THREE.SphereGeometry(62, 28, 20),
-    new THREE.MeshBasicMaterial({ map: tex, side: THREE.BackSide, fog: false }),
+    new THREE.MeshBasicMaterial({ map: noonTex, side: THREE.BackSide, fog: false }),
   );
-  return { dome, mat: dome.material };
+
+  // Warm 4:30 PM golden hour sky ("sunset-fiesta") blended cleanly via opacity
+  const goldTex = makeSkyCanvasTex(THREE, [
+    [0.0, '#3D2259'],
+    [0.32, '#8F3E63'],
+    [0.56, '#DB6D4C'],
+    [0.76, '#FBC26B'],
+    [1.0, '#E8A568'],
+  ]);
+  const goldMat = new THREE.MeshBasicMaterial({
+    map: goldTex,
+    side: THREE.BackSide,
+    fog: false,
+    transparent: true,
+    opacity: 0,
+    depthWrite: false,
+  });
+  const goldDome = new THREE.Mesh(new THREE.SphereGeometry(60.5, 28, 20), goldMat);
+
+  // Sun disc + soft halo shifting smoothly from high noon to low golden sunset
+  const sunGroup = new THREE.Group();
+  const sunCore = new THREE.Mesh(
+    new THREE.SphereGeometry(2.6, 16, 14),
+    new THREE.MeshBasicMaterial({ color: 0xfff8dc, fog: false }),
+  );
+  const sunHalo = new THREE.Mesh(
+    new THREE.SphereGeometry(5.6, 16, 14),
+    new THREE.MeshBasicMaterial({ color: 0xffe49c, transparent: true, opacity: 0.28, fog: false, depthWrite: false }),
+  );
+  sunGroup.add(sunCore, sunHalo);
+  sunGroup.position.set(16, 30, -34);
+
+  // Drifting stylized clouds
+  const clouds = [];
+  const cloudMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.88, fog: false });
+  const rand = mulberry32(7721);
+  for (let i = 0; i < 8; i++) {
+    const cg = new THREE.Group();
+    for (let b = 0; b < 3; b++) {
+      const puff = new THREE.Mesh(new THREE.SphereGeometry(1.7 + rand() * 1.1, 10, 8), cloudMat);
+      puff.position.set((b - 1) * 1.8, (b === 1 ? 0.55 : 0), 0);
+      puff.scale.set(1.3, 0.72, 0.9);
+      cg.add(puff);
+    }
+    cg.position.set(-34 + i * 11, 15 + (i % 3) * 3.5, -24 + (i % 2) * 44);
+    clouds.push({ g: cg, x0: cg.position.x, spd: 0.35 + rand() * 0.25 });
+  }
+
+  // Subtle vintage sepia wash dome for 20-year history flashback (12.92-15.76s)
+  const sepiaTex = makeSkyCanvasTex(THREE, [
+    [0.0, '#7B5E3A'],
+    [0.45, '#B38C5C'],
+    [0.78, '#D9BD8E'],
+    [1.0, '#A68356'],
+  ]);
+  const sepiaMat = new THREE.MeshBasicMaterial({
+    map: sepiaTex,
+    side: THREE.BackSide,
+    fog: false,
+    transparent: true,
+    opacity: 0,
+    depthWrite: false,
+  });
+  const sepiaDome = new THREE.Mesh(new THREE.SphereGeometry(59.5, 28, 20), sepiaMat);
+
+  return { noonDome, goldDome, goldMat, sepiaDome, sepiaMat, sunGroup, sunCore, sunHalo, clouds, cloudMat };
 }
 
 function makeRoastChicken(THREE, color = 0xc97428) {
@@ -117,11 +168,93 @@ function makeRoastChicken(THREE, color = 0xc97428) {
   return g;
 }
 
+function makeJeepney(THREE, bodyColor, stripeColor, dirX = 1) {
+  const j = new THREE.Group();
+  const bodyMat = new THREE.MeshStandardMaterial({ color: bodyColor, roughness: 0.38, metalness: 0.18 });
+  const roofMat = new THREE.MeshStandardMaterial({ color: 0xf4f6fa, roughness: 0.42, metalness: 0.15 });
+  const stripeMat = new THREE.MeshStandardMaterial({ color: stripeColor, roughness: 0.4 });
+  const chromeMat = new THREE.MeshStandardMaterial({ color: 0xd8dfe8, roughness: 0.22, metalness: 0.85 });
+  const tireMat = new THREE.MeshStandardMaterial({ color: 0x1e2028, roughness: 0.9 });
+
+  // Lower hull + bright racing stripe
+  const lower = addWithFx(THREE, j, new THREE.BoxGeometry(4.1, 0.82, 1.62), bodyMat, { outlineWidth: 0.015 });
+  lower.position.set(0, 0.72, 0);
+  const stripe = new THREE.Mesh(new THREE.BoxGeometry(4.14, 0.22, 1.65), stripeMat);
+  stripe.position.set(0, 0.84, 0);
+  j.add(stripe);
+
+  // Open passenger side canopy roof + corner pillars
+  const roof = addWithFx(THREE, j, new THREE.BoxGeometry(3.45, 0.14, 1.66), roofMat, { outlineWidth: 0.012 });
+  roof.position.set(-0.32, 1.88, 0);
+  for (const px of [-1.92, -0.6, 0.65, 1.32]) {
+    for (const pz of [-0.74, 0.74]) {
+      const pil = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.82, 0.08), chromeMat);
+      pil.position.set(px, 1.48, pz);
+      j.add(pil);
+    }
+  }
+  // Iconic elongated chrome hood + windshield
+  const hood = addWithFx(THREE, j, new THREE.BoxGeometry(1.05, 0.46, 1.34), bodyMat, { outlineWidth: 0.012 });
+  hood.position.set(1.72, 0.98, 0);
+  const grille = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.34, 1.02), chromeMat);
+  grille.position.set(2.26, 0.94, 0);
+  j.add(grille);
+  const ws = new THREE.Mesh(
+    new THREE.BoxGeometry(0.08, 0.56, 1.46),
+    new THREE.MeshStandardMaterial({ color: 0x3a6a9c, roughness: 0.12, metalness: 0.4 }),
+  );
+  ws.position.set(1.36, 1.48, 0);
+  ws.rotation.z = 0.18;
+  j.add(ws);
+
+  // Front route signboard, chrome roof rack, side bars & spinning wheel refs for authentic Filipino jeepney!
+  const routeTex = makeSignTexture(THREE, {
+    bg: '#FFF8E0',
+    border: '#1A1C22',
+    title: 'HIGHWAY · BAYAN',
+    titleColor: '#C82424',
+    w: 512,
+    h: 96,
+  });
+  const routeBoard = new THREE.Mesh(new THREE.PlaneGeometry(0.12, 0.22), new THREE.MeshBasicMaterial({ map: routeTex }));
+  routeBoard.rotation.y = Math.PI / 2;
+  routeBoard.position.set(1.42, 1.32, 0.0);
+  const routePlate = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.20, 0.92), new THREE.MeshBasicMaterial({ map: routeTex }));
+  routePlate.position.set(1.41, 1.30, 0);
+  j.add(routePlate);
+  // Roof luggage rack rails
+  for (const rz of [-0.72, 0.72]) {
+    const rail = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.06, 0.06), chromeMat);
+    rail.position.set(-0.32, 2.00, rz);
+    j.add(rail);
+  }
+  const wheelRefs = [];
+  for (const wx of [-1.25, 1.45]) {
+    for (const wz of [-0.78, 0.78]) {
+      const wheel = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.34, 0.24, 12), tireMat);
+      wheel.rotation.x = Math.PI / 2;
+      wheel.position.set(wx, 0.34, wz);
+      j.add(wheel);
+      wheelRefs.push(wheel);
+    }
+  }
+  j.userData.wheels = wheelRefs;
+  // Headlights & signboard
+  const hlMat = new THREE.MeshBasicMaterial({ color: 0xfff2c6 });
+  for (const sz of [-0.48, 0.48]) {
+    const hl = new THREE.Mesh(new THREE.SphereGeometry(0.11, 8, 8), hlMat);
+    hl.position.set(2.26, 0.88, sz);
+    j.add(hl);
+  }
+  j.rotation.y = dirX >= 0 ? 0 : Math.PI;
+  return j;
+}
+
 function makeStylizedCar(THREE, bodyColor, dirX = 1) {
   const car = new THREE.Group();
-  const baseMat = new THREE.MeshStandardMaterial({ color: bodyColor, roughness: 0.35, metalness: 0.25 });
-  const glassMat = new THREE.MeshStandardMaterial({ color: 0x263858, roughness: 0.15, metalness: 0.45 });
-  const tireMat = new THREE.MeshStandardMaterial({ color: 0x181a22, roughness: 0.9 });
+  const baseMat = new THREE.MeshStandardMaterial({ color: bodyColor, roughness: 0.35, metalness: 0.2 });
+  const glassMat = new THREE.MeshStandardMaterial({ color: 0x3b638f, roughness: 0.14, metalness: 0.42 });
+  const tireMat = new THREE.MeshStandardMaterial({ color: 0x1e2028, roughness: 0.9 });
 
   const chassis = addWithFx(THREE, car, new THREE.BoxGeometry(3.1, 0.62, 1.48), baseMat, { outlineWidth: 0.014 });
   chassis.position.y = 0.56;
@@ -136,25 +269,6 @@ function makeStylizedCar(THREE, bodyColor, dirX = 1) {
       car.add(wheel);
     }
   }
-  // Headlights & taillights
-  const hlMat = new THREE.MeshBasicMaterial({ color: 0xfff0c2 });
-  const tlMat = new THREE.MeshBasicMaterial({ color: 0xff3b30 });
-  for (const sz of [-0.46, 0.46]) {
-    const hl = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.18, 0.26), hlMat);
-    hl.position.set(1.56, 0.62, sz);
-    car.add(hl);
-    const tl = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.18, 0.26), tlMat);
-    tl.position.set(-1.56, 0.62, sz);
-    car.add(tl);
-  }
-  const beam = new THREE.Mesh(
-    new THREE.ConeGeometry(1.1, 3.8, 12, 1, true),
-    new THREE.MeshBasicMaterial({ color: 0xffe9aa, transparent: true, opacity: 0.12, depthWrite: false, side: THREE.DoubleSide }),
-  );
-  beam.rotation.z = Math.PI / 2;
-  beam.position.set(3.45, 0.52, 0);
-  car.add(beam);
-
   car.rotation.y = dirX >= 0 ? 0 : Math.PI;
   return car;
 }
@@ -176,20 +290,22 @@ function makePlasticStool(THREE, color = 0x2f68c4) {
 }
 
 /**
- * Connected wet Filipino highway corner featuring:
- *   - Chooks-to-Go-inspired bright modern storefront (North, z < -4.2)
- *   - Andok's-inspired classic smoky rotisserie stall (South, z > +4.2)
- *   - Passing traffic, delivery truck, rain, wind leaves, flickering bulb, jammed shutter
+ * Connected sunlit Filipino highway corner featuring:
+ *   - Chooks-to-Go-inspired bright modern storefront (North, z = -6.9)
+ *   - Andok's-inspired classic smoky rotisserie stall with retractable TOLDA sun-awning (South, z = +6.9)
+ *   - Passing colorful jeepneys & cars, white delivery truck, drifting smoke, sunlit heatwave motes
+ *   - Seamless transition from Sunday noon ("makulay-day") -> 4:30 PM golden hour ("sunset-fiesta")
  */
-export function createCornerHighwaySet(THREE) {
+export function createCornerHighwaySet(THREE, logos = {}) {
   const group = new THREE.Group();
-  const sky = makeSkyDome(THREE);
-  group.add(sky.dome);
+  const sky = makeSkyDomes(THREE);
+  group.add(sky.noonDome, sky.goldDome, sky.sepiaDome, sky.sunGroup);
+  for (const c of sky.clouds) group.add(c.g);
 
-  // Far ground apron so orbits never see void
+  // Far sunlit ground apron so orbits never see void
   const baseGround = new THREE.Mesh(
     new THREE.CircleGeometry(60, 40),
-    new THREE.MeshStandardMaterial({ color: 0x1d2332, roughness: 0.94 }),
+    new THREE.MeshStandardMaterial({ color: 0x5c7d48, roughness: 0.94 }),
   );
   baseGround.rotation.x = -Math.PI / 2;
   baseGround.position.y = -0.04;
@@ -199,8 +315,8 @@ export function createCornerHighwaySet(THREE) {
   // Highway asphalt (z in [-4.2, +4.2])
   const roadMat = new THREE.MeshStandardMaterial({
     map: makeAsphaltTexture(THREE),
-    roughness: 0.42,
-    metalness: 0.12,
+    roughness: 0.86,
+    metalness: 0.02,
   });
   const road = new THREE.Mesh(new THREE.PlaneGeometry(72, 8.4), roadMat);
   road.rotation.x = -Math.PI / 2;
@@ -208,15 +324,15 @@ export function createCornerHighwaySet(THREE) {
   road.receiveShadow = true;
   group.add(road);
 
-  // Yellow double center line + dashed lane edges
-  const lineMat = new THREE.MeshBasicMaterial({ color: 0xf0c23b });
+  // Yellow double center line + crisp white lane edges
+  const lineMat = new THREE.MeshBasicMaterial({ color: 0xf4c63a });
   for (const lz of [-0.14, 0.14]) {
     const line = new THREE.Mesh(new THREE.PlaneGeometry(72, 0.09), lineMat);
     line.rotation.x = -Math.PI / 2;
     line.position.set(0, 0.005, lz);
     group.add(line);
   }
-  const whiteMat = new THREE.MeshBasicMaterial({ color: 0xd9dce6 });
+  const whiteMat = new THREE.MeshBasicMaterial({ color: 0xf2f4f8 });
   for (const ez of [-3.95, 3.95]) {
     const edge = new THREE.Mesh(new THREE.PlaneGeometry(72, 0.12), whiteMat);
     edge.rotation.x = -Math.PI / 2;
@@ -226,14 +342,14 @@ export function createCornerHighwaySet(THREE) {
 
   // Crosswalk stripes near x = 0 (lead sprints across here in Act 4!)
   for (let i = -3; i <= 3; i++) {
-    const bar = new THREE.Mesh(new THREE.PlaneGeometry(0.55, 7.2), new THREE.MeshBasicMaterial({ color: 0xd8dbe2, transparent: true, opacity: 0.7 }));
+    const bar = new THREE.Mesh(new THREE.PlaneGeometry(0.55, 7.2), new THREE.MeshBasicMaterial({ color: 0xf0f2f6, transparent: true, opacity: 0.8 }));
     bar.rotation.x = -Math.PI / 2;
     bar.position.set(i * 0.95, 0.004, 0);
     group.add(bar);
   }
 
   // Raised concrete sidewalks on North & South
-  const curbMat = new THREE.MeshStandardMaterial({ color: 0x7b7f8c, roughness: 0.85 });
+  const curbMat = new THREE.MeshStandardMaterial({ color: 0xc2c0ba, roughness: 0.88 });
   for (const sz of [-7.6, 7.6]) {
     const sw = new THREE.Mesh(new THREE.BoxGeometry(72, 0.08, 6.8), curbMat);
     sw.position.set(0, -0.04, sz);
@@ -242,62 +358,86 @@ export function createCornerHighwaySet(THREE) {
   }
 
   // =========================================================================
-  // NORTH STORE: Modern Bright Chooks-to-Go-inspired corner shop (z = -6.8)
+  // NORTH STORE: Modern Bright Chooks-to-Go-inspired corner shop (z = -6.9)
   // =========================================================================
   const chooks = new THREE.Group();
   chooks.position.set(0, 0, -6.9);
 
-  const chooksWallMat = new THREE.MeshStandardMaterial({ color: 0xf7f5ef, roughness: 0.55 });
+  const chooksWallMat = new THREE.MeshStandardMaterial({ color: 0xfaf7f0, roughness: 0.55 });
   const chooksOrange = new THREE.MeshStandardMaterial({ color: 0xf0651c, roughness: 0.42 });
   const chooksYellow = new THREE.MeshStandardMaterial({ color: 0xffc627, roughness: 0.4 });
 
-  // Back & side walls
   const cBody = addWithFx(THREE, chooks, new THREE.BoxGeometry(5.8, 3.6, 2.8), chooksWallMat, { outlineWidth: 0.015 });
   cBody.position.set(0, 1.8, -1.0);
-  // Crisp front counter
+  cBody.castShadow = true;
+  cBody.receiveShadow = true;
+
   const cCounter = addWithFx(THREE, chooks, new THREE.BoxGeometry(4.4, 0.96, 0.75), chooksOrange, { outlineWidth: 0.012 });
   cCounter.position.set(0, 0.48, 0.9);
   const cCounterTop = new THREE.Mesh(new THREE.BoxGeometry(4.56, 0.08, 0.88), new THREE.MeshStandardMaterial({ color: 0xfcfcfc, roughness: 0.25 }));
   cCounterTop.position.set(0, 0.98, 0.9);
   chooks.add(cCounterTop);
-  // Cash register
-  const reg = addWithFx(THREE, chooks, new THREE.BoxGeometry(0.42, 0.28, 0.34), new THREE.MeshStandardMaterial({ color: 0x2a2f3c, roughness: 0.4 }), { outlineWidth: 0.006 });
-  reg.position.set(1.2, 1.15, 0.9);
 
-  // Fascia canopy + bright glowing signboard
-  const cCanopy = addWithFx(THREE, chooks, new THREE.BoxGeometry(6.4, 0.92, 1.8), chooksOrange, { outlineWidth: 0.016 });
-  cCanopy.position.set(0, 3.55, 0.75);
-  const cSignTex = makeSignTexture(THREE, {
-    bg: '#F0651C',
+  // Detailed cash register (screen, keypad buttons, paper receipt!) + stacked white takeaway bags + menu board!
+  const reg = addWithFx(THREE, chooks, new THREE.BoxGeometry(0.42, 0.24, 0.34), new THREE.MeshStandardMaterial({ color: 0x2f3542, roughness: 0.4 }), { outlineWidth: 0.006 });
+  reg.position.set(1.2, 1.13, 0.9);
+  const regScreen = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.14, 0.04), new THREE.MeshBasicMaterial({ color: 0x72d4a8 }));
+  regScreen.position.set(1.2, 1.30, 0.80);
+  regScreen.rotation.x = -0.25;
+  chooks.add(regScreen);
+  const regSlip = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.12, 0.01), new THREE.MeshBasicMaterial({ color: 0xfcfcfc }));
+  regSlip.position.set(1.06, 1.29, 0.96);
+  chooks.add(regSlip);
+  const keys = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.04, 0.14), new THREE.MeshStandardMaterial({ color: 0xd0d6e0, roughness: 0.5 }));
+  keys.position.set(1.2, 1.25, 0.97);
+  keys.rotation.x = 0.22;
+  chooks.add(keys);
+  // Stacked white takeaway bags beside counter
+  for (let bi = 0; bi < 3; bi++) {
+    const tBag = addWithFx(THREE, chooks, new THREE.BoxGeometry(0.20, 0.24, 0.12), new THREE.MeshStandardMaterial({ color: 0xfaf7f0, roughness: 0.65 }), { outlineWidth: 0.004 });
+    tBag.position.set(-1.35 - bi * 0.22, 1.14, 0.88 + (bi % 2) * 0.04);
+  }
+  // Wall menu board behind counter
+  const menuTex = makeSignTexture(THREE, {
+    bg: '#1F2430',
     border: '#FFC627',
-    title: 'CHOOKS-TO-GO',
-    subtitle: 'OVEN-ROASTED CHICKEN',
-    titleColor: '#FFFFFF',
-    subColor: '#FFE875',
-  });
-  const cSign = new THREE.Mesh(new THREE.PlaneGeometry(5.6, 0.78), new THREE.MeshBasicMaterial({ map: cSignTex }));
-  cSign.position.set(0, 3.56, 1.67);
-  chooks.add(cSign);
-
-  // Hanging banner: "MASARAP KAHIT WALANG SAUCE" (drops in Act 1!)
-  const bannerTex = makeSignTexture(THREE, {
-    bg: '#FFC627',
-    border: '#C8292F',
-    title: 'MASARAP KAHIT WALANG SAUCE!',
-    titleColor: '#C8292F',
-    w: 1024,
+    title: 'ROAST MENU',
+    subtitle: 'SWEET · PEPPER · SPICY',
+    titleColor: '#FFC627',
+    subColor: '#FFFFFF',
+    w: 512,
     h: 192,
   });
-  const bannerMesh = new THREE.Mesh(
-    new THREE.PlaneGeometry(4.6, 0.62),
-    new THREE.MeshBasicMaterial({ map: bannerTex, side: THREE.DoubleSide }),
-  );
-  bannerMesh.position.set(0, 2.75, 1.62);
-  bannerMesh.visible = false;
-  chooks.add(bannerMesh);
+  const wallMenu = new THREE.Mesh(new THREE.PlaneGeometry(1.45, 0.55), new THREE.MeshBasicMaterial({ map: menuTex }));
+  wallMenu.position.set(-1.82, 2.38, 0.42);
+  chooks.add(wallMenu);
 
-  // Illuminated glass oven mounted forward of back wall so all 6 spinning chickens show clearly
-  const ovenBackMat = new THREE.MeshStandardMaterial({ color: 0xffc86b, emissive: 0xff8c24, emissiveIntensity: 0.78, roughness: 0.35 });
+  const cCanopy = addWithFx(THREE, chooks, new THREE.BoxGeometry(6.4, 1.48, 1.8), new THREE.MeshStandardMaterial({ color: 0xcc0000, roughness: 0.42 }), { outlineWidth: 0.016 });
+  cCanopy.position.set(0, 3.72, 0.75);
+  cCanopy.castShadow = true;
+  let cSignMat;
+  if (logos.chooksImg) {
+    const chTex = new THREE.Texture(logos.chooksImg);
+    chTex.colorSpace = THREE.SRGBColorSpace;
+    chTex.needsUpdate = true;
+    cSignMat = new THREE.MeshBasicMaterial({ map: chTex });
+  } else {
+    const cSignTex = makeSignTexture(THREE, {
+      bg: '#CC0000',
+      border: '#FFC627',
+      title: 'CHOOKS-TO-GO',
+      subtitle: 'OVEN-ROASTED CHICKEN',
+      titleColor: '#FFE838',
+      subColor: '#FFFFFF',
+    });
+    cSignMat = new THREE.MeshBasicMaterial({ map: cSignTex });
+  }
+  const cSign = new THREE.Mesh(new THREE.PlaneGeometry(3.46, 1.38), cSignMat);
+  cSign.position.set(0, 3.72, 1.67);
+  chooks.add(cSign);
+
+  // Illuminated glass rotisserie oven (6 spinning chickens)
+  const ovenBackMat = new THREE.MeshStandardMaterial({ color: 0xffc86b, emissive: 0xff8c24, emissiveIntensity: 0.68, roughness: 0.35 });
   const ovenBox = new THREE.Mesh(new THREE.BoxGeometry(2.1, 1.6, 0.14), ovenBackMat);
   ovenBox.position.set(-0.25, 1.75, 0.45);
   chooks.add(ovenBox);
@@ -324,21 +464,39 @@ export function createCornerHighwaySet(THREE) {
       chooksSpits.push(ck);
     }
   }
-  const chooksLight = new THREE.PointLight(0xffe6b8, 6.5, 16, 1.4);
+  // Wall clock on Chooks-to-Go back wall (spins visibly during 10-minute lunch rush delay!)
+  const clockGroup = new THREE.Group();
+  clockGroup.position.set(1.55, 2.32, 0.48);
+  const cFace = addWithFx(THREE, clockGroup, new THREE.CylinderGeometry(0.32, 0.32, 0.05, 20), new THREE.MeshStandardMaterial({ color: 0xfcfcfc, roughness: 0.3 }), { outlineWidth: 0.008 });
+  cFace.rotation.x = Math.PI / 2;
+  const cRim = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.03, 8, 20), new THREE.MeshStandardMaterial({ color: 0xc82424, roughness: 0.35 }));
+  cRim.position.z = 0.025;
+  clockGroup.add(cRim);
+  const clockHand = new THREE.Mesh(new THREE.BoxGeometry(0.038, 0.24, 0.03), new THREE.MeshBasicMaterial({ color: 0x1a1c22 }));
+  clockHand.position.set(0, 0.1, 0.04);
+  const clockPivot = new THREE.Group();
+  clockPivot.add(clockHand);
+  clockGroup.add(clockPivot);
+  clockGroup.visible = false;
+  chooks.add(clockGroup);
+
+  const chooksLight = new THREE.PointLight(0xffe6b8, 3.0, 14, 1.4);
   chooksLight.position.set(0, 2.7, 2.1);
   chooks.add(chooksLight);
-  // Warm side pillars
+
   for (const px of [-2.8, 2.8]) {
     const pil = addWithFx(THREE, chooks, new THREE.BoxGeometry(0.28, 3.2, 0.28), chooksYellow, { outlineWidth: 0.008 });
     pil.position.set(px, 1.6, 1.45);
+    pil.castShadow = true;
   }
   group.add(chooks);
 
-  // Delivery truck (Act 3 supply squeeze!)
+  // White delivery truck (Act 3!)
   const truck = new THREE.Group();
   truck.position.set(5.6, 0, -2.95);
-  const trBox = addWithFx(THREE, truck, new THREE.BoxGeometry(4.4, 2.1, 1.9), new THREE.MeshStandardMaterial({ color: 0xf4f6f9, roughness: 0.45 }), { outlineWidth: 0.015 });
+  const trBox = addWithFx(THREE, truck, new THREE.BoxGeometry(4.4, 2.1, 1.9), new THREE.MeshStandardMaterial({ color: 0xfafbfc, roughness: 0.42 }), { outlineWidth: 0.015 });
   trBox.position.set(0.8, 1.6, 0);
+  trBox.castShadow = true;
   const trStripe = new THREE.Mesh(new THREE.BoxGeometry(4.42, 0.4, 1.92), chooksOrange);
   trStripe.position.set(0.8, 1.35, 0);
   truck.add(trStripe);
@@ -346,15 +504,14 @@ export function createCornerHighwaySet(THREE) {
   trCab.position.set(-2.1, 1.25, 0);
   for (const wx of [-2.1, 0.2, 2.1]) {
     for (const wz of [-0.92, 0.92]) {
-      const wheel = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.28, 12), new THREE.MeshStandardMaterial({ color: 0x161820, roughness: 0.9 }));
+      const wheel = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.28, 12), new THREE.MeshStandardMaterial({ color: 0x1e2028, roughness: 0.9 }));
       wheel.rotation.x = Math.PI / 2;
       wheel.position.set(wx, 0.42, wz);
       truck.add(wheel);
     }
   }
-  // Stacked fresh chicken crates behind truck
   const crates = new THREE.Group();
-  const crateMat = new THREE.MeshStandardMaterial({ color: 0x3a8ad9, roughness: 0.55 });
+  const crateMat = new THREE.MeshStandardMaterial({ color: 0x3a8ad9, roughness: 0.52 });
   for (let i = 0; i < 4; i++) {
     const cr = addWithFx(THREE, crates, new THREE.BoxGeometry(0.62, 0.42, 0.52), crateMat, { outlineWidth: 0.008 });
     cr.position.set(3.4 + (i % 2) * 0.68, 0.21 + Math.floor(i / 2) * 0.43, -0.4 + (i % 2) * 0.35);
@@ -372,66 +529,149 @@ export function createCornerHighwaySet(THREE) {
 
   const andoksRed = new THREE.MeshStandardMaterial({ color: 0xc82424, roughness: 0.58 });
   const andoksYellow = new THREE.MeshStandardMaterial({ color: 0xf4c42e, roughness: 0.52 });
-  const tinMat = new THREE.MeshStandardMaterial({ color: 0x6f7480, roughness: 0.62, metalness: 0.55 });
+  const tinMat = new THREE.MeshStandardMaterial({ color: 0x858b98, roughness: 0.58, metalness: 0.48 });
 
-  const aBody = addWithFx(THREE, andoks, new THREE.BoxGeometry(5.6, 3.3, 2.7), new THREE.MeshStandardMaterial({ color: 0xe6dac5, roughness: 0.85 }), { outlineWidth: 0.015 });
-  aBody.position.set(0, 1.65, -0.95);
+  const aBody = addWithFx(THREE, andoks, new THREE.BoxGeometry(5.6, 3.3, 2.5), new THREE.MeshStandardMaterial({ color: 0xf0e4cf, roughness: 0.85 }), { outlineWidth: 0.015 });
+  aBody.position.set(0, 1.65, -1.25);
+  aBody.castShadow = true;
+  aBody.receiveShadow = true;
 
-  // Awning corrugated tin roof
+  // Corrugated tin awning roof
   const awning = addWithFx(THREE, andoks, new THREE.BoxGeometry(6.2, 0.14, 2.1), tinMat, { outlineWidth: 0.012 });
   awning.position.set(0, 2.92, 1.2);
   awning.rotation.x = 0.14;
+  awning.castShadow = true;
 
-  // Classic red & yellow fascia sign
-  const aSignTex = makeSignTexture(THREE, {
+  // Retractable striped TOLDA sun-awning tarp (jams crooked in Act 4, pulled down in rescue!)
+  const toldaPivot = new THREE.Group();
+  toldaPivot.position.set(0, 2.76, 2.18);
+  const toldaCanvas = document.createElement('canvas');
+  toldaCanvas.width = 512;
+  toldaCanvas.height = 128;
+  const tctx = toldaCanvas.getContext('2d');
+  for (let i = 0; i < 16; i++) {
+    tctx.fillStyle = i % 2 === 0 ? '#2E6BD1' : '#F6C942';
+    tctx.fillRect(i * 32, 0, 32, 128);
+  }
+  const toldaTex = new THREE.CanvasTexture(toldaCanvas);
+  toldaTex.colorSpace = THREE.SRGBColorSpace;
+  const toldaMesh = addWithFx(
+    THREE,
+    toldaPivot,
+    new THREE.BoxGeometry(5.2, 0.07, 1.15),
+    new THREE.MeshStandardMaterial({ map: toldaTex, roughness: 0.78 }),
+    { outlineWidth: 0.01, castShadow: true },
+  );
+  toldaMesh.position.set(0, -0.25, 0.48);
+  toldaPivot.rotation.x = 0.35;
+  // Hanging pull-rope handle attached to the front corner of the tolda!
+  const toldaRope = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.78, 8), new THREE.MeshStandardMaterial({ color: 0xe6d3a3, roughness: 0.9 }));
+  toldaRope.position.set(-0.22, -0.62, 0.98);
+  toldaPivot.add(toldaRope);
+  const toldaHandle = new THREE.Mesh(new THREE.SphereGeometry(0.06, 8, 8), new THREE.MeshStandardMaterial({ color: 0xc82424, roughness: 0.5 }));
+  toldaHandle.position.set(-0.22, -1.02, 0.98);
+  toldaPivot.add(toldaHandle);
+  // Subtle dust burst when tolda jams!
+  const toldaDust = new THREE.Mesh(new THREE.SphereGeometry(0.28, 10, 8), new THREE.MeshBasicMaterial({ color: 0xffe8c2, transparent: true, opacity: 0.0, depthWrite: false }));
+  toldaDust.position.set(-0.2, 1.9, 2.7);
+  andoks.add(toldaDust);
+  // Warm golden-hour festoon string bulbs strung under Andok's awning (softly glow at 173.5s+!)
+  const festoonMats = [];
+  for (let fi = 0; fi < 7; fi++) {
+    const fm = new THREE.MeshBasicMaterial({ color: 0xf0eee6 });
+    festoonMats.push(fm);
+    const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.065, 8, 8), fm);
+    bulb.position.set(-2.4 + fi * 0.8, 2.68, 2.02);
+    andoks.add(bulb);
+  }
+  andoks.add(toldaPivot);
+
+  // Subtle warm flash puff for 20-year history era transitions
+  const eraFlash = new THREE.Mesh(new THREE.SphereGeometry(2.6, 12, 10), new THREE.MeshBasicMaterial({ color: 0xffebc2, transparent: true, opacity: 0.0, depthWrite: false }));
+  eraFlash.position.set(0, 1.8, 1.2);
+  andoks.add(eraFlash);
+
+  // Classic red & yellow fascia sign with OFFICIAL Andok's rooster logo
+  let aSignMat;
+  if (logos.andoksImg) {
+    const akTex = new THREE.Texture(logos.andoksImg);
+    akTex.colorSpace = THREE.SRGBColorSpace;
+    akTex.needsUpdate = true;
+    aSignMat = new THREE.MeshBasicMaterial({ map: akTex });
+  } else {
+    const aSignTex = makeSignTexture(THREE, {
+      bg: '#C82424',
+      border: '#F4C42E',
+      title: "ANDOK'S",
+      subtitle: 'LITSON MANOK & LIEMPO',
+      titleColor: '#F4C42E',
+      subColor: '#FFFFFF',
+    });
+    aSignMat = new THREE.MeshBasicMaterial({ map: aSignTex });
+  }
+  const aBacking = addWithFx(THREE, andoks, new THREE.BoxGeometry(5.7, 1.56, 0.25), andoksRed, { outlineWidth: 0.012 });
+  aBacking.position.set(0, 3.58, 1.4);
+  const aSign = new THREE.Mesh(new THREE.PlaneGeometry(1.95, 1.48), aSignMat);
+  aSign.position.set(0, 3.58, 1.55);
+  andoks.add(aSign);
+  // Subtle subtitle strip on sides of the official Andok's rooster emblem
+  const subStripTex = makeSignTexture(THREE, {
     bg: '#C82424',
     border: '#F4C42E',
-    title: "ANDOK'S",
-    subtitle: 'LITSON MANOK & LIEMPO',
-    titleColor: '#F4C42E',
+    title: 'LITSON MANOK',
+    subtitle: '& LIEMPO',
+    titleColor: '#FFE26A',
     subColor: '#FFFFFF',
+    w: 512,
+    h: 256,
   });
-  const aSign = new THREE.Mesh(new THREE.PlaneGeometry(5.5, 0.82), new THREE.MeshBasicMaterial({ map: aSignTex }));
-  aSign.position.set(0, 3.32, 1.55);
-  andoks.add(aSign);
+  const subStrips = [];
+  for (const sx of [-1.85, 1.85]) {
+    const strip = new THREE.Mesh(new THREE.PlaneGeometry(1.65, 0.82), new THREE.MeshBasicMaterial({ map: subStripTex }));
+    strip.position.set(sx, 3.58, 1.55);
+    andoks.add(strip);
+    subStrips.push(strip);
+  }
 
-  const aBacking = addWithFx(THREE, andoks, new THREE.BoxGeometry(5.7, 0.96, 0.25), andoksRed, { outlineWidth: 0.012 });
-  aBacking.position.set(0, 3.32, 1.4);
-
-  // Classic wooden counter & charcoal rotisserie pit
+  // Counter & charcoal rotisserie pit
   const aCounter = addWithFx(THREE, andoks, new THREE.BoxGeometry(4.2, 0.92, 0.82), andoksRed, { outlineWidth: 0.012 });
   aCounter.position.set(0, 0.46, 0.78);
   const aTrim = new THREE.Mesh(new THREE.BoxGeometry(4.3, 0.1, 0.92), andoksYellow);
   aTrim.position.set(0, 0.94, 0.78);
   andoks.add(aTrim);
 
-  // Glowing coal bed + rotating skewers
   const coals = new THREE.Mesh(
-    new THREE.BoxGeometry(2.0, 0.16, 0.6),
+    new THREE.BoxGeometry(2.2, 0.18, 0.62),
     new THREE.MeshBasicMaterial({ color: 0xff5b1c }),
   );
-  coals.position.set(-0.6, 1.04, 0.28);
+  coals.position.set(-0.6, 1.04, 0.34);
   andoks.add(coals);
+  // Horizontal metal skewer rod & side uprights so roast chickens never appear floating
+  const rodMat = new THREE.MeshStandardMaterial({ color: 0x5c6270, metalness: 0.85, roughness: 0.3 });
+  const spitRod = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 2.35, 10), rodMat);
+  spitRod.rotation.z = Math.PI / 2;
+  spitRod.position.set(-0.6, 1.48, 0.36);
+  andoks.add(spitRod);
+  for (const ux of [-1.72, 0.52]) {
+    const post = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.52, 0.06), rodMat);
+    post.position.set(ux, 1.26, 0.36);
+    andoks.add(post);
+  }
   const andoksSpits = [];
   for (let k = 0; k < 4; k++) {
     const ck = makeRoastChicken(THREE, 0x9c4614);
-    ck.position.set(-1.35 + k * 0.5, 1.48, 0.28);
+    ck.position.set(-1.35 + k * 0.5, 1.48, 0.36);
     andoks.add(ck);
     andoksSpits.push(ck);
   }
 
-  // Rolling rusted metal shutter (slides up/down & jams crooked in Act 4!)
-  const shutterMat = new THREE.MeshStandardMaterial({ color: 0x5c5b61, roughness: 0.65, metalness: 0.68 });
-  const shutter = addWithFx(THREE, andoks, new THREE.BoxGeometry(4.4, 2.2, 0.08), shutterMat, { outlineWidth: 0.008 });
-  shutter.position.set(0, 3.7, 1.25); // Fully open above counter (hidden inside fascia when y=3.7)
-
-  // "UBOS NA" cardboard sign (Act 3 supply squeeze!)
+  // "UBOS NA" cardboard sign (Act 3 Week 6 heatwave shortage!)
   const ubosTex = makeSignTexture(THREE, {
-    bg: '#C8A574',
+    bg: '#D4B07A',
     border: '#5A3A1E',
     title: 'UBOS NA',
     subtitle: 'LITSON MANOK',
-    titleColor: '#9A1414',
+    titleColor: '#A61414',
     subColor: '#2B180A',
     w: 512,
     h: 256,
@@ -442,18 +682,172 @@ export function createCornerHighwaySet(THREE) {
   ubosSign.visible = false;
   andoks.add(ubosSign);
 
-  // Heavy liempo tray & yellow oil jugs (Act 4 closing night!)
+  // Heavy liempo tray & yellow oil jugs positioned clear of the plastic stools
   const heavyProps = new THREE.Group();
-  const tray = addWithFx(THREE, heavyProps, new THREE.BoxGeometry(0.9, 0.14, 0.55), new THREE.MeshStandardMaterial({ color: 0x8e95a3, metalness: 0.8, roughness: 0.3 }), { outlineWidth: 0.008 });
-  tray.position.set(-1.3, 0.07, 1.55);
+  const tray = addWithFx(THREE, heavyProps, new THREE.BoxGeometry(0.9, 0.14, 0.55), new THREE.MeshStandardMaterial({ color: 0x9ca3b0, metalness: 0.78, roughness: 0.3 }), { outlineWidth: 0.008 });
+  tray.position.set(-1.75, 0.07, 1.72);
   for (let j = 0; j < 2; j++) {
     const jug = addWithFx(THREE, heavyProps, new THREE.BoxGeometry(0.28, 0.42, 0.24), new THREE.MeshStandardMaterial({ color: 0xf0bc38, roughness: 0.3 }), { outlineWidth: 0.006 });
-    jug.position.set(-0.55 + j * 0.34, 0.21, 1.55);
+    jug.position.set(-1.62 + j * 0.34, 0.21, 2.18);
   }
   heavyProps.visible = false;
   andoks.add(heavyProps);
 
-  // Two faded plastic stools + Tatay's dry lunch bag tucked in the corner (Act 5!)
+  // Wrapping station on Andok's counter: SINGLE open brown paper box right in front of Tatay! (20.06-22.84s)
+  const wrapStation = new THREE.Group();
+  wrapStation.position.set(0.05, 0.99, 0.86);
+  const boxBase = addWithFx(THREE, wrapStation, new THREE.BoxGeometry(0.50, 0.16, 0.38), new THREE.MeshStandardMaterial({ color: 0xb07c49, roughness: 0.85 }), { outlineWidth: 0.007 });
+  boxBase.position.y = 0.08;
+  // Dark interior cavity so lowering the chicken inside reads visibly from above!
+  const boxInside = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.02, 0.32), new THREE.MeshBasicMaterial({ color: 0x5c3c1e }));
+  boxInside.position.set(0, 0.155, 0);
+  wrapStation.add(boxInside);
+  const wrapFlapPivot = new THREE.Group();
+  wrapFlapPivot.position.set(0, 0.165, -0.19);
+  const boxFlap = addWithFx(THREE, wrapFlapPivot, new THREE.BoxGeometry(0.50, 0.028, 0.38), new THREE.MeshStandardMaterial({ color: 0xc8965d, roughness: 0.82 }), { outlineWidth: 0.006 });
+  boxFlap.position.set(0, 0.0, 0.19);
+  wrapStation.add(wrapFlapPivot);
+  // Subtle red twine ribbon / tape band appearing once closed
+  const boxTape = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.032, 0.055), new THREE.MeshBasicMaterial({ color: 0xc82424 }));
+  boxTape.position.set(0, 0.18, 0);
+  boxTape.visible = false;
+  wrapStation.add(boxTape);
+  const wrapChicken = makeRoastChicken(THREE, 0xc96b22);
+  wrapChicken.scale.setScalar(0.95);
+  wrapChicken.position.set(0, 0.42, 0);
+  wrapStation.add(wrapChicken);
+  wrapStation.visible = false;
+  andoks.add(wrapStation);
+
+  // =========================================================================
+  // ERA 1 (20 years ago): Humble wooden pushcart, bamboo poles, patched blue tarp & crates!
+  // =========================================================================
+  const era1Group = new THREE.Group();
+  const woodDark = new THREE.MeshStandardMaterial({ color: 0x6f4b2b, roughness: 0.9 });
+  const woodPlank = new THREE.MeshStandardMaterial({ color: 0x8f6239, roughness: 0.88 });
+  const bambooMat = new THREE.MeshStandardMaterial({ color: 0xb69554, roughness: 0.82 });
+  // Humble weathered wooden grill cart table
+  const cartTop = addWithFx(THREE, era1Group, new THREE.BoxGeometry(2.3, 0.10, 0.92), woodPlank, { outlineWidth: 0.01 });
+  cartTop.position.set(0, 0.86, 0.72);
+  const cartBody = addWithFx(THREE, era1Group, new THREE.BoxGeometry(2.05, 0.64, 0.74), woodDark, { outlineWidth: 0.01 });
+  cartBody.position.set(0, 0.50, 0.72);
+  // Simple cart spoked wheels
+  for (const wx of [-0.95, 0.95]) {
+    const wh = addWithFx(THREE, era1Group, new THREE.CylinderGeometry(0.28, 0.28, 0.09, 14), new THREE.MeshStandardMaterial({ color: 0x3b2a1c, roughness: 0.9 }), { outlineWidth: 0.008 });
+    wh.rotation.x = Math.PI / 2;
+    wh.position.set(wx, 0.28, 1.12);
+    era1Group.add(wh);
+  }
+  // Tiny rusty charcoal box + 2 humble hand-skewered chickens
+  const oldPit = addWithFx(THREE, era1Group, new THREE.BoxGeometry(1.15, 0.22, 0.52), new THREE.MeshStandardMaterial({ color: 0x4f4742, roughness: 0.82, metalness: 0.3 }), { outlineWidth: 0.008 });
+  oldPit.position.set(-0.25, 1.00, 0.68);
+  const oldCoals = new THREE.Mesh(new THREE.BoxGeometry(0.98, 0.06, 0.38), new THREE.MeshBasicMaterial({ color: 0xe65319 }));
+  oldCoals.position.set(-0.25, 1.11, 0.68);
+  era1Group.add(oldCoals);
+  const oldRod = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 1.12, 8), new THREE.MeshStandardMaterial({ color: 0x3b3532, metalness: 0.6, roughness: 0.5 }));
+  oldRod.rotation.z = Math.PI / 2;
+  oldRod.position.set(-0.25, 1.32, 0.68);
+  era1Group.add(oldRod);
+  for (const px of [-0.78, 0.28]) {
+    const op = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.30, 0.04), new THREE.MeshStandardMaterial({ color: 0x3b3532, metalness: 0.6 }));
+    op.position.set(px, 1.19, 0.68);
+    era1Group.add(op);
+  }
+  for (const cx of [-0.52, 0.04]) {
+    const ck = makeRoastChicken(THREE, 0x9c4d18);
+    ck.scale.setScalar(0.86);
+    ck.position.set(cx, 1.32, 0.68);
+    era1Group.add(ck);
+  }
+  // 2 raw bamboo poles holding a humble faded blue tarp roof
+  for (const px of [-1.25, 1.25]) {
+    const bp = addWithFx(THREE, era1Group, new THREE.CylinderGeometry(0.05, 0.06, 2.38, 8), bambooMat, { outlineWidth: 0.006 });
+    bp.position.set(px, 1.19, 1.18);
+    era1Group.add(bp);
+  }
+  const era1Tarp = addWithFx(THREE, era1Group, new THREE.BoxGeometry(3.05, 0.06, 1.65), new THREE.MeshStandardMaterial({ color: 0x3b6cb0, roughness: 0.88 }), { outlineWidth: 0.01 });
+  era1Tarp.position.set(0, 2.38, 0.72);
+  era1Tarp.rotation.x = 0.20;
+  // Rustic wooden crate seats instead of modern plastic stools
+  for (const cx of [-0.55, 0.55]) {
+    const crSeat = addWithFx(THREE, era1Group, new THREE.BoxGeometry(0.42, 0.38, 0.36), woodPlank, { outlineWidth: 0.007 });
+    crSeat.position.set(cx, 0.19, 1.68);
+  }
+  // Plain painted cardboard sign: humble beginnings
+  const e1SignTex = makeSignTexture(THREE, {
+    bg: '#E8D6B5',
+    border: '#5C3A1E',
+    title: "ANDOK'S",
+    subtitle: 'NOON · SMALL GRILL',
+    titleColor: '#9E2A2B',
+    subColor: '#4A311B',
+    w: 512,
+    h: 192,
+  });
+  const e1Sign = new THREE.Mesh(new THREE.PlaneGeometry(1.75, 0.66), new THREE.MeshBasicMaterial({ map: e1SignTex }));
+  e1Sign.position.set(0, 2.02, 1.38);
+  era1Group.add(e1Sign);
+  era1Group.visible = false;
+  andoks.add(era1Group);
+
+  // Mid-era plain wood/tin sign for Era 2 (~10 years ago)
+  const e2SignTex = makeSignTexture(THREE, {
+    bg: '#B83227',
+    border: '#E8B838',
+    title: "ANDOK'S",
+    subtitle: 'LITSON MANOK',
+    titleColor: '#FFE066',
+    subColor: '#FFFFFF',
+    w: 512,
+    h: 192,
+  });
+  const e2Sign = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 0.85), new THREE.MeshBasicMaterial({ map: e2SignTex }));
+  e2Sign.position.set(0, 3.35, 1.56);
+  e2Sign.visible = false;
+  andoks.add(e2Sign);
+
+  // Unworn extra yellow apron hanging on front pole ("dahil may sakit ang kasama niya", Act 4!)
+  const emptyApron = addWithFx(THREE, andoks, new THREE.BoxGeometry(0.32, 0.48, 0.04), new THREE.MeshStandardMaterial({ color: 0xf4c42e, roughness: 0.72 }), { outlineWidth: 0.005 });
+  emptyApron.position.set(-2.55, 1.48, 1.98);
+  emptyApron.visible = false;
+  andoks.add(emptyApron);
+
+  // Overloaded Andok's menu trays (liempo slab, bamboo skewers, steel pans) for Act 4 workload contrast!
+  const menuSpread = new THREE.Group();
+  const liempo = addWithFx(THREE, menuSpread, new THREE.BoxGeometry(0.55, 0.12, 0.24), new THREE.MeshStandardMaterial({ color: 0x9c4820, roughness: 0.38 }), { outlineWidth: 0.005 });
+  liempo.position.set(-0.65, 1.05, 0.78);
+  const pan = addWithFx(THREE, menuSpread, new THREE.BoxGeometry(0.46, 0.08, 0.36), new THREE.MeshStandardMaterial({ color: 0xbec5d1, metalness: 0.75, roughness: 0.3 }), { outlineWidth: 0.005 });
+  pan.position.set(1.25, 1.03, 0.78);
+  for (let sk = 0; sk < 4; sk++) {
+    const stick = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.36, 6), new THREE.MeshStandardMaterial({ color: 0xc27028 }));
+    stick.rotation.z = Math.PI / 2;
+    stick.position.set(-0.65, 1.13, 0.68 + sk * 0.07);
+    menuSpread.add(stick);
+  }
+  menuSpread.visible = false;
+  andoks.add(menuSpread);
+
+  // Shared Act 5 Golden-Hour Feast Tray between the two stools: half roasted chicken + steaming central sauce cup!
+  const shareTray = new THREE.Group();
+  shareTray.position.set(-0.03, 0, 1.24);
+  const crateBase = addWithFx(THREE, shareTray, new THREE.BoxGeometry(0.76, 0.38, 0.48), new THREE.MeshStandardMaterial({ color: 0x7c5432, roughness: 0.85 }), { outlineWidth: 0.008 });
+  crateBase.position.y = 0.19;
+  const wrapPaper = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.018, 0.42), new THREE.MeshStandardMaterial({ color: 0xc89b66, roughness: 0.82 }));
+  wrapPaper.position.y = 0.39;
+  shareTray.add(wrapPaper);
+  const halfChicken = makeRoastChicken(THREE, 0xd47d2a);
+  halfChicken.scale.set(0.88, 0.88, 0.88);
+  halfChicken.position.set(-0.14, 0.48, 0);
+  shareTray.add(halfChicken);
+  const cCup = addWithFx(THREE, shareTray, new THREE.CylinderGeometry(0.085, 0.068, 0.12, 14), new THREE.MeshStandardMaterial({ color: 0xfcfcfc, roughness: 0.25 }), { outlineWidth: 0.005 });
+  cCup.position.set(0.16, 0.45, 0);
+  const cGravy = new THREE.Mesh(new THREE.CylinderGeometry(0.076, 0.076, 0.02, 14), new THREE.MeshStandardMaterial({ color: 0x5c3014, roughness: 0.2 }));
+  cGravy.position.set(0.16, 0.505, 0);
+  shareTray.add(cGravy);
+  shareTray.visible = false;
+  andoks.add(shareTray);
+
+  // Two faded plastic stools in the shade (Act 5 golden hour!)
   const stoolBlue = makePlasticStool(THREE, 0x3b6cb0);
   stoolBlue.position.set(-0.48, 0, 1.72);
   andoks.add(stoolBlue);
@@ -461,36 +855,19 @@ export function createCornerHighwaySet(THREE) {
   stoolRed.position.set(0.42, 0, 1.72);
   andoks.add(stoolRed);
 
-  const lunchBag = addWithFx(
-    THREE,
-    andoks,
-    new THREE.BoxGeometry(0.32, 0.24, 0.22),
-    new THREE.MeshStandardMaterial({ color: 0x3c5244, roughness: 0.8 }),
-    { outlineWidth: 0.005 },
-  );
-  lunchBag.position.set(-1.12, 0.12, 1.62);
-  lunchBag.visible = false;
-
-  // Flickering yellow closing bulb + warm stall light
-  const bulbMesh = new THREE.Mesh(
-    new THREE.SphereGeometry(0.09, 10, 10),
-    new THREE.MeshBasicMaterial({ color: 0xffd56a }),
-  );
-  bulbMesh.position.set(0, 2.55, 1.75);
-  andoks.add(bulbMesh);
-  const andoksLight = new THREE.PointLight(0xffb454, 6.2, 16, 1.4);
+  const andoksLight = new THREE.PointLight(0xffb454, 2.8, 14, 1.4);
   andoksLight.position.set(0, 2.45, 1.85);
   andoks.add(andoksLight);
 
-  // Support poles for tin awning
   for (const px of [-2.65, 2.65]) {
-    const pole = addWithFx(THREE, andoks, new THREE.CylinderGeometry(0.06, 0.06, 2.86, 10), new THREE.MeshStandardMaterial({ color: 0x3e424d, metalness: 0.7, roughness: 0.4 }), { outlineWidth: 0.005 });
+    const pole = addWithFx(THREE, andoks, new THREE.CylinderGeometry(0.06, 0.06, 2.86, 10), new THREE.MeshStandardMaterial({ color: 0x3e424d, metalness: 0.65, roughness: 0.4 }), { outlineWidth: 0.005 });
     pole.position.set(px, 1.43, 1.98);
+    pole.castShadow = true;
   }
 
-  // Rising smoke puffs from Andok's rotisserie (drifting across street toward Chooks-to-Go in Act 2!)
+  // Rising smoke puffs from Andok's rotisserie (drifts across highway in Act 2!)
   const smokePuffs = [];
-  const smokeMatBase = new THREE.MeshBasicMaterial({ color: 0xe6e0d8, transparent: true, opacity: 0.24, depthWrite: false });
+  const smokeMatBase = new THREE.MeshBasicMaterial({ color: 0xf0eae0, transparent: true, opacity: 0.26, depthWrite: false });
   for (let i = 0; i < 14; i++) {
     const p = new THREE.Mesh(new THREE.SphereGeometry(0.28, 10, 8), smokeMatBase.clone());
     andoks.add(p);
@@ -499,29 +876,36 @@ export function createCornerHighwaySet(THREE) {
   group.add(andoks);
 
   // =========================================================================
-  // Surrounding Barangay Blocks, Trees, Utility Poles & Streetlamps
+  // Surrounding Warm Sunlit Barangay Blocks, Trees, Poles & Jeepney Traffic
   // =========================================================================
   const rand = mulberry32(4217);
-  const houseColors = [0x4c4d63, 0x5c4a4c, 0x3e5260, 0x625645];
+  const houseColors = [0xe8dac5, 0xd8c2b0, 0xc7d6e0, 0xdfd3b4, 0xd2b8ba];
+  const roofColors = [0xb85233, 0x4b6a82, 0x8f4e32];
   for (const sideZ of [-10.8, 10.8]) {
     for (const bx of [-16, -9.8, 9.8, 16, -22.5, 22.5]) {
-      const h = 4.2 + rand() * 3.8;
+      const h = 4.0 + rand() * 3.2;
       const bw = 4.8 + rand() * 1.4;
       const blk = new THREE.Mesh(
         new THREE.BoxGeometry(bw, h, 4.8),
-        new THREE.MeshStandardMaterial({ color: houseColors[Math.floor(rand() * houseColors.length)], roughness: 0.9 }),
+        new THREE.MeshStandardMaterial({ color: houseColors[Math.floor(rand() * houseColors.length)], roughness: 0.88 }),
       );
       blk.position.set(bx, h / 2, sideZ);
+      blk.receiveShadow = true;
       group.add(blk);
-      // Warm distant apartment windows
+      const rf = new THREE.Mesh(
+        new THREE.BoxGeometry(bw + 0.35, 0.35, 5.1),
+        new THREE.MeshStandardMaterial({ color: roofColors[Math.floor(rand() * roofColors.length)], roughness: 0.72 }),
+      );
+      rf.position.set(bx, h + 0.17, sideZ);
+      group.add(rf);
       for (let r = 0; r < 2; r++) {
         for (let cIdx = -1; cIdx <= 1; cIdx += 2) {
           if (rand() > 0.35) {
             const win = new THREE.Mesh(
-              new THREE.PlaneGeometry(0.65, 0.7),
-              new THREE.MeshBasicMaterial({ color: rand() > 0.4 ? 0xffd17c : 0x7cb0e0 }),
+              new THREE.PlaneGeometry(0.68, 0.72),
+              new THREE.MeshBasicMaterial({ color: 0x6ea0c9 }),
             );
-            win.position.set(bx + cIdx * 1.1, 1.8 + r * 1.7, sideZ > 0 ? sideZ - 2.42 : sideZ + 2.42);
+            win.position.set(bx + cIdx * 1.1, 1.8 + r * 1.6, sideZ > 0 ? sideZ - 2.42 : sideZ + 2.42);
             win.rotation.y = sideZ > 0 ? Math.PI : 0;
             group.add(win);
           }
@@ -530,160 +914,413 @@ export function createCornerHighwaySet(THREE) {
     }
   }
 
-  // Streetlamps along highway
-  const poleMat = new THREE.MeshStandardMaterial({ color: 0x2b303c, roughness: 0.65, metalness: 0.6 });
+  // Streetlamps along highway (warm up at golden hour!)
+  const poleMat = new THREE.MeshStandardMaterial({ color: 0x454c5a, roughness: 0.65, metalness: 0.55 });
+  const lampMats = [];
   for (const lx of [-10, -4.5, 4.5, 10]) {
     for (const lz of [-4.6, 4.6]) {
       const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.1, 5.2, 8), poleMat);
       pole.position.set(lx, 2.6, lz);
       group.add(pole);
-      const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.16, 10, 8), new THREE.MeshBasicMaterial({ color: 0xffd480 }));
+      const lm = new THREE.MeshBasicMaterial({ color: 0xf4f4ec });
+      lampMats.push(lm);
+      const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.16, 10, 8), lm);
       lamp.position.set(lx, 5.15, lz + (lz > 0 ? -0.35 : 0.35));
       group.add(lamp);
     }
   }
 
-  // Tropical trees framing corners
-  const trunkMat = new THREE.MeshStandardMaterial({ color: 0x4b3526, roughness: 0.92 });
-  const leafMat = new THREE.MeshStandardMaterial({ color: 0x2d5432, roughness: 0.88 });
+  // Lush sunny tropical trees framing corners
+  const trunkMat = new THREE.MeshStandardMaterial({ color: 0x6b472b, roughness: 0.92 });
+  const leafMat = new THREE.MeshStandardMaterial({ color: 0x468934, roughness: 0.84 });
+  const trees = [];
   for (const [tx, tz] of [[-7.2, -6.5], [7.2, -6.8], [-7.2, 6.8], [7.5, 6.6], [-13, -7], [13, 7]]) {
     const tr = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.28, 2.6, 8), trunkMat);
     tr.position.set(tx, 1.3, tz);
+    tr.castShadow = true;
     group.add(tr);
-    const cr = new THREE.Mesh(new THREE.SphereGeometry(1.45, 12, 10), leafMat);
-    cr.position.set(tx, 3.1, tz);
-    cr.scale.set(1.1, 0.9, 1.0);
+    const cr = new THREE.Mesh(new THREE.SphereGeometry(1.48, 12, 10), leafMat);
+    cr.position.set(tx, 3.15, tz);
+    cr.scale.set(1.12, 0.92, 1.0);
+    cr.castShadow = true;
     group.add(cr);
+    trees.push(cr);
   }
 
-  // Passing stylized cars (deterministic X wrapping!)
-  const cars = [
-    { mesh: makeStylizedCar(THREE, 0xc9423a, 1), z: -1.8, speed: 9.5, offset: -12 },
-    { mesh: makeStylizedCar(THREE, 0x3b78b8, 1), z: -1.8, speed: 9.5, offset: 14 },
-    { mesh: makeStylizedCar(THREE, 0xe8d9b5, -1), z: 1.8, speed: -8.8, offset: 8 },
-    { mesh: makeStylizedCar(THREE, 0x3f8f66, -1), z: 1.8, speed: -8.8, offset: -18 },
+  // Passing colorful Filipino JEEPNEYS & cars (deterministic X wrapping!)
+  const vehicles = [
+    { mesh: makeJeepney(THREE, 0xe03e2d, 0xf8d03a, 1), z: -1.85, speed: 7.4, offset: -11 },
+    { mesh: makeStylizedCar(THREE, 0x3b78b8, 1), z: -1.85, speed: 7.4, offset: 14 },
+    { mesh: makeJeepney(THREE, 0x268a5c, 0xfafafa, -1), z: 1.85, speed: -7.0, offset: 6 },
+    { mesh: makeStylizedCar(THREE, 0xf2c94c, -1), z: 1.85, speed: -7.0, offset: -19 },
   ];
-  for (const c of cars) group.add(c.mesh);
+  for (const v of vehicles) group.add(v.mesh);
 
-  // Deterministic falling rain streaks (LineSegments)
-  const rainCount = 480;
-  const rainGeo = new THREE.BufferGeometry();
-  const rainPos = new Float32Array(rainCount * 6);
-  const rainSeeds = [];
-  for (let i = 0; i < rainCount; i++) {
-    rainSeeds.push({
-      x: (rand() - 0.5) * 28,
-      y: rand() * 14,
-      z: (rand() - 0.5) * 24,
-      spd: 9.5 + rand() * 5.0,
-    });
-  }
-  rainGeo.setAttribute('position', new THREE.BufferAttribute(rainPos, 3));
-  const rainMat = new THREE.LineBasicMaterial({ color: 0xbad6ff, transparent: true, opacity: 0.45 });
-  const rainLines = new THREE.LineSegments(rainGeo, rainMat);
-  rainLines.visible = false;
-  group.add(rainLines);
-
-  // Blowing leaves (Act 4 typhoon!)
-  const leaves = [];
-  const lMat = new THREE.MeshBasicMaterial({ color: 0x4c6e38, side: THREE.DoubleSide });
-  for (let i = 0; i < 24; i++) {
-    const lf = new THREE.Mesh(new THREE.PlaneGeometry(0.18, 0.09), lMat);
-    lf.visible = false;
-    group.add(lf);
-    leaves.push({ mesh: lf, seed: rand() * 100, y: 0.4 + rand() * 3.8, z: (rand() - 0.5) * 14, spd: 6 + rand() * 5 });
+  // Subtle rising heat-shimmer bands over hot Sunday asphalt ("Tirik ang araw / nakakapaso ang init")
+  const heatWaves = [];
+  for (let i = 0; i < 6; i++) {
+    const hw = new THREE.Mesh(
+      new THREE.PlaneGeometry(3.2, 0.55),
+      new THREE.MeshBasicMaterial({ color: 0xfff0c8, transparent: true, opacity: 0.08, depthWrite: false, side: THREE.DoubleSide }),
+    );
+    hw.position.set(-6 + i * 2.5, 0.45, (i % 2 === 0 ? -0.9 : 0.9));
+    group.add(hw);
+    heatWaves.push({ mesh: hw, y0: 0.45, ph: i * 1.1 });
   }
 
-  // Subtle wet road light reflections shimmering under both glowing corner signs (Finale shot!)
-  const refChooks = new THREE.Mesh(
-    new THREE.PlaneGeometry(5.8, 3.2),
-    new THREE.MeshBasicMaterial({ color: 0xff8a2b, transparent: true, opacity: 0.18, depthWrite: false }),
-  );
-  refChooks.rotation.x = -Math.PI / 2;
-  refChooks.position.set(0, 0.006, -2.5);
-  group.add(refChooks);
+  // Subtle sunlit warm dust motes (brighter gold during 4:30 PM golden hour!)
+  const moteCount = 65;
+  const moteGeo = new THREE.BufferGeometry();
+  const moteArr = new Float32Array(moteCount * 3);
+  const moteSeeds = [];
+  for (let i = 0; i < moteCount; i++) {
+    moteSeeds.push({ x: (rand() - 0.5) * 20, y: 0.6 + rand() * 4.2, z: (rand() - 0.5) * 18, ph: rand() * Math.PI * 2 });
+  }
+  moteGeo.setAttribute('position', new THREE.BufferAttribute(moteArr, 3));
+  const moteMat = new THREE.PointsMaterial({ color: 0xffe49e, size: 0.09, transparent: true, opacity: 0.55, depthWrite: false });
+  const motes = new THREE.Points(moteGeo, moteMat);
+  group.add(motes);
 
-  const refAndoks = new THREE.Mesh(
-    new THREE.PlaneGeometry(5.6, 3.2),
-    new THREE.MeshBasicMaterial({ color: 0xffc63b, transparent: true, opacity: 0.18, depthWrite: false }),
+  // Focused hero chicken + animated seasoning particles streaming INWARD ("sa loob ng karne nila inilagay ang timpla")
+  const marinadeHero = new THREE.Group();
+  marinadeHero.position.set(0, 2.22, -4.65);
+  const heroCk = makeRoastChicken(THREE, 0xd8802b);
+  heroCk.scale.setScalar(2.35);
+  marinadeHero.add(heroCk);
+  const marinadeRing = new THREE.Mesh(
+    new THREE.TorusGeometry(0.42, 0.032, 10, 28),
+    new THREE.MeshBasicMaterial({ color: 0xffd24c, transparent: true, opacity: 0.72 }),
   );
-  refAndoks.rotation.x = -Math.PI / 2;
-  refAndoks.position.set(0, 0.006, 2.5);
-  group.add(refAndoks);
+  marinadeRing.rotation.x = Math.PI * 0.12;
+  marinadeHero.add(marinadeRing);
+  // Colorful seasoning bits: garlic cream, paprika orange, herb green, black pepper, salt white
+  const spiceColors = [0xf8efd4, 0xe85d22, 0x3f8f45, 0x262426, 0xffffff, 0xf2c94c];
+  const spiceBits = [];
+  for (let i = 0; i < 18; i++) {
+    const sp = new THREE.Mesh(
+      new THREE.SphereGeometry(0.055 + (i % 3) * 0.015, 8, 8),
+      new THREE.MeshStandardMaterial({ color: spiceColors[i % spiceColors.length], roughness: 0.45 }),
+    );
+    const angle = (i / 18) * Math.PI * 2;
+    const elev = ((i % 5) - 2) * 0.24;
+    marinadeHero.add(sp);
+    spiceBits.push({ mesh: sp, angle, elev, phase: i / 18 });
+  }
+  marinadeHero.visible = false;
+  group.add(marinadeHero);
 
-  // Lighting setup for exterior highway dusk/night
-  const hemi = new THREE.HemisphereLight(0x7ca2dc, 0x3b3545, 0.82);
-  const moonKey = new THREE.DirectionalLight(0xaec8f5, 1.05);
-  moonKey.position.set(10, 18, 8);
-  moonKey.castShadow = true;
-  moonKey.shadow.mapSize.set(1024, 1024);
-  moonKey.shadow.camera.near = 2;
-  moonKey.shadow.camera.far = 45;
-  moonKey.shadow.camera.left = -14;
-  moonKey.shadow.camera.right = 14;
-  moonKey.shadow.camera.top = 14;
-  moonKey.shadow.camera.bottom = -14;
-  const warmRim = new THREE.DirectionalLight(0xffb466, 1.35);
-  warmRim.position.set(-10, 7, -10);
+  // Oversized glowing golden sauce cup & ladle on Andok's side (visual "dekada 80 klasikong sarsa" beat — NO text card!)
+  const demoSauceCup = new THREE.Group();
+  const dCup = addWithFx(THREE, demoSauceCup, new THREE.CylinderGeometry(0.28, 0.22, 0.34, 18), new THREE.MeshStandardMaterial({ color: 0xfcfcfc, roughness: 0.28 }), { outlineWidth: 0.008 });
+  dCup.position.y = 0.17;
+  const dGravy = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.25, 0.04, 18), new THREE.MeshStandardMaterial({ color: 0x5c3014, roughness: 0.18 }));
+  dGravy.position.y = 0.33;
+  demoSauceCup.add(dGravy);
+  demoSauceCup.position.set(-0.95, 0.99, 6.08);
+  demoSauceCup.visible = false;
+  group.add(demoSauceCup);
+
+  // 3-Stage Miniature Farm-to-Oven Vertical Integration Props (visible during 131-141s, zero text!)
+  const farmDiorama = new THREE.Group();
+  // Stage 1: Burlap feed sack (paggawa ng pagkain ng manok) — tucked clear behind crate lane!
+  const sack = addWithFx(THREE, farmDiorama, new THREE.CylinderGeometry(0.24, 0.30, 0.62, 12), new THREE.MeshStandardMaterial({ color: 0xc8a36a, roughness: 0.92 }), { outlineWidth: 0.008 });
+  sack.position.set(4.15, 0.31, -4.95);
+  const feedHeap = new THREE.Mesh(new THREE.ConeGeometry(0.21, 0.18, 12), new THREE.MeshStandardMaterial({ color: 0xf2c94c, roughness: 0.85 }));
+  feedHeap.position.set(4.15, 0.66, -4.95);
+  farmDiorama.add(feedHeap);
+  // Stage 2: Mini wooden poultry coop / A-frame farm with tiny white chickens (pagpapalaki nito)
+  const coop = addWithFx(THREE, farmDiorama, new THREE.BoxGeometry(1.05, 0.54, 0.68), new THREE.MeshStandardMaterial({ color: 0x9c6a3e, roughness: 0.82 }), { outlineWidth: 0.008 });
+  coop.position.set(2.95, 0.27, -5.05);
+  const coopRoof = addWithFx(THREE, farmDiorama, new THREE.ConeGeometry(0.72, 0.40, 4), new THREE.MeshStandardMaterial({ color: 0xb84e32, roughness: 0.72 }), { outlineWidth: 0.008 });
+  coopRoof.rotation.y = Math.PI / 4;
+  coopRoof.position.set(2.95, 0.72, -5.05);
+  for (const cx of [2.68, 3.18]) {
+    const chick = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 8), new THREE.MeshStandardMaterial({ color: 0xfcfcfc, roughness: 0.5 }));
+    chick.position.set(cx, 0.13, -4.52);
+    farmDiorama.add(chick);
+    const comb = new THREE.Mesh(new THREE.SphereGeometry(0.035, 6, 6), new THREE.MeshBasicMaterial({ color: 0xd93025 }));
+    comb.position.set(cx, 0.24, -4.52);
+    farmDiorama.add(comb);
+  }
+  farmDiorama.visible = false;
+  group.add(farmDiorama);
+
+  // Blue feed/farm crate chain running from delivery truck to Chooks oven (visual vertical integration!)
+  const crateChain = [];
+  const chainMat = new THREE.MeshStandardMaterial({ color: 0x2e86de, roughness: 0.48 });
+  for (let i = 0; i < 6; i++) {
+    const cr = addWithFx(THREE, group, new THREE.BoxGeometry(0.50, 0.34, 0.42), chainMat, { outlineWidth: 0.007 });
+    cr.visible = false;
+    group.add(cr);
+    crateChain.push(cr);
+  }
+
+  // Bright Sunday daylight lighting (smoothly morphs to 4:30 PM golden hour via sunsetBlend!)
+  const hemi = new THREE.HemisphereLight(0xbbe0ff, 0xa89b78, 1.12);
+  const sunKey = new THREE.DirectionalLight(0xfff2d6, 2.35);
+  sunKey.position.set(10, 20, 8);
+  sunKey.castShadow = true;
+  sunKey.shadow.mapSize.set(1024, 1024);
+  sunKey.shadow.camera.near = 2;
+  sunKey.shadow.camera.far = 48;
+  sunKey.shadow.camera.left = -14;
+  sunKey.shadow.camera.right = 14;
+  sunKey.shadow.camera.top = 14;
+  sunKey.shadow.camera.bottom = -14;
+  const warmRim = new THREE.DirectionalLight(0xffcf70, 1.65);
+  warmRim.position.set(-10, 8, -10);
+  const fog = new THREE.Fog(0xb5d8fc, 22, 58);
+
+  const cNoonSkyH = new THREE.Color(0xbbe0ff);
+  const cNoonSkyG = new THREE.Color(0xa89b78);
+  const cGoldSkyH = new THREE.Color(0xffcfa0);
+  const cGoldSkyG = new THREE.Color(0x9c6548);
+  const cNoonKey = new THREE.Color(0xfff2d6);
+  const cGoldKey = new THREE.Color(0xffb466);
+  const cNoonRim = new THREE.Color(0xffcf70);
+  const cGoldRim = new THREE.Color(0xff8a2b);
+  const cNoonFog = new THREE.Color(0xb5d8fc);
+  const cGoldFog = new THREE.Color(0xd6906c);
+  const cNoonSun = new THREE.Color(0xfff8dc);
+  const cGoldSun = new THREE.Color(0xffaa44);
 
   return {
     group,
-    lighting: { hemi, moonKey, warmRim, fog: new THREE.Fog(0x232844, 18, 52) },
-    bannerMesh,
+    lighting: { hemi, moonKey: sunKey, warmRim, fog },
     ubosSign,
     heavyProps,
     truck,
-    shutter,
+    toldaPivot,
     andoksLight,
     chooksLight,
-    bulbMesh,
     stoolBlue,
     stoolRed,
-    lunchBag,
     ovenBackMat,
+    marinadeHero,
+    demoSauceCup,
+    crateChain,
+    farmDiorama,
+    clockGroup,
+    clockPivot,
+    wrapStation,
+    wrapFlapPivot,
+    wrapChicken,
+    boxTape,
+    era1Group,
+    e2Sign,
+    aBacking,
+    aSign,
+    aBody,
+    aCounter,
+    aTrim,
+    coals,
+    spitRod,
+    awning,
+    toldaMesh,
+    emptyApron,
+    menuSpread,
+    shareTray,
+    toldaDust,
+    eraFlash,
     update(t, opts = {}) {
       const {
-        rainIntensity = 0,
-        stormWind = 0,
+        sunsetBlend = 0, // 0 = bright noon, 1 = 4:30 PM golden hour
         smokeDriftNorth = false,
         carsActive = true,
-        shutterY = 3.7,
-        shutterTilt = 0,
-        bannerVisible = false,
-        bannerDrop = 1.0,
+        toldaTilt = 0,
+        toldaPitch = 0.35,
         ubosVisible = false,
         truckVisible = false,
         truckX = 5.6,
         heavyVisible = false,
         heavyLiftY = 0,
-        lunchBagVisible = false,
-        andoksFlicker = false,
         andoksDim = 1.0,
         chooksDim = 1.0,
         ovenOn = true,
-        wetShimmer = 0.16,
+        showSauceCompare = false,
+        showMarinadeGlow = false,
+        showCratePipeline = false,
+        showDelayClock = false,
+        wrapProgress = -1, // >=0 shows chicken going into box + flap folding
+        andoksEra = 3, // 1=humble wooden cart, 2=growing tin awning stall, 3=today's full stall
+        eraBounce = 1.0,
+        eraFlashAlpha = 0.0,
+        toldaJamBurst = 0.0,
+        sepiaBlend = 0,
+        showEmptyApron = false,
+        showMenuSpread = false,
+        showShareTray = false,
       } = opts;
 
-      bannerMesh.visible = bannerVisible;
-      bannerMesh.position.y = 2.75 + (1 - bannerDrop) * 0.65;
+      // Sky & lighting blend smoothly from scorching Sunday noon to golden hour!
+      const b = Math.max(0, Math.min(1, sunsetBlend));
+      const sp = Math.max(0, Math.min(1, sepiaBlend));
+      sky.goldMat.opacity = b;
+      sky.sepiaMat.opacity = sp * 0.88;
+      sky.sunGroup.position.set(16 - b * 4, 30 - b * 21.5, -34);
+      sky.sunCore.material.color.copy(cNoonSun).lerp(cGoldSun, b);
+      sky.sunHalo.material.opacity = 0.25 + b * 0.28;
+      sky.cloudMat.color.setHex(0xffffff).lerp(new THREE.Color(0xffcf9b), b);
+
+      for (const c of sky.clouds) {
+        const span = 88;
+        c.g.position.x = ((c.x0 + t * c.spd + span / 2) % span + span) % span - span / 2;
+      }
+
+      hemi.color.copy(cNoonSkyH).lerp(cGoldSkyH, b);
+      hemi.groundColor.copy(cNoonSkyG).lerp(cGoldSkyG, b);
+      hemi.intensity = 1.12 - b * 0.16;
+      sunKey.color.copy(cNoonKey).lerp(cGoldKey, b);
+      sunKey.intensity = 2.35 - b * 0.2;
+      sunKey.position.set(10 + b * 4, 20 - b * 11.5, 8 - b * 14);
+      warmRim.color.copy(cNoonRim).lerp(cGoldRim, b);
+      warmRim.intensity = 1.65 + b * 0.95;
+      fog.color.copy(cNoonFog).lerp(cGoldFog, b);
+      fog.near = 22 - b * 4;
+      fog.far = 58 - b * 6;
+
+      // Lamps & golden-hour festoon string bulbs softly warm up at sunset
+      for (const lm of lampMats) {
+        lm.color.setHex(b > 0.45 ? 0xffdb88 : 0xf4f4ec);
+      }
+      festoonMats.forEach((fm) => {
+        fm.color.setHex(b > 0.35 ? 0xffde7a : 0xf0eee6);
+      });
+      // Rising midday asphalt heat shimmer (fades peacefully into golden hour)
+      heatWaves.forEach((hw) => {
+        const life = (t * 0.55 + hw.ph) % 1;
+        hw.mesh.visible = b < 0.7;
+        hw.mesh.position.y = hw.y0 + life * 0.9;
+        hw.mesh.material.opacity = (1 - b) * (1 - life) * 0.085;
+      });
+      // Dim coals clearly when UBOS NA is hanging!
+      coals.material.color.setHex(ubosVisible ? 0x5c2c18 : 0xff5b1c);
+      // Tolda jam dust puff + era transition flash/bounce
+      toldaDust.visible = toldaJamBurst > 0.01;
+      toldaDust.material.opacity = toldaJamBurst * 0.55;
+      toldaDust.scale.setScalar(0.8 + (1 - toldaJamBurst) * 1.4);
+      eraFlash.visible = eraFlashAlpha > 0.01;
+      eraFlash.material.opacity = eraFlashAlpha * 0.42;
+
+      // Gentle canopy breeze sway
+      trees.forEach((cr, idx) => {
+        cr.rotation.z = Math.sin(t * 1.1 + idx * 1.4) * 0.022;
+      });
+
+      // Sunlit dust motes floating lazily
+      const mArr = moteGeo.attributes.position.array;
+      for (let i = 0; i < moteCount; i++) {
+        const sd = moteSeeds[i];
+        mArr[i * 3] = sd.x + Math.sin(t * 0.5 + sd.ph) * 0.6;
+        mArr[i * 3 + 1] = sd.y + Math.sin(t * 0.7 + sd.ph * 1.3) * 0.35;
+        mArr[i * 3 + 2] = sd.z + Math.cos(t * 0.45 + sd.ph) * 0.5;
+      }
+      moteGeo.attributes.position.needsUpdate = true;
+      moteMat.opacity = 0.35 + b * 0.35;
+
       ubosSign.visible = ubosVisible;
       truck.visible = truckVisible;
       truck.position.x = truckX;
       heavyProps.visible = heavyVisible;
       heavyProps.position.y = heavyLiftY;
-      lunchBag.visible = lunchBagVisible;
-      shutter.position.y = shutterY;
-      shutter.rotation.z = shutterTilt;
 
-      // Oven lighting ON/OFF state (Act 3 close & Act 4 cleanup)
-      ovenBackMat.emissiveIntensity = ovenOn ? 0.78 : 0.0;
+      demoSauceCup.visible = showSauceCompare;
+      if (showSauceCompare) {
+        demoSauceCup.rotation.y = t * 1.4;
+        demoSauceCup.position.y = 1.0 + Math.sin(t * 3.0) * 0.08;
+      }
+      marinadeHero.visible = showMarinadeGlow;
+      if (showMarinadeGlow) {
+        heroCk.rotation.y = t * 1.15;
+        const pulse = 1.0 + 0.08 * Math.sin(t * 6.0);
+        marinadeRing.scale.set(pulse, pulse, pulse);
+        marinadeRing.material.opacity = 0.45 + 0.3 * Math.sin(t * 6.0);
+        // Seasonings spiral inward from radius 1.15 -> 0.08 straight into the chicken!
+        for (const sb of spiceBits) {
+          const u = ((t * 0.65 + sb.phase) % 1);
+          const r = 1.18 * (1 - u * u);
+          const a = sb.angle + u * 1.4;
+          sb.mesh.position.set(
+            Math.cos(a) * r,
+            sb.elev * (1 - u) + Math.sin(u * Math.PI) * 0.08,
+            Math.sin(a) * r * 0.65,
+          );
+          const sScale = u < 0.85 ? 1.0 : (1 - u) / 0.15;
+          sb.mesh.scale.setScalar(Math.max(0.01, sScale));
+        }
+      }
+      farmDiorama.visible = showCratePipeline;
+      clockGroup.visible = showDelayClock;
+      if (showDelayClock) {
+        clockPivot.rotation.z = -t * 3.8;
+      }
+      wrapStation.visible = wrapProgress >= 0;
+      if (wrapProgress >= 0) {
+        const p = Math.max(0, Math.min(1, wrapProgress));
+        // Stage 1 (0..0.30): chicken hovers lifted from spit -> Stage 2 (0.30..0.60): lowers cleanly into box cavity!
+        const dropU = Math.max(0, Math.min(1, (p - 0.15) / 0.40));
+        const easeDrop = dropU * dropU * (3 - 2 * dropU);
+        wrapChicken.position.set(0, 0.48 - easeDrop * 0.30, 0.08 * (1 - easeDrop));
+        wrapChicken.visible = p < 0.78;
+        // Stage 3 (0.55..0.85): hinged brown wrapper flap folds smoothly shut over chicken!
+        const flapU = Math.max(0, Math.min(1, (p - 0.55) / 0.30));
+        const easeFlap = flapU * flapU * (3 - 2 * flapU);
+        wrapFlapPivot.rotation.x = -Math.PI * 0.84 + easeFlap * (Math.PI * 0.84);
+        // Stage 4 (0.85..1.0): crisp red sealing tape appears & box slides slightly forward!
+        boxTape.visible = p >= 0.85;
+        const slideU = Math.max(0, (p - 0.85) / 0.15);
+        wrapStation.position.set(0.05, 0.99, 0.86 + slideU * 0.18);
+      } else {
+        wrapStation.position.set(0.05, 0.99, 0.86);
+        boxTape.visible = false;
+      }
+      // 20-year Andok's history evolution (Era 1 humble pushcart -> Era 2 growing tin stall -> Era 3 today!)
+      const isEra1 = andoksEra === 1;
+      const isEra2 = andoksEra === 2;
+      const isEra3 = andoksEra >= 3;
+      era1Group.visible = isEra1;
+      aBody.visible = !isEra1;
+      aCounter.visible = !isEra1;
+      aTrim.visible = !isEra1;
+      coals.visible = !isEra1;
+      spitRod.visible = !isEra1;
+      andoksSpits.forEach((ck) => { ck.visible = !isEra1; });
+      stoolBlue.visible = !isEra1;
+      stoolRed.visible = !isEra1;
+      awning.visible = !isEra1;
+      e2Sign.visible = isEra2;
+      aBacking.visible = isEra3;
+      aSign.visible = isEra3;
+      subStrips.forEach((st) => { st.visible = isEra3; });
+      toldaPivot.visible = isEra3;
+      era1Group.scale.setScalar(isEra1 ? eraBounce : 1);
+      awning.scale.set(isEra2 ? eraBounce : 1, isEra2 ? eraBounce : 1, 1);
+      aBacking.scale.setScalar(isEra3 ? eraBounce : 1);
+      emptyApron.visible = showEmptyApron;
+      if (showEmptyApron) {
+        emptyApron.rotation.z = Math.sin(t * 2.2) * 0.08;
+      }
+      menuSpread.visible = showMenuSpread;
+      shareTray.visible = showShareTray;
+      crateChain.forEach((cr, i) => {
+        cr.visible = showCratePipeline;
+        if (showCratePipeline) {
+          const u = ((t * 0.42 + i / crateChain.length) % 1);
+          cr.position.set(
+            4.8 + (0.4 - 4.8) * u,
+            0.32 + Math.abs(Math.sin(u * Math.PI * 3)) * 0.14,
+            -3.72 + (-4.9 - -3.72) * u,
+          );
+          cr.rotation.y = u * 0.6;
+        }
+      });
+
+      toldaPivot.rotation.z = toldaTilt;
+      toldaPivot.rotation.x = toldaPitch;
+
+      ovenBackMat.emissiveIntensity = ovenOn ? 0.68 : 0.0;
       ovenBackMat.color.setHex(ovenOn ? 0xffc86b : 0x3b3f4a);
 
-      // Wet asphalt sign reflections shimmer softly in finale
-      refChooks.material.opacity = wetShimmer * chooksDim * (0.85 + 0.15 * Math.sin(t * 2.7));
-      refAndoks.material.opacity = wetShimmer * andoksDim * (0.85 + 0.15 * Math.sin(t * 3.1 + 1.2));
-
-      // Spin chickens continuously while oven is ON
       for (let i = 0; i < chooksSpits.length; i++) {
         chooksSpits[i].rotation.x = ovenOn ? t * 1.45 + i * 0.7 : i * 0.7;
       }
@@ -691,17 +1328,19 @@ export function createCornerHighwaySet(THREE) {
         andoksSpits[i].rotation.x = t * 1.15 + i * 0.6;
       }
 
-      // Passing traffic wrapping along [-28, +28]
-      for (const c of cars) {
-        c.mesh.visible = carsActive;
+      for (const v of vehicles) {
+        v.mesh.visible = carsActive;
         if (carsActive) {
           const span = 58;
-          let px = ((c.offset + t * c.speed + span / 2) % span + span) % span - span / 2;
-          c.mesh.position.set(px, 0, c.z);
+          const px = ((v.offset + t * v.speed + span / 2) % span + span) % span - span / 2;
+          v.mesh.position.set(px, 0, v.z);
+          if (v.mesh.userData.wheels) {
+            v.mesh.userData.wheels.forEach((wh) => { wh.rotation.y = -t * v.speed * 1.4; });
+          }
         }
       }
 
-      // Rising rotisserie smoke (drifts strongly north in Act 2!)
+      // Rising grill smoke drifting north toward Chooks-to-Go in Act 2
       for (let i = 0; i < smokePuffs.length; i++) {
         const life = ((t * 0.42 + i / smokePuffs.length) % 1);
         const p = smokePuffs[i];
@@ -715,62 +1354,27 @@ export function createCornerHighwaySet(THREE) {
         p.material.opacity = (1 - life) * (smokeDriftNorth ? 0.30 : 0.18);
       }
 
-      // Rain streaks
-      rainLines.visible = rainIntensity > 0.02;
-      if (rainLines.visible) {
-        rainMat.opacity = Math.min(0.68, 0.25 + rainIntensity * 0.45);
-        const slant = stormWind * 0.42;
-        const arr = rainGeo.attributes.position.array;
-        for (let i = 0; i < rainCount; i++) {
-          const sd = rainSeeds[i];
-          const py = ((sd.y - t * sd.spd) % 14 + 14) % 14;
-          const px = sd.x + ((t * stormWind * 4.5 + i) % 28 - 14) * 0.02;
-          const j = i * 6;
-          arr[j] = px;
-          arr[j + 1] = py;
-          arr[j + 2] = sd.z;
-          arr[j + 3] = px - slant;
-          arr[j + 4] = py - 0.65 - rainIntensity * 0.45;
-          arr[j + 5] = sd.z;
-        }
-        rainGeo.attributes.position.needsUpdate = true;
-      }
-
-      // Blowing storm leaves
-      for (const lf of leaves) {
-        lf.mesh.visible = stormWind > 0.4;
-        if (lf.mesh.visible) {
-          lf.mesh.position.set(
-            ((lf.seed + t * lf.spd) % 24) - 12,
-            lf.y + Math.sin(t * 4.2 + lf.seed) * 0.35,
-            lf.z,
-          );
-          lf.mesh.rotation.set(t * 3.1 + lf.seed, t * 2.4, t * 1.9);
-        }
-      }
-
-      // Flickering bulb in Act 4 closing night
-      const flk = andoksFlicker ? (Math.sin(t * 19.0) * Math.sin(t * 7.3) > -0.35 ? 1.0 : 0.25) : 1.0;
-      andoksLight.intensity = 6.2 * andoksDim * flk;
-      bulbMesh.material.color.setHex(flk > 0.5 ? 0xffd56a : 0x5c4a22);
-      chooksLight.intensity = 6.5 * chooksDim;
+      andoksLight.intensity = (2.8 + b * 2.4) * andoksDim;
+      chooksLight.intensity = (3.0 + b * 2.4) * chooksDim;
     },
   };
 }
 
 /**
- * Cozy modest Filipino home kitchen / dining room (for Act 1 flashback & Act 2 cold sauce lid).
+ * Cozy modest Filipino home kitchen / dining room (warm daylight coffee table + late-afternoon rinsed sauce lid).
  */
 export function createHomeKitchenSet(THREE) {
   const group = new THREE.Group();
 
-  const floorMat = new THREE.MeshStandardMaterial({ color: 0xc8bcaa, roughness: 0.58 });
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), floorMat);
+  const floor = new THREE.Mesh(
+    new THREE.PlaneGeometry(14, 14),
+    new THREE.MeshStandardMaterial({ color: 0xd1c4b2, roughness: 0.58 }),
+  );
   floor.rotation.x = -Math.PI / 2;
   floor.receiveShadow = true;
   group.add(floor);
 
-  const wallMat = new THREE.MeshStandardMaterial({ color: 0xe8dcc8, roughness: 0.88 });
+  const wallMat = new THREE.MeshStandardMaterial({ color: 0xf2e8d6, roughness: 0.88 });
   for (const [w, h, x, z, ry] of [
     [12, 5.5, 0, -3.5, 0],
     [12, 5.5, -5.0, 0, Math.PI / 2],
@@ -784,87 +1388,110 @@ export function createHomeKitchenSet(THREE) {
     group.add(wall);
   }
 
-  // Night window with soft indigo glow
-  const winPane = new THREE.Mesh(new THREE.PlaneGeometry(1.7, 1.3), new THREE.MeshBasicMaterial({ color: 0x203152 }));
+  // Bright sunlit window (switches warmly in late afternoon)
+  const winMat = new THREE.MeshBasicMaterial({ color: 0xbde0ff });
+  const winPane = new THREE.Mesh(new THREE.PlaneGeometry(1.8, 1.35), winMat);
   winPane.position.set(-1.3, 2.25, -3.45);
   group.add(winPane);
-  const winFrame = addWithFx(THREE, group, new THREE.BoxGeometry(1.85, 0.08, 0.08), new THREE.MeshStandardMaterial({ color: 0x5c3e26 }), { outlineWidth: 0.005 });
-  winFrame.position.set(-1.3, 1.6, -3.42);
+  const winFrame = addWithFx(THREE, group, new THREE.BoxGeometry(1.95, 0.08, 0.08), new THREE.MeshStandardMaterial({ color: 0x6b472b }), { outlineWidth: 0.005 });
+  winFrame.position.set(-1.3, 1.58, -3.42);
 
-  // Wooden dining table at center
-  const woodMat = new THREE.MeshStandardMaterial({ color: 0x6f4a2c, roughness: 0.72 });
-  const tableTop = addWithFx(THREE, group, new THREE.BoxGeometry(2.1, 0.08, 1.15), woodMat, { outlineWidth: 0.01 });
+  // Wooden dining table at center + two simple chairs matching sitting positions
+  const woodMat = new THREE.MeshStandardMaterial({ color: 0x7c5432, roughness: 0.7 });
+  const tableTop = addWithFx(THREE, group, new THREE.BoxGeometry(1.75, 0.08, 1.05), woodMat, { outlineWidth: 0.01 });
   tableTop.position.set(0, 0.78, 0);
-  for (const lx of [-0.9, 0.9]) {
-    for (const lz of [-0.45, 0.45]) {
+  for (const lx of [-0.72, 0.72]) {
+    for (const lz of [-0.4, 0.4]) {
       const leg = addWithFx(THREE, group, new THREE.BoxGeometry(0.09, 0.78, 0.09), woodMat, { outlineWidth: 0.005 });
       leg.position.set(lx, 0.39, lz);
     }
   }
+  // Wooden dining chairs facing table at x = +-1.15
+  for (const cx of [-1.15, 1.15]) {
+    const stool = makePlasticStool(THREE, 0x6b472b);
+    stool.position.set(cx, 0, 0.05);
+    group.add(stool);
+  }
 
-  // Water glass on table (Act 1 emotional anchor!) with visible translucent water fill
-  const glass = addWithFx(
-    THREE,
-    group,
-    new THREE.CylinderGeometry(0.06, 0.048, 0.18, 16),
-    new THREE.MeshPhysicalMaterial({ color: 0xdff2ff, transparent: true, opacity: 0.42, roughness: 0.06, depthWrite: false }),
-    { outlineWidth: 0.004 },
-  );
-  glass.position.set(-0.28, 0.91, 0.12);
-  group.add(glass);
-  const water = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.052, 0.044, 0.12, 14),
-    new THREE.MeshBasicMaterial({ color: 0x6ec6ff, transparent: true, opacity: 0.65 }),
-  );
-  water.position.set(-0.28, 0.885, 0.12);
-  group.add(water);
+  // Two ceramic coffee mugs + Nanay's recovery medicine bottle, hospital bill & Lead's contract!
+  const mugMat = new THREE.MeshStandardMaterial({ color: 0xf7f5f0, roughness: 0.28 });
+  const coffeeMat = new THREE.MeshBasicMaterial({ color: 0x422414 });
+  for (const mx of [-0.42, 0.42]) {
+    const mug = addWithFx(THREE, group, new THREE.CylinderGeometry(0.055, 0.048, 0.11, 14), mugMat, { outlineWidth: 0.004 });
+    mug.position.set(mx, 0.875, 0.06);
+    const cof = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.048, 0.015, 12), coffeeMat);
+    cof.position.set(mx, 0.922, 0.06);
+    group.add(cof);
+  }
+  // Medicine pill bottle + orange cap + folded hospital receipt
+  const medBottle = addWithFx(THREE, group, new THREE.CylinderGeometry(0.036, 0.036, 0.11, 12), new THREE.MeshStandardMaterial({ color: 0xf5f5f5, roughness: 0.25 }), { outlineWidth: 0.003 });
+  medBottle.position.set(0.08, 0.875, -0.22);
+  const medCap = new THREE.Mesh(new THREE.CylinderGeometry(0.038, 0.038, 0.025, 12), new THREE.MeshStandardMaterial({ color: 0xf0651c, roughness: 0.4 }));
+  medCap.position.set(0.08, 0.94, -0.22);
+  group.add(medCap);
+  // Lead's promotion contract paper + yellow pen
+  const contract = addWithFx(THREE, group, new THREE.BoxGeometry(0.26, 0.01, 0.34), new THREE.MeshStandardMaterial({ color: 0xfffef8, roughness: 0.72 }), { outlineWidth: 0.003 });
+  contract.position.set(-0.18, 0.826, 0.12);
+  contract.rotation.y = 0.2;
+  const pen = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.009, 0.16, 8), new THREE.MeshStandardMaterial({ color: 0xf4c42e, roughness: 0.35 }));
+  pen.rotation.z = Math.PI / 2;
+  pen.position.set(-0.08, 0.838, 0.16);
+  group.add(pen);
 
-  // Kitchen sink counter (Act 2 ending: cold sauce lid left on the edge!)
-  const sinkCounter = addWithFx(THREE, group, new THREE.BoxGeometry(2.4, 0.88, 0.8), new THREE.MeshStandardMaterial({ color: 0xbcb3a4, roughness: 0.7 }), { outlineWidth: 0.01 });
+  // Detailed Kitchen Sink Counter (basin, curved chrome faucet, sponge, empty plate, rinsed sauce lid!)
+  const sinkCounter = addWithFx(THREE, group, new THREE.BoxGeometry(2.4, 0.88, 0.8), new THREE.MeshStandardMaterial({ color: 0xc8bfb2, roughness: 0.68 }), { outlineWidth: 0.01 });
   sinkCounter.position.set(2.2, 0.44, -2.5);
+  const basin = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.04, 0.52), new THREE.MeshStandardMaterial({ color: 0x8b95a5, metalness: 0.72, roughness: 0.25 }));
+  basin.position.set(2.25, 0.882, -2.5);
+  group.add(basin);
+  const faucetPipe = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.34, 8), new THREE.MeshStandardMaterial({ color: 0xd0d7e2, metalness: 0.9, roughness: 0.2 }));
+  faucetPipe.position.set(2.25, 1.05, -2.74);
+  group.add(faucetPipe);
+  const faucetSpout = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.04, 0.22), new THREE.MeshStandardMaterial({ color: 0xd0d7e2, metalness: 0.9, roughness: 0.2 }));
+  faucetSpout.position.set(2.25, 1.21, -2.64);
+  group.add(faucetSpout);
+  const sponge = addWithFx(THREE, group, new THREE.BoxGeometry(0.14, 0.06, 0.09), new THREE.MeshStandardMaterial({ color: 0xf4c42e, roughness: 0.9 }), { outlineWidth: 0.003 });
+  sponge.position.set(2.85, 0.91, -2.35);
+  const emptyPlate = addWithFx(THREE, group, new THREE.CylinderGeometry(0.15, 0.12, 0.025, 16), new THREE.MeshStandardMaterial({ color: 0xfcfcfc, roughness: 0.22 }), { outlineWidth: 0.004 });
+  emptyPlate.position.set(1.30, 0.90, -2.42);
   const sauceLid = addWithFx(
     THREE,
     group,
     new THREE.CylinderGeometry(0.095, 0.095, 0.03, 14),
-    new THREE.MeshStandardMaterial({ color: 0xf4f4f6, roughness: 0.35 }),
+    new THREE.MeshStandardMaterial({ color: 0xf8f8fa, roughness: 0.3 }),
     { outlineWidth: 0.004 },
   );
-  sauceLid.position.set(1.55, 0.90, -2.18);
+  sauceLid.position.set(1.62, 0.90, -2.18);
   group.add(sauceLid);
 
-  // Hanging warm bulb
-  const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.09, 10, 10), new THREE.MeshBasicMaterial({ color: 0xffdf9e }));
-  bulb.position.set(0, 3.1, 0);
-  group.add(bulb);
-  const kLight = new THREE.PointLight(0xffcb80, 5.2, 14, 1.3);
-  kLight.position.set(0, 2.85, 0.35);
+  const kLight = new THREE.PointLight(0xffe6b8, 4.4, 15, 1.3);
+  kLight.position.set(0, 2.85, 0.65);
   group.add(kLight);
+  const hemi = new THREE.HemisphereLight(0xd9ecff, 0x806a52, 0.95);
 
-  const hemi = new THREE.HemisphereLight(0xaab8d8, 0x624e3c, 0.78);
   return {
     group,
     sauceLid,
-    glass,
-    lighting: { hemi, kLight, fog: new THREE.Fog(0x282636, 12, 30) },
+    winMat,
+    lighting: { hemi, kLight, fog: new THREE.Fog(0xd4c8b8, 12, 32) },
   };
 }
 
 /**
- * Warm golden-amber Childhood Payday Memory Vignette (Act 2: 169.70 - 184.46s).
- * Clear visual shift from cool night highway so viewers read it instantly as a nostalgic memory.
+ * Warm golden-amber Childhood Memory Vignette (Act 2: 68.50 - 74.09s).
  */
 export function createMemorySet(THREE) {
   const group = new THREE.Group();
 
   const floor = new THREE.Mesh(
     new THREE.PlaneGeometry(14, 14),
-    new THREE.MeshStandardMaterial({ color: 0xb98d59, roughness: 0.7 }),
+    new THREE.MeshStandardMaterial({ color: 0xc4955e, roughness: 0.7 }),
   );
   floor.rotation.x = -Math.PI / 2;
   floor.receiveShadow = true;
   group.add(floor);
 
-  const wallMat = new THREE.MeshStandardMaterial({ color: 0xe6c38d, roughness: 0.9 });
+  const wallMat = new THREE.MeshStandardMaterial({ color: 0xebcb94, roughness: 0.9 });
   for (const [w, h, x, z, ry] of [
     [12, 5.5, 0, -2.8, 0],
     [12, 5.5, -5.0, 0, Math.PI / 2],
@@ -878,44 +1505,45 @@ export function createMemorySet(THREE) {
     group.add(wall);
   }
 
-  // Warm wooden front door framed with soft golden evening glow
-  const door = addWithFx(
-    THREE,
-    group,
-    new THREE.BoxGeometry(1.25, 2.35, 0.1),
-    new THREE.MeshStandardMaterial({ color: 0x6f4324, roughness: 0.65 }),
-    { outlineWidth: 0.01 },
-  );
-  door.position.set(0, 1.175, -2.72);
-  const knob = new THREE.Mesh(
-    new THREE.SphereGeometry(0.055, 10, 10),
-    new THREE.MeshStandardMaterial({ color: 0xe0b44e, metalness: 0.85, roughness: 0.25 }),
-  );
-  knob.position.set(0.45, 1.05, -2.63);
-  group.add(knob);
-
-  // Small low mat where kids wait eagerly for Tatay's payday brown bag
   const mat = new THREE.Mesh(
     new THREE.BoxGeometry(1.9, 0.04, 1.25),
-    new THREE.MeshStandardMaterial({ color: 0x9c422c, roughness: 0.92 }),
+    new THREE.MeshStandardMaterial({ color: 0xa8482f, roughness: 0.92 }),
   );
   mat.position.set(0, 0.02, -0.5);
   mat.receiveShadow = true;
   group.add(mat);
 
-  const glow = new THREE.PointLight(0xffcb6e, 6.4, 16, 1.2);
+  // Small shared steaming sauce bowl in front of childhood Lead & sibling
+  const bowl = addWithFx(THREE, group, new THREE.CylinderGeometry(0.16, 0.12, 0.12, 16), new THREE.MeshStandardMaterial({ color: 0xfcfcfc, roughness: 0.25 }), { outlineWidth: 0.005 });
+  bowl.position.set(0, 0.09, -0.2);
+  const gravy = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.02, 16), new THREE.MeshStandardMaterial({ color: 0x5c3014, roughness: 0.2 }));
+  gravy.position.set(0, 0.15, -0.2);
+  group.add(gravy);
+  const memSteam = [];
+  for (let i = 0; i < 4; i++) {
+    const sp = new THREE.Mesh(
+      new THREE.SphereGeometry(0.035, 8, 8),
+      new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.38, depthWrite: false }),
+    );
+    sp.position.set((i - 1.5) * 0.04, 0.22 + i * 0.07, -0.2);
+    group.add(sp);
+    memSteam.push(sp);
+  }
+
+  const glow = new THREE.PointLight(0xffcb6e, 6.2, 16, 1.2);
   glow.position.set(0, 2.8, 0.8);
   group.add(glow);
-  const hemi = new THREE.HemisphereLight(0xffe1ad, 0x805530, 0.92);
+  const hemi = new THREE.HemisphereLight(0xffe1ad, 0x805530, 0.95);
 
   return {
     group,
-    lighting: { hemi, glow, fog: new THREE.Fog(0x7c5838, 12, 28) },
+    memSteam,
+    lighting: { hemi, glow, fog: new THREE.Fog(0xa87846, 12, 28) },
   };
 }
 
 /**
- * Diegetic 3D storybook explainer cards appearing cleanly during business-insight beats.
+ * Diegetic 3D storybook explainer cards matched verbatim to storytelling-v6 script.
  */
 export function createExplainerBoards(THREE) {
   const group = new THREE.Group();
@@ -971,39 +1599,27 @@ export function createExplainerBoards(THREE) {
   }
 
   const hotelling = makeCard(
-    "HOTELLING'S LAW",
-    ['Retail Clustering sa Kanto', 'Napatunayang may bumibili', 'Mas ligtas lumapit kaysa lumayo'],
+    'RETAIL CLUSTERING',
+    ['Malakas na ang isang kanto', 'Karaniwang tumatapat ang kalaban', 'Mas ligtas sumunod kaysa magsimula'],
     '#FFC627',
     '#1B2440',
   );
   const flavors = makeCard(
     'DALAWANG TIMPLA',
-    ["Andok's (1980s): Klasikong sarsa", 'Chooks-to-Go: Marinated sa loob', 'Mabilisang hapunan kahit walang sauce'],
+    ["Andok's (Dekada 80): Klasikong sarsa", 'Chooks-to-Go: Timpla sa loob ng karne', 'Mabilisang ulam kahit walang sauce'],
     '#FF8A2B',
     '#241B35',
   );
   const vertical = makeCard(
     'VERTICAL INTEGRATION',
-    ['Patuka  ->  Farm', '->  Processing  ->  Oven', 'Tuloy-tuloy kahit may shortage'],
+    ['Pagkain ng manok  ->  Pagpapalaki', '->  Truck  ->  Oven', 'Tuloy-tuloy kahit may shortage'],
     '#66D9E8',
     '#142B36',
-  );
-  const menuLoad = makeCard(
-    'MENU & OPERASYON',
-    ['Chooks-to-Go: Compact, manok focus', "Andok's: Liempo, manok, ulam ng pamilya", 'Mas malawak = mas mabigat ang ligpit'],
-    '#F4C42E',
-    '#321B22',
-  );
-  const twoMoments = makeCard(
-    'HINDI IISANG ORAS',
-    ['Chooks-to-Go: Weekday rush dinner', "Andok's: Weekend salu-salo & alaala", 'Parehong panalo sa mesa ng Pinoy'],
-    '#FFE26A',
-    '#1F2D28',
   );
 
   return {
     group,
-    cards: { hotelling, flavors, vertical, menuLoad, twoMoments },
+    cards: { hotelling, flavors, vertical },
     hideAll() {
       Object.values(this.cards).forEach((c) => { c.visible = false; });
     },
