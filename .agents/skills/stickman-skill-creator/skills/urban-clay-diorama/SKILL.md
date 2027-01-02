@@ -12,7 +12,11 @@ description: >-
 
 ## Standalone workflow
 
-Treat the reference images, library, adapters and evaluation files as optional. Reconstruct the figure from the proportions below using rounded meshes with broad bevels, soft matte diffuse surfaces, a sculpted wedge nose, glossy oval eyes and separate four-finger hands. Parent controls at real pivots (`hips -> spine -> chest -> neck -> head`, arms on `chest`). Pose eyes and brows before the action, lock feet under load and align palms to the object. Frame a foreground edge, a readable action plane and a lived-in background. Check the silhouette, catchlights, grip clearance, grounding and joint deltas across time. Evaluate each pose from absolute seconds and compare repeated seeks.
+Reference images and adapters are optional for reconstruction; use the production gate below for playable scenes, even when library or eval files are unavailable. Reconstruct the figure from the proportions below using rounded meshes with broad bevels, soft matte diffuse surfaces, a sculpted wedge nose, glossy oval eyes and separate four-finger hands. Parent controls at real pivots (`hips -> spine -> chest -> neck -> head`, arms on `chest`). Pose eyes and brows before the action, lock feet under load and align palms to the object. Frame a foreground edge, a readable action plane and a lived-in background. Check the silhouette, catchlights, grip clearance, grounding and joint deltas across time. Evaluate each pose from absolute seconds and compare repeated seeks.
+
+## First-pass production gate
+
+For a playable production, apply [first-pass direction and acceptance](./references/first-pass-direction.md) before handoff. Plan a meaningful visual change every 1–3 seconds in the first 10 seconds, then roughly every 2–4 seconds through the opening minute; don't cut mechanically or break an intentional evidence or emotional hold. Vary camera scale/side and character action based on the story. Build and inspect the opening as a vertical slice, fix defects internally, and carry the same standard through the rest. Prefer the shared motion library and run the reusable [opening review helper](./lib/opening-review.mjs) or equivalent actual-scene checks; inspect a contact sheet, transient action bursts and uninterrupted phone-size playback. Passing numbers alone is not visual approval. Preserve narration/timing and captions.
 
 ## Visual Identity
 - **Optional references:** `stickman-skill-creator/artifacts/references/us1-ref/contact_sheet.png` and `stickman-skill-creator/artifacts/references/us2-ref/contact_sheet.png`

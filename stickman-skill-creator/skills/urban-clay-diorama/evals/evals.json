@@ -78,6 +78,12 @@
       "type": "node",
       "description": "Automated check of motion joint deltas, walk/run cycles, sit/supine grounding, hand-to-prop contact, reverse-seek determinism, chest split, grips, lookAtWorld, headTilt, gaze aliases, auto-talk, tears, and sleep preset.",
       "script": "evals/motion_check.mjs"
+    },
+    {
+      "id": "first-pass-opening-review",
+      "type": "node",
+      "description": "Camera state, locked holds, sustained freezes, repeat seeks, shot coverage, and explicit action check reporting.",
+      "script": "evals/opening_review_check.mjs"
     }
   ]
 }

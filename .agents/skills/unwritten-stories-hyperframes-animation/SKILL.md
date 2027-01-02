@@ -31,3 +31,7 @@ If available, consult the field guide and copy the [worksheet](../../../channels
 Deliver a reproducible episode composition, seek tests, contact evidence and motion previews. Fix physical failures and preview/export differences before full delivery. Serve local audio/video review pages over an HTTP Range-capable (`206 Partial Content`) server so timeline seeking works reliably instead of plain `python -m http.server`.
 
 When available, apply the [channel handoff rules](../../../channels/unwritten-stories/skills/unwritten-stories-quality-review/handoffs.md).
+
+## Opening quality gate
+
+Before handing back a playable clay episode, apply the shared [first-pass direction and acceptance](../../../stickman-skill-creator/skills/urban-clay-diorama/references/first-pass-direction.md) to the opening minute and repeat the same visual quality standard throughout. Correct staging, camera, movement, legibility and continuity defects internally before the first handoff. The pacing targets are visual storytelling guides, not instructions to retime narration or force hard cuts.
