@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What If You Could Borrow Anyone’s Talent? | Unwritten Stories</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../_silent-preview/player.css">
+<script type="importmap">{"imports":{"three":"../../../channels/unwritten-stories/node_modules/three/build/three.module.js","three/addons/":"../../../channels/unwritten-stories/node_modules/three/examples/jsm/"}}</script>
+<style>
+  #status{font-size:12px;color:#d2d2d2;white-space:nowrap}
+  main:fullscreen{background:#10141b}
+  main:fullscreen canvas{height:100vh}
+  @media(max-width:420px){#status{display:none}nav{gap:6px;padding:8px}#clock{font-size:11px}}
+</style>
+</head>
+<body>
+<main data-composition-id="what-if-borrow-talent" data-width="1920" data-height="1080" data-start="0">
+  <canvas width="1920" height="1080" aria-label="What If You Could Borrow Anyone’s Talent? silent animation"></canvas>
+</main>
+<nav aria-label="Playback">
+<button id="play" type="button">Play</button>
+<input id="seek" aria-label="Seek" type="range" min="0" max="1" step=".01" value="0">
+<output id="clock" for="seek">0:00</output>
+<span id="status" aria-live="polite">Provisional · Silent</span>
+</nav>
+<script type="module" src="./player.js"></script>
+</body>
+</html>

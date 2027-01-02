@@ -1,0 +1,8248 @@
+{
+  "schemaVersion": 1,
+  "title": "What If You Could Send 3 Texts to Yesterday?",
+  "status": "provisional_board_no_audio",
+  "wpm": 165,
+  "wordCount": 1082,
+  "durationSec": 393.454545,
+  "shotCount": 167,
+  "cycleEndsSec": [
+    105.090909,
+    198.545455,
+    292.0,
+    393.454545
+  ],
+  "messages": {
+    "1": "Buy red suitcase at library auction before noon. Keep receipt.",
+    "2": "Send Noah for suitcase. Meet collector downtown before eleven today.",
+    "3": "Skip auction. Ignore both texts. Walk Noah to his interview."
+  },
+  "shots": [
+    {
+      "id": "S001",
+      "cycle": 1,
+      "location": "K",
+      "action": "due",
+      "text": "By midnight, you need twelve hundred dollars.",
+      "wordRange": [
+        0,
+        7
+      ],
+      "startSec": 0.0,
+      "endSec": 2.545455,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 55,
+        "focus": "notice",
+        "variant": 0,
+        "direction": "Push toward red $1,200 rent notice beside $40 bank display; worried You reaches toward it."
+      },
+      "staging": "Push toward red $1,200 rent notice beside $40 bank display; worried You reaches toward it.",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [],
+          "remaining": 3,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [],
+          "remaining": 3,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S001_DUE",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S002",
+      "cycle": 1,
+      "location": "K",
+      "action": "phone",
+      "text": "Your phone offers three messages to yesterday.",
+      "wordRange": [
+        7,
+        14
+      ],
+      "startSec": 2.545455,
+      "endSec": 5.090909,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 60,
+        "focus": "phone",
+        "variant": 1,
+        "direction": "Rack from You’s raised eyebrows to the screen reading SEND TO YESTERDAY / 3."
+      },
+      "staging": "Rack from You’s raised eyebrows to the screen reading SEND TO YESTERDAY / 3.",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [],
+          "remaining": 3,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [],
+          "remaining": 3,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S002_PHONE",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S003",
+      "cycle": 1,
+      "location": "K",
+      "action": "send",
+      "text": "You press SEND.",
+      "wordRange": [
+        14,
+        17
+      ],
+      "startSec": 5.090909,
+      "endSec": 6.181818,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 70,
+        "focus": "phone",
+        "variant": 2,
+        "direction": "Hand descends toward gold SEND control; first opening beat shows slot 1 committing."
+      },
+      "staging": "Hand descends toward gold SEND control; first opening beat shows slot 1 committing.",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [],
+          "remaining": 3,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [
+            1
+          ],
+          "remaining": 2,
+          "bankBalance": 12000,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": "SEND_1_COLD_OPEN"
+      },
+      "audio": {
+        "cueId": "FX_S003_SEND",
+        "placeholder": true
+      },
+      "transition": "matched-action continuation"
+    },
+    {
+      "id": "S004",
+      "cycle": 1,
+      "location": "K",
+      "action": "rewind",
+      "text": "The clock flickers.",
+      "wordRange": [
+        17,
+        20
+      ],
+      "startSec": 6.181818,
+      "endSec": 7.272727,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 45,
+        "focus": "clock",
+        "variant": 3,
+        "direction": "Clock hand jumps backward under a cool light flicker; frame direction stays stable."
+      },
+      "staging": "Clock hand jumps backward under a cool light flicker; frame direction stays stable.",
+      "emotion": "surprised",
+      "economy": {
+        "before": {
+          "sent": [
+            1
+          ],
+          "remaining": 2,
+          "bankBalance": 12000,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [
+            1
+          ],
+          "remaining": 2,
+          "bankBalance": 12000,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S004_REWIND",
+        "placeholder": true
+      },
+      "transition": "matched-action continuation"
+    },
+    {
+      "id": "S005",
+      "cycle": 1,
+      "location": "K",
+      "action": "cash",
+      "text": "Twelve thousand dollars lands in your account.",
+      "wordRange": [
+        20,
+        27
+      ],
+      "startSec": 7.272727,
+      "endSec": 9.818182,
+      "camera": {
+        "mode": "LOCKED_EVIDENCE",
+        "lensMm": 65,
+        "focus": "phone",
+        "variant": 4,
+        "direction": "Matched phone angle: display changes from $40 to $12,000 while You watches."
+      },
+      "staging": "Matched phone angle: display changes from $40 to $12,000 while You watches.",
+      "emotion": "surprised",
+      "economy": {
+        "before": {
+          "sent": [
+            1
+          ],
+          "remaining": 2,
+          "bankBalance": 12000,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [
+            1
+          ],
+          "remaining": 2,
+          "bankBalance": 12000,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S005_CASH",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S006",
+      "cycle": 1,
+      "location": "K",
+      "action": "shock",
+      "text": "But your phone displays a yellow warning.",
+      "wordRange": [
+        27,
+        34
+      ],
+      "startSec": 9.818182,
+      "endSec": 12.363636,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 65,
+        "focus": "hero",
+        "variant": 0,
+        "direction": "head pulls back; eyebrows rise; look at source"
+      },
+      "staging": "head pulls back; eyebrows rise; look at source",
+      "emotion": "surprised",
+      "economy": {
+        "before": {
+          "sent": [
+            1
+          ],
+          "remaining": 2,
+          "bankBalance": 12000,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [
+            1
+          ],
+          "remaining": 2,
+          "bankBalance": 12000,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S006_SHOCK",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S007",
+      "cycle": 1,
+      "location": "K",
+      "action": "slots",
+      "text": "There are only two messages left.",
+      "wordRange": [
+        34,
+        40
+      ],
+      "startSec": 12.363636,
+      "endSec": 14.545455,
+      "camera": {
+        "mode": "LOCKED_EVIDENCE",
+        "lensMm": 60,
+        "focus": "phone",
+        "variant": 1,
+        "direction": "three persistent message slots display state"
+      },
+      "staging": "three persistent message slots display state",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [
+            1
+          ],
+          "remaining": 2,
+          "bankBalance": 12000,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [
+            1
+          ],
+          "remaining": 2,
+          "bankBalance": 12000,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S007_SLOTS",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S008",
+      "cycle": 1,
+      "location": "K",
+      "action": "rewind",
+      "text": "Ten minutes earlier, your life looks different.",
+      "wordRange": [
+        40,
+        47
+      ],
+      "startSec": 14.545455,
+      "endSec": 17.090909,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 45,
+        "focus": "clock",
+        "variant": 2,
+        "direction": "light flicker; clock reverses and match-cut context"
+      },
+      "staging": "light flicker; clock reverses and match-cut context",
+      "emotion": "surprised",
+      "economy": {
+        "before": {
+          "sent": [
+            1
+          ],
+          "remaining": 2,
+          "bankBalance": 12000,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [],
+          "remaining": 3,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": "REWIND_TO_BEFORE_SEND"
+      },
+      "audio": {
+        "cueId": "FX_S008_REWIND",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S009",
+      "cycle": 1,
+      "location": "K",
+      "action": "due",
+      "text": "A rent notice sits beside two cold cups.",
+      "wordRange": [
+        47,
+        55
+      ],
+      "startSec": 17.090909,
+      "endSec": 20.0,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 55,
+        "focus": "notice",
+        "variant": 3,
+        "direction": "rub notice / check deadline"
+      },
+      "staging": "rub notice / check deadline",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [],
+          "remaining": 3,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [],
+          "remaining": 3,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S009_DUE",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S010",
+      "cycle": 1,
+      "location": "K",
+      "action": "wallet",
+      "text": "Your bank account contains forty dollars.",
+      "wordRange": [
+        55,
+        61
+      ],
+      "startSec": 20.0,
+      "endSec": 22.181818,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 65,
+        "focus": "wallet",
+        "variant": 4,
+        "direction": "open almost empty wallet; lower head"
+      },
+      "staging": "open almost empty wallet; lower head",
+      "emotion": "sad",
+      "economy": {
+        "before": {
+          "sent": [],
+          "remaining": 3,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [],
+          "remaining": 3,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S010_WALLET",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S011",
+      "cycle": 1,
+      "location": "K",
+      "action": "bill",
+      "text": "You rub the red payment deadline with your thumb.",
+      "wordRange": [
+        61,
+        70
+      ],
+      "startSec": 22.181818,
+      "endSec": 25.454545,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 55,
+        "focus": "notice",
+        "variant": 0,
+        "direction": "finger holds notice while paper tilts"
+      },
+      "staging": "finger holds notice while paper tilts",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [],
+          "remaining": 3,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [],
+          "remaining": 3,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S011_BILL",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S012",
+      "cycle": 1,
+      "location": "K",
+      "action": "brother",
+      "text": "Your brother Noah stands beside the kitchen table.",
+      "wordRange": [
+        70,
+        78
+      ],
+      "startSec": 25.454545,
+      "endSec": 28.363636,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 40,
+        "focus": "noah",
+        "variant": 1,
+        "direction": "Noah approaches or gestures toward brother"
+      },
+      "staging": "Noah approaches or gestures toward brother",
+      "emotion": "neutral",
+      "economy": {
+        "before": {
+          "sent": [],
+          "remaining": 3,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [],
+          "remaining": 3,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S012_BROTHER",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S013",
+      "cycle": 1,
+      "location": "K",
+      "action": "interview",
+      "text": "He polishes his work shoes.",
+      "wordRange": [
+        78,
+        83
+      ],
+      "startSec": 28.363636,
+      "endSec": 30.181818,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 48,
+        "focus": "letter",
+        "variant": 2,
+        "direction": "interview folder or offer revealed with actor"
+      },
+      "staging": "interview folder or offer revealed with actor",
+      "emotion": "happy",
+      "economy": {
+        "before": {
+          "sent": [],
+          "remaining": 3,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [],
+          "remaining": 3,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S013_INTERVIEW",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S014",
+      "cycle": 1,
+      "location": "K",
+      "action": "talk",
+      "text": "Yesterday was his first engineering apprenticeship interview.",
+      "wordRange": [
+        83,
+        90
+      ],
+      "startSec": 30.181818,
+      "endSec": 32.727273,
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lensMm": 50,
+        "focus": "two",
+        "variant": 3,
+        "direction": "perform conversational hand and head gesture"
+      },
+      "staging": "perform conversational hand and head gesture",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [],
+          "remaining": 3,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [],
+          "remaining": 3,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S014_TALK",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S015",
+      "cycle": 1,
+      "location": "K",
+      "action": "photo",
+      "text": "You have been looking after him since Dad died.",
+      "wordRange": [
+        90,
+        99
+      ],
+      "startSec": 32.727273,
+      "endSec": 36.0,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 55,
+        "focus": "photo",
+        "variant": 4,
+        "direction": "photo in foreground; pause and look at familiar faces"
+      },
+      "staging": "photo in foreground; pause and look at familiar faces",
+      "emotion": "sad",
+      "economy": {
+        "before": {
+          "sent": [],
+          "remaining": 3,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [],
+          "remaining": 3,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S015_PHOTO",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S016",
+      "cycle": 1,
+      "location": "K",
+      "action": "photo",
+      "text": "A photograph of both of you sits above the kettle.",
+      "wordRange": [
+        99,
+        109
+      ],
+      "startSec": 36.0,
+      "endSec": 39.636364,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 55,
+        "focus": "photo",
+        "variant": 0,
+        "direction": "photo in foreground; pause and look at familiar faces"
+      },
+      "staging": "photo in foreground; pause and look at familiar faces",
+      "emotion": "sad",
+      "economy": {
+        "before": {
+          "sent": [],
+          "remaining": 3,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [],
+          "remaining": 3,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S016_PHOTO",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S017",
+      "cycle": 1,
+      "location": "K",
+      "action": "talk",
+      "text": "\"We'll figure something out,\" you tell him.",
+      "wordRange": [
+        109,
+        116
+      ],
+      "startSec": 39.636364,
+      "endSec": 42.181818,
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lensMm": 50,
+        "focus": "two",
+        "variant": 1,
+        "direction": "perform conversational hand and head gesture"
+      },
+      "staging": "perform conversational hand and head gesture",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [],
+          "remaining": 3,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [],
+          "remaining": 3,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S017_TALK",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S018",
+      "cycle": 1,
+      "location": "K",
+      "action": "alarm",
+      "text": "He leaves for work.",
+      "wordRange": [
+        116,
+        120
+      ],
+      "startSec": 42.181818,
+      "endSec": 43.636364,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 35,
+        "focus": "door",
+        "variant": 2,
+        "direction": "exit threshold; rack from actor to open door"
+      },
+      "staging": "exit threshold; rack from actor to open door",
+      "emotion": "neutral",
+      "economy": {
+        "before": {
+          "sent": [],
+          "remaining": 3,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [],
+          "remaining": 3,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S018_ALARM",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S019",
+      "cycle": 1,
+      "location": "K",
+      "action": "phone",
+      "text": "You reach for your phone.",
+      "wordRange": [
+        120,
+        125
+      ],
+      "startSec": 43.636364,
+      "endSec": 45.454545,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 60,
+        "focus": "phone",
+        "variant": 3,
+        "direction": "raise or inspect phone; gaze follows screen"
+      },
+      "staging": "raise or inspect phone; gaze follows screen",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [],
+          "remaining": 3,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [],
+          "remaining": 3,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S019_PHONE",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S020",
+      "cycle": 1,
+      "location": "K",
+      "action": "alert",
+      "text": "An app appears without you installing it.",
+      "wordRange": [
+        125,
+        132
+      ],
+      "startSec": 45.454545,
+      "endSec": 48.0,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 55,
+        "focus": "phone",
+        "variant": 4,
+        "direction": "screen wakes; shoulders tense; attention turns"
+      },
+      "staging": "screen wakes; shoulders tense; attention turns",
+      "emotion": "surprised",
+      "economy": {
+        "before": {
+          "sent": [],
+          "remaining": 3,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [],
+          "remaining": 3,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S020_ALERT",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S021",
+      "cycle": 1,
+      "location": "K",
+      "action": "slots",
+      "text": "Three messages.",
+      "wordRange": [
+        132,
+        134
+      ],
+      "startSec": 48.0,
+      "endSec": 48.727273,
+      "camera": {
+        "mode": "LOCKED_EVIDENCE",
+        "lensMm": 60,
+        "focus": "phone",
+        "variant": 0,
+        "direction": "three persistent message slots display state"
+      },
+      "staging": "three persistent message slots display state",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [],
+          "remaining": 3,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [],
+          "remaining": 3,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S021_SLOTS",
+        "placeholder": true
+      },
+      "transition": "matched-action continuation"
+    },
+    {
+      "id": "S022",
+      "cycle": 1,
+      "location": "K",
+      "action": "calendar",
+      "text": "Each arrives on your own phone yesterday morning.",
+      "wordRange": [
+        134,
+        142
+      ],
+      "startSec": 48.727273,
+      "endSec": 51.636364,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 65,
+        "focus": "phone",
+        "variant": 1,
+        "direction": "calendar date flips to yesterday, inbox remains"
+      },
+      "staging": "calendar date flips to yesterday, inbox remains",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [],
+          "remaining": 3,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [],
+          "remaining": 3,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S022_CALENDAR",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S023",
+      "cycle": 1,
+      "location": "K",
+      "action": "words",
+      "text": "Exactly ten words in each.",
+      "wordRange": [
+        142,
+        147
+      ],
+      "startSec": 51.636364,
+      "endSec": 53.454545,
+      "camera": {
+        "mode": "LOCKED_EVIDENCE",
+        "lensMm": 70,
+        "focus": "phone",
+        "variant": 2,
+        "direction": "ten word count highlights as text completes"
+      },
+      "staging": "ten word count highlights as text completes",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [],
+          "remaining": 3,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [],
+          "remaining": 3,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S023_WORDS",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S024",
+      "cycle": 1,
+      "location": "K",
+      "action": "recall",
+      "text": "You remember the original yesterday, even after it changes.",
+      "wordRange": [
+        147,
+        156
+      ],
+      "startSec": 53.454545,
+      "endSec": 56.727273,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 55,
+        "focus": "hero",
+        "variant": 3,
+        "direction": "head turns as two timeline experiences overlap"
+      },
+      "staging": "head turns as two timeline experiences overlap",
+      "emotion": "sad",
+      "economy": {
+        "before": {
+          "sent": [],
+          "remaining": 3,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [],
+          "remaining": 3,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S024_RECALL",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S025",
+      "cycle": 1,
+      "location": "K",
+      "action": "slots",
+      "text": "All three messages remain in the recipient's inbox.",
+      "wordRange": [
+        156,
+        164
+      ],
+      "startSec": 56.727273,
+      "endSec": 59.636364,
+      "camera": {
+        "mode": "LOCKED_EVIDENCE",
+        "lensMm": 60,
+        "focus": "phone",
+        "variant": 4,
+        "direction": "three persistent message slots display state"
+      },
+      "staging": "three persistent message slots display state",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [],
+          "remaining": 3,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [],
+          "remaining": 3,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S025_SLOTS",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S026",
+      "cycle": 1,
+      "location": "K",
+      "action": "warn",
+      "text": "Once the counter reaches zero, you cannot change anything again.",
+      "wordRange": [
+        164,
+        174
+      ],
+      "startSec": 59.636364,
+      "endSec": 63.272727,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 55,
+        "focus": "phone",
+        "variant": 0,
+        "direction": "read permanent limit or consequential warning"
+      },
+      "staging": "read permanent limit or consequential warning",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [],
+          "remaining": 3,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [],
+          "remaining": 3,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S026_WARN",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S027",
+      "cycle": 1,
+      "location": "K",
+      "action": "news",
+      "text": "Then you scroll past a local news story.",
+      "wordRange": [
+        174,
+        182
+      ],
+      "startSec": 63.272727,
+      "endSec": 66.181818,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 65,
+        "focus": "phone",
+        "variant": 1,
+        "direction": "article and red suitcase photo scroll into view"
+      },
+      "staging": "article and red suitcase photo scroll into view",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [],
+          "remaining": 3,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [],
+          "remaining": 3,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S027_NEWS",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S028",
+      "cycle": 1,
+      "location": "L",
+      "action": "case",
+      "text": "A red suitcase was sold at the library auction yesterday.",
+      "wordRange": [
+        182,
+        192
+      ],
+      "startSec": 66.181818,
+      "endSec": 69.818182,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 45,
+        "focus": "case",
+        "variant": 2,
+        "direction": "red suitcase physical reveal or transfer"
+      },
+      "staging": "red suitcase physical reveal or transfer",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [],
+          "remaining": 3,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [],
+          "remaining": 3,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S028_CASE",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S029",
+      "cycle": 1,
+      "location": "L",
+      "action": "stamp",
+      "text": "Inside it was a rare stamp collection.",
+      "wordRange": [
+        192,
+        199
+      ],
+      "startSec": 69.818182,
+      "endSec": 72.363636,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 60,
+        "focus": "stamp",
+        "variant": 3,
+        "direction": "latch opens; stamp collection visible in physical case"
+      },
+      "staging": "latch opens; stamp collection visible in physical case",
+      "emotion": "surprised",
+      "economy": {
+        "before": {
+          "sent": [],
+          "remaining": 3,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [],
+          "remaining": 3,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S029_STAMP",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S030",
+      "cycle": 1,
+      "location": "S",
+      "action": "receipt",
+      "text": "A dealer paid twelve thousand dollars for it.",
+      "wordRange": [
+        199,
+        207
+      ],
+      "startSec": 72.363636,
+      "endSec": 75.272727,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 55,
+        "focus": "receipt",
+        "variant": 4,
+        "direction": "transaction receipt held in foreground"
+      },
+      "staging": "transaction receipt held in foreground",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [],
+          "remaining": 3,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [],
+          "remaining": 3,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S030_RECEIPT",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S031",
+      "cycle": 1,
+      "location": "K",
+      "action": "thought",
+      "text": "You look at the auction time.",
+      "wordRange": [
+        207,
+        213
+      ],
+      "startSec": 75.272727,
+      "endSec": 77.454545,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 60,
+        "focus": "hero",
+        "variant": 0,
+        "direction": "eyes track receipt then app; lips tighten"
+      },
+      "staging": "eyes track receipt then app; lips tighten",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [],
+          "remaining": 3,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [],
+          "remaining": 3,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S031_THOUGHT",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S032",
+      "cycle": 1,
+      "location": "K",
+      "action": "type",
+      "text": "You type your first instruction.",
+      "wordRange": [
+        213,
+        218
+      ],
+      "startSec": 77.454545,
+      "endSec": 79.272727,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 65,
+        "focus": "phone",
+        "variant": 1,
+        "direction": "thumb types into phone, posture leans in"
+      },
+      "staging": "thumb types into phone, posture leans in",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [],
+          "remaining": 3,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [],
+          "remaining": 3,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S032_TYPE",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S033",
+      "cycle": 1,
+      "location": "K",
+      "action": "msg1",
+      "text": "\"Buy red suitcase at library auction before noon. Keep receipt.\"",
+      "wordRange": [
+        218,
+        228
+      ],
+      "startSec": 79.272727,
+      "endSec": 82.909091,
+      "camera": {
+        "mode": "LOCKED_EVIDENCE",
+        "lensMm": 65,
+        "focus": "phone",
+        "variant": 2,
+        "direction": "first complete instruction rests on physical screen"
+      },
+      "staging": "first complete instruction rests on physical screen",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [],
+          "remaining": 3,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [],
+          "remaining": 3,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S033_MSG1",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S034",
+      "cycle": 1,
+      "location": "K",
+      "action": "send",
+      "text": "Ten words.",
+      "wordRange": [
+        228,
+        230
+      ],
+      "startSec": 82.909091,
+      "endSec": 83.636364,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 70,
+        "focus": "phone",
+        "variant": 3,
+        "direction": "thumb taps send arrow and stays at edge"
+      },
+      "staging": "thumb taps send arrow and stays at edge",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [],
+          "remaining": 3,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [],
+          "remaining": 3,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S034_SEND",
+        "placeholder": true
+      },
+      "transition": "matched-action continuation"
+    },
+    {
+      "id": "S035",
+      "cycle": 1,
+      "location": "K",
+      "action": "rewind",
+      "text": "You press the arrow.",
+      "wordRange": [
+        230,
+        234
+      ],
+      "startSec": 83.636364,
+      "endSec": 85.090909,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 45,
+        "focus": "clock",
+        "variant": 4,
+        "direction": "light flicker; clock reverses and match-cut context"
+      },
+      "staging": "light flicker; clock reverses and match-cut context",
+      "emotion": "surprised",
+      "economy": {
+        "before": {
+          "sent": [],
+          "remaining": 3,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [
+            1
+          ],
+          "remaining": 2,
+          "bankBalance": 12000,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": "REPLAY_SEND_1_SAME_TRANSACTION"
+      },
+      "audio": {
+        "cueId": "FX_S035_REWIND",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S036",
+      "cycle": 1,
+      "location": "K",
+      "action": "cash",
+      "text": "Your forty dollars becomes twelve thousand.",
+      "wordRange": [
+        234,
+        240
+      ],
+      "startSec": 85.090909,
+      "endSec": 87.272727,
+      "camera": {
+        "mode": "LOCKED_EVIDENCE",
+        "lensMm": 65,
+        "focus": "phone",
+        "variant": 0,
+        "direction": "Match the opening receipt exactly: same first message transaction, not another send."
+      },
+      "staging": "Match the opening receipt exactly: same first message transaction, not another send.",
+      "emotion": "surprised",
+      "economy": {
+        "before": {
+          "sent": [
+            1
+          ],
+          "remaining": 2,
+          "bankBalance": 12000,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [
+            1
+          ],
+          "remaining": 2,
+          "bankBalance": 12000,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S036_CASH",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S037",
+      "cycle": 1,
+      "location": "K",
+      "action": "slots",
+      "text": "Two messages left.",
+      "wordRange": [
+        240,
+        243
+      ],
+      "startSec": 87.272727,
+      "endSec": 88.363636,
+      "camera": {
+        "mode": "LOCKED_EVIDENCE",
+        "lensMm": 60,
+        "focus": "phone",
+        "variant": 1,
+        "direction": "Three-slot receipt with first slot darkened and count 2."
+      },
+      "staging": "Three-slot receipt with first slot darkened and count 2.",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [
+            1
+          ],
+          "remaining": 2,
+          "bankBalance": 12000,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [
+            1
+          ],
+          "remaining": 2,
+          "bankBalance": 12000,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S037_SLOTS",
+        "placeholder": true
+      },
+      "transition": "matched-action continuation"
+    },
+    {
+      "id": "S038",
+      "cycle": 1,
+      "location": "K",
+      "action": "photo",
+      "text": "And you now have two versions of yesterday in your head.",
+      "wordRange": [
+        243,
+        254
+      ],
+      "startSec": 88.363636,
+      "endSec": 92.363636,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 55,
+        "focus": "photo",
+        "variant": 2,
+        "direction": "photo in foreground; pause and look at familiar faces"
+      },
+      "staging": "photo in foreground; pause and look at familiar faces",
+      "emotion": "sad",
+      "economy": {
+        "before": {
+          "sent": [
+            1
+          ],
+          "remaining": 2,
+          "bankBalance": 12000,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [
+            1
+          ],
+          "remaining": 2,
+          "bankBalance": 12000,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S038_PHOTO",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S039",
+      "cycle": 1,
+      "location": "L",
+      "action": "case",
+      "text": "In the new one, the red suitcase is yours.",
+      "wordRange": [
+        254,
+        263
+      ],
+      "startSec": 92.363636,
+      "endSec": 95.636364,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 45,
+        "focus": "case",
+        "variant": 3,
+        "direction": "red suitcase physical reveal or transfer"
+      },
+      "staging": "red suitcase physical reveal or transfer",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [
+            1
+          ],
+          "remaining": 2,
+          "bankBalance": 12000,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [
+            1
+          ],
+          "remaining": 2,
+          "bankBalance": 12000,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S039_CASE",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S040",
+      "cycle": 1,
+      "location": "K",
+      "action": "cash",
+      "text": "You have enough money for ten months of rent.",
+      "wordRange": [
+        263,
+        272
+      ],
+      "startSec": 95.636364,
+      "endSec": 98.909091,
+      "camera": {
+        "mode": "LOCKED_EVIDENCE",
+        "lensMm": 65,
+        "focus": "phone",
+        "variant": 4,
+        "direction": "bank balance visible; hand tightens on phone"
+      },
+      "staging": "bank balance visible; hand tightens on phone",
+      "emotion": "surprised",
+      "economy": {
+        "before": {
+          "sent": [
+            1
+          ],
+          "remaining": 2,
+          "bankBalance": 12000,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [
+            1
+          ],
+          "remaining": 2,
+          "bankBalance": 12000,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S040_CASH",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S041",
+      "cycle": 1,
+      "location": "K",
+      "action": "alert",
+      "text": "Then the dealer's receipt catches your eye.",
+      "wordRange": [
+        272,
+        279
+      ],
+      "startSec": 98.909091,
+      "endSec": 101.454545,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 55,
+        "focus": "phone",
+        "variant": 0,
+        "direction": "screen wakes; shoulders tense; attention turns"
+      },
+      "staging": "screen wakes; shoulders tense; attention turns",
+      "emotion": "surprised",
+      "economy": {
+        "before": {
+          "sent": [
+            1
+          ],
+          "remaining": 2,
+          "bankBalance": 12000,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [
+            1
+          ],
+          "remaining": 2,
+          "bankBalance": 12000,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S041_ALERT",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S042",
+      "cycle": 1,
+      "location": "S",
+      "action": "bonus",
+      "text": "One line says you could have earned six thousand more.",
+      "wordRange": [
+        279,
+        289
+      ],
+      "startSec": 101.454545,
+      "endSec": 105.090909,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 55,
+        "focus": "receipt",
+        "variant": 1,
+        "direction": "dealer premium deadline on receipt"
+      },
+      "staging": "dealer premium deadline on receipt",
+      "emotion": "surprised",
+      "economy": {
+        "before": {
+          "sent": [
+            1
+          ],
+          "remaining": 2,
+          "bankBalance": 12000,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [
+            1
+          ],
+          "remaining": 2,
+          "bankBalance": 12000,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S042_BONUS",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S043",
+      "cycle": 2,
+      "location": "S",
+      "action": "bonus",
+      "text": "The collector had offered eighteen thousand dollars before eleven.",
+      "wordRange": [
+        289,
+        298
+      ],
+      "startSec": 105.090909,
+      "endSec": 108.363636,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 55,
+        "focus": "receipt",
+        "variant": 2,
+        "direction": "dealer premium deadline on receipt"
+      },
+      "staging": "dealer premium deadline on receipt",
+      "emotion": "surprised",
+      "economy": {
+        "before": {
+          "sent": [
+            1
+          ],
+          "remaining": 2,
+          "bankBalance": 12000,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [
+            1
+          ],
+          "remaining": 2,
+          "bankBalance": 12000,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S043_BONUS",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S044",
+      "cycle": 2,
+      "location": "S",
+      "action": "clock",
+      "text": "You had arrived after the deadline.",
+      "wordRange": [
+        298,
+        304
+      ],
+      "startSec": 108.363636,
+      "endSec": 110.545455,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 55,
+        "focus": "clock",
+        "variant": 3,
+        "direction": "tilt or rack focus toward actual time"
+      },
+      "staging": "tilt or rack focus toward actual time",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [
+            1
+          ],
+          "remaining": 2,
+          "bankBalance": 12000,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [
+            1
+          ],
+          "remaining": 2,
+          "bankBalance": 12000,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S044_CLOCK",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S045",
+      "cycle": 2,
+      "location": "Y",
+      "action": "walk",
+      "text": "You remember walking Noah to his interview first.",
+      "wordRange": [
+        304,
+        312
+      ],
+      "startSec": 110.545455,
+      "endSec": 113.454545,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 35,
+        "focus": "two",
+        "variant": 4,
+        "direction": "brothers move side by side with linked eyelines"
+      },
+      "staging": "brothers move side by side with linked eyelines",
+      "emotion": "neutral",
+      "economy": {
+        "before": {
+          "sent": [
+            1
+          ],
+          "remaining": 2,
+          "bankBalance": 12000,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [
+            1
+          ],
+          "remaining": 2,
+          "bankBalance": 12000,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S045_WALK",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S046",
+      "cycle": 2,
+      "location": "L",
+      "action": "queue",
+      "text": "By the time you reach the library, it is almost noon.",
+      "wordRange": [
+        312,
+        323
+      ],
+      "startSec": 113.454545,
+      "endSec": 117.454545,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 36,
+        "focus": "case",
+        "variant": 0,
+        "direction": "walk toward auction counter; wait behind marker"
+      },
+      "staging": "walk toward auction counter; wait behind marker",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [
+            1
+          ],
+          "remaining": 2,
+          "bankBalance": 12000,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [
+            1
+          ],
+          "remaining": 2,
+          "bankBalance": 12000,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S046_QUEUE",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S047",
+      "cycle": 2,
+      "location": "L",
+      "action": "case",
+      "text": "You buy the suitcase using your last forty dollars.",
+      "wordRange": [
+        323,
+        332
+      ],
+      "startSec": 117.454545,
+      "endSec": 120.727273,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 45,
+        "focus": "case",
+        "variant": 1,
+        "direction": "red suitcase physical reveal or transfer"
+      },
+      "staging": "red suitcase physical reveal or transfer",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [
+            1
+          ],
+          "remaining": 2,
+          "bankBalance": 12000,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [
+            1
+          ],
+          "remaining": 2,
+          "bankBalance": 12000,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S047_CASE",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S048",
+      "cycle": 2,
+      "location": "S",
+      "action": "pay",
+      "text": "The collector pays you twelve thousand anyway.",
+      "wordRange": [
+        332,
+        339
+      ],
+      "startSec": 120.727273,
+      "endSec": 123.272727,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 45,
+        "focus": "receipt",
+        "variant": 2,
+        "direction": "collector pays; visible suitcase and cash receipt"
+      },
+      "staging": "collector pays; visible suitcase and cash receipt",
+      "emotion": "happy",
+      "economy": {
+        "before": {
+          "sent": [
+            1
+          ],
+          "remaining": 2,
+          "bankBalance": 12000,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [
+            1
+          ],
+          "remaining": 2,
+          "bankBalance": 12000,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S048_PAY",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S049",
+      "cycle": 2,
+      "location": "K",
+      "action": "cash",
+      "text": "You could leave the timeline alone.",
+      "wordRange": [
+        339,
+        345
+      ],
+      "startSec": 123.272727,
+      "endSec": 125.454545,
+      "camera": {
+        "mode": "LOCKED_EVIDENCE",
+        "lensMm": 65,
+        "focus": "phone",
+        "variant": 3,
+        "direction": "bank balance visible; hand tightens on phone"
+      },
+      "staging": "bank balance visible; hand tightens on phone",
+      "emotion": "surprised",
+      "economy": {
+        "before": {
+          "sent": [
+            1
+          ],
+          "remaining": 2,
+          "bankBalance": 12000,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [
+            1
+          ],
+          "remaining": 2,
+          "bankBalance": 12000,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S049_CASH",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S050",
+      "cycle": 2,
+      "location": "K",
+      "action": "dream",
+      "text": "You could cover rent for ten months.",
+      "wordRange": [
+        345,
+        352
+      ],
+      "startSec": 125.454545,
+      "endSec": 128.0,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 55,
+        "focus": "hero",
+        "variant": 4,
+        "direction": "look toward unpaid notice and imagined balance"
+      },
+      "staging": "look toward unpaid notice and imagined balance",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [
+            1
+          ],
+          "remaining": 2,
+          "bankBalance": 12000,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [
+            1
+          ],
+          "remaining": 2,
+          "bankBalance": 12000,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S050_DREAM",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S051",
+      "cycle": 2,
+      "location": "K",
+      "action": "thought",
+      "text": "But you keep staring at that extra six thousand.",
+      "wordRange": [
+        352,
+        361
+      ],
+      "startSec": 128.0,
+      "endSec": 131.272727,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 60,
+        "focus": "hero",
+        "variant": 0,
+        "direction": "eyes track receipt then app; lips tighten"
+      },
+      "staging": "eyes track receipt then app; lips tighten",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [
+            1
+          ],
+          "remaining": 2,
+          "bankBalance": 12000,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [
+            1
+          ],
+          "remaining": 2,
+          "bankBalance": 12000,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S051_THOUGHT",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S052",
+      "cycle": 2,
+      "location": "K",
+      "action": "text",
+      "text": "You could send Noah with your remaining forty dollars.",
+      "wordRange": [
+        361,
+        370
+      ],
+      "startSec": 131.272727,
+      "endSec": 134.545455,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 60,
+        "focus": "phone",
+        "variant": 1,
+        "direction": "new text composed; glance toward Noah"
+      },
+      "staging": "new text composed; glance toward Noah",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [
+            1
+          ],
+          "remaining": 2,
+          "bankBalance": 12000,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [
+            1
+          ],
+          "remaining": 2,
+          "bankBalance": 12000,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S052_TEXT",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S053",
+      "cycle": 2,
+      "location": "K",
+      "action": "clock",
+      "text": "That would leave you free to meet the collector downtown.",
+      "wordRange": [
+        370,
+        380
+      ],
+      "startSec": 134.545455,
+      "endSec": 138.181818,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 55,
+        "focus": "clock",
+        "variant": 2,
+        "direction": "tilt or rack focus toward actual time"
+      },
+      "staging": "tilt or rack focus toward actual time",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [
+            1
+          ],
+          "remaining": 2,
+          "bankBalance": 12000,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [
+            1
+          ],
+          "remaining": 2,
+          "bankBalance": 12000,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S053_CLOCK",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S054",
+      "cycle": 2,
+      "location": "K",
+      "action": "msg2",
+      "text": "\"Send Noah for suitcase. Meet collector downtown before eleven today.\"",
+      "wordRange": [
+        380,
+        390
+      ],
+      "startSec": 138.181818,
+      "endSec": 141.818182,
+      "camera": {
+        "mode": "LOCKED_EVIDENCE",
+        "lensMm": 65,
+        "focus": "phone",
+        "variant": 3,
+        "direction": "second complete instruction rests on physical screen"
+      },
+      "staging": "second complete instruction rests on physical screen",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [
+            1
+          ],
+          "remaining": 2,
+          "bankBalance": 12000,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [
+            1
+          ],
+          "remaining": 2,
+          "bankBalance": 12000,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S054_MSG2",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S055",
+      "cycle": 2,
+      "location": "K",
+      "action": "send",
+      "text": "You send your second text.",
+      "wordRange": [
+        390,
+        395
+      ],
+      "startSec": 141.818182,
+      "endSec": 143.636364,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 70,
+        "focus": "phone",
+        "variant": 4,
+        "direction": "thumb taps send arrow and stays at edge"
+      },
+      "staging": "thumb taps send arrow and stays at edge",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [
+            1
+          ],
+          "remaining": 2,
+          "bankBalance": 12000,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "event": "SEND_2"
+      },
+      "audio": {
+        "cueId": "FX_S055_SEND",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S056",
+      "cycle": 2,
+      "location": "K",
+      "action": "rewind",
+      "text": "The kitchen lights flicker.",
+      "wordRange": [
+        395,
+        399
+      ],
+      "startSec": 143.636364,
+      "endSec": 145.090909,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 45,
+        "focus": "clock",
+        "variant": 0,
+        "direction": "light flicker; clock reverses and match-cut context"
+      },
+      "staging": "light flicker; clock reverses and match-cut context",
+      "emotion": "surprised",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "after": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S056_REWIND",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S057",
+      "cycle": 2,
+      "location": "K",
+      "action": "cash",
+      "text": "Your bank account jumps to eighteen thousand dollars.",
+      "wordRange": [
+        399,
+        407
+      ],
+      "startSec": 145.090909,
+      "endSec": 148.0,
+      "camera": {
+        "mode": "LOCKED_EVIDENCE",
+        "lensMm": 65,
+        "focus": "phone",
+        "variant": 1,
+        "direction": "Cash receipt becomes $18,000 with two slots marked sent, one open."
+      },
+      "staging": "Cash receipt becomes $18,000 with two slots marked sent, one open.",
+      "emotion": "surprised",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "after": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S057_CASH",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S058",
+      "cycle": 2,
+      "location": "K",
+      "action": "slots",
+      "text": "One message remaining.",
+      "wordRange": [
+        407,
+        410
+      ],
+      "startSec": 148.0,
+      "endSec": 149.090909,
+      "camera": {
+        "mode": "LOCKED_EVIDENCE",
+        "lensMm": 60,
+        "focus": "phone",
+        "variant": 2,
+        "direction": "three persistent message slots display state"
+      },
+      "staging": "three persistent message slots display state",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "after": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S058_SLOTS",
+        "placeholder": true
+      },
+      "transition": "matched-action continuation"
+    },
+    {
+      "id": "S059",
+      "cycle": 2,
+      "location": "K",
+      "action": "happy",
+      "text": "You laugh so loudly you spill your drink.",
+      "wordRange": [
+        410,
+        418
+      ],
+      "startSec": 149.090909,
+      "endSec": 152.0,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 50,
+        "focus": "table",
+        "variant": 3,
+        "direction": "You throws shoulders back, knocks mug sideways; visible small tea spill on table."
+      },
+      "staging": "You throws shoulders back, knocks mug sideways; visible small tea spill on table.",
+      "emotion": "happy",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "after": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S059_HAPPY",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S060",
+      "cycle": 2,
+      "location": "K",
+      "action": "mop",
+      "text": "You wipe the table with your sleeve.",
+      "wordRange": [
+        418,
+        425
+      ],
+      "startSec": 152.0,
+      "endSec": 154.545455,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 45,
+        "focus": "table",
+        "variant": 4,
+        "direction": "sleeve or hand sweeps table then movement slows"
+      },
+      "staging": "sleeve or hand sweeps table then movement slows",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "after": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S060_MOP",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S061",
+      "cycle": 2,
+      "location": "K",
+      "action": "call",
+      "text": "You call Noah to tell him the news.",
+      "wordRange": [
+        425,
+        433
+      ],
+      "startSec": 154.545455,
+      "endSec": 157.454545,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 50,
+        "focus": "phone",
+        "variant": 0,
+        "direction": "phone rings in right hand; attention waits"
+      },
+      "staging": "phone rings in right hand; attention waits",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "after": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S061_CALL",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S062",
+      "cycle": 2,
+      "location": "K",
+      "action": "call",
+      "text": "His phone goes straight to voicemail.",
+      "wordRange": [
+        433,
+        439
+      ],
+      "startSec": 157.454545,
+      "endSec": 159.636364,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 50,
+        "focus": "phone",
+        "variant": 1,
+        "direction": "phone rings in right hand; attention waits"
+      },
+      "staging": "phone rings in right hand; attention waits",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "after": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S062_CALL",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S063",
+      "cycle": 2,
+      "location": "K",
+      "action": "clock",
+      "text": "You try again.",
+      "wordRange": [
+        439,
+        442
+      ],
+      "startSec": 159.636364,
+      "endSec": 160.727273,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 55,
+        "focus": "clock",
+        "variant": 2,
+        "direction": "tilt or rack focus toward actual time"
+      },
+      "staging": "tilt or rack focus toward actual time",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "after": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S063_CLOCK",
+        "placeholder": true
+      },
+      "transition": "matched-action continuation"
+    },
+    {
+      "id": "S064",
+      "cycle": 2,
+      "location": "K",
+      "action": "empty",
+      "text": "His chair is empty.",
+      "wordRange": [
+        442,
+        446
+      ],
+      "startSec": 160.727273,
+      "endSec": 162.181818,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 40,
+        "focus": "noah",
+        "variant": 3,
+        "direction": "Empty chair and untouched mug in foreground; You checks door."
+      },
+      "staging": "Empty chair and untouched mug in foreground; You checks door.",
+      "emotion": "sad",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "after": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S064_EMPTY",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S065",
+      "cycle": 2,
+      "location": "K",
+      "action": "worried",
+      "text": "His shoes are gone.",
+      "wordRange": [
+        446,
+        450
+      ],
+      "startSec": 162.181818,
+      "endSec": 163.636364,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 60,
+        "focus": "door",
+        "variant": 4,
+        "direction": "Shoe rack empty at the door; You’s phone held at waist."
+      },
+      "staging": "Shoe rack empty at the door; You’s phone held at waist.",
+      "emotion": "sad",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "after": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S065_WORRIED",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S066",
+      "cycle": 2,
+      "location": "K",
+      "action": "alert",
+      "text": "A message arrives from an unfamiliar number.",
+      "wordRange": [
+        450,
+        457
+      ],
+      "startSec": 163.636364,
+      "endSec": 166.181818,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 55,
+        "focus": "phone",
+        "variant": 0,
+        "direction": "screen wakes; shoulders tense; attention turns"
+      },
+      "staging": "screen wakes; shoulders tense; attention turns",
+      "emotion": "surprised",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "after": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S066_ALERT",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S067",
+      "cycle": 2,
+      "location": "K",
+      "action": "hospital",
+      "text": "A picture shows a hospital wristband.",
+      "wordRange": [
+        457,
+        463
+      ],
+      "startSec": 166.181818,
+      "endSec": 168.363636,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 65,
+        "focus": "phone",
+        "variant": 1,
+        "direction": "Screen shows pale wristband and HOSPITAL; frame includes You’s frozen face."
+      },
+      "staging": "Screen shows pale wristband and HOSPITAL; frame includes You’s frozen face.",
+      "emotion": "surprised",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "after": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S067_HOSPITAL",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S068",
+      "cycle": 2,
+      "location": "H",
+      "action": "bed",
+      "text": "You find your brother in a hospital bed.",
+      "wordRange": [
+        463,
+        471
+      ],
+      "startSec": 168.363636,
+      "endSec": 171.272727,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 40,
+        "focus": "noah",
+        "variant": 2,
+        "direction": "Wide clinical room: Noah with arm sling beside bed; You enters foreground."
+      },
+      "staging": "Wide clinical room: Noah with arm sling beside bed; You enters foreground.",
+      "emotion": "sad",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "after": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S068_BED",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S069",
+      "cycle": 2,
+      "location": "H",
+      "action": "bandage",
+      "text": "A bandage wraps around his arm.",
+      "wordRange": [
+        471,
+        477
+      ],
+      "startSec": 171.272727,
+      "endSec": 173.454545,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 70,
+        "focus": "noah",
+        "variant": 3,
+        "direction": "bandage revealed from Noah’s shoulder to wrist"
+      },
+      "staging": "bandage revealed from Noah’s shoulder to wrist",
+      "emotion": "sad",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "after": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S069_BANDAGE",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S070",
+      "cycle": 2,
+      "location": "H",
+      "action": "interview",
+      "text": "His interview suit hangs from a chair.",
+      "wordRange": [
+        477,
+        484
+      ],
+      "startSec": 173.454545,
+      "endSec": 176.0,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 48,
+        "focus": "letter",
+        "variant": 4,
+        "direction": "Rack from blazer draped over hospital chair to folded interview appointment."
+      },
+      "staging": "Rack from blazer draped over hospital chair to folded interview appointment.",
+      "emotion": "happy",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "after": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S070_INTERVIEW",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S071",
+      "cycle": 2,
+      "location": "H",
+      "action": "talk",
+      "text": "\"What happened?\" you ask.",
+      "wordRange": [
+        484,
+        488
+      ],
+      "startSec": 176.0,
+      "endSec": 177.454545,
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lensMm": 50,
+        "focus": "two",
+        "variant": 0,
+        "direction": "perform conversational hand and head gesture"
+      },
+      "staging": "perform conversational hand and head gesture",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "after": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S071_TALK",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S072",
+      "cycle": 2,
+      "location": "H",
+      "action": "talk",
+      "text": "Noah looks at you.",
+      "wordRange": [
+        488,
+        492
+      ],
+      "startSec": 177.454545,
+      "endSec": 178.909091,
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lensMm": 50,
+        "focus": "noah",
+        "variant": 1,
+        "direction": "Reverse from You’s shoulder; Noah turns his eyes before speaking."
+      },
+      "staging": "Reverse from You’s shoulder; Noah turns his eyes before speaking.",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "after": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S072_TALK",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S073",
+      "cycle": 2,
+      "location": "H",
+      "action": "say",
+      "text": "\"I was getting your suitcase.\"",
+      "wordRange": [
+        492,
+        497
+      ],
+      "startSec": 178.909091,
+      "endSec": 180.727273,
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lensMm": 58,
+        "focus": "noah",
+        "variant": 2,
+        "direction": "Noah addresses protagonist, restrained head and hand movement"
+      },
+      "staging": "Noah addresses protagonist, restrained head and hand movement",
+      "emotion": "sad",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "after": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S073_SAY",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S074",
+      "cycle": 2,
+      "location": "Y",
+      "action": "rain",
+      "text": "He had taken his bicycle in the rain.",
+      "wordRange": [
+        497,
+        505
+      ],
+      "startSec": 180.727273,
+      "endSec": 183.636364,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 35,
+        "focus": "bike",
+        "variant": 3,
+        "direction": "Noah bicycle flashback; wet driveway and wheels in motion, no crash depiction."
+      },
+      "staging": "Noah bicycle flashback; wet driveway and wheels in motion, no crash depiction.",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "after": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S074_RAIN",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S075",
+      "cycle": 2,
+      "location": "Y",
+      "action": "bike",
+      "text": "He never reached his interview.",
+      "wordRange": [
+        505,
+        510
+      ],
+      "startSec": 183.636364,
+      "endSec": 185.454545,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 45,
+        "focus": "bike",
+        "variant": 4,
+        "direction": "Empty bicycle lies beside scattered appointment folder; rain falls, no injury detail."
+      },
+      "staging": "Empty bicycle lies beside scattered appointment folder; rain falls, no injury detail.",
+      "emotion": "sad",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "after": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S075_BIKE",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S076",
+      "cycle": 2,
+      "location": "H",
+      "action": "receipt",
+      "text": "The collector had bought the suitcase from you downtown.",
+      "wordRange": [
+        510,
+        519
+      ],
+      "startSec": 185.454545,
+      "endSec": 188.727273,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 55,
+        "focus": "receipt",
+        "variant": 0,
+        "direction": "transaction receipt held in foreground"
+      },
+      "staging": "transaction receipt held in foreground",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "after": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S076_RECEIPT",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S077",
+      "cycle": 2,
+      "location": "H",
+      "action": "hurt",
+      "text": "Now Noah has missed his only interview.",
+      "wordRange": [
+        519,
+        526
+      ],
+      "startSec": 188.727273,
+      "endSec": 191.272727,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 55,
+        "focus": "noah",
+        "variant": 1,
+        "direction": "brother looks away; letter hangs nearby"
+      },
+      "staging": "brother looks away; letter hangs nearby",
+      "emotion": "sad",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "after": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S077_HURT",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S078",
+      "cycle": 2,
+      "location": "H",
+      "action": "money",
+      "text": "You offer to pay for everything.",
+      "wordRange": [
+        526,
+        532
+      ],
+      "startSec": 191.272727,
+      "endSec": 193.454545,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 50,
+        "focus": "phone",
+        "variant": 2,
+        "direction": "offer money without covering Noah’s reaction"
+      },
+      "staging": "offer money without covering Noah’s reaction",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "after": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S078_MONEY",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S079",
+      "cycle": 2,
+      "location": "H",
+      "action": "say",
+      "text": "\"I didn't need your money,\" he says.",
+      "wordRange": [
+        532,
+        539
+      ],
+      "startSec": 193.454545,
+      "endSec": 196.0,
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lensMm": 58,
+        "focus": "noah",
+        "variant": 3,
+        "direction": "Noah addresses protagonist, restrained head and hand movement"
+      },
+      "staging": "Noah addresses protagonist, restrained head and hand movement",
+      "emotion": "sad",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "after": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S079_SAY",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S080",
+      "cycle": 2,
+      "location": "H",
+      "action": "sad",
+      "text": "\"I needed you to walk with me.\"",
+      "wordRange": [
+        539,
+        546
+      ],
+      "startSec": 196.0,
+      "endSec": 198.545455,
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lensMm": 65,
+        "focus": "hero",
+        "variant": 4,
+        "direction": "actor looks downward; breathing and shoulders tighten"
+      },
+      "staging": "actor looks downward; breathing and shoulders tighten",
+      "emotion": "sad",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "after": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S080_SAD",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S081",
+      "cycle": 3,
+      "location": "H",
+      "action": "slots",
+      "text": "You have one message left.",
+      "wordRange": [
+        546,
+        551
+      ],
+      "startSec": 198.545455,
+      "endSec": 200.363636,
+      "camera": {
+        "mode": "LOCKED_EVIDENCE",
+        "lensMm": 60,
+        "focus": "phone",
+        "variant": 0,
+        "direction": "three persistent message slots display state"
+      },
+      "staging": "three persistent message slots display state",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "after": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S081_SLOTS",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S082",
+      "cycle": 3,
+      "location": "H",
+      "action": "phone",
+      "text": "You look at the three messages' history.",
+      "wordRange": [
+        551,
+        558
+      ],
+      "startSec": 200.363636,
+      "endSec": 202.909091,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 60,
+        "focus": "phone",
+        "variant": 1,
+        "direction": "raise or inspect phone; gaze follows screen"
+      },
+      "staging": "raise or inspect phone; gaze follows screen",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "after": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S082_PHONE",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S083",
+      "cycle": 3,
+      "location": "H",
+      "action": "thought",
+      "text": "The first text spared Noah.",
+      "wordRange": [
+        558,
+        563
+      ],
+      "startSec": 202.909091,
+      "endSec": 204.727273,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 60,
+        "focus": "hero",
+        "variant": 2,
+        "direction": "eyes track receipt then app; lips tighten"
+      },
+      "staging": "eyes track receipt then app; lips tighten",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "after": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S083_THOUGHT",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S084",
+      "cycle": 3,
+      "location": "H",
+      "action": "receipt",
+      "text": "The second sent your brother cycling instead of walking.",
+      "wordRange": [
+        563,
+        572
+      ],
+      "startSec": 204.727273,
+      "endSec": 208.0,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 55,
+        "focus": "receipt",
+        "variant": 3,
+        "direction": "transaction receipt held in foreground"
+      },
+      "staging": "transaction receipt held in foreground",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "after": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S084_RECEIPT",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S085",
+      "cycle": 3,
+      "location": "H",
+      "action": "talk",
+      "text": "You tell him you can fix it.",
+      "wordRange": [
+        572,
+        579
+      ],
+      "startSec": 208.0,
+      "endSec": 210.545455,
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lensMm": 50,
+        "focus": "two",
+        "variant": 4,
+        "direction": "perform conversational hand and head gesture"
+      },
+      "staging": "perform conversational hand and head gesture",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "after": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S085_TALK",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S086",
+      "cycle": 3,
+      "location": "H",
+      "action": "sad",
+      "text": "He thinks you mean paying his hospital bill.",
+      "wordRange": [
+        579,
+        587
+      ],
+      "startSec": 210.545455,
+      "endSec": 213.454545,
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lensMm": 65,
+        "focus": "hero",
+        "variant": 0,
+        "direction": "actor looks downward; breathing and shoulders tighten"
+      },
+      "staging": "actor looks downward; breathing and shoulders tighten",
+      "emotion": "sad",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "after": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S086_SAD",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S087",
+      "cycle": 3,
+      "location": "H",
+      "action": "say",
+      "text": "\"Please don't make any more promises.\"",
+      "wordRange": [
+        587,
+        593
+      ],
+      "startSec": 213.454545,
+      "endSec": 215.636364,
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lensMm": 58,
+        "focus": "noah",
+        "variant": 1,
+        "direction": "Noah addresses protagonist, restrained head and hand movement"
+      },
+      "staging": "Noah addresses protagonist, restrained head and hand movement",
+      "emotion": "sad",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "after": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S087_SAY",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S088",
+      "cycle": 3,
+      "location": "H",
+      "action": "stand",
+      "text": "You step into the hospital corridor.",
+      "wordRange": [
+        593,
+        599
+      ],
+      "startSec": 215.636364,
+      "endSec": 217.818182,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 35,
+        "focus": "door",
+        "variant": 2,
+        "direction": "step away toward corridor doorway"
+      },
+      "staging": "step away toward corridor doorway",
+      "emotion": "sad",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "after": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S088_STAND",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S089",
+      "cycle": 3,
+      "location": "H",
+      "action": "cash",
+      "text": "Eighteen thousand dollars remains on your screen.",
+      "wordRange": [
+        599,
+        606
+      ],
+      "startSec": 217.818182,
+      "endSec": 220.363636,
+      "camera": {
+        "mode": "LOCKED_EVIDENCE",
+        "lensMm": 65,
+        "focus": "phone",
+        "variant": 3,
+        "direction": "bank balance visible; hand tightens on phone"
+      },
+      "staging": "bank balance visible; hand tightens on phone",
+      "emotion": "surprised",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "after": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S089_CASH",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S090",
+      "cycle": 3,
+      "location": "H",
+      "action": "dream",
+      "text": "For a second, you consider keeping it.",
+      "wordRange": [
+        606,
+        613
+      ],
+      "startSec": 220.363636,
+      "endSec": 222.909091,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 55,
+        "focus": "hero",
+        "variant": 4,
+        "direction": "look toward unpaid notice and imagined balance"
+      },
+      "staging": "look toward unpaid notice and imagined balance",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "after": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S090_DREAM",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S091",
+      "cycle": 3,
+      "location": "H",
+      "action": "dream",
+      "text": "You could change just the delivery instructions.",
+      "wordRange": [
+        613,
+        620
+      ],
+      "startSec": 222.909091,
+      "endSec": 225.454545,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 55,
+        "focus": "hero",
+        "variant": 0,
+        "direction": "look toward unpaid notice and imagined balance"
+      },
+      "staging": "look toward unpaid notice and imagined balance",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "after": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S091_DREAM",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S092",
+      "cycle": 3,
+      "location": "H",
+      "action": "dream",
+      "text": "You could warn him not to ride the bicycle.",
+      "wordRange": [
+        620,
+        629
+      ],
+      "startSec": 225.454545,
+      "endSec": 228.727273,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 55,
+        "focus": "hero",
+        "variant": 1,
+        "direction": "look toward unpaid notice and imagined balance"
+      },
+      "staging": "look toward unpaid notice and imagined balance",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "after": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S092_DREAM",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S093",
+      "cycle": 3,
+      "location": "H",
+      "action": "type",
+      "text": "You start typing.",
+      "wordRange": [
+        629,
+        632
+      ],
+      "startSec": 228.727273,
+      "endSec": 229.818182,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 65,
+        "focus": "phone",
+        "variant": 2,
+        "direction": "thumb types into phone, posture leans in"
+      },
+      "staging": "thumb types into phone, posture leans in",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "after": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S093_TYPE",
+        "placeholder": true
+      },
+      "transition": "matched-action continuation"
+    },
+    {
+      "id": "S094",
+      "cycle": 3,
+      "location": "H",
+      "action": "words",
+      "text": "But every version needs more than ten words.",
+      "wordRange": [
+        632,
+        640
+      ],
+      "startSec": 229.818182,
+      "endSec": 232.727273,
+      "camera": {
+        "mode": "LOCKED_EVIDENCE",
+        "lensMm": 70,
+        "focus": "phone",
+        "variant": 3,
+        "direction": "ten word count highlights as text completes"
+      },
+      "staging": "ten word count highlights as text completes",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "after": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S094_WORDS",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S095",
+      "cycle": 3,
+      "location": "H",
+      "action": "delete",
+      "text": "And every version still involves the suitcase.",
+      "wordRange": [
+        640,
+        647
+      ],
+      "startSec": 232.727273,
+      "endSec": 235.272727,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 60,
+        "focus": "phone",
+        "variant": 4,
+        "direction": "Typed draft evaporates one character group at a time; red suitcase thumbnail lingers."
+      },
+      "staging": "Typed draft evaporates one character group at a time; red suitcase thumbnail lingers.",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "after": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S095_DELETE",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S096",
+      "cycle": 3,
+      "location": "H",
+      "action": "call",
+      "text": "Your phone rings.",
+      "wordRange": [
+        647,
+        650
+      ],
+      "startSec": 235.272727,
+      "endSec": 236.363636,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 50,
+        "focus": "phone",
+        "variant": 0,
+        "direction": "phone rings in right hand; attention waits"
+      },
+      "staging": "phone rings in right hand; attention waits",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "after": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S096_CALL",
+        "placeholder": true
+      },
+      "transition": "matched-action continuation"
+    },
+    {
+      "id": "S097",
+      "cycle": 3,
+      "location": "H",
+      "action": "talk",
+      "text": "It is the collector.",
+      "wordRange": [
+        650,
+        654
+      ],
+      "startSec": 236.363636,
+      "endSec": 237.818182,
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lensMm": 50,
+        "focus": "two",
+        "variant": 1,
+        "direction": "perform conversational hand and head gesture"
+      },
+      "staging": "perform conversational hand and head gesture",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "after": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S097_TALK",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S098",
+      "cycle": 3,
+      "location": "S",
+      "action": "case",
+      "text": "He wants another suitcase from the same auction.",
+      "wordRange": [
+        654,
+        662
+      ],
+      "startSec": 237.818182,
+      "endSec": 240.727273,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 45,
+        "focus": "case",
+        "variant": 2,
+        "direction": "Collector beside locked cases holds up phone at shop counter."
+      },
+      "staging": "Collector beside locked cases holds up phone at shop counter.",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "after": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S098_CASE",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S099",
+      "cycle": 3,
+      "location": "H",
+      "action": "warn",
+      "text": "He thinks you know where they hide the valuable ones.",
+      "wordRange": [
+        662,
+        672
+      ],
+      "startSec": 240.727273,
+      "endSec": 244.363636,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 55,
+        "focus": "phone",
+        "variant": 3,
+        "direction": "read permanent limit or consequential warning"
+      },
+      "staging": "read permanent limit or consequential warning",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "after": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S099_WARN",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S100",
+      "cycle": 3,
+      "location": "H",
+      "action": "phone",
+      "text": "You end the call.",
+      "wordRange": [
+        672,
+        676
+      ],
+      "startSec": 244.363636,
+      "endSec": 245.818182,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 60,
+        "focus": "phone",
+        "variant": 4,
+        "direction": "raise or inspect phone; gaze follows screen"
+      },
+      "staging": "raise or inspect phone; gaze follows screen",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "after": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S100_PHONE",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S101",
+      "cycle": 3,
+      "location": "H",
+      "action": "photo",
+      "text": "Your wallpaper shows Noah holding his first model bridge.",
+      "wordRange": [
+        676,
+        685
+      ],
+      "startSec": 245.818182,
+      "endSec": 249.090909,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 55,
+        "focus": "photo",
+        "variant": 0,
+        "direction": "Phone wallpaper and physical childhood photo frame; miniature cardboard truss."
+      },
+      "staging": "Phone wallpaper and physical childhood photo frame; miniature cardboard truss.",
+      "emotion": "sad",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "after": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S101_PHOTO",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S102",
+      "cycle": 3,
+      "location": "H",
+      "action": "sad",
+      "text": "He built it with cardboard when he was fourteen.",
+      "wordRange": [
+        685,
+        694
+      ],
+      "startSec": 249.090909,
+      "endSec": 252.363636,
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lensMm": 65,
+        "focus": "hero",
+        "variant": 1,
+        "direction": "actor looks downward; breathing and shoulders tighten"
+      },
+      "staging": "actor looks downward; breathing and shoulders tighten",
+      "emotion": "sad",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "after": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S102_SAD",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S103",
+      "cycle": 3,
+      "location": "H",
+      "action": "photo",
+      "text": "Dad's hand is visible at the edge of the picture.",
+      "wordRange": [
+        694,
+        704
+      ],
+      "startSec": 252.363636,
+      "endSec": 256.0,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 55,
+        "focus": "photo",
+        "variant": 2,
+        "direction": "photo in foreground; pause and look at familiar faces"
+      },
+      "staging": "photo in foreground; pause and look at familiar faces",
+      "emotion": "sad",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "after": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S103_PHOTO",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S104",
+      "cycle": 3,
+      "location": "H",
+      "action": "recall",
+      "text": "You remember what yesterday was meant to be.",
+      "wordRange": [
+        704,
+        712
+      ],
+      "startSec": 256.0,
+      "endSec": 258.909091,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 55,
+        "focus": "hero",
+        "variant": 3,
+        "direction": "head turns as two timeline experiences overlap"
+      },
+      "staging": "head turns as two timeline experiences overlap",
+      "emotion": "sad",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "after": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S104_RECALL",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S105",
+      "cycle": 3,
+      "location": "Y",
+      "action": "walk",
+      "text": "Noah walking beside you.",
+      "wordRange": [
+        712,
+        716
+      ],
+      "startSec": 258.909091,
+      "endSec": 260.363636,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 35,
+        "focus": "two",
+        "variant": 4,
+        "direction": "brothers move side by side with linked eyelines"
+      },
+      "staging": "brothers move side by side with linked eyelines",
+      "emotion": "neutral",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "after": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S105_WALK",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S106",
+      "cycle": 3,
+      "location": "Y",
+      "action": "interview",
+      "text": "The interview door opening.",
+      "wordRange": [
+        716,
+        720
+      ],
+      "startSec": 260.363636,
+      "endSec": 261.818182,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 48,
+        "focus": "door",
+        "variant": 0,
+        "direction": "Match his hopeful face to opening interview doorway."
+      },
+      "staging": "Match his hopeful face to opening interview doorway.",
+      "emotion": "happy",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "after": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S106_INTERVIEW",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S107",
+      "cycle": 3,
+      "location": "Y",
+      "action": "happy",
+      "text": "His smile as he comes back outside.",
+      "wordRange": [
+        720,
+        727
+      ],
+      "startSec": 261.818182,
+      "endSec": 264.363636,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 50,
+        "focus": "hero",
+        "variant": 1,
+        "direction": "actor smiles; body relaxes as attention lifts"
+      },
+      "staging": "actor smiles; body relaxes as attention lifts",
+      "emotion": "happy",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "after": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S107_HAPPY",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S108",
+      "cycle": 3,
+      "location": "K",
+      "action": "due",
+      "text": "You had been broke.",
+      "wordRange": [
+        727,
+        731
+      ],
+      "startSec": 264.363636,
+      "endSec": 265.818182,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 55,
+        "focus": "notice",
+        "variant": 2,
+        "direction": "rub notice / check deadline"
+      },
+      "staging": "rub notice / check deadline",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "after": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S108_DUE",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S109",
+      "cycle": 3,
+      "location": "Y",
+      "action": "brother",
+      "text": "But you had not been alone.",
+      "wordRange": [
+        731,
+        737
+      ],
+      "startSec": 265.818182,
+      "endSec": 268.0,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 40,
+        "focus": "noah",
+        "variant": 3,
+        "direction": "Noah approaches or gestures toward brother"
+      },
+      "staging": "Noah approaches or gestures toward brother",
+      "emotion": "neutral",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "after": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S109_BROTHER",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S110",
+      "cycle": 3,
+      "location": "H",
+      "action": "slots",
+      "text": "The last message will overwrite everything again.",
+      "wordRange": [
+        737,
+        744
+      ],
+      "startSec": 268.0,
+      "endSec": 270.545455,
+      "camera": {
+        "mode": "LOCKED_EVIDENCE",
+        "lensMm": 60,
+        "focus": "phone",
+        "variant": 4,
+        "direction": "three persistent message slots display state"
+      },
+      "staging": "three persistent message slots display state",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "after": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S110_SLOTS",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S111",
+      "cycle": 3,
+      "location": "H",
+      "action": "warn",
+      "text": "You cannot send new instructions after that.",
+      "wordRange": [
+        744,
+        751
+      ],
+      "startSec": 270.545455,
+      "endSec": 273.090909,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 55,
+        "focus": "phone",
+        "variant": 0,
+        "direction": "read permanent limit or consequential warning"
+      },
+      "staging": "read permanent limit or consequential warning",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "after": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S111_WARN",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S112",
+      "cycle": 3,
+      "location": "H",
+      "action": "phone",
+      "text": "The old two remain in yesterday's inbox.",
+      "wordRange": [
+        751,
+        758
+      ],
+      "startSec": 273.090909,
+      "endSec": 275.636364,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 60,
+        "focus": "phone",
+        "variant": 1,
+        "direction": "raise or inspect phone; gaze follows screen"
+      },
+      "staging": "raise or inspect phone; gaze follows screen",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "after": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S112_PHONE",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S113",
+      "cycle": 3,
+      "location": "H",
+      "action": "type",
+      "text": "You have to make the last one unmistakable.",
+      "wordRange": [
+        758,
+        766
+      ],
+      "startSec": 275.636364,
+      "endSec": 278.545455,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 65,
+        "focus": "phone",
+        "variant": 2,
+        "direction": "Third blank message slot opens; You squares shoulders and begins typing."
+      },
+      "staging": "Third blank message slot opens; You squares shoulders and begins typing.",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "after": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S113_TYPE",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S114",
+      "cycle": 3,
+      "location": "H",
+      "action": "msg3",
+      "text": "\"Skip auction. Ignore both texts. Walk Noah to his interview.\"",
+      "wordRange": [
+        766,
+        776
+      ],
+      "startSec": 278.545455,
+      "endSec": 282.181818,
+      "camera": {
+        "mode": "LOCKED_EVIDENCE",
+        "lensMm": 65,
+        "focus": "phone",
+        "variant": 3,
+        "direction": "third complete instruction rests on physical screen"
+      },
+      "staging": "third complete instruction rests on physical screen",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "after": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S114_MSG3",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S115",
+      "cycle": 3,
+      "location": "H",
+      "action": "words",
+      "text": "Ten words.",
+      "wordRange": [
+        776,
+        778
+      ],
+      "startSec": 282.181818,
+      "endSec": 282.909091,
+      "camera": {
+        "mode": "LOCKED_EVIDENCE",
+        "lensMm": 70,
+        "focus": "phone",
+        "variant": 4,
+        "direction": "ten word count highlights as text completes"
+      },
+      "staging": "ten word count highlights as text completes",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "after": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S115_WORDS",
+        "placeholder": true
+      },
+      "transition": "matched-action continuation"
+    },
+    {
+      "id": "S116",
+      "cycle": 3,
+      "location": "H",
+      "action": "send",
+      "text": "You press SEND.",
+      "wordRange": [
+        778,
+        781
+      ],
+      "startSec": 282.909091,
+      "endSec": 284.0,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 70,
+        "focus": "phone",
+        "variant": 0,
+        "direction": "Hand descends toward gold SEND control; first opening beat shows slot 1 committing."
+      },
+      "staging": "Hand descends toward gold SEND control; first opening beat shows slot 1 committing.",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2
+          ],
+          "remaining": 1,
+          "bankBalance": 18000,
+          "rentDue": 1200,
+          "noah": "injured"
+        },
+        "after": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": "SEND_3_OVERRIDE_FIRST_TWO"
+      },
+      "audio": {
+        "cueId": "FX_S116_SEND",
+        "placeholder": true
+      },
+      "transition": "matched-action continuation"
+    },
+    {
+      "id": "S117",
+      "cycle": 3,
+      "location": "H",
+      "action": "rewind",
+      "text": "The fluorescent corridor disappears.",
+      "wordRange": [
+        781,
+        785
+      ],
+      "startSec": 284.0,
+      "endSec": 285.454545,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 45,
+        "focus": "clock",
+        "variant": 1,
+        "direction": "Clinical light dims into warm home by timed match cut, not a fall."
+      },
+      "staging": "Clinical light dims into warm home by timed match cut, not a fall.",
+      "emotion": "surprised",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S117_REWIND",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S118",
+      "cycle": 3,
+      "location": "K",
+      "action": "wallet",
+      "text": "Forty dollars returns to your bank account.",
+      "wordRange": [
+        785,
+        792
+      ],
+      "startSec": 285.454545,
+      "endSec": 288.0,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 65,
+        "focus": "wallet",
+        "variant": 2,
+        "direction": "open almost empty wallet; lower head"
+      },
+      "staging": "open almost empty wallet; lower head",
+      "emotion": "sad",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S118_WALLET",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S119",
+      "cycle": 3,
+      "location": "K",
+      "action": "slots",
+      "text": "Zero texts left.",
+      "wordRange": [
+        792,
+        795
+      ],
+      "startSec": 288.0,
+      "endSec": 289.090909,
+      "camera": {
+        "mode": "LOCKED_EVIDENCE",
+        "lensMm": 60,
+        "focus": "phone",
+        "variant": 3,
+        "direction": "three persistent message slots display state"
+      },
+      "staging": "three persistent message slots display state",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S119_SLOTS",
+        "placeholder": true
+      },
+      "transition": "matched-action continuation"
+    },
+    {
+      "id": "S120",
+      "cycle": 3,
+      "location": "K",
+      "action": "empty",
+      "text": "And Noah is still not in the kitchen.",
+      "wordRange": [
+        795,
+        803
+      ],
+      "startSec": 289.090909,
+      "endSec": 292.0,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 40,
+        "focus": "noah",
+        "variant": 4,
+        "direction": "Empty seat echo earlier empty chair, temporarily unresolved."
+      },
+      "staging": "Empty seat echo earlier empty chair, temporarily unresolved.",
+      "emotion": "sad",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S120_EMPTY",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S121",
+      "cycle": 4,
+      "location": "K",
+      "action": "shock",
+      "text": "You call his number immediately.",
+      "wordRange": [
+        803,
+        808
+      ],
+      "startSec": 292.0,
+      "endSec": 293.818182,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 65,
+        "focus": "hero",
+        "variant": 0,
+        "direction": "head pulls back; eyebrows rise; look at source"
+      },
+      "staging": "head pulls back; eyebrows rise; look at source",
+      "emotion": "surprised",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S121_SHOCK",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S122",
+      "cycle": 4,
+      "location": "K",
+      "action": "call",
+      "text": "It rings once.",
+      "wordRange": [
+        808,
+        811
+      ],
+      "startSec": 293.818182,
+      "endSec": 294.909091,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 50,
+        "focus": "phone",
+        "variant": 1,
+        "direction": "One pulse on call timer; You leans forward."
+      },
+      "staging": "One pulse on call timer; You leans forward.",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S122_CALL",
+        "placeholder": true
+      },
+      "transition": "matched-action continuation"
+    },
+    {
+      "id": "S123",
+      "cycle": 4,
+      "location": "K",
+      "action": "call",
+      "text": "Twice.",
+      "wordRange": [
+        811,
+        812
+      ],
+      "startSec": 294.909091,
+      "endSec": 295.272727,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 50,
+        "focus": "phone",
+        "variant": 2,
+        "direction": "Second ring pulse, no new camera geography."
+      },
+      "staging": "Second ring pulse, no new camera geography.",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S123_CALL",
+        "placeholder": true
+      },
+      "transition": "matched-action continuation"
+    },
+    {
+      "id": "S124",
+      "cycle": 4,
+      "location": "K",
+      "action": "talk",
+      "text": "Then Noah answers.",
+      "wordRange": [
+        812,
+        815
+      ],
+      "startSec": 295.272727,
+      "endSec": 296.363636,
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lensMm": 50,
+        "focus": "two",
+        "variant": 3,
+        "direction": "perform conversational hand and head gesture"
+      },
+      "staging": "perform conversational hand and head gesture",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S124_TALK",
+        "placeholder": true
+      },
+      "transition": "matched-action continuation"
+    },
+    {
+      "id": "S125",
+      "cycle": 4,
+      "location": "Y",
+      "action": "happy",
+      "text": "\"Hey, I'm coming home.\"",
+      "wordRange": [
+        815,
+        819
+      ],
+      "startSec": 296.363636,
+      "endSec": 297.818182,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 50,
+        "focus": "noah",
+        "variant": 4,
+        "direction": "Noah alive and smiling outdoors, phone held near ear."
+      },
+      "staging": "Noah alive and smiling outdoors, phone held near ear.",
+      "emotion": "happy",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S125_HAPPY",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S126",
+      "cycle": 4,
+      "location": "K",
+      "action": "relief",
+      "text": "You grip the table to stop your hands shaking.",
+      "wordRange": [
+        819,
+        828
+      ],
+      "startSec": 297.818182,
+      "endSec": 301.090909,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 50,
+        "focus": "hero",
+        "variant": 0,
+        "direction": "actor releases breath; shoulders lower; reach table"
+      },
+      "staging": "actor releases breath; shoulders lower; reach table",
+      "emotion": "happy",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S126_RELIEF",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S127",
+      "cycle": 4,
+      "location": "Y",
+      "action": "walk",
+      "text": "Yesterday returns to your memory.",
+      "wordRange": [
+        828,
+        833
+      ],
+      "startSec": 301.090909,
+      "endSec": 302.909091,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 35,
+        "focus": "two",
+        "variant": 1,
+        "direction": "brothers move side by side with linked eyelines"
+      },
+      "staging": "brothers move side by side with linked eyelines",
+      "emotion": "neutral",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S127_WALK",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S128",
+      "cycle": 4,
+      "location": "Y",
+      "action": "phone",
+      "text": "You see your own phone receive all three messages.",
+      "wordRange": [
+        833,
+        842
+      ],
+      "startSec": 302.909091,
+      "endSec": 306.181818,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 60,
+        "focus": "phone",
+        "variant": 2,
+        "direction": "Yesterday’s inbox shows all three numbered messages with newest marked priority."
+      },
+      "staging": "Yesterday’s inbox shows all three numbered messages with newest marked priority.",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S128_PHONE",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S129",
+      "cycle": 4,
+      "location": "Y",
+      "action": "slots",
+      "text": "The first tells you to buy the suitcase.",
+      "wordRange": [
+        842,
+        850
+      ],
+      "startSec": 306.181818,
+      "endSec": 309.090909,
+      "camera": {
+        "mode": "LOCKED_EVIDENCE",
+        "lensMm": 60,
+        "focus": "phone",
+        "variant": 3,
+        "direction": "Highlight received message #1 only, all three still present."
+      },
+      "staging": "Highlight received message #1 only, all three still present.",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S129_SLOTS",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S130",
+      "cycle": 4,
+      "location": "Y",
+      "action": "slots",
+      "text": "The second tells you to send Noah.",
+      "wordRange": [
+        850,
+        857
+      ],
+      "startSec": 309.090909,
+      "endSec": 311.636364,
+      "camera": {
+        "mode": "LOCKED_EVIDENCE",
+        "lensMm": 60,
+        "focus": "phone",
+        "variant": 4,
+        "direction": "Highlight received message #2 only; no new send."
+      },
+      "staging": "Highlight received message #2 only; no new send.",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S130_SLOTS",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S131",
+      "cycle": 4,
+      "location": "Y",
+      "action": "slots",
+      "text": "The third tells you to ignore both.",
+      "wordRange": [
+        857,
+        864
+      ],
+      "startSec": 311.636364,
+      "endSec": 314.181818,
+      "camera": {
+        "mode": "LOCKED_EVIDENCE",
+        "lensMm": 60,
+        "focus": "phone",
+        "variant": 0,
+        "direction": "Highlight overriding #3; first two crossed out as instructions, not messages."
+      },
+      "staging": "Highlight overriding #3; first two crossed out as instructions, not messages.",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S131_SLOTS",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S132",
+      "cycle": 4,
+      "location": "Y",
+      "action": "walk",
+      "text": "You put your phone into your pocket.",
+      "wordRange": [
+        864,
+        871
+      ],
+      "startSec": 314.181818,
+      "endSec": 316.727273,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 35,
+        "focus": "hero",
+        "variant": 1,
+        "direction": "Phone lowers out of sight against jacket pocket, no new message."
+      },
+      "staging": "Phone lowers out of sight against jacket pocket, no new message.",
+      "emotion": "neutral",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S132_WALK",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S133",
+      "cycle": 4,
+      "location": "Y",
+      "action": "brother",
+      "text": "And take your brother's elbow.",
+      "wordRange": [
+        871,
+        876
+      ],
+      "startSec": 316.727273,
+      "endSec": 318.545455,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 40,
+        "focus": "noah",
+        "variant": 2,
+        "direction": "Noah approaches or gestures toward brother"
+      },
+      "staging": "Noah approaches or gestures toward brother",
+      "emotion": "neutral",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S133_BROTHER",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S134",
+      "cycle": 4,
+      "location": "Y",
+      "action": "rain",
+      "text": "It is raining again.",
+      "wordRange": [
+        876,
+        880
+      ],
+      "startSec": 318.545455,
+      "endSec": 320.0,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 35,
+        "focus": "two",
+        "variant": 3,
+        "direction": "rain crosses layered foreground; wet route established"
+      },
+      "staging": "rain crosses layered foreground; wet route established",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S134_RAIN",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S135",
+      "cycle": 4,
+      "location": "Y",
+      "action": "umbrella",
+      "text": "This time, you share an umbrella.",
+      "wordRange": [
+        880,
+        886
+      ],
+      "startSec": 320.0,
+      "endSec": 322.181818,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 35,
+        "focus": "two",
+        "variant": 4,
+        "direction": "shared umbrella covers both brothers"
+      },
+      "staging": "shared umbrella covers both brothers",
+      "emotion": "happy",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S135_UMBRELLA",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S136",
+      "cycle": 4,
+      "location": "Y",
+      "action": "interview",
+      "text": "You wait outside his interview for an hour.",
+      "wordRange": [
+        886,
+        894
+      ],
+      "startSec": 322.181818,
+      "endSec": 325.090909,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 48,
+        "focus": "letter",
+        "variant": 0,
+        "direction": "interview folder or offer revealed with actor"
+      },
+      "staging": "interview folder or offer revealed with actor",
+      "emotion": "happy",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S136_INTERVIEW",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S137",
+      "cycle": 4,
+      "location": "Y",
+      "action": "happy",
+      "text": "He emerges with an envelope.",
+      "wordRange": [
+        894,
+        899
+      ],
+      "startSec": 325.090909,
+      "endSec": 326.909091,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 50,
+        "focus": "hero",
+        "variant": 1,
+        "direction": "actor smiles; body relaxes as attention lifts"
+      },
+      "staging": "actor smiles; body relaxes as attention lifts",
+      "emotion": "happy",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S137_HAPPY",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S138",
+      "cycle": 4,
+      "location": "Y",
+      "action": "interview",
+      "text": "An apprenticeship offer.",
+      "wordRange": [
+        899,
+        902
+      ],
+      "startSec": 326.909091,
+      "endSec": 328.0,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 48,
+        "focus": "letter",
+        "variant": 2,
+        "direction": "Noah turns physical acceptance envelope toward You; large OFFER heading."
+      },
+      "staging": "Noah turns physical acceptance envelope toward You; large OFFER heading.",
+      "emotion": "happy",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S138_INTERVIEW",
+        "placeholder": true
+      },
+      "transition": "matched-action continuation"
+    },
+    {
+      "id": "S139",
+      "cycle": 4,
+      "location": "Y",
+      "action": "hug",
+      "text": "You slap him gently on the shoulder.",
+      "wordRange": [
+        902,
+        909
+      ],
+      "startSec": 328.0,
+      "endSec": 330.545455,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 45,
+        "focus": "two",
+        "variant": 3,
+        "direction": "gentle hand touches shoulder; brother responds"
+      },
+      "staging": "gentle hand touches shoulder; brother responds",
+      "emotion": "happy",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S139_HUG",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S140",
+      "cycle": 4,
+      "location": "K",
+      "action": "clock",
+      "text": "Back in the present, the clock reads eleven fifty-nine.",
+      "wordRange": [
+        909,
+        918
+      ],
+      "startSec": 330.545455,
+      "endSec": 333.818182,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 55,
+        "focus": "clock",
+        "variant": 4,
+        "direction": "tilt or rack focus toward actual time"
+      },
+      "staging": "tilt or rack focus toward actual time",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S140_CLOCK",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S141",
+      "cycle": 4,
+      "location": "K",
+      "action": "due",
+      "text": "Your rent is still unpaid.",
+      "wordRange": [
+        918,
+        923
+      ],
+      "startSec": 333.818182,
+      "endSec": 335.636364,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 55,
+        "focus": "notice",
+        "variant": 0,
+        "direction": "rub notice / check deadline"
+      },
+      "staging": "rub notice / check deadline",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S141_DUE",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S142",
+      "cycle": 4,
+      "location": "K",
+      "action": "wallet",
+      "text": "The money is gone.",
+      "wordRange": [
+        923,
+        927
+      ],
+      "startSec": 335.636364,
+      "endSec": 337.090909,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 65,
+        "focus": "wallet",
+        "variant": 1,
+        "direction": "open almost empty wallet; lower head"
+      },
+      "staging": "open almost empty wallet; lower head",
+      "emotion": "sad",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S142_WALLET",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S143",
+      "cycle": 4,
+      "location": "K",
+      "action": "phone",
+      "text": "You open the app one last time.",
+      "wordRange": [
+        927,
+        934
+      ],
+      "startSec": 337.090909,
+      "endSec": 339.636364,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 60,
+        "focus": "phone",
+        "variant": 2,
+        "direction": "raise or inspect phone; gaze follows screen"
+      },
+      "staging": "raise or inspect phone; gaze follows screen",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S143_PHONE",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S144",
+      "cycle": 4,
+      "location": "K",
+      "action": "slots",
+      "text": "Three texts sent.",
+      "wordRange": [
+        934,
+        937
+      ],
+      "startSec": 339.636364,
+      "endSec": 340.727273,
+      "camera": {
+        "mode": "LOCKED_EVIDENCE",
+        "lensMm": 60,
+        "focus": "phone",
+        "variant": 3,
+        "direction": "three persistent message slots display state"
+      },
+      "staging": "three persistent message slots display state",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S144_SLOTS",
+        "placeholder": true
+      },
+      "transition": "matched-action continuation"
+    },
+    {
+      "id": "S145",
+      "cycle": 4,
+      "location": "K",
+      "action": "zero",
+      "text": "Zero remaining.",
+      "wordRange": [
+        937,
+        939
+      ],
+      "startSec": 340.727273,
+      "endSec": 341.454545,
+      "camera": {
+        "mode": "LOCKED_EVIDENCE",
+        "lensMm": 65,
+        "focus": "phone",
+        "variant": 4,
+        "direction": "zero remaining; physical receiver goes dark"
+      },
+      "staging": "zero remaining; physical receiver goes dark",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S145_ZERO",
+        "placeholder": true
+      },
+      "transition": "matched-action continuation"
+    },
+    {
+      "id": "S146",
+      "cycle": 4,
+      "location": "K",
+      "action": "delete",
+      "text": "The app closes.",
+      "wordRange": [
+        939,
+        942
+      ],
+      "startSec": 341.454545,
+      "endSec": 342.545455,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 60,
+        "focus": "phone",
+        "variant": 0,
+        "direction": "Zero-slot app fades to ordinary black phone screen."
+      },
+      "staging": "Zero-slot app fades to ordinary black phone screen.",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S146_DELETE",
+        "placeholder": true
+      },
+      "transition": "matched-action continuation"
+    },
+    {
+      "id": "S147",
+      "cycle": 4,
+      "location": "K",
+      "action": "door",
+      "text": "Then someone knocks.",
+      "wordRange": [
+        942,
+        945
+      ],
+      "startSec": 342.545455,
+      "endSec": 343.636364,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 35,
+        "focus": "door",
+        "variant": 1,
+        "direction": "door opens; actor turns to threshold"
+      },
+      "staging": "door opens; actor turns to threshold",
+      "emotion": "surprised",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S147_DOOR",
+        "placeholder": true
+      },
+      "transition": "matched-action continuation"
+    },
+    {
+      "id": "S148",
+      "cycle": 4,
+      "location": "K",
+      "action": "brother",
+      "text": "Noah steps inside carrying two bags of groceries.",
+      "wordRange": [
+        945,
+        953
+      ],
+      "startSec": 343.636364,
+      "endSec": 346.545455,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 40,
+        "focus": "door",
+        "variant": 2,
+        "direction": "Noah enters through home door holding two brown bags, matching warm light."
+      },
+      "staging": "Noah enters through home door holding two brown bags, matching warm light.",
+      "emotion": "neutral",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S148_BROTHER",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S149",
+      "cycle": 4,
+      "location": "K",
+      "action": "talk",
+      "text": "You tell him about the rent.",
+      "wordRange": [
+        953,
+        959
+      ],
+      "startSec": 346.545455,
+      "endSec": 348.727273,
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lensMm": 50,
+        "focus": "two",
+        "variant": 3,
+        "direction": "perform conversational hand and head gesture"
+      },
+      "staging": "perform conversational hand and head gesture",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S149_TALK",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S150",
+      "cycle": 4,
+      "location": "K",
+      "action": "interview",
+      "text": "He takes out his apprenticeship letter.",
+      "wordRange": [
+        959,
+        965
+      ],
+      "startSec": 348.727273,
+      "endSec": 350.909091,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 48,
+        "focus": "letter",
+        "variant": 4,
+        "direction": "Noah places offer on table next to unpaid notice."
+      },
+      "staging": "Noah places offer on table next to unpaid notice.",
+      "emotion": "happy",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S150_INTERVIEW",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S151",
+      "cycle": 4,
+      "location": "K",
+      "action": "say",
+      "text": "\"I start next Monday,\" he tells you.",
+      "wordRange": [
+        965,
+        972
+      ],
+      "startSec": 350.909091,
+      "endSec": 353.454545,
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lensMm": 58,
+        "focus": "noah",
+        "variant": 0,
+        "direction": "Noah addresses protagonist, restrained head and hand movement"
+      },
+      "staging": "Noah addresses protagonist, restrained head and hand movement",
+      "emotion": "sad",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S151_SAY",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S152",
+      "cycle": 4,
+      "location": "K",
+      "action": "say",
+      "text": "\"I'll help.\"",
+      "wordRange": [
+        972,
+        974
+      ],
+      "startSec": 353.454545,
+      "endSec": 354.181818,
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lensMm": 58,
+        "focus": "noah",
+        "variant": 1,
+        "direction": "Noah addresses protagonist, restrained head and hand movement"
+      },
+      "staging": "Noah addresses protagonist, restrained head and hand movement",
+      "emotion": "sad",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S152_SAY",
+        "placeholder": true
+      },
+      "transition": "matched-action continuation"
+    },
+    {
+      "id": "S153",
+      "cycle": 4,
+      "location": "K",
+      "action": "phone",
+      "text": "You call the landlord.",
+      "wordRange": [
+        974,
+        978
+      ],
+      "startSec": 354.181818,
+      "endSec": 355.636364,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 60,
+        "focus": "phone",
+        "variant": 2,
+        "direction": "raise or inspect phone; gaze follows screen"
+      },
+      "staging": "raise or inspect phone; gaze follows screen",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S153_PHONE",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S154",
+      "cycle": 4,
+      "location": "K",
+      "action": "talk",
+      "text": "You are honest.",
+      "wordRange": [
+        978,
+        981
+      ],
+      "startSec": 355.636364,
+      "endSec": 356.727273,
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lensMm": 50,
+        "focus": "two",
+        "variant": 3,
+        "direction": "perform conversational hand and head gesture"
+      },
+      "staging": "perform conversational hand and head gesture",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S154_TALK",
+        "placeholder": true
+      },
+      "transition": "matched-action continuation"
+    },
+    {
+      "id": "S155",
+      "cycle": 4,
+      "location": "K",
+      "action": "bill",
+      "text": "You have forty dollars, not twelve hundred.",
+      "wordRange": [
+        981,
+        988
+      ],
+      "startSec": 356.727273,
+      "endSec": 359.272727,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 55,
+        "focus": "notice",
+        "variant": 4,
+        "direction": "Tilt from $40 on phone to red $1,200 on notice; no fantasy cash."
+      },
+      "staging": "Tilt from $40 on phone to red $1,200 on notice; no fantasy cash.",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S155_BILL",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S156",
+      "cycle": 4,
+      "location": "K",
+      "action": "talk",
+      "text": "You ask for a week and offer to pay in parts.",
+      "wordRange": [
+        988,
+        999
+      ],
+      "startSec": 359.272727,
+      "endSec": 363.272727,
+      "camera": {
+        "mode": "SUBTLE_DRIFT",
+        "lensMm": 50,
+        "focus": "two",
+        "variant": 0,
+        "direction": "perform conversational hand and head gesture"
+      },
+      "staging": "perform conversational hand and head gesture",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S156_TALK",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S157",
+      "cycle": 4,
+      "location": "K",
+      "action": "mop",
+      "text": "You wait with your brother beside you.",
+      "wordRange": [
+        999,
+        1006
+      ],
+      "startSec": 363.272727,
+      "endSec": 365.818182,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 45,
+        "focus": "table",
+        "variant": 1,
+        "direction": "sleeve or hand sweeps table then movement slows"
+      },
+      "staging": "sleeve or hand sweeps table then movement slows",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S157_MOP",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S158",
+      "cycle": 4,
+      "location": "K",
+      "action": "call",
+      "text": "The landlord agrees to discuss a plan tomorrow.",
+      "wordRange": [
+        1006,
+        1014
+      ],
+      "startSec": 365.818182,
+      "endSec": 368.727273,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 50,
+        "focus": "phone",
+        "variant": 2,
+        "direction": "Call answered; physical notice remains UNPAID, phone reads DISCUSS TOMORROW."
+      },
+      "staging": "Call answered; physical notice remains UNPAID, phone reads DISCUSS TOMORROW.",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S158_CALL",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S159",
+      "cycle": 4,
+      "location": "K",
+      "action": "relief",
+      "text": "It is not a fortune.",
+      "wordRange": [
+        1014,
+        1019
+      ],
+      "startSec": 368.727273,
+      "endSec": 370.545455,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 50,
+        "focus": "hero",
+        "variant": 3,
+        "direction": "actor releases breath; shoulders lower; reach table"
+      },
+      "staging": "actor releases breath; shoulders lower; reach table",
+      "emotion": "happy",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S159_RELIEF",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S160",
+      "cycle": 4,
+      "location": "K",
+      "action": "brother",
+      "text": "It is a chance at another morning together.",
+      "wordRange": [
+        1019,
+        1027
+      ],
+      "startSec": 370.545455,
+      "endSec": 373.454545,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 40,
+        "focus": "noah",
+        "variant": 4,
+        "direction": "Noah approaches or gestures toward brother"
+      },
+      "staging": "Noah approaches or gestures toward brother",
+      "emotion": "neutral",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S160_BROTHER",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S161",
+      "cycle": 4,
+      "location": "K",
+      "action": "photo",
+      "text": "You set the phone under Dad's photograph.",
+      "wordRange": [
+        1027,
+        1034
+      ],
+      "startSec": 373.454545,
+      "endSec": 376.0,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 55,
+        "focus": "photo",
+        "variant": 0,
+        "direction": "Lower exhausted phone beside Dad’s framed photo and open empty mug."
+      },
+      "staging": "Lower exhausted phone beside Dad’s framed photo and open empty mug.",
+      "emotion": "sad",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S161_PHOTO",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S162",
+      "cycle": 4,
+      "location": "K",
+      "action": "hug",
+      "text": "Noah pulls up a chair.",
+      "wordRange": [
+        1034,
+        1039
+      ],
+      "startSec": 376.0,
+      "endSec": 377.818182,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 45,
+        "focus": "two",
+        "variant": 1,
+        "direction": "gentle hand touches shoulder; brother responds"
+      },
+      "staging": "gentle hand touches shoulder; brother responds",
+      "emotion": "happy",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S162_HUG",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S163",
+      "cycle": 4,
+      "location": "K",
+      "action": "coffee",
+      "text": "He pours two fresh cups of tea.",
+      "wordRange": [
+        1039,
+        1046
+      ],
+      "startSec": 377.818182,
+      "endSec": 380.363636,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 50,
+        "focus": "table",
+        "variant": 2,
+        "direction": "Noah tilts teapot; two cups fill at kitchen table as You watches."
+      },
+      "staging": "Noah tilts teapot; two cups fill at kitchen table as You watches.",
+      "emotion": "happy",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S163_COFFEE",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S164",
+      "cycle": 4,
+      "location": "K",
+      "action": "happy",
+      "text": "The kitchen suddenly feels full again.",
+      "wordRange": [
+        1046,
+        1052
+      ],
+      "startSec": 380.363636,
+      "endSec": 382.545455,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 50,
+        "focus": "two",
+        "variant": 3,
+        "direction": "Wide echo of opening’s empty cups, now brothers and steaming tea together."
+      },
+      "staging": "Wide echo of opening’s empty cups, now brothers and steaming tea together.",
+      "emotion": "happy",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S164_HAPPY",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S165",
+      "cycle": 4,
+      "location": "K",
+      "action": "zero",
+      "text": "You had three chances to change yesterday.",
+      "wordRange": [
+        1052,
+        1059
+      ],
+      "startSec": 382.545455,
+      "endSec": 385.090909,
+      "camera": {
+        "mode": "LOCKED_EVIDENCE",
+        "lensMm": 65,
+        "focus": "phone",
+        "variant": 4,
+        "direction": "zero remaining; physical receiver goes dark"
+      },
+      "staging": "zero remaining; physical receiver goes dark",
+      "emotion": "focused",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S165_ZERO",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S166",
+      "cycle": 4,
+      "location": "K",
+      "action": "brother",
+      "text": "The last one brings your brother back.",
+      "wordRange": [
+        1059,
+        1066
+      ],
+      "startSec": 385.090909,
+      "endSec": 387.636364,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 40,
+        "focus": "two",
+        "variant": 0,
+        "direction": "Hold their shared relaxed posture; counter remains zero, no money restored."
+      },
+      "staging": "Hold their shared relaxed posture; counter remains zero, no money restored.",
+      "emotion": "neutral",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S166_BROTHER",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    },
+    {
+      "id": "S167",
+      "cycle": 4,
+      "location": "K",
+      "action": "photo",
+      "text": "If you could send one message to yesterday, what would you sacrifice to make it count?",
+      "wordRange": [
+        1066,
+        1082
+      ],
+      "startSec": 387.636364,
+      "endSec": 393.454545,
+      "camera": {
+        "mode": "MOTIVATED_MOVE",
+        "lensMm": 55,
+        "focus": "photo",
+        "variant": 1,
+        "direction": "photo in foreground; pause and look at familiar faces"
+      },
+      "staging": "photo in foreground; pause and look at familiar faces",
+      "emotion": "sad",
+      "economy": {
+        "before": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "after": {
+          "sent": [
+            1,
+            2,
+            3
+          ],
+          "remaining": 0,
+          "bankBalance": 40,
+          "rentDue": 1200,
+          "noah": "safe"
+        },
+        "event": null
+      },
+      "audio": {
+        "cueId": "FX_S167_PHOTO",
+        "placeholder": true
+      },
+      "transition": "motivated cut"
+    }
+  ]
+}

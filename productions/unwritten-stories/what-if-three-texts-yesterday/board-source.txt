@@ -1,0 +1,171 @@
+# cycle 1
+K|due|By midnight, you need twelve hundred dollars.
+K|phone|Your phone offers three messages to yesterday.
+K|send|You press SEND.
+K|rewind|The clock flickers.
+K|cash|Twelve thousand dollars lands in your account.
+K|shock|But your phone displays a yellow warning.
+K|slots|There are only two messages left.
+K|rewind|Ten minutes earlier, your life looks different.
+K|due|A rent notice sits beside two cold cups.
+K|wallet|Your bank account contains forty dollars.
+K|bill|You rub the red payment deadline with your thumb.
+K|brother|Your brother Noah stands beside the kitchen table.
+K|interview|He polishes his work shoes.
+K|talk|Yesterday was his first engineering apprenticeship interview.
+K|photo|You have been looking after him since Dad died.
+K|photo|A photograph of both of you sits above the kettle.
+K|talk|"We'll figure something out," you tell him.
+K|alarm|He leaves for work.
+K|phone|You reach for your phone.
+K|alert|An app appears without you installing it.
+K|slots|Three messages.
+K|calendar|Each arrives on your own phone yesterday morning.
+K|words|Exactly ten words in each.
+K|recall|You remember the original yesterday, even after it changes.
+K|slots|All three messages remain in the recipient's inbox.
+K|warn|Once the counter reaches zero, you cannot change anything again.
+K|news|Then you scroll past a local news story.
+L|case|A red suitcase was sold at the library auction yesterday.
+L|stamp|Inside it was a rare stamp collection.
+S|receipt|A dealer paid twelve thousand dollars for it.
+K|thought|You look at the auction time.
+K|type|You type your first instruction.
+K|msg1|"Buy red suitcase at library auction before noon. Keep receipt."
+K|send|Ten words.
+K|rewind|You press the arrow.
+K|cash|Your forty dollars becomes twelve thousand.
+K|slots|Two messages left.
+K|photo|And you now have two versions of yesterday in your head.
+L|case|In the new one, the red suitcase is yours.
+K|cash|You have enough money for ten months of rent.
+K|alert|Then the dealer's receipt catches your eye.
+S|bonus|One line says you could have earned six thousand more.
+# cycle 2
+S|bonus|The collector had offered eighteen thousand dollars before eleven.
+S|clock|You had arrived after the deadline.
+Y|walk|You remember walking Noah to his interview first.
+L|queue|By the time you reach the library, it is almost noon.
+L|case|You buy the suitcase using your last forty dollars.
+S|pay|The collector pays you twelve thousand anyway.
+K|cash|You could leave the timeline alone.
+K|dream|You could cover rent for ten months.
+K|thought|But you keep staring at that extra six thousand.
+K|text|You could send Noah with your remaining forty dollars.
+K|clock|That would leave you free to meet the collector downtown.
+K|msg2|"Send Noah for suitcase. Meet collector downtown before eleven today."
+K|send|You send your second text.
+K|rewind|The kitchen lights flicker.
+K|cash|Your bank account jumps to eighteen thousand dollars.
+K|slots|One message remaining.
+K|happy|You laugh so loudly you spill your drink.
+K|mop|You wipe the table with your sleeve.
+K|call|You call Noah to tell him the news.
+K|call|His phone goes straight to voicemail.
+K|clock|You try again.
+K|empty|His chair is empty.
+K|worried|His shoes are gone.
+K|alert|A message arrives from an unfamiliar number.
+K|hospital|A picture shows a hospital wristband.
+H|bed|You find your brother in a hospital bed.
+H|bandage|A bandage wraps around his arm.
+H|interview|His interview suit hangs from a chair.
+H|talk|"What happened?" you ask.
+H|talk|Noah looks at you.
+H|say|"I was getting your suitcase."
+Y|rain|He had taken his bicycle in the rain.
+Y|bike|He never reached his interview.
+H|receipt|The collector had bought the suitcase from you downtown.
+H|hurt|Now Noah has missed his only interview.
+H|money|You offer to pay for everything.
+H|say|"I didn't need your money," he says.
+H|sad|"I needed you to walk with me."
+# cycle 3
+H|slots|You have one message left.
+H|phone|You look at the three messages' history.
+H|thought|The first text spared Noah.
+H|receipt|The second sent your brother cycling instead of walking.
+H|talk|You tell him you can fix it.
+H|sad|He thinks you mean paying his hospital bill.
+H|say|"Please don't make any more promises."
+H|stand|You step into the hospital corridor.
+H|cash|Eighteen thousand dollars remains on your screen.
+H|dream|For a second, you consider keeping it.
+H|dream|You could change just the delivery instructions.
+H|dream|You could warn him not to ride the bicycle.
+H|type|You start typing.
+H|words|But every version needs more than ten words.
+H|delete|And every version still involves the suitcase.
+H|call|Your phone rings.
+H|talk|It is the collector.
+S|case|He wants another suitcase from the same auction.
+H|warn|He thinks you know where they hide the valuable ones.
+H|phone|You end the call.
+H|photo|Your wallpaper shows Noah holding his first model bridge.
+H|sad|He built it with cardboard when he was fourteen.
+H|photo|Dad's hand is visible at the edge of the picture.
+H|recall|You remember what yesterday was meant to be.
+Y|walk|Noah walking beside you.
+Y|interview|The interview door opening.
+Y|happy|His smile as he comes back outside.
+K|due|You had been broke.
+Y|brother|But you had not been alone.
+H|slots|The last message will overwrite everything again.
+H|warn|You cannot send new instructions after that.
+H|phone|The old two remain in yesterday's inbox.
+H|type|You have to make the last one unmistakable.
+H|msg3|"Skip auction. Ignore both texts. Walk Noah to his interview."
+H|words|Ten words.
+H|send|You press SEND.
+H|rewind|The fluorescent corridor disappears.
+K|wallet|Forty dollars returns to your bank account.
+K|slots|Zero texts left.
+K|empty|And Noah is still not in the kitchen.
+# cycle 4
+K|shock|You call his number immediately.
+K|call|It rings once.
+K|call|Twice.
+K|talk|Then Noah answers.
+Y|happy|"Hey, I'm coming home."
+K|relief|You grip the table to stop your hands shaking.
+Y|walk|Yesterday returns to your memory.
+Y|phone|You see your own phone receive all three messages.
+Y|slots|The first tells you to buy the suitcase.
+Y|slots|The second tells you to send Noah.
+Y|slots|The third tells you to ignore both.
+Y|walk|You put your phone into your pocket.
+Y|brother|And take your brother's elbow.
+Y|rain|It is raining again.
+Y|umbrella|This time, you share an umbrella.
+Y|interview|You wait outside his interview for an hour.
+Y|happy|He emerges with an envelope.
+Y|interview|An apprenticeship offer.
+Y|hug|You slap him gently on the shoulder.
+K|clock|Back in the present, the clock reads eleven fifty-nine.
+K|due|Your rent is still unpaid.
+K|wallet|The money is gone.
+K|phone|You open the app one last time.
+K|slots|Three texts sent.
+K|zero|Zero remaining.
+K|delete|The app closes.
+K|door|Then someone knocks.
+K|brother|Noah steps inside carrying two bags of groceries.
+K|talk|You tell him about the rent.
+K|interview|He takes out his apprenticeship letter.
+K|say|"I start next Monday," he tells you.
+K|say|"I'll help."
+K|phone|You call the landlord.
+K|talk|You are honest.
+K|bill|You have forty dollars, not twelve hundred.
+K|talk|You ask for a week and offer to pay in parts.
+K|mop|You wait with your brother beside you.
+K|call|The landlord agrees to discuss a plan tomorrow.
+K|relief|It is not a fortune.
+K|brother|It is a chance at another morning together.
+K|photo|You set the phone under Dad's photograph.
+K|hug|Noah pulls up a chair.
+K|coffee|He pours two fresh cups of tea.
+K|happy|The kitchen suddenly feels full again.
+K|zero|You had three chances to change yesterday.
+K|brother|The last one brings your brother back.
+K|photo|If you could send one message to yesterday, what would you sacrifice to make it count?

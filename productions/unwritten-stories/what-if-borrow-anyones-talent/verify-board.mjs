@@ -1,0 +1,30 @@
+import fs from 'node:fs';
+import crypto from 'node:crypto';
+import assert from 'node:assert/strict';
+const read=name=>fs.readFileSync(new URL(name,import.meta.url),'utf8');
+const script=read('SCRIPT.md'), board=JSON.parse(read('board.json')), timing=JSON.parse(read('timing.estimated.json'));
+const words=script.split('## Narration\n')[1].trim().split(/\s+/);
+assert.equal(crypto.createHash('sha256').update(script).digest('hex'),board.scriptSha256);
+assert.equal(words.length,1023);assert.equal(timing.wordCount,words.length);assert.equal(board.wordCount,words.length);
+assert.deepEqual(timing.words.map(w=>w.word),words);
+assert.equal(board.shots.length,185);
+let cursor=0,prior=0;
+for(const [i,s] of board.shots.entries()){
+  assert.equal(s.id,'S'+String(i+1).padStart(3,'0'));
+  assert.equal(s.wordStart,cursor);assert.equal(s.start,prior);
+  assert.equal(s.text,words.slice(s.wordStart,s.wordEnd).join(' '));
+  assert.equal(s.start,s.wordStart*60/165);assert.equal(s.end,s.wordEnd*60/165);
+  assert.ok(s.action.length>18&&s.wordEnd>s.wordStart);
+  assert.ok(['LOCKED_EVIDENCE','MOTIVATED_MOVE','SUBTLE_DRIFT','SHOCK_HOLD'].includes(s.camera.mode));
+  if(['LOCKED_EVIDENCE','SHOCK_HOLD'].includes(s.camera.mode))assert.deepEqual(s.camera.move,[0,0,0]);
+  cursor=s.wordEnd;prior=s.end;
+}
+assert.equal(cursor,words.length);assert.equal(prior,372);
+const get=i=>board.shots[i-1];
+assert.equal(get(24).ruleState.status,'active');assert.equal(get(33).ruleState.status,'returned');
+assert.equal(get(70).ruleState.status,'active');assert.equal(get(104).screen,'11:02 AM|13:00 LEFT|STOP LOCKED');assert.equal(get(108).ruleState.status,'returned');
+assert.equal(get(144).ruleState.available,true);assert.equal(get(184).ruleState.available,true);
+assert.equal(get(181).camera.lens_mm,get(1).camera.lens_mm);
+const cycles=[1,2,3,4].map(c=>board.shots.filter(s=>s.cycle===c)).map(a=>({shots:a.length,words:a.at(-1).wordEnd-a[0].wordStart,duration:a.at(-1).end-a[0].start}));
+assert.ok(cycles.every(c=>c.duration>=60&&c.duration<=120));
+console.log(JSON.stringify({shots:185,totalWords:1023,duration:372,cycles,verified:'exact words, absolute timing, modes, evidence locks, actual story-rule milestones'},null,2));
