@@ -79,6 +79,15 @@ def run_render_case(case: dict, skill_dir: Path, creator_root: Path) -> dict:
     }
 
 
+def run_node_case(case: dict, skill_dir: Path) -> dict:
+    script = (skill_dir / case["script"]).resolve()
+    proc = subprocess.run(["node", str(script)], capture_output=True, text=True)
+    failures = []
+    if proc.returncode != 0:
+        failures.append(f"node {script.name} failed (exit {proc.returncode}): {proc.stderr.strip() or proc.stdout.strip()}")
+    return {"id": case["id"], "type": "node", "passed": len(failures) == 0, "failures": failures}
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Run evals and record benchmark results for a stickman skill.")
     parser.add_argument("skill_dir", help="Path to the skill directory containing evals/evals.json")
@@ -100,6 +109,8 @@ def main() -> int:
             results.append(run_static_case(case, corpus))
         elif ctype == "render":
             results.append(run_render_case(case, skill_dir, creator_root))
+        elif ctype == "node":
+            results.append(run_node_case(case, skill_dir))
         else:
             results.append({"id": case.get("id", "unknown"), "type": ctype, "passed": False, "failures": [f"Unknown eval type: {ctype}"]})
 

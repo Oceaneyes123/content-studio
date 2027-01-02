@@ -16,13 +16,14 @@
 </head>
 <body>
 <main data-composition-id="what-if-borrow-talent" data-width="1920" data-height="1080" data-start="0">
-  <canvas width="1920" height="1080" aria-label="What If You Could Borrow Anyone’s Talent? silent animation"></canvas>
+  <canvas width="1920" height="1080" aria-label="What If You Could Borrow Anyone’s Talent? clay animation"></canvas>
 </main>
+<audio id="narration" src="./josh-full-take/narration.wav" preload="auto"></audio>
 <nav aria-label="Playback">
 <button id="play" type="button">Play</button>
-<input id="seek" aria-label="Seek" type="range" min="0" max="1" step=".01" value="0">
-<output id="clock" for="seek">0:00</output>
-<span id="status" aria-live="polite">Provisional · Silent</span>
+<input id="seek" aria-label="Seek" type="range" min="0" max="380.339" step=".01" value="0">
+<output id="clock" for="seek">0:00 / 6:20</output>
+<span id="status" aria-live="polite">Aligned · Josh Narration</span>
 </nav>
 <script type="module" src="./player.js"></script>
 </body>

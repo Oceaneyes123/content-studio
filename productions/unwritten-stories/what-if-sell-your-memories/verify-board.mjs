@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const read = name => readFileSync(new URL(name, import.meta.url), 'utf8');
 const board = JSON.parse(read('board.json'));
-const narration = read('SCRIPT.md').split('## Narration\n')[1].trim();
+const narration = read('SCRIPT.md').split(/## Narration\r?\n/)[1].trim();
 const normalize = s => s.replace(/\s+/g,' ').trim();
 const shots = board.shots;
 assert.equal(board.status,'provisional_board_no_audio');

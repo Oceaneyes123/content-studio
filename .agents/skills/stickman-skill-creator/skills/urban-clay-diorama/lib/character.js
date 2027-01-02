@@ -2,10 +2,35 @@
  * Urban Clay Diorama — Stylized Vinyl/Clay FK Character Builder.
  * Strictly NO BackSide black ink outlines. Soft-matte PBR clay aesthetic
  * modeled after us1.mp4 and us2.mp4.
+ *
+ * Left/Right naming convention (preserved for backwards compatibility with existing sandboxes):
+ *   - joints.leftArm  / joints.leftLeg  -> dir = -1 (screen-left when character faces +Z)
+ *   - joints.rightArm / joints.rightLeg -> dir = +1 (screen-right when character faces +Z)
+ *   - joints.anatomical.leftArm  -> character's anatomical left arm  (dir = +1)
+ *   - joints.anatomical.rightArm -> character's anatomical right arm (dir = -1)
+ *   Use `getSide(side, { anatomical: true })` or `joints.anatomical` in new narrative episodes.
  */
 
 import { applyExpression } from './expressions.js';
 import { createUrbanClayMaterialLibrary } from './materials.js';
+
+export const GRIP_PRESETS = {
+  open: { fingers: [-0.04, -0.02, -0.02, -0.05], thumbX: 0.14, thumbZ: 0.56 },
+  relaxed: { fingers: [-0.18, -0.22, -0.24, -0.26], thumbX: 0.28, thumbZ: 0.58 },
+  pinch: { fingers: [-0.72, -0.54, -0.36, -0.28], thumbX: -0.52, thumbZ: 0.26 },
+  holdCard: { fingers: [-0.34, -0.34, -0.32, -0.3], thumbX: 0.08, thumbZ: 0.42 },
+  gripCylinder: { fingers: [-1.02, -1.06, -1.08, -1.02], thumbX: -0.48, thumbZ: 0.22 },
+  point: { fingers: [-0.06, -1.18, -1.24, -1.26], thumbX: -0.42, thumbZ: 0.24 },
+  fist: { fingers: [-1.32, -1.38, -1.4, -1.36], thumbX: -0.64, thumbZ: 0.16 },
+};
+
+const AGE_SPECS = {
+  adult: { s: 1.0, shinLen: 0.335, thighLen: 0.345, torsoLen: 0.43, neckLen: 0.068, hrx: 0.212, hry: 0.244, hrz: 0.218, upperArmLen: 0.235, foreArmLen: 0.225, headBodyNote: '1:3.5' },
+  child: { s: 0.72, shinLen: 0.21, thighLen: 0.23, torsoLen: 0.32, neckLen: 0.05, hrx: 0.186, hry: 0.212, hrz: 0.19, upperArmLen: 0.165, foreArmLen: 0.16, headBodyNote: '1:3.0' },
+  toddler: { s: 0.58, shinLen: 0.145, thighLen: 0.155, torsoLen: 0.245, neckLen: 0.036, hrx: 0.172, hry: 0.19, hrz: 0.178, upperArmLen: 0.125, foreArmLen: 0.12, headBodyNote: '1:2.6' },
+  baby: { s: 0.5, shinLen: 0.115, thighLen: 0.125, torsoLen: 0.215, neckLen: 0.026, hrx: 0.162, hry: 0.178, hrz: 0.168, upperArmLen: 0.105, foreArmLen: 0.1, headBodyNote: '1:2.4' },
+  elder: { s: 0.96, shinLen: 0.32, thighLen: 0.325, torsoLen: 0.405, neckLen: 0.062, hrx: 0.208, hry: 0.238, hrz: 0.212, upperArmLen: 0.225, foreArmLen: 0.215, headBodyNote: '1:3.4', stoop: 0.085 },
+};
 
 function surfaceZ(x, y, rx, ry, rz) {
   const nx = x / rx;
@@ -19,7 +44,6 @@ function surfaceZ(x, y, rx, ry, rz) {
  */
 function buildClayHand(THREE, skinMat, side = 1, scale = 1) {
   const g = new THREE.Group();
-  // Palm
   const palmGeo = new THREE.SphereGeometry(0.044 * scale, 16, 12);
   palmGeo.scale(1.02, 1.12, 0.56);
   const palm = new THREE.Mesh(palmGeo, skinMat);
@@ -47,7 +71,6 @@ function buildClayHand(THREE, skinMat, side = 1, scale = 1) {
     fingers.push(fPivot);
   }
 
-  // Opposable thumb on inner side (+X for right hand when facing +Z? Wait: right hand is at -X of body in standard facing +Z)
   const thumbPivot = new THREE.Group();
   thumbPivot.position.set(-0.034 * side * scale, -0.03 * scale, 0.012 * scale);
   thumbPivot.rotation.set(0.28, 0, -0.58 * side);
@@ -58,13 +81,28 @@ function buildClayHand(THREE, skinMat, side = 1, scale = 1) {
   thumbPivot.add(thumb);
   g.add(thumbPivot);
 
-  return { group: g, fingers, thumb: thumbPivot };
+  return { group: g, fingers, thumb: thumbPivot, side };
 }
 
-function buildFootwear(THREE, { footwear, shoeColor, skinMat, matLib, side, scale }) {
+function applyGripToHand(handRig, gripNameOrObj) {
+  if (!handRig) return;
+  const preset =
+    typeof gripNameOrObj === 'string'
+      ? GRIP_PRESETS[gripNameOrObj] || GRIP_PRESETS.relaxed
+      : gripNameOrObj || GRIP_PRESETS.relaxed;
+  const curls = preset.fingers || [0, 0, 0, 0];
+  for (let i = 0; i < handRig.fingers.length; i++) {
+    handRig.fingers[i].rotation.set(curls[i] ?? curls[0] ?? 0, 0, 0);
+  }
+  if (handRig.thumb) {
+    const s = handRig.side === -1 ? -1 : 1;
+    handRig.thumb.rotation.set(preset.thumbX ?? 0.28, 0, -(preset.thumbZ ?? 0.58) * s);
+  }
+}
+
+function buildFootwear(THREE, { footwear, shoeColor, skinMat, matLib, scale }) {
   const g = new THREE.Group();
   if (footwear === 'tsinelas') {
-    // Cushioned rubber sole flush at y = 0
     const soleMat = matLib.makeClay(shoeColor ?? 0x2d77b8, 0.78);
     const strapMat = matLib.makeClay(0xf3f5f2, 0.68);
     const soleGeo = new THREE.CapsuleGeometry(0.048 * scale, 0.115 * scale, 8, 12);
@@ -76,7 +114,6 @@ function buildFootwear(THREE, { footwear, shoeColor, skinMat, matLib, side, scal
     sole.receiveShadow = true;
     g.add(sole);
 
-    // Fuller sculpted bare foot on top with rounded toe mound
     const footGeo = new THREE.CapsuleGeometry(0.04 * scale, 0.092 * scale, 8, 14);
     footGeo.rotateX(Math.PI / 2);
     footGeo.scale(1.04, 0.8, 1.0);
@@ -85,7 +122,6 @@ function buildFootwear(THREE, { footwear, shoeColor, skinMat, matLib, side, scal
     foot.castShadow = true;
     g.add(foot);
 
-    // Cushioned V-strap across forefoot
     for (const dir of [-1, 1]) {
       const strap = new THREE.Mesh(
         new THREE.CapsuleGeometry(0.01 * scale, 0.078 * scale, 6, 8),
@@ -121,7 +157,6 @@ function buildFootwear(THREE, { footwear, shoeColor, skinMat, matLib, side, scal
     toe.position.set(0, 0.046 * scale, 0.104 * scale);
     g.add(toe);
   } else {
-    // Fuller rounded matte slipons
     const upperMat = matLib.makeClay(shoeColor ?? 0x262321, 0.56);
     const soleGeo = new THREE.CapsuleGeometry(0.05 * scale, 0.12 * scale, 8, 14);
     soleGeo.rotateX(Math.PI / 2);
@@ -147,7 +182,6 @@ function buildHair(THREE, { hairStyle, hairColor, hrx, hry, hrz, matLib }) {
   if (!hairStyle || hairStyle === 'none') return g;
   const hairMat = matLib.hairMat(hairColor ?? 0x241913);
 
-  // Single continuous smooth matte clay dome (sealed against backGeo, raised above brows)
   const capGeo = new THREE.SphereGeometry(hrx * 1.06, 36, 26, 0, Math.PI * 2, 0, Math.PI * 0.48);
   capGeo.scale(1.01, (hry / hrx) * 1.02, (hrz / hrx) * 1.04);
   const cap = new THREE.Mesh(capGeo, hairMat);
@@ -157,7 +191,6 @@ function buildHair(THREE, { hairStyle, hairColor, hrx, hry, hrz, matLib }) {
   cap.receiveShadow = true;
   g.add(cap);
 
-  // Smooth tucked back-of-head volume overlapping cleanly inside dome (no hairline gap)
   const backGeo = new THREE.SphereGeometry(hrx * 1.055, 28, 20, 0, Math.PI, Math.PI * 0.06, Math.PI * 0.52);
   backGeo.scale(1.0, (hry / hrx) * 0.99, (hrz / hrx) * 1.03);
   const back = new THREE.Mesh(backGeo, hairMat);
@@ -166,7 +199,6 @@ function buildHair(THREE, { hairStyle, hairColor, hrx, hry, hrz, matLib }) {
   back.castShadow = true;
   g.add(back);
 
-  // Neat tapered sideburns flanking top of ears
   for (const dir of [-1, 1]) {
     const burn = new THREE.Mesh(new THREE.CapsuleGeometry(hrx * 0.1, hry * 0.18, 6, 10), hairMat);
     burn.scale.set(0.55, 1.0, 1.15);
@@ -176,7 +208,6 @@ function buildHair(THREE, { hairStyle, hairColor, hrx, hry, hrz, matLib }) {
   }
 
   if (hairStyle === 'bangs-tuft') {
-    // Playful tiny crown tuft on kid hair
     const tuftGeo = new THREE.ConeGeometry(hrx * 0.11, hry * 0.2, 12);
     const tuft = new THREE.Mesh(tuftGeo, hairMat);
     tuft.position.set(hrx * 0.05, hry * 1.15, -hrz * 0.06);
@@ -195,7 +226,6 @@ function buildHair(THREE, { hairStyle, hairColor, hrx, hry, hrz, matLib }) {
     tie.position.set(0, hry * 0.95, -hrz * 0.22);
     g.add(tie);
   } else if (hairStyle === 'parted') {
-    // Subtle sculpted side-part accent softly blended near top-left
     const partAccent = new THREE.Mesh(new THREE.SphereGeometry(hrx * 0.34, 18, 12), hairMat);
     partAccent.scale.set(1.25, 0.32, 0.95);
     partAccent.position.set(hrx * 0.26, hry * 0.92, hrz * 0.18);
@@ -203,6 +233,31 @@ function buildHair(THREE, { hairStyle, hairColor, hrx, hry, hrz, matLib }) {
     g.add(partAccent);
   }
 
+  return g;
+}
+
+function buildGlasses(THREE, { hrx, hry, hrz, matLib }) {
+  const g = new THREE.Group();
+  const frameMat = matLib.makeClay(0x4b423a, 0.38, 0.35);
+  const eyeY = hry * 0.09;
+  for (const dir of [-1, 1]) {
+    const ex = dir * hrx * 0.36;
+    const ez = surfaceZ(ex, eyeY, hrx, hry, hrz) + 0.022;
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(hrx * 0.23, 0.006, 8, 22), frameMat);
+    rim.position.set(ex, eyeY, ez);
+    rim.rotation.y = dir * 0.22;
+    g.add(rim);
+
+    const temple = new THREE.Mesh(new THREE.CylinderGeometry(0.0045, 0.0045, hrz * 0.95, 6), frameMat);
+    temple.rotation.x = Math.PI / 2;
+    temple.position.set(dir * hrx * 0.84, eyeY + 0.008, hrz * 0.18);
+    temple.rotation.y = dir * -0.18;
+    g.add(temple);
+  }
+  const bridge = new THREE.Mesh(new THREE.CylinderGeometry(0.005, 0.005, hrx * 0.28, 6), frameMat);
+  bridge.rotation.z = Math.PI / 2;
+  bridge.position.set(0, eyeY + 0.008, hrz * 0.98);
+  g.add(bridge);
   return g;
 }
 
@@ -220,7 +275,6 @@ function buildHardhat(THREE, { hat, hrx, hry, hrz, matLib }) {
   dome.receiveShadow = true;
   g.add(dome);
 
-  // Central strengthening ridge
   const ridgeGeo = new THREE.CapsuleGeometry(hrx * 0.13, hrz * 1.12, 6, 12);
   ridgeGeo.rotateX(Math.PI / 2);
   ridgeGeo.scale(0.8, 0.52, 1.0);
@@ -229,7 +283,6 @@ function buildHardhat(THREE, { hat, hrx, hry, hrz, matLib }) {
   ridge.castShadow = true;
   g.add(ridge);
 
-  // Brim raised cleanly above eyebrows
   const brimGeo = new THREE.CylinderGeometry(hrx * 1.24, hrx * 1.28, 0.024, 30);
   brimGeo.scale(1.0, 1.0, (hrz / hrx) * 1.15);
   const brim = new THREE.Mesh(brimGeo, hatMat);
@@ -238,7 +291,6 @@ function buildHardhat(THREE, { hat, hrx, hry, hrz, matLib }) {
   brim.castShadow = true;
   g.add(brim);
 
-  // Front visor extension
   const visorGeo = new THREE.SphereGeometry(hrx * 0.85, 18, 10);
   visorGeo.scale(1.05, 0.09, 0.72);
   const visor = new THREE.Mesh(visorGeo, hatMat);
@@ -273,7 +325,6 @@ function buildClipboardProp(THREE, matLib, scale = 1) {
   paper.position.set(0, -0.005 * scale, 0.009 * scale);
   g.add(paper);
 
-  // Subtle ink rows
   const inkMat = matLib.makeClay(0x4b5563, 0.9);
   for (let i = 0; i < 5; i++) {
     const line = new THREE.Mesh(new THREE.BoxGeometry(0.11 * scale, 0.008 * scale, 0.003 * scale), inkMat);
@@ -295,7 +346,6 @@ function buildRakeProp(THREE, matLib, scale = 1) {
   const handleMat = matLib.makeClay(0xb07c49, 0.78);
   const headMat = matLib.makeClay(0x3e7e4d, 0.52);
 
-  // Handle spans from y = -0.62 to +0.58 relative to grip point
   const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.014 * scale, 0.014 * scale, 1.32 * scale, 10), handleMat);
   handle.position.y = -0.08 * scale;
   handle.castShadow = true;
@@ -338,45 +388,51 @@ export function createUrbanClayCharacter(THREE, opts = {}) {
     age = 'adult',
     gender = 'male',
     skinTone = 0xd89a68,
-    hairStyle = gender === 'female' ? 'top-bun' : age === 'child' ? 'bangs-tuft' : 'short-crop',
-    hairColor = 0x2b1e17,
-    shirtColor = age === 'child' ? 0xf2d25b : gender === 'female' ? 0xe88284 : 0x7bb8dc,
+    hairStyle = gender === 'female' ? 'top-bun' : age === 'child' || age === 'baby' || age === 'toddler' ? 'bangs-tuft' : 'short-crop',
+    hairColor = age === 'elder' ? 0xa3a49e : 0x2b1e17,
+    browColor = age === 'elder' ? 0x8f908a : null,
+    shirtColor = age === 'child' || age === 'toddler' || age === 'baby' ? 0xf2d25b : gender === 'female' ? 0xe88284 : 0x7bb8dc,
     shirtTrimColor = null,
-    shirtStyle = gender === 'male' && age === 'adult' ? 'tee' : 'tee',
-    pantsColor = age === 'child' ? 0x2f9e8f : 0x24344d,
-    pantsStyle = age === 'child' ? 'shorts' : 'pants',
-    footwear = age === 'child' ? 'tsinelas' : 'slipons',
+    shirtStyle = gender === 'male' && (age === 'adult' || age === 'elder') ? 'tee' : 'tee',
+    pantsColor = age === 'child' || age === 'toddler' || age === 'baby' ? 0x2f9e8f : 0x24344d,
+    pantsStyle = age === 'child' || age === 'toddler' ? 'shorts' : 'pants',
+    footwear = age === 'child' || age === 'toddler' || age === 'baby' ? 'tsinelas' : 'slipons',
     shoeColor = null,
     hat = 'none',
+    glasses = false,
     armCast = false,
     watch = false,
-    earrings = gender === 'female',
+    earrings = gender === 'female' && age !== 'baby',
     showLashes = gender === 'female',
     prop = 'none',
     withContactShadow = true,
     materials = null,
   } = opts;
 
+  const spec = AGE_SPECS[age] || AGE_SPECS.adult;
+  const isChildLike = age === 'child' || age === 'toddler' || age === 'baby';
+  const isBaby = age === 'baby';
+  const s = spec.s;
+
   const matLib = materials || createUrbanClayMaterialLibrary(THREE);
   const skinMat = matLib.makeSkin(skinTone);
   const shirtMat = matLib.makeFabric(shirtColor);
   const trimMat = shirtTrimColor != null ? matLib.makeFabric(shirtTrimColor) : shirtMat;
   const pantsMat = matLib.makeFabric(pantsColor);
+  const activeBrowMat = browColor != null ? matLib.makeClay(browColor, 0.8) : matLib.browMat;
 
-  const isChild = age === 'child';
-  const s = isChild ? 0.72 : 1.0;
-
-  // Dimensions tuned to exact adult (~1.72, 1:3.5) and child (~1.27, 1:3.0) vinyl/clay proportions
   const footH = 0.068 * s;
-  const shinLen = (isChild ? 0.21 : 0.335);
-  const thighLen = (isChild ? 0.23 : 0.345);
-  const hipHeight = footH + shinLen + thighLen; // adult ~0.748, child ~0.489
+  const shinLen = spec.shinLen;
+  const thighLen = spec.thighLen;
+  const hipHeight = footH + shinLen + thighLen;
 
-  const torsoLen = isChild ? 0.32 : 0.43;
-  const neckLen = isChild ? 0.05 : 0.068;
-  const hrx = isChild ? 0.186 : 0.212;
-  const hry = isChild ? 0.212 : 0.244;
-  const hrz = isChild ? 0.19 : 0.218;
+  const torsoLen = spec.torsoLen;
+  const chestY = torsoLen * 0.45;
+  const neckLen = spec.neckLen;
+  const hrx = spec.hrx;
+  const hry = spec.hry;
+  const hrz = spec.hrz;
+  const widthBoost = isBaby ? 1.16 : age === 'toddler' ? 1.08 : 1.0;
 
   const root = new THREE.Group();
   root.name = `clay-char-${age}-${gender}`;
@@ -384,7 +440,7 @@ export function createUrbanClayCharacter(THREE, opts = {}) {
   let shadowDisc = null;
   if (withContactShadow) {
     shadowDisc = new THREE.Mesh(
-      new THREE.PlaneGeometry(0.66 * s, 0.48 * s),
+      new THREE.PlaneGeometry(0.66 * s * widthBoost, 0.48 * s * widthBoost),
       matLib.contactShadowMat
     );
     shadowDisc.rotation.x = -Math.PI / 2;
@@ -392,14 +448,14 @@ export function createUrbanClayCharacter(THREE, opts = {}) {
     root.add(shadowDisc);
   }
 
-  // FK Hierarchy
+  // Strict FK Hierarchy:
+  //   root -> hips -> spine (lower torso) -> chest (upper torso, shoulders, neck, head)
   const hips = new THREE.Group();
   hips.position.y = hipHeight;
   root.add(hips);
 
-  // Pelvis / shorts waist block
-  const pelvisGeo = new THREE.CylinderGeometry(0.145 * s, 0.16 * s, 0.15 * s, 20);
-  pelvisGeo.scale(1.06, 1.0, 0.76);
+  const pelvisGeo = new THREE.CylinderGeometry(0.145 * s * widthBoost, 0.16 * s * widthBoost, 0.15 * s, 20);
+  pelvisGeo.scale(1.06, 1.0, isBaby ? 0.92 : 0.76);
   const pelvis = new THREE.Mesh(pelvisGeo, pantsMat);
   pelvis.position.y = -0.02 * s;
   pelvis.castShadow = true;
@@ -410,81 +466,110 @@ export function createUrbanClayCharacter(THREE, opts = {}) {
   spine.position.y = 0.02 * s;
   hips.add(spine);
 
+  // Lower shirt hem stays on spine so chest can twist independently from hips
+  const lowerPts = [
+    new THREE.Vector2(0.001, -0.06 * s),
+    new THREE.Vector2(0.195 * s * widthBoost, -0.06 * s),
+    new THREE.Vector2(0.184 * s * widthBoost, 0.02 * s),
+    new THREE.Vector2(0.155 * s * widthBoost, chestY + 0.015 * s),
+    new THREE.Vector2(0.001, chestY + 0.015 * s),
+  ];
+  const lowerShirtGeo = new THREE.LatheGeometry(lowerPts, 24);
+  lowerShirtGeo.scale(1.08, 1.0, isBaby ? 0.94 : 0.78);
+  const lowerShirt = new THREE.Mesh(lowerShirtGeo, shirtMat);
+  lowerShirt.castShadow = true;
+  lowerShirt.receiveShadow = true;
+  spine.add(lowerShirt);
+
+  // True Chest Split: upper torso, collar, polo/cardigan, sling, neck, head, and arms all live under `chest`
   const chest = new THREE.Group();
-  chest.position.y = torsoLen * 0.5;
+  chest.position.y = chestY;
   spine.add(chest);
 
-  // Flared matte cotton shirt body (LatheGeometry creates that soft draped A-line hem in us1!)
-  const lathePts = [
-    new THREE.Vector2(0.001, -0.06 * s),
-    new THREE.Vector2(0.195 * s, -0.06 * s),
-    new THREE.Vector2(0.184 * s, 0.02 * s),
-    new THREE.Vector2(0.155 * s, torsoLen * 0.45),
-    new THREE.Vector2(0.162 * s, torsoLen * 0.85),
-    new THREE.Vector2(0.132 * s, torsoLen * 1.0),
-    new THREE.Vector2(0.072 * s, torsoLen * 1.04),
-    new THREE.Vector2(0.001, torsoLen * 1.04),
+  const upperSpan = torsoLen - chestY;
+  const upperPts = [
+    new THREE.Vector2(0.001, -0.02 * s),
+    new THREE.Vector2(0.152 * s * widthBoost, -0.02 * s),
+    new THREE.Vector2(0.156 * s * widthBoost, 0.02 * s),
+    new THREE.Vector2(0.162 * s * widthBoost, upperSpan * 0.72),
+    new THREE.Vector2(0.132 * s * widthBoost, upperSpan * 0.96),
+    new THREE.Vector2(0.072 * s * widthBoost, upperSpan + 0.04 * torsoLen),
+    new THREE.Vector2(0.001, upperSpan + 0.04 * torsoLen),
   ];
-  const shirtGeo = new THREE.LatheGeometry(lathePts, 24);
-  shirtGeo.scale(1.08, 1.0, 0.78);
-  const shirt = new THREE.Mesh(shirtGeo, shirtMat);
-  shirt.castShadow = true;
-  shirt.receiveShadow = true;
-  spine.add(shirt);
+  const upperShirtGeo = new THREE.LatheGeometry(upperPts, 24);
+  upperShirtGeo.scale(1.08, 1.0, isBaby ? 0.94 : 0.78);
+  const upperShirt = new THREE.Mesh(upperShirtGeo, shirtMat);
+  upperShirt.castShadow = true;
+  upperShirt.receiveShadow = true;
+  chest.add(upperShirt);
 
-  // Collar rim (or polo folded collar + placket)
+  const collarY = torsoLen * 1.03 - chestY;
   const collarTorus = new THREE.Mesh(
-    new THREE.TorusGeometry(0.088 * s, 0.017 * s, 10, 24),
+    new THREE.TorusGeometry(0.088 * s * widthBoost, 0.017 * s, 10, 24),
     trimMat
   );
   collarTorus.rotation.x = Math.PI / 2;
-  collarTorus.position.set(0, torsoLen * 1.03, 0.006 * s);
+  collarTorus.position.set(0, collarY, 0.006 * s);
   collarTorus.scale.set(1.04, 0.9, 1.0);
-  spine.add(collarTorus);
+  chest.add(collarTorus);
 
   if (shirtStyle === 'polo') {
     const innerTee = new THREE.Mesh(
       new THREE.CylinderGeometry(0.076 * s, 0.082 * s, 0.04 * s, 16),
       matLib.makeFabric(0xf1f3f0)
     );
-    innerTee.position.set(0, torsoLen * 1.02, 0.012 * s);
-    spine.add(innerTee);
+    innerTee.position.set(0, torsoLen * 1.02 - chestY, 0.012 * s);
+    chest.add(innerTee);
 
     const placket = new THREE.Mesh(
       new THREE.BoxGeometry(0.042 * s, 0.14 * s, 0.02 * s),
       shirtMat
     );
-    placket.position.set(0, torsoLen * 0.84, 0.128 * s);
-    spine.add(placket);
+    placket.position.set(0, torsoLen * 0.84 - chestY, 0.128 * s);
+    chest.add(placket);
 
     for (let i = 0; i < 2; i++) {
       const btn = new THREE.Mesh(
         new THREE.SphereGeometry(0.008 * s, 8, 8),
         matLib.makeClay(0xf3f4f2, 0.45)
       );
-      btn.position.set(0, (torsoLen * 0.88 - i * 0.045 * s), 0.14 * s);
-      spine.add(btn);
+      btn.position.set(0, torsoLen * 0.88 - chestY - i * 0.045 * s, 0.14 * s);
+      chest.add(btn);
+    }
+  } else if (shirtStyle === 'cardigan') {
+    // Elder cardigan open center stripe + subtle button dots
+    const inner = new THREE.Mesh(
+      new THREE.BoxGeometry(0.068 * s * widthBoost, torsoLen * 0.56, 0.022 * s),
+      trimMat
+    );
+    inner.position.set(0, torsoLen * 0.72 - chestY, 0.124 * s * widthBoost);
+    chest.add(inner);
+    for (let i = 0; i < 3; i++) {
+      const btn = new THREE.Mesh(
+        new THREE.SphereGeometry(0.0085 * s, 8, 8),
+        matLib.makeClay(0x4b423a, 0.55)
+      );
+      btn.position.set(0.048 * s, torsoLen * 0.78 - chestY - i * 0.062 * s, 0.132 * s * widthBoost);
+      chest.add(btn);
     }
   }
 
-  // Clean curved/fitted navy sling strap staying cleanly outside chest shirt down under blue cast
   if (armCast) {
     const slingMat = matLib.makeFabric(0x253459);
     const slingCurve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(0.08 * s, torsoLen * 0.56, -0.145 * s),
-      new THREE.Vector3(0.115 * s, torsoLen * 1.03, -0.02 * s),
-      new THREE.Vector3(0.095 * s, torsoLen * 0.98, 0.115 * s),
-      new THREE.Vector3(0.015 * s, torsoLen * 0.68, 0.165 * s),
-      new THREE.Vector3(-0.075 * s, torsoLen * 0.36, 0.18 * s),
-      new THREE.Vector3(-0.155 * s, torsoLen * 0.25, 0.1 * s),
-      new THREE.Vector3(-0.06 * s, torsoLen * 0.28, -0.14 * s),
+      new THREE.Vector3(0.08 * s, torsoLen * 0.56 - chestY, -0.145 * s),
+      new THREE.Vector3(0.115 * s, torsoLen * 1.03 - chestY, -0.02 * s),
+      new THREE.Vector3(0.095 * s, torsoLen * 0.98 - chestY, 0.115 * s),
+      new THREE.Vector3(0.015 * s, torsoLen * 0.68 - chestY, 0.165 * s),
+      new THREE.Vector3(-0.075 * s, torsoLen * 0.36 - chestY, 0.18 * s),
+      new THREE.Vector3(-0.155 * s, torsoLen * 0.25 - chestY, 0.1 * s),
+      new THREE.Vector3(-0.06 * s, torsoLen * 0.28 - chestY, -0.14 * s),
     ]);
     const slingGeo = new THREE.TubeGeometry(slingCurve, 32, 0.022 * s, 8, false);
     const sling = new THREE.Mesh(slingGeo, slingMat);
     sling.castShadow = true;
-    spine.add(sling);
+    chest.add(sling);
 
-    // Compact silver rectangular buckle cleanly mounted along front chest strap
     const buckle = new THREE.Group();
     const bp = slingCurve.getPoint(0.45);
     buckle.position.set(bp.x, bp.y, bp.z + 0.016 * s);
@@ -502,13 +587,13 @@ export function createUrbanClayCharacter(THREE, opts = {}) {
       matLib.silverMetal
     );
     buckle.add(frameOuter, frameInner, pinBar);
-    spine.add(buckle);
+    chest.add(buckle);
   }
 
-  // Neck
+  // Neck (parented to chest)
   const neck = new THREE.Group();
-  neck.position.y = torsoLen * 1.04;
-  spine.add(neck);
+  neck.position.y = torsoLen * 1.04 - chestY;
+  chest.add(neck);
 
   const neckMesh = new THREE.Mesh(
     new THREE.CylinderGeometry(0.068 * s, 0.075 * s, neckLen * 1.65, 18),
@@ -521,6 +606,7 @@ export function createUrbanClayCharacter(THREE, opts = {}) {
   // Head
   const headGroup = new THREE.Group();
   headGroup.position.y = neckLen + hry * 0.88;
+  headGroup.userData.poseHeadZ = 0;
   neck.add(headGroup);
 
   const headGeo = new THREE.SphereGeometry(1, 32, 24);
@@ -530,7 +616,6 @@ export function createUrbanClayCharacter(THREE, opts = {}) {
   headMesh.receiveShadow = true;
   headGroup.add(headMesh);
 
-  // Soft rounded side ears (+ optional tiny gold stud earrings)
   for (const dir of [-1, 1]) {
     const ear = new THREE.Mesh(new THREE.SphereGeometry(0.046 * s, 14, 12), skinMat);
     ear.scale.set(0.55, 1.08, 0.72);
@@ -547,9 +632,9 @@ export function createUrbanClayCharacter(THREE, opts = {}) {
     }
   }
 
-  // Subtle soft sculpted clay button/wedge nose blended close to face (us2/frame_008)
+  // Sculpted button/wedge nose
   const noseY = -hry * 0.12;
-  const noseGeo = new THREE.SphereGeometry(0.027 * s, 16, 12);
+  const noseGeo = new THREE.SphereGeometry(0.027 * s * (isBaby ? 1.15 : 1), 16, 12);
   noseGeo.scale(1.02, 1.18, 0.85);
   const nose = new THREE.Mesh(noseGeo, skinMat);
   nose.position.set(0, noseY, surfaceZ(0, noseY, hrx, hry, hrz) + 0.007 * s);
@@ -558,7 +643,29 @@ export function createUrbanClayCharacter(THREE, opts = {}) {
   nose.receiveShadow = true;
   headGroup.add(nose);
 
-  // Tall vertical dark glossy oval eyes with crisp white upper-left specular catchlight
+  // Subtle rosy cheeks on baby/toddler for warm readability
+  if (isBaby || age === 'toddler') {
+    const cheekMat = matLib.makeClay(0xe9a398, 0.86);
+    for (const dir of [-1, 1]) {
+      const cx = dir * hrx * 0.48;
+      const cy = -hry * 0.18;
+      const cheek = new THREE.Mesh(new THREE.SphereGeometry(0.032 * s, 10, 8), cheekMat);
+      cheek.scale.set(1.25, 0.72, 0.25);
+      cheek.position.set(cx, cy, surfaceZ(cx, cy, hrx, hry, hrz) - 0.004);
+      cheek.rotation.y = dir * 0.35;
+      headGroup.add(cheek);
+    }
+  }
+
+  const tearMat = new THREE.MeshStandardMaterial({
+    color: 0xdff4ff,
+    roughness: 0.08,
+    metalness: 0.05,
+    transparent: true,
+    opacity: 0.88,
+  });
+  const tears = [];
+
   function makeEye(dir) {
     const baseX = dir * hrx * 0.36;
     const baseY = hry * 0.09;
@@ -567,21 +674,19 @@ export function createUrbanClayCharacter(THREE, opts = {}) {
     eyeGroup.position.set(baseX, baseY, baseZ);
     eyeGroup.rotation.y = dir * 0.24;
 
-    const eRx = 0.025 * s;
-    const eRy = 0.044 * s;
+    const eRx = 0.025 * s * (isBaby ? 1.24 : 1);
+    const eRy = 0.044 * s * (isBaby ? 1.18 : 1);
     const eyeGeo = new THREE.SphereGeometry(1, 18, 14);
     eyeGeo.scale(eRx, eRy, 0.018 * s);
     const eye = new THREE.Mesh(eyeGeo, matLib.eyeGloss);
     eyeGroup.add(eye);
 
-    // Upper-left crisp white catchlight dot
-    const catchGeo = new THREE.SphereGeometry(0.009 * s, 10, 8);
+    const catchGeo = new THREE.SphereGeometry(0.009 * s * (isBaby ? 1.3 : 1), 10, 8);
     catchGeo.scale(0.88, 1.08, 0.4);
     const catchlight = new THREE.Mesh(catchGeo, matLib.eyeCatchlight);
     catchlight.position.set(-eRx * 0.32, eRy * 0.34, 0.017 * s);
     eyeGroup.add(catchlight);
 
-    // Optional outer eyelash flick for female characters
     if (showLashes) {
       const lash = new THREE.Mesh(
         new THREE.CapsuleGeometry(0.004 * s, 0.022 * s, 4, 6),
@@ -594,7 +699,6 @@ export function createUrbanClayCharacter(THREE, opts = {}) {
 
     headGroup.add(eyeGroup);
 
-    // Closed eyelid arc for blink
     const lidCurve = new THREE.QuadraticBezierCurve3(
       new THREE.Vector3(-eRx * 1.1, 0, 0),
       new THREE.Vector3(0, -eRy * 0.45, 0.004 * s),
@@ -602,12 +706,23 @@ export function createUrbanClayCharacter(THREE, opts = {}) {
     );
     const lid = new THREE.Mesh(
       new THREE.TubeGeometry(lidCurve, 10, 0.006 * s, 6, false),
-      matLib.browMat
+      activeBrowMat
     );
     lid.position.set(baseX, baseY - 0.005 * s, baseZ + 0.014 * s);
     lid.rotation.y = dir * 0.24;
     lid.visible = false;
     headGroup.add(lid);
+
+    // Tear drop mesh (hidden by default; animated by expressions.js during `crying`)
+    const tearGeo = new THREE.SphereGeometry(0.012 * s, 10, 8);
+    tearGeo.scale(0.78, 1.25, 0.6);
+    const tear = new THREE.Mesh(tearGeo, tearMat);
+    const tearBaseY = baseY - eRy * 0.95;
+    tear.position.set(baseX + dir * 0.004, tearBaseY, baseZ + 0.016 * s);
+    tear.userData.baseY = tearBaseY;
+    tear.visible = false;
+    headGroup.add(tear);
+    tears.push(tear);
 
     return { group: eyeGroup, catchlight, lid, baseX, baseY };
   }
@@ -615,7 +730,6 @@ export function createUrbanClayCharacter(THREE, opts = {}) {
   const leftEye = makeEye(-1);
   const rightEye = makeEye(1);
 
-  // Thick flat-rounded curved dark eyebrows floating slightly proud of brow ridge
   const browBaseY = hry * 0.39;
   function makeBrow(dir) {
     const bx = dir * hrx * 0.36;
@@ -627,7 +741,7 @@ export function createUrbanClayCharacter(THREE, opts = {}) {
     );
     const geo = new THREE.TubeGeometry(curve, 12, 0.0125 * s, 8, false);
     geo.scale(1.0, 0.9, 0.55);
-    const mesh = new THREE.Mesh(geo, matLib.browMat);
+    const mesh = new THREE.Mesh(geo, activeBrowMat);
     mesh.position.set(bx, browBaseY, bz);
     mesh.rotation.y = dir * 0.26;
     mesh.castShadow = true;
@@ -637,11 +751,9 @@ export function createUrbanClayCharacter(THREE, opts = {}) {
   const leftBrow = makeBrow(-1);
   const rightBrow = makeBrow(1);
 
-  // Mouth rig
   const mouthY = -hry * 0.42;
   const mouthZ = surfaceZ(0, mouthY, hrx, hry, hrz) + 0.003 * s;
 
-  // Smile arc
   const smileCurve = new THREE.QuadraticBezierCurve3(
     new THREE.Vector3(-0.055 * s, 0.016 * s, -0.006 * s),
     new THREE.Vector3(0, -0.02 * s, 0.006 * s),
@@ -654,7 +766,6 @@ export function createUrbanClayCharacter(THREE, opts = {}) {
   smileMesh.position.set(0, mouthY, mouthZ);
   headGroup.add(smileMesh);
 
-  // D-shaped open laugh mouth with white upper tooth arc + warm pink tongue (us1 frame_009)
   const laughGroup = new THREE.Group();
   laughGroup.position.set(0, mouthY - 0.004 * s, mouthZ - 0.001 * s);
   const dShape = new THREE.Shape();
@@ -681,7 +792,6 @@ export function createUrbanClayCharacter(THREE, opts = {}) {
   laughGroup.visible = false;
   headGroup.add(laughGroup);
 
-  // O-mouth for surprised / talk
   const oMouthGroup = new THREE.Group();
   oMouthGroup.position.set(0, mouthY - 0.004 * s, mouthZ + 0.001 * s);
   const oGeo = new THREE.SphereGeometry(0.032 * s, 14, 12);
@@ -691,23 +801,24 @@ export function createUrbanClayCharacter(THREE, opts = {}) {
   oMouthGroup.visible = false;
   headGroup.add(oMouthGroup);
 
-  // Hair & Hardhat
   const hairGroup = buildHair(THREE, { hairStyle, hairColor, hrx, hry, hrz, matLib });
   headGroup.add(hairGroup);
+  if (glasses) {
+    headGroup.add(buildGlasses(THREE, { hrx, hry, hrz, matLib }));
+  }
   const hatGroup = buildHardhat(THREE, { hat, hrx, hry, hrz, matLib });
   headGroup.add(hatGroup);
 
-  // Arms (strict FK: shoulder -> upper -> elbow -> forearm -> hand)
-  const upperArmLen = isChild ? 0.165 : 0.235;
-  const foreArmLen = isChild ? 0.16 : 0.225;
-  const shoulderX = 0.2 * s;
-  const shoulderY = torsoLen * 0.87;
+  // Arms (parented to chest so upper torso twists move both shoulders naturally!)
+  const upperArmLen = spec.upperArmLen;
+  const foreArmLen = spec.foreArmLen;
+  const shoulderX = 0.2 * s * widthBoost;
+  const shoulderY = torsoLen * 0.87 - chestY;
 
   function makeArm(dir) {
     const shoulder = new THREE.Group();
-    // Tucked slightly inward so torso flows cleanly into short angled sleeve (zero pauldron ball!)
     shoulder.position.set(dir * (shoulderX - 0.018 * s), shoulderY - 0.01 * s, 0);
-    spine.add(shoulder);
+    chest.add(shoulder);
 
     const sleeve = new THREE.Mesh(
       new THREE.CylinderGeometry(0.048 * s, 0.068 * s, 0.14 * s, 18),
@@ -719,17 +830,12 @@ export function createUrbanClayCharacter(THREE, opts = {}) {
     sleeve.receiveShadow = true;
     shoulder.add(sleeve);
 
-    // Tucked flush sleeve top cap so ZERO skin ever peeks out above sleeve cylinder
-    const topCap = new THREE.Mesh(
-      new THREE.SphereGeometry(0.049 * s, 14, 10),
-      shirtMat
-    );
+    const topCap = new THREE.Mesh(new THREE.SphereGeometry(0.049 * s, 14, 10), shirtMat);
     topCap.scale.set(0.98, 0.56, 0.98);
     topCap.position.set(dir * 0.002 * s, 0.01 * s, 0);
     topCap.castShadow = true;
     shoulder.add(topCap);
 
-    // Sleeve hem trim cuff
     if (shirtTrimColor != null) {
       const cuff = new THREE.Mesh(
         new THREE.TorusGeometry(0.066 * s, 0.011 * s, 8, 18),
@@ -741,7 +847,7 @@ export function createUrbanClayCharacter(THREE, opts = {}) {
       shoulder.add(cuff);
     }
 
-    const armR = 0.043 * s;
+    const armR = 0.043 * s * (isBaby ? 1.12 : 1);
     const upperArm = new THREE.Mesh(
       new THREE.CapsuleGeometry(armR, upperArmLen - armR * 0.5, 10, 16),
       skinMat
@@ -755,7 +861,6 @@ export function createUrbanClayCharacter(THREE, opts = {}) {
     elbow.position.y = -upperArmLen;
     shoulder.add(elbow);
 
-    // Seamless tucked elbow sphere (no cast/receive acne rings)
     const elbowCap = new THREE.Mesh(new THREE.SphereGeometry(armR * 0.99, 14, 12), skinMat);
     elbowCap.castShadow = false;
     elbowCap.receiveShadow = false;
@@ -770,7 +875,6 @@ export function createUrbanClayCharacter(THREE, opts = {}) {
     foreArm.receiveShadow = false;
     elbow.add(foreArm);
 
-    // Blue forearm cast + white gauze cuff on character's RIGHT arm (dir === -1) when armCast=true
     if (armCast && dir === -1) {
       const gauzeMat = matLib.makeFabric(0xf0ece2);
       const castMat = matLib.makeClay(0x3b82c4, 0.54);
@@ -792,7 +896,6 @@ export function createUrbanClayCharacter(THREE, opts = {}) {
       elbow.add(castShell);
     }
 
-    // Wrist watch on left arm (dir === 1) if enabled (dad in us1 frame_015)
     if (watch && dir === 1) {
       const band = new THREE.Mesh(
         new THREE.TorusGeometry(0.04 * s, 0.008 * s, 8, 16),
@@ -817,18 +920,16 @@ export function createUrbanClayCharacter(THREE, opts = {}) {
     return { shoulder, elbow, hand: handRig.group, handRig };
   }
 
-  const leftArm = makeArm(-1); // Character's right side when facing +Z
-  const rightArm = makeArm(1);
+  const leftArm = makeArm(-1); // Character's anatomical right side when facing +Z (kept for legacy sandboxes)
+  const rightArm = makeArm(1); // Character's anatomical left side when facing +Z
 
-  // Legs (strict FK: hip -> thigh -> knee -> shin -> foot)
-  const legSpreadX = 0.092 * s;
+  const legSpreadX = 0.092 * s * widthBoost;
   function makeLeg(dir) {
     const hip = new THREE.Group();
     hip.position.set(dir * legSpreadX, -0.02 * s, 0);
     hips.add(hip);
 
     if (pantsStyle === 'shorts') {
-      // Soft relaxed flared matte cotton shorts hem (us1/frame_009)
       const shortLeg = new THREE.Mesh(
         new THREE.CylinderGeometry(0.072 * s, 0.098 * s, thighLen * 0.78, 18),
         pantsMat
@@ -838,7 +939,7 @@ export function createUrbanClayCharacter(THREE, opts = {}) {
       shortLeg.receiveShadow = true;
       hip.add(shortLeg);
 
-      const legR = 0.048 * s;
+      const legR = 0.048 * s * (isBaby ? 1.15 : 1);
       const thigh = new THREE.Mesh(
         new THREE.CapsuleGeometry(legR, thighLen - legR * 0.4, 10, 14),
         skinMat
@@ -848,7 +949,7 @@ export function createUrbanClayCharacter(THREE, opts = {}) {
       thigh.receiveShadow = false;
       hip.add(thigh);
     } else {
-      const legR = 0.057 * s;
+      const legR = 0.057 * s * (isBaby ? 1.12 : 1);
       const thigh = new THREE.Mesh(
         new THREE.CapsuleGeometry(legR, thighLen - legR * 0.4, 10, 16),
         pantsMat
@@ -865,7 +966,6 @@ export function createUrbanClayCharacter(THREE, opts = {}) {
 
     const shinMat = pantsStyle === 'shorts' ? skinMat : pantsMat;
     const shinR = pantsStyle === 'shorts' ? 0.046 * s : 0.055 * s;
-    // Seamless vinyl knee cap (no shadow-acne rings)
     const kneeCap = new THREE.Mesh(new THREE.SphereGeometry(shinR * 0.99, 14, 12), shinMat);
     kneeCap.castShadow = false;
     kneeCap.receiveShadow = false;
@@ -879,20 +979,23 @@ export function createUrbanClayCharacter(THREE, opts = {}) {
     shin.receiveShadow = false;
     knee.add(shin);
 
+    const ankle = new THREE.Group();
+    ankle.position.y = -shinLen;
+    knee.add(ankle);
+
     const foot = new THREE.Group();
-    foot.position.y = -shinLen - footH; // exactly y = 0 when upright at hipHeight
-    knee.add(foot);
+    foot.position.y = -footH; // exactly y = 0 when upright at hipHeight
+    ankle.add(foot);
 
     const shoeMesh = buildFootwear(THREE, { footwear, shoeColor, skinMat, matLib, side: dir, scale: s });
     foot.add(shoeMesh);
 
-    return { hip, knee, foot };
+    return { hip, knee, ankle, foot, shoeMesh };
   }
 
   const leftLeg = makeLeg(-1);
   const rightLeg = makeLeg(1);
 
-  // Attach optional handheld props
   const propRefs = {};
   if (prop === 'basketball') {
     const ball = buildBasketballProp(THREE, matLib, 0.125);
@@ -907,7 +1010,6 @@ export function createUrbanClayCharacter(THREE, opts = {}) {
     propRefs.clipboard = board;
   } else if (prop === 'rake') {
     const rake = buildRakeProp(THREE, matLib, s);
-    // Attach tilted cleanly away from head/chin so both hands visibly grip shaft across body
     rake.position.set(0.02 * s, -0.04 * s, 0.08 * s);
     rake.rotation.set(0.88, -0.22, -0.45);
     rightArm.hand.add(rake);
@@ -934,52 +1036,180 @@ export function createUrbanClayCharacter(THREE, opts = {}) {
     smileMesh,
     laughGroup,
     oMouthGroup,
+    tears,
   };
 
   function setPose(pose = {}) {
     if (pose.hipY !== undefined) hips.position.y = pose.hipY;
     if (pose.hipsRot) hips.rotation.set(...pose.hipsRot);
     if (pose.spineRot) spine.rotation.set(...pose.spineRot);
+    if (pose.chestRot) chest.rotation.set(...pose.chestRot);
     if (pose.neckRot) neck.rotation.set(...pose.neckRot);
-    if (pose.headRot) headGroup.rotation.set(...pose.headRot);
+    if (pose.headRot) {
+      headGroup.rotation.set(...pose.headRot);
+      headGroup.userData.poseHeadZ = pose.headRot[2] ?? 0;
+    }
     if (pose.leftShoulder) leftArm.shoulder.rotation.set(...pose.leftShoulder);
     if (pose.leftElbow) leftArm.elbow.rotation.set(...pose.leftElbow);
+    if (pose.leftWrist) leftArm.hand.rotation.set(...pose.leftWrist);
     if (pose.rightShoulder) rightArm.shoulder.rotation.set(...pose.rightShoulder);
     if (pose.rightElbow) rightArm.elbow.rotation.set(...pose.rightElbow);
+    if (pose.rightWrist) rightArm.hand.rotation.set(...pose.rightWrist);
+    if (pose.leftGrip) applyGripToHand(leftArm.handRig, pose.leftGrip);
+    if (pose.rightGrip) applyGripToHand(rightArm.handRig, pose.rightGrip);
     if (pose.leftHip) leftLeg.hip.rotation.set(...pose.leftHip);
     if (pose.leftKnee) leftLeg.knee.rotation.set(...pose.leftKnee);
+    if (pose.leftAnkle) leftLeg.ankle.rotation.set(...pose.leftAnkle);
     if (pose.rightHip) rightLeg.hip.rotation.set(...pose.rightHip);
     if (pose.rightKnee) rightLeg.knee.rotation.set(...pose.rightKnee);
+    if (pose.rightAnkle) rightLeg.ankle.rotation.set(...pose.rightAnkle);
   }
 
-  // Default relaxed neutral pose (cast arm tucked across belly if armCast=true)
+  function getArm(side = 'right', { anatomical = false } = {}) {
+    if (anatomical) return side === 'left' ? rightArm : leftArm;
+    return side === 'left' ? leftArm : rightArm;
+  }
+
+  /**
+   * Local-space hand prop socket oriented along the palm normal so props stay
+   * cleanly gripped at ANY character yaw/turn angle.
+   * When `reparent` is false (default), updates world transform of `propObj` in place.
+   */
+  function attachPropToHand(
+    propObj,
+    side = 'right',
+    {
+      anatomical = false,
+      grip = 'gripCylinder',
+      localOffset = [0, -0.045, 0.032],
+      localRotation = [0, 0, 0],
+      reparent = false,
+      clearance = 0.008,
+    } = {}
+  ) {
+    if (!propObj) return propObj;
+    const arm = getArm(side, { anatomical });
+    const hand = arm.hand;
+    applyGripToHand(arm.handRig, grip);
+    root.updateMatrixWorld(true);
+
+    const sc = s * root.scale.x;
+    const ox = localOffset[0] * s;
+    const oy = localOffset[1] * s;
+    const oz = (localOffset[2] + clearance) * s;
+
+    if (reparent) {
+      if (propObj.parent !== hand) hand.add(propObj);
+      propObj.position.set(ox, oy, oz);
+      propObj.rotation.set(localRotation[0], localRotation[1], localRotation[2]);
+    } else {
+      const worldPos = hand.localToWorld(new THREE.Vector3(ox, oy, oz));
+      const handQuat = new THREE.Quaternion();
+      hand.getWorldQuaternion(handQuat);
+      const localQuat = new THREE.Quaternion().setFromEuler(
+        new THREE.Euler(localRotation[0], localRotation[1], localRotation[2])
+      );
+      propObj.position.copy(worldPos);
+      propObj.quaternion.copy(handQuat).multiply(localQuat);
+      void sc;
+    }
+    propObj.visible = true;
+    return propObj;
+  }
+
+  /**
+   * Computes clamped eye gaze (lookX/lookY) and optional head/neck follow toward a world-space point.
+   */
+  function lookAtWorld(targetVec3, weight = 1.0, { headShare = 0.45, neckShare = 0.2 } = {}) {
+    if (!targetVec3) return { lookX: 0, lookY: 0, headYaw: 0, headPitch: 0 };
+    root.updateMatrixWorld(true);
+    const localTarget = neck.parent.worldToLocal(targetVec3.clone());
+    const dx = localTarget.x - neck.position.x;
+    const dy = localTarget.y - (neck.position.y + neckLen + hry * 0.88);
+    const dz = Math.max(0.05, localTarget.z - neck.position.z);
+
+    const rawYaw = Math.atan2(dx, dz);
+    const rawPitch = -Math.atan2(dy, Math.hypot(dx, dz));
+    const yaw = Math.max(-0.95, Math.min(0.95, rawYaw)) * weight;
+    const pitch = Math.max(-0.55, Math.min(0.55, rawPitch)) * weight;
+
+    const headYaw = yaw * headShare;
+    const headPitch = pitch * headShare;
+    if (weight > 0) {
+      neck.rotation.y = yaw * neckShare;
+      neck.rotation.x = pitch * neckShare;
+      headGroup.rotation.y = headYaw;
+      headGroup.rotation.x = headPitch;
+    }
+    const lookX = Math.max(-1, Math.min(1, (yaw * 1.45) / 0.8));
+    const lookY = Math.max(-1, Math.min(1, (-pitch * 1.65) / 0.6));
+    return { lookX, lookY, headYaw, headPitch };
+  }
+
+  // Default relaxed neutral pose (elder gets natural slight shoulder stoop)
+  const baseChestPitch = spec.stoop ?? 0;
   if (armCast) {
     setPose({
+      chestRot: [baseChestPitch, 0, 0],
       leftShoulder: [-0.28, 0, -0.34],
       leftElbow: [-1.18, 0.36, 0.85],
       rightShoulder: [-0.25, 0, 0.14],
       rightElbow: [-0.55, 0, 0],
+      leftGrip: 'relaxed',
+      rightGrip: 'relaxed',
     });
   } else {
     setPose({
+      chestRot: [baseChestPitch, 0, 0],
       leftShoulder: [0.04, 0, -0.14],
       leftElbow: [-0.14, 0, 0],
       rightShoulder: [0.04, 0, 0.14],
       rightElbow: [-0.14, 0, 0],
+      leftGrip: 'relaxed',
+      rightGrip: 'relaxed',
     });
   }
 
+  const totalHeight = footH + shinLen + thighLen + torsoLen + neckLen + hry * 1.9;
+
   return {
     root,
-    joints: { hips, spine, chest, neck, headGroup, leftArm, rightArm, leftLeg, rightLeg },
+    joints: {
+      hips,
+      spine,
+      chest,
+      neck,
+      headGroup,
+      leftArm,
+      rightArm,
+      leftLeg,
+      rightLeg,
+      anatomical: {
+        leftArm: rightArm,
+        rightArm: leftArm,
+        leftLeg: rightLeg,
+        rightLeg: leftLeg,
+      },
+    },
     face,
     props: propRefs,
     shadowDisc,
-    height: isChild ? 1.28 : 1.74,
+    height: age === 'adult' ? 1.74 : age === 'child' ? 1.28 : Number(totalHeight.toFixed(3)),
     hipHeight,
     groundY: 0,
+    spec,
+    age,
+    scaleFactor: s,
+    dimensions: { footH, shinLen, thighLen, torsoLen, chestY, neckLen, hrx, hry, hrz, hipHeight },
     applyExpression: (expr, t = 0, exprOpts = {}) => applyExpression(face, expr, t, exprOpts),
     setPose,
+    getArm,
+    attachPropToHand,
+    lookAtWorld,
+    setFootwearVisible: (visible = true) => {
+      if (leftLeg.shoeMesh) leftLeg.shoeMesh.visible = visible;
+      if (rightLeg.shoeMesh) rightLeg.shoeMesh.visible = visible;
+    },
     dispose: () => {
       root.traverse((obj) => {
         if (obj.geometry) obj.geometry.dispose();

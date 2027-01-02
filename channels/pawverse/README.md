@@ -130,7 +130,7 @@ New scaffolds share one top-level `continuity` object. Write short, concrete sen
 
 Use each beat's `action` to move between states. For example, Chuwy parks the bowl on the tray, pulls with both paws, releases the lever and slides the bowl out of the splash path before looking up. For a collapsing cabinet, establish the dimensions, door count, hardware and legs in `props`. Show the joint opening, sides folding and top settling flat in a clear side view. Keep the dogs clear of the fall.
 
-Compile before dry-running. Inspect both prompts in `flow-queue.json` or use `node channels/pawverse/flow-runner.mjs <episode-dir> --dry-run`. Missing continuity details, missing beats or TODO directions block compilation for the new format. Old files without `continuity` retain their original behavior. The compiler cannot judge the footage. Follow the [take review](../../.agents/skills/pawverse/SKILL.md#accept-or-retake) before accepting a download or running the editor.
+Compile before dry-running. Inspect both prompts in `flow-queue.json` or use `node channels/pawverse/flow-runner.mjs <episode-dir> --dry-run`. Missing continuity details, missing beats or TODO directions block compilation for the new format. Old files without `continuity` retain their original behavior. The compiler cannot judge the footage. Follow the [take review](../../.agents/skills/pawverse/SKILL.md#review-and-flag) before running the editor.
 
 ## Timed camera controls
 

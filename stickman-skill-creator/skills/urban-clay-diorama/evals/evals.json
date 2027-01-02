@@ -23,7 +23,9 @@
         "#628C7D",
         "#132844",
         "armCast",
-        "hardhat-yellow"
+        "16:9",
+        "lib/motion.js",
+        "forcedSmile"
       ],
       "must_not_contain": [
         "Math.random() inside"
@@ -70,6 +72,12 @@
         "max_console_errors": 0,
         "min_non_blank_ratio": 0.25
       }
+    },
+    {
+      "id": "motion-contact-and-expressions",
+      "type": "node",
+      "description": "Automated check of motion joint deltas, walk/run cycles, sit/supine grounding, hand-to-prop contact, reverse-seek determinism, chest split, grips, lookAtWorld, headTilt, gaze aliases, auto-talk, tears, and sleep preset.",
+      "script": "evals/motion_check.mjs"
     }
   ]
 }

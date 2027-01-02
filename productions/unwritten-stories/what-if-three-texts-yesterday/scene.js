@@ -1,4 +1,4 @@
-import board from './board.json' with { type: 'json' };
+import board from './board.aligned.json' with { type: 'json' };
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { createUrbanClayCharacter } from '../../../stickman-skill-creator/skills/urban-clay-diorama/lib/character.js';
 import { createUrbanClayMaterialLibrary } from '../../../stickman-skill-creator/skills/urban-clay-diorama/lib/materials.js';
