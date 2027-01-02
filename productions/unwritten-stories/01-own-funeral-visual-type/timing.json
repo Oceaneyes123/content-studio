@@ -1,0 +1,8465 @@
+{
+  "source": "Verified VoxCPM2 narration WAV aligned via faster-whisper small.en and waveform-reviewed",
+  "audio": "voiceover/narration.wav",
+  "audio_mix": "sound-design/Own-Funeral-mix.wav",
+  "audio_sha256": "80ba61612790e878e0b38819dd860d59263c466b29737d4581f1b54b5ee95305",
+  "script_sha256": "472d0f1c71a01f4c103cb533044d11c74ce078224fa756dbd4b7f0ad57fc3e8f",
+  "wordCount": 1053,
+  "duration": 386.823979,
+  "measured_wpm": 163.3,
+  "words": [
+    {
+      "word": "Daniel",
+      "start": 0.0,
+      "end": 0.3
+    },
+    {
+      "word": "was",
+      "start": 0.3,
+      "end": 0.48
+    },
+    {
+      "word": "walking",
+      "start": 0.48,
+      "end": 0.82
+    },
+    {
+      "word": "home",
+      "start": 0.82,
+      "end": 1.18
+    },
+    {
+      "word": "when",
+      "start": 1.18,
+      "end": 1.36
+    },
+    {
+      "word": "he",
+      "start": 1.36,
+      "end": 1.5
+    },
+    {
+      "word": "saw",
+      "start": 1.5,
+      "end": 1.68
+    },
+    {
+      "word": "his",
+      "start": 1.68,
+      "end": 1.86
+    },
+    {
+      "word": "own",
+      "start": 1.86,
+      "end": 2.0
+    },
+    {
+      "word": "face",
+      "start": 2.0,
+      "end": 2.38
+    },
+    {
+      "word": "outside",
+      "start": 2.38,
+      "end": 2.74
+    },
+    {
+      "word": "a",
+      "start": 2.74,
+      "end": 2.96
+    },
+    {
+      "word": "funeral",
+      "start": 2.96,
+      "end": 3.24
+    },
+    {
+      "word": "home.",
+      "start": 3.24,
+      "end": 3.7
+    },
+    {
+      "word": "Beneath",
+      "start": 4.3,
+      "end": 4.5
+    },
+    {
+      "word": "the",
+      "start": 4.5,
+      "end": 4.62
+    },
+    {
+      "word": "photograph",
+      "start": 4.62,
+      "end": 5.1
+    },
+    {
+      "word": "were",
+      "start": 5.1,
+      "end": 5.32
+    },
+    {
+      "word": "his",
+      "start": 5.32,
+      "end": 5.5
+    },
+    {
+      "word": "name,",
+      "start": 5.5,
+      "end": 5.86
+    },
+    {
+      "word": "his",
+      "start": 6.18,
+      "end": 6.3
+    },
+    {
+      "word": "birthday,",
+      "start": 6.3,
+      "end": 6.76
+    },
+    {
+      "word": "and",
+      "start": 7.14,
+      "end": 7.38
+    },
+    {
+      "word": "the",
+      "start": 7.38,
+      "end": 7.52
+    },
+    {
+      "word": "date",
+      "start": 7.52,
+      "end": 7.72
+    },
+    {
+      "word": "he",
+      "start": 7.72,
+      "end": 7.94
+    },
+    {
+      "word": "had",
+      "start": 7.94,
+      "end": 8.08
+    },
+    {
+      "word": "supposedly",
+      "start": 8.08,
+      "end": 8.58
+    },
+    {
+      "word": "died.",
+      "start": 8.58,
+      "end": 9.08
+    },
+    {
+      "word": "Three",
+      "start": 9.86,
+      "end": 10.12
+    },
+    {
+      "word": "days",
+      "start": 10.12,
+      "end": 10.34
+    },
+    {
+      "word": "ago.",
+      "start": 10.34,
+      "end": 10.72
+    },
+    {
+      "word": "Through",
+      "start": 11.1,
+      "end": 11.34
+    },
+    {
+      "word": "the",
+      "start": 11.34,
+      "end": 11.5
+    },
+    {
+      "word": "glass",
+      "start": 11.5,
+      "end": 11.74
+    },
+    {
+      "word": "doors,",
+      "start": 11.74,
+      "end": 12.18
+    },
+    {
+      "word": "he",
+      "start": 12.34,
+      "end": 12.46
+    },
+    {
+      "word": "could",
+      "start": 12.46,
+      "end": 12.58
+    },
+    {
+      "word": "see",
+      "start": 12.58,
+      "end": 13.14
+    },
+    {
+      "word": "his",
+      "start": 13.14,
+      "end": 13.34
+    },
+    {
+      "word": "mother",
+      "start": 13.34,
+      "end": 13.58
+    },
+    {
+      "word": "sitting",
+      "start": 13.58,
+      "end": 13.86
+    },
+    {
+      "word": "in",
+      "start": 13.86,
+      "end": 14.08
+    },
+    {
+      "word": "the",
+      "start": 14.08,
+      "end": 14.18
+    },
+    {
+      "word": "front",
+      "start": 14.18,
+      "end": 14.36
+    },
+    {
+      "word": "row.",
+      "start": 14.36,
+      "end": 14.66
+    },
+    {
+      "word": "She",
+      "start": 15.44,
+      "end": 15.6
+    },
+    {
+      "word": "was",
+      "start": 15.6,
+      "end": 15.76
+    },
+    {
+      "word": "crying.",
+      "start": 15.76,
+      "end": 16.14
+    },
+    {
+      "word": "Daniel",
+      "start": 16.86,
+      "end": 17.14
+    },
+    {
+      "word": "stepped",
+      "start": 17.14,
+      "end": 17.42
+    },
+    {
+      "word": "inside.",
+      "start": 17.42,
+      "end": 17.9
+    },
+    {
+      "word": "A",
+      "start": 18.66,
+      "end": 18.84
+    },
+    {
+      "word": "woman",
+      "start": 18.84,
+      "end": 19.04
+    },
+    {
+      "word": "near",
+      "start": 19.04,
+      "end": 19.32
+    },
+    {
+      "word": "the",
+      "start": 19.32,
+      "end": 19.5
+    },
+    {
+      "word": "entrance",
+      "start": 19.5,
+      "end": 19.9
+    },
+    {
+      "word": "dropped",
+      "start": 19.9,
+      "end": 20.16
+    },
+    {
+      "word": "the",
+      "start": 20.16,
+      "end": 20.4
+    },
+    {
+      "word": "flowers",
+      "start": 20.4,
+      "end": 20.68
+    },
+    {
+      "word": "she",
+      "start": 20.68,
+      "end": 20.94
+    },
+    {
+      "word": "was",
+      "start": 20.94,
+      "end": 21.06
+    },
+    {
+      "word": "holding.",
+      "start": 21.06,
+      "end": 21.38
+    },
+    {
+      "word": "“You",
+      "start": 21.96,
+      "end": 22.12
+    },
+    {
+      "word": "can't",
+      "start": 22.12,
+      "end": 22.52
+    },
+    {
+      "word": "be",
+      "start": 22.52,
+      "end": 22.72
+    },
+    {
+      "word": "here,”",
+      "start": 22.72,
+      "end": 23.06
+    },
+    {
+      "word": "she",
+      "start": 23.46,
+      "end": 23.68
+    },
+    {
+      "word": "whispered.",
+      "start": 23.68,
+      "end": 23.94
+    },
+    {
+      "word": "“You're",
+      "start": 24.36,
+      "end": 24.6
+    },
+    {
+      "word": "dead.”",
+      "start": 24.6,
+      "end": 24.94
+    },
+    {
+      "word": "Daniel",
+      "start": 25.54,
+      "end": 25.88
+    },
+    {
+      "word": "almost",
+      "start": 25.88,
+      "end": 26.26
+    },
+    {
+      "word": "laughed.",
+      "start": 26.26,
+      "end": 26.68
+    },
+    {
+      "word": "Then",
+      "start": 27.08,
+      "end": 27.34
+    },
+    {
+      "word": "he",
+      "start": 27.34,
+      "end": 27.48
+    },
+    {
+      "word": "noticed",
+      "start": 27.48,
+      "end": 27.7
+    },
+    {
+      "word": "the",
+      "start": 27.7,
+      "end": 27.96
+    },
+    {
+      "word": "coffin.",
+      "start": 27.96,
+      "end": 28.26
+    },
+    {
+      "word": "He",
+      "start": 28.26,
+      "end": 29.04
+    },
+    {
+      "word": "had",
+      "start": 29.04,
+      "end": 29.16
+    },
+    {
+      "word": "been",
+      "start": 29.16,
+      "end": 29.3
+    },
+    {
+      "word": "away",
+      "start": 29.3,
+      "end": 29.58
+    },
+    {
+      "word": "for",
+      "start": 29.58,
+      "end": 29.8
+    },
+    {
+      "word": "six",
+      "start": 29.8,
+      "end": 30.1
+    },
+    {
+      "word": "years.",
+      "start": 30.1,
+      "end": 30.56
+    },
+    {
+      "word": "After",
+      "start": 31.12,
+      "end": 31.34
+    },
+    {
+      "word": "an",
+      "start": 31.34,
+      "end": 31.54
+    },
+    {
+      "word": "argument",
+      "start": 31.54,
+      "end": 31.84
+    },
+    {
+      "word": "with",
+      "start": 31.84,
+      "end": 32.08
+    },
+    {
+      "word": "his",
+      "start": 32.08,
+      "end": 32.24
+    },
+    {
+      "word": "family,",
+      "start": 32.24,
+      "end": 32.58
+    },
+    {
+      "word": "he'd",
+      "start": 32.82,
+      "end": 32.98
+    },
+    {
+      "word": "moved",
+      "start": 32.98,
+      "end": 33.2
+    },
+    {
+      "word": "across",
+      "start": 33.2,
+      "end": 33.56
+    },
+    {
+      "word": "the",
+      "start": 33.56,
+      "end": 33.78
+    },
+    {
+      "word": "country",
+      "start": 33.78,
+      "end": 34.12
+    },
+    {
+      "word": "and",
+      "start": 34.12,
+      "end": 34.46
+    },
+    {
+      "word": "stopped",
+      "start": 34.46,
+      "end": 35.2
+    },
+    {
+      "word": "answering",
+      "start": 35.2,
+      "end": 35.68
+    },
+    {
+      "word": "their",
+      "start": 35.68,
+      "end": 35.94
+    },
+    {
+      "word": "calls.",
+      "start": 35.94,
+      "end": 36.28
+    },
+    {
+      "word": "Last",
+      "start": 37.4,
+      "end": 37.64
+    },
+    {
+      "word": "week,",
+      "start": 37.64,
+      "end": 37.94
+    },
+    {
+      "word": "he'd",
+      "start": 38.2,
+      "end": 38.44
+    },
+    {
+      "word": "decided",
+      "start": 38.44,
+      "end": 38.74
+    },
+    {
+      "word": "to",
+      "start": 38.74,
+      "end": 38.98
+    },
+    {
+      "word": "come",
+      "start": 38.98,
+      "end": 39.14
+    },
+    {
+      "word": "home",
+      "start": 39.14,
+      "end": 39.42
+    },
+    {
+      "word": "without",
+      "start": 39.42,
+      "end": 39.8
+    },
+    {
+      "word": "telling",
+      "start": 39.8,
+      "end": 40.2
+    },
+    {
+      "word": "anyone.",
+      "start": 40.2,
+      "end": 40.68
+    },
+    {
+      "word": "He'd",
+      "start": 41.36,
+      "end": 41.6
+    },
+    {
+      "word": "imagined",
+      "start": 41.6,
+      "end": 41.94
+    },
+    {
+      "word": "an",
+      "start": 41.94,
+      "end": 42.2
+    },
+    {
+      "word": "awkward",
+      "start": 42.2,
+      "end": 42.58
+    },
+    {
+      "word": "dinner,",
+      "start": 42.58,
+      "end": 42.98
+    },
+    {
+      "word": "maybe",
+      "start": 43.42,
+      "end": 43.58
+    },
+    {
+      "word": "a",
+      "start": 43.58,
+      "end": 43.76
+    },
+    {
+      "word": "few",
+      "start": 43.76,
+      "end": 43.96
+    },
+    {
+      "word": "apologies.",
+      "start": 43.96,
+      "end": 44.46
+    },
+    {
+      "word": "Not",
+      "start": 45.26,
+      "end": 45.46
+    },
+    {
+      "word": "this.",
+      "start": 45.46,
+      "end": 45.78
+    },
+    {
+      "word": "His",
+      "start": 46.52,
+      "end": 46.66
+    },
+    {
+      "word": "aunt",
+      "start": 46.66,
+      "end": 46.88
+    },
+    {
+      "word": "recognized",
+      "start": 46.88,
+      "end": 47.42
+    },
+    {
+      "word": "him",
+      "start": 47.42,
+      "end": 47.68
+    },
+    {
+      "word": "first.",
+      "start": 47.68,
+      "end": 48.02
+    },
+    {
+      "word": "She",
+      "start": 48.82,
+      "end": 48.98
+    },
+    {
+      "word": "grabbed",
+      "start": 48.98,
+      "end": 49.22
+    },
+    {
+      "word": "his",
+      "start": 49.22,
+      "end": 49.46
+    },
+    {
+      "word": "wrist",
+      "start": 49.46,
+      "end": 49.78
+    },
+    {
+      "word": "and",
+      "start": 49.78,
+      "end": 50.02
+    },
+    {
+      "word": "pulled",
+      "start": 50.02,
+      "end": 50.26
+    },
+    {
+      "word": "him",
+      "start": 50.26,
+      "end": 50.46
+    },
+    {
+      "word": "into",
+      "start": 50.46,
+      "end": 50.74
+    },
+    {
+      "word": "the",
+      "start": 50.74,
+      "end": 50.9
+    },
+    {
+      "word": "empty",
+      "start": 50.9,
+      "end": 51.18
+    },
+    {
+      "word": "corridor.",
+      "start": 51.18,
+      "end": 51.62
+    },
+    {
+      "word": "“Daniel,",
+      "start": 52.24,
+      "end": 52.54
+    },
+    {
+      "word": "please.",
+      "start": 53.06,
+      "end": 53.38
+    },
+    {
+      "word": "Not",
+      "start": 54.1,
+      "end": 54.44
+    },
+    {
+      "word": "in",
+      "start": 54.44,
+      "end": 54.62
+    },
+    {
+      "word": "front",
+      "start": 54.62,
+      "end": 54.76
+    },
+    {
+      "word": "of",
+      "start": 54.76,
+      "end": 54.94
+    },
+    {
+      "word": "everyone.”",
+      "start": 54.94,
+      "end": 55.34
+    },
+    {
+      "word": "“Who",
+      "start": 55.8,
+      "end": 56.22
+    },
+    {
+      "word": "is",
+      "start": 56.22,
+      "end": 56.64
+    },
+    {
+      "word": "in",
+      "start": 56.64,
+      "end": 56.82
+    },
+    {
+      "word": "that",
+      "start": 56.82,
+      "end": 57.04
+    },
+    {
+      "word": "coffin?”",
+      "start": 57.04,
+      "end": 57.48
+    },
+    {
+      "word": "She",
+      "start": 57.48,
+      "end": 58.28
+    },
+    {
+      "word": "glanced",
+      "start": 58.28,
+      "end": 58.64
+    },
+    {
+      "word": "toward",
+      "start": 58.64,
+      "end": 59.04
+    },
+    {
+      "word": "the",
+      "start": 59.04,
+      "end": 59.24
+    },
+    {
+      "word": "hall.",
+      "start": 59.24,
+      "end": 59.52
+    },
+    {
+      "word": "“Your",
+      "start": 60.16,
+      "end": 60.26
+    },
+    {
+      "word": "mother",
+      "start": 60.26,
+      "end": 60.68
+    },
+    {
+      "word": "needs",
+      "start": 60.68,
+      "end": 61.04
+    },
+    {
+      "word": "to",
+      "start": 61.04,
+      "end": 61.3
+    },
+    {
+      "word": "explain.”",
+      "start": 61.3,
+      "end": 61.94
+    },
+    {
+      "word": "Daniel",
+      "start": 62.74,
+      "end": 62.94
+    },
+    {
+      "word": "pulled",
+      "start": 62.94,
+      "end": 63.22
+    },
+    {
+      "word": "away.",
+      "start": 63.22,
+      "end": 63.58
+    },
+    {
+      "word": "On",
+      "start": 64.36,
+      "end": 64.44
+    },
+    {
+      "word": "a",
+      "start": 64.44,
+      "end": 64.58
+    },
+    {
+      "word": "table",
+      "start": 64.58,
+      "end": 64.88
+    },
+    {
+      "word": "beside",
+      "start": 64.88,
+      "end": 65.26
+    },
+    {
+      "word": "the",
+      "start": 65.26,
+      "end": 65.46
+    },
+    {
+      "word": "corridor",
+      "start": 65.46,
+      "end": 65.86
+    },
+    {
+      "word": "was",
+      "start": 65.86,
+      "end": 66.1
+    },
+    {
+      "word": "a",
+      "start": 66.1,
+      "end": 66.28
+    },
+    {
+      "word": "guestbook.",
+      "start": 66.28,
+      "end": 66.76
+    },
+    {
+      "word": "He",
+      "start": 67.44,
+      "end": 67.62
+    },
+    {
+      "word": "flipped",
+      "start": 67.62,
+      "end": 67.9
+    },
+    {
+      "word": "through",
+      "start": 67.9,
+      "end": 68.2
+    },
+    {
+      "word": "the",
+      "start": 68.2,
+      "end": 68.34
+    },
+    {
+      "word": "pages,",
+      "start": 68.34,
+      "end": 68.7
+    },
+    {
+      "word": "expecting",
+      "start": 68.94,
+      "end": 69.34
+    },
+    {
+      "word": "to",
+      "start": 69.34,
+      "end": 69.66
+    },
+    {
+      "word": "see",
+      "start": 69.66,
+      "end": 69.86
+    },
+    {
+      "word": "relatives.",
+      "start": 69.86,
+      "end": 70.28
+    },
+    {
+      "word": "Half",
+      "start": 71.14,
+      "end": 71.22
+    },
+    {
+      "word": "the",
+      "start": 71.22,
+      "end": 71.46
+    },
+    {
+      "word": "names",
+      "start": 71.46,
+      "end": 71.74
+    },
+    {
+      "word": "meant",
+      "start": 71.74,
+      "end": 72.0
+    },
+    {
+      "word": "nothing",
+      "start": 72.0,
+      "end": 72.38
+    },
+    {
+      "word": "to",
+      "start": 72.38,
+      "end": 72.62
+    },
+    {
+      "word": "him.",
+      "start": 72.62,
+      "end": 72.84
+    },
+    {
+      "word": "People",
+      "start": 73.46,
+      "end": 73.68
+    },
+    {
+      "word": "had",
+      "start": 73.68,
+      "end": 73.92
+    },
+    {
+      "word": "written",
+      "start": 73.92,
+      "end": 74.18
+    },
+    {
+      "word": "about",
+      "start": 74.18,
+      "end": 74.48
+    },
+    {
+      "word": "his",
+      "start": 74.48,
+      "end": 74.68
+    },
+    {
+      "word": "kindness,",
+      "start": 74.68,
+      "end": 75.14
+    },
+    {
+      "word": "his",
+      "start": 75.4,
+      "end": 75.56
+    },
+    {
+      "word": "terrible",
+      "start": 75.56,
+      "end": 75.96
+    },
+    {
+      "word": "jokes,",
+      "start": 75.96,
+      "end": 76.32
+    },
+    {
+      "word": "and",
+      "start": 76.32,
+      "end": 76.5
+    },
+    {
+      "word": "the",
+      "start": 76.9,
+      "end": 77.04
+    },
+    {
+      "word": "hours",
+      "start": 77.04,
+      "end": 77.38
+    },
+    {
+      "word": "he'd",
+      "start": 77.38,
+      "end": 77.66
+    },
+    {
+      "word": "spent",
+      "start": 77.66,
+      "end": 77.9
+    },
+    {
+      "word": "helping",
+      "start": 77.9,
+      "end": 78.2
+    },
+    {
+      "word": "them",
+      "start": 78.2,
+      "end": 78.48
+    },
+    {
+      "word": "fix",
+      "start": 78.48,
+      "end": 78.68
+    },
+    {
+      "word": "their",
+      "start": 78.68,
+      "end": 78.92
+    },
+    {
+      "word": "cars.",
+      "start": 78.92,
+      "end": 79.22
+    },
+    {
+      "word": "Daniel",
+      "start": 79.98,
+      "end": 80.28
+    },
+    {
+      "word": "couldn't",
+      "start": 80.28,
+      "end": 80.62
+    },
+    {
+      "word": "even",
+      "start": 80.62,
+      "end": 80.82
+    },
+    {
+      "word": "change",
+      "start": 80.82,
+      "end": 81.1
+    },
+    {
+      "word": "a",
+      "start": 81.1,
+      "end": 81.28
+    },
+    {
+      "word": "tire.",
+      "start": 81.28,
+      "end": 81.54
+    },
+    {
+      "word": "A",
+      "start": 82.24,
+      "end": 82.48
+    },
+    {
+      "word": "stranger",
+      "start": 82.48,
+      "end": 82.84
+    },
+    {
+      "word": "approached.",
+      "start": 82.84,
+      "end": 83.28
+    },
+    {
+      "word": "He",
+      "start": 84.08,
+      "end": 84.2
+    },
+    {
+      "word": "wore",
+      "start": 84.2,
+      "end": 84.4
+    },
+    {
+      "word": "a",
+      "start": 84.4,
+      "end": 84.56
+    },
+    {
+      "word": "faded",
+      "start": 84.56,
+      "end": 84.84
+    },
+    {
+      "word": "mechanic's",
+      "start": 84.84,
+      "end": 85.36
+    },
+    {
+      "word": "jacket.",
+      "start": 85.36,
+      "end": 85.94
+    },
+    {
+      "word": "“I",
+      "start": 86.42,
+      "end": 86.6
+    },
+    {
+      "word": "worked",
+      "start": 86.6,
+      "end": 87.08
+    },
+    {
+      "word": "with",
+      "start": 87.08,
+      "end": 87.38
+    },
+    {
+      "word": "him",
+      "start": 87.38,
+      "end": 87.54
+    },
+    {
+      "word": "for",
+      "start": 87.54,
+      "end": 87.84
+    },
+    {
+      "word": "four",
+      "start": 87.84,
+      "end": 88.26
+    },
+    {
+      "word": "years,”",
+      "start": 88.26,
+      "end": 88.86
+    },
+    {
+      "word": "he",
+      "start": 89.06,
+      "end": 89.24
+    },
+    {
+      "word": "said.",
+      "start": 89.24,
+      "end": 89.52
+    },
+    {
+      "word": "“Are",
+      "start": 89.84,
+      "end": 89.9
+    },
+    {
+      "word": "you",
+      "start": 89.9,
+      "end": 90.0
+    },
+    {
+      "word": "his",
+      "start": 90.0,
+      "end": 90.12
+    },
+    {
+      "word": "brother?”",
+      "start": 90.12,
+      "end": 90.5
+    },
+    {
+      "word": "Daniel",
+      "start": 91.16,
+      "end": 91.46
+    },
+    {
+      "word": "stared",
+      "start": 91.46,
+      "end": 91.82
+    },
+    {
+      "word": "at",
+      "start": 91.82,
+      "end": 92.02
+    },
+    {
+      "word": "him.",
+      "start": 92.02,
+      "end": 92.24
+    },
+    {
+      "word": "“Who",
+      "start": 92.76,
+      "end": 92.9
+    },
+    {
+      "word": "did",
+      "start": 92.9,
+      "end": 93.06
+    },
+    {
+      "word": "you",
+      "start": 93.06,
+      "end": 93.24
+    },
+    {
+      "word": "work",
+      "start": 93.24,
+      "end": 93.5
+    },
+    {
+      "word": "with?”",
+      "start": 93.5,
+      "end": 93.86
+    },
+    {
+      "word": "“Daniel.",
+      "start": 94.28,
+      "end": 94.88
+    },
+    {
+      "word": "At",
+      "start": 95.5,
+      "end": 95.72
+    },
+    {
+      "word": "the",
+      "start": 95.72,
+      "end": 95.88
+    },
+    {
+      "word": "garage.”",
+      "start": 95.88,
+      "end": 96.28
+    },
+    {
+      "word": "The",
+      "start": 97.08,
+      "end": 97.18
+    },
+    {
+      "word": "stranger",
+      "start": 97.18,
+      "end": 97.52
+    },
+    {
+      "word": "held",
+      "start": 97.52,
+      "end": 97.82
+    },
+    {
+      "word": "out",
+      "start": 97.82,
+      "end": 98.02
+    },
+    {
+      "word": "a",
+      "start": 98.02,
+      "end": 98.16
+    },
+    {
+      "word": "folded",
+      "start": 98.16,
+      "end": 98.48
+    },
+    {
+      "word": "photograph.",
+      "start": 98.48,
+      "end": 99.1
+    },
+    {
+      "word": "Three",
+      "start": 99.82,
+      "end": 99.98
+    },
+    {
+      "word": "men",
+      "start": 99.98,
+      "end": 100.2
+    },
+    {
+      "word": "were",
+      "start": 100.2,
+      "end": 100.42
+    },
+    {
+      "word": "standing",
+      "start": 100.42,
+      "end": 100.76
+    },
+    {
+      "word": "beside",
+      "start": 100.76,
+      "end": 101.18
+    },
+    {
+      "word": "an",
+      "start": 101.18,
+      "end": 101.38
+    },
+    {
+      "word": "old",
+      "start": 101.38,
+      "end": 101.54
+    },
+    {
+      "word": "truck.",
+      "start": 101.54,
+      "end": 101.92
+    },
+    {
+      "word": "The",
+      "start": 102.56,
+      "end": 102.68
+    },
+    {
+      "word": "one",
+      "start": 102.68,
+      "end": 102.84
+    },
+    {
+      "word": "in",
+      "start": 102.84,
+      "end": 102.98
+    },
+    {
+      "word": "the",
+      "start": 102.98,
+      "end": 103.08
+    },
+    {
+      "word": "middle",
+      "start": 103.08,
+      "end": 103.3
+    },
+    {
+      "word": "had",
+      "start": 103.3,
+      "end": 103.56
+    },
+    {
+      "word": "Daniel's",
+      "start": 103.56,
+      "end": 104.04
+    },
+    {
+      "word": "face.",
+      "start": 104.04,
+      "end": 104.28
+    },
+    {
+      "word": "Almost",
+      "start": 105.12,
+      "end": 105.38
+    },
+    {
+      "word": "exactly.",
+      "start": 105.38,
+      "end": 105.92
+    },
+    {
+      "word": "But",
+      "start": 106.6,
+      "end": 106.72
+    },
+    {
+      "word": "there",
+      "start": 106.72,
+      "end": 106.84
+    },
+    {
+      "word": "was",
+      "start": 106.84,
+      "end": 106.94
+    },
+    {
+      "word": "a",
+      "start": 106.94,
+      "end": 107.14
+    },
+    {
+      "word": "small",
+      "start": 107.14,
+      "end": 107.36
+    },
+    {
+      "word": "scar",
+      "start": 107.36,
+      "end": 107.72
+    },
+    {
+      "word": "above",
+      "start": 107.72,
+      "end": 108.0
+    },
+    {
+      "word": "his",
+      "start": 108.0,
+      "end": 108.2
+    },
+    {
+      "word": "left",
+      "start": 108.2,
+      "end": 108.44
+    },
+    {
+      "word": "eyebrow.",
+      "start": 108.44,
+      "end": 108.8
+    },
+    {
+      "word": "Daniel",
+      "start": 109.36,
+      "end": 109.58
+    },
+    {
+      "word": "knew",
+      "start": 109.58,
+      "end": 109.82
+    },
+    {
+      "word": "that",
+      "start": 109.82,
+      "end": 110.04
+    },
+    {
+      "word": "scar.",
+      "start": 110.04,
+      "end": 110.4
+    },
+    {
+      "word": "He'd",
+      "start": 110.84,
+      "end": 111.1
+    },
+    {
+      "word": "accidentally",
+      "start": 111.1,
+      "end": 111.58
+    },
+    {
+      "word": "given",
+      "start": 111.58,
+      "end": 111.96
+    },
+    {
+      "word": "it",
+      "start": 111.96,
+      "end": 112.16
+    },
+    {
+      "word": "to",
+      "start": 112.16,
+      "end": 112.3
+    },
+    {
+      "word": "his",
+      "start": 112.3,
+      "end": 112.44
+    },
+    {
+      "word": "twin",
+      "start": 112.44,
+      "end": 112.68
+    },
+    {
+      "word": "brother",
+      "start": 112.68,
+      "end": 112.96
+    },
+    {
+      "word": "when",
+      "start": 112.96,
+      "end": 113.18
+    },
+    {
+      "word": "they",
+      "start": 113.18,
+      "end": 113.32
+    },
+    {
+      "word": "were",
+      "start": 113.32,
+      "end": 113.48
+    },
+    {
+      "word": "twelve.",
+      "start": 113.48,
+      "end": 113.9
+    },
+    {
+      "word": "Aaron.",
+      "start": 114.64,
+      "end": 114.88
+    },
+    {
+      "word": "They",
+      "start": 115.34,
+      "end": 115.5
+    },
+    {
+      "word": "hadn't",
+      "start": 115.5,
+      "end": 115.84
+    },
+    {
+      "word": "spoken",
+      "start": 115.84,
+      "end": 116.18
+    },
+    {
+      "word": "since",
+      "start": 116.18,
+      "end": 116.5
+    },
+    {
+      "word": "the",
+      "start": 116.5,
+      "end": 116.72
+    },
+    {
+      "word": "night",
+      "start": 116.72,
+      "end": 116.96
+    },
+    {
+      "word": "Daniel",
+      "start": 116.96,
+      "end": 117.32
+    },
+    {
+      "word": "left",
+      "start": 117.32,
+      "end": 117.52
+    },
+    {
+      "word": "home.",
+      "start": 117.52,
+      "end": 117.9
+    },
+    {
+      "word": "Daniel",
+      "start": 118.76,
+      "end": 118.98
+    },
+    {
+      "word": "walked",
+      "start": 118.98,
+      "end": 119.26
+    },
+    {
+      "word": "straight",
+      "start": 119.26,
+      "end": 119.6
+    },
+    {
+      "word": "to",
+      "start": 119.6,
+      "end": 119.82
+    },
+    {
+      "word": "his",
+      "start": 119.82,
+      "end": 119.98
+    },
+    {
+      "word": "mother.",
+      "start": 119.98,
+      "end": 120.24
+    },
+    {
+      "word": "“That's",
+      "start": 120.88,
+      "end": 121.02
+    },
+    {
+      "word": "Aaron",
+      "start": 121.02,
+      "end": 121.22
+    },
+    {
+      "word": "in",
+      "start": 121.22,
+      "end": 121.38
+    },
+    {
+      "word": "there,",
+      "start": 121.38,
+      "end": 121.58
+    },
+    {
+      "word": "isn't",
+      "start": 121.62,
+      "end": 121.72
+    },
+    {
+      "word": "it?”",
+      "start": 121.72,
+      "end": 122.08
+    },
+    {
+      "word": "She",
+      "start": 122.32,
+      "end": 122.56
+    },
+    {
+      "word": "looked",
+      "start": 122.56,
+      "end": 122.7
+    },
+    {
+      "word": "up.",
+      "start": 122.7,
+      "end": 122.96
+    },
+    {
+      "word": "For",
+      "start": 123.74,
+      "end": 123.88
+    },
+    {
+      "word": "a",
+      "start": 123.88,
+      "end": 124.02
+    },
+    {
+      "word": "second,",
+      "start": 124.02,
+      "end": 124.28
+    },
+    {
+      "word": "she",
+      "start": 124.62,
+      "end": 124.78
+    },
+    {
+      "word": "seemed",
+      "start": 124.78,
+      "end": 125.02
+    },
+    {
+      "word": "relieved.",
+      "start": 125.02,
+      "end": 125.4
+    },
+    {
+      "word": "Then",
+      "start": 126.08,
+      "end": 126.28
+    },
+    {
+      "word": "she",
+      "start": 126.28,
+      "end": 126.6
+    },
+    {
+      "word": "took",
+      "start": 126.6,
+      "end": 126.76
+    },
+    {
+      "word": "his",
+      "start": 126.76,
+      "end": 126.94
+    },
+    {
+      "word": "hand.",
+      "start": 126.94,
+      "end": 127.2
+    },
+    {
+      "word": "“Yes.”",
+      "start": 127.72,
+      "end": 128.0
+    },
+    {
+      "word": "“Why",
+      "start": 128.68,
+      "end": 128.96
+    },
+    {
+      "word": "is",
+      "start": 128.96,
+      "end": 129.08
+    },
+    {
+      "word": "my",
+      "start": 129.08,
+      "end": 129.22
+    },
+    {
+      "word": "name",
+      "start": 129.22,
+      "end": 129.44
+    },
+    {
+      "word": "outside?”",
+      "start": 129.44,
+      "end": 129.9
+    },
+    {
+      "word": "She",
+      "start": 130.52,
+      "end": 130.68
+    },
+    {
+      "word": "didn't",
+      "start": 130.68,
+      "end": 130.94
+    },
+    {
+      "word": "answer",
+      "start": 130.94,
+      "end": 131.26
+    },
+    {
+      "word": "quickly",
+      "start": 131.26,
+      "end": 131.52
+    },
+    {
+      "word": "enough.",
+      "start": 131.52,
+      "end": 131.96
+    },
+    {
+      "word": "Daniel",
+      "start": 133.3,
+      "end": 133.54
+    },
+    {
+      "word": "imagined",
+      "start": 133.54,
+      "end": 133.94
+    },
+    {
+      "word": "the",
+      "start": 133.94,
+      "end": 134.16
+    },
+    {
+      "word": "worst:",
+      "start": 134.16,
+      "end": 134.44
+    },
+    {
+      "word": "a",
+      "start": 135.24,
+      "end": 135.44
+    },
+    {
+      "word": "life",
+      "start": 135.44,
+      "end": 135.66
+    },
+    {
+      "word": "insurance",
+      "start": 135.66,
+      "end": 136.04
+    },
+    {
+      "word": "policy,",
+      "start": 136.04,
+      "end": 136.64
+    },
+    {
+      "word": "a",
+      "start": 137.4,
+      "end": 137.64
+    },
+    {
+      "word": "bank",
+      "start": 137.64,
+      "end": 137.84
+    },
+    {
+      "word": "account,",
+      "start": 137.84,
+      "end": 138.18
+    },
+    {
+      "word": "his",
+      "start": 138.92,
+      "end": 139.04
+    },
+    {
+      "word": "signature",
+      "start": 139.04,
+      "end": 139.44
+    },
+    {
+      "word": "somewhere",
+      "start": 139.44,
+      "end": 140.0
+    },
+    {
+      "word": "he",
+      "start": 140.0,
+      "end": 140.3
+    },
+    {
+      "word": "had",
+      "start": 140.3,
+      "end": 140.42
+    },
+    {
+      "word": "never",
+      "start": 140.42,
+      "end": 140.7
+    },
+    {
+      "word": "signed.",
+      "start": 140.7,
+      "end": 141.16
+    },
+    {
+      "word": "Had",
+      "start": 141.9,
+      "end": 142.46
+    },
+    {
+      "word": "Aaron",
+      "start": 142.46,
+      "end": 142.76
+    },
+    {
+      "word": "stolen",
+      "start": 142.76,
+      "end": 143.06
+    },
+    {
+      "word": "more",
+      "start": 143.06,
+      "end": 143.4
+    },
+    {
+      "word": "than",
+      "start": 143.4,
+      "end": 143.56
+    },
+    {
+      "word": "his",
+      "start": 143.56,
+      "end": 143.7
+    },
+    {
+      "word": "face?",
+      "start": 143.7,
+      "end": 144.0
+    },
+    {
+      "word": "Had",
+      "start": 145.0,
+      "end": 145.1
+    },
+    {
+      "word": "his",
+      "start": 145.1,
+      "end": 145.28
+    },
+    {
+      "word": "family",
+      "start": 145.28,
+      "end": 145.54
+    },
+    {
+      "word": "helped",
+      "start": 145.54,
+      "end": 145.82
+    },
+    {
+      "word": "him",
+      "start": 145.82,
+      "end": 146.02
+    },
+    {
+      "word": "do",
+      "start": 146.02,
+      "end": 146.18
+    },
+    {
+      "word": "it?",
+      "start": 146.18,
+      "end": 146.34
+    },
+    {
+      "word": "“Where",
+      "start": 146.84,
+      "end": 147.04
+    },
+    {
+      "word": "are",
+      "start": 147.04,
+      "end": 147.3
+    },
+    {
+      "word": "the",
+      "start": 147.3,
+      "end": 147.44
+    },
+    {
+      "word": "paperwork",
+      "start": 147.44,
+      "end": 147.86
+    },
+    {
+      "word": "and",
+      "start": 147.86,
+      "end": 148.18
+    },
+    {
+      "word": "accounts?”",
+      "start": 148.18,
+      "end": 148.6
+    },
+    {
+      "word": "Daniel",
+      "start": 149.14,
+      "end": 149.32
+    },
+    {
+      "word": "asked.",
+      "start": 149.32,
+      "end": 149.8
+    },
+    {
+      "word": "His",
+      "start": 150.26,
+      "end": 150.34
+    },
+    {
+      "word": "mother",
+      "start": 150.34,
+      "end": 150.62
+    },
+    {
+      "word": "stood.",
+      "start": 150.62,
+      "end": 151.06
+    },
+    {
+      "word": "“Come",
+      "start": 151.48,
+      "end": 151.6
+    },
+    {
+      "word": "with",
+      "start": 151.6,
+      "end": 151.78
+    },
+    {
+      "word": "me.”",
+      "start": 151.78,
+      "end": 152.1
+    },
+    {
+      "word": "In",
+      "start": 152.56,
+      "end": 152.62
+    },
+    {
+      "word": "a",
+      "start": 152.62,
+      "end": 152.74
+    },
+    {
+      "word": "small",
+      "start": 152.74,
+      "end": 153.02
+    },
+    {
+      "word": "office",
+      "start": 153.02,
+      "end": 153.38
+    },
+    {
+      "word": "behind",
+      "start": 153.38,
+      "end": 153.74
+    },
+    {
+      "word": "the",
+      "start": 153.74,
+      "end": 153.9
+    },
+    {
+      "word": "hall,",
+      "start": 153.9,
+      "end": 154.16
+    },
+    {
+      "word": "she",
+      "start": 154.74,
+      "end": 154.9
+    },
+    {
+      "word": "opened",
+      "start": 154.9,
+      "end": 155.14
+    },
+    {
+      "word": "her",
+      "start": 155.14,
+      "end": 155.32
+    },
+    {
+      "word": "bag.",
+      "start": 155.32,
+      "end": 155.6
+    },
+    {
+      "word": "There",
+      "start": 156.34,
+      "end": 156.46
+    },
+    {
+      "word": "was",
+      "start": 156.46,
+      "end": 156.56
+    },
+    {
+      "word": "Aaron's",
+      "start": 156.56,
+      "end": 157.04
+    },
+    {
+      "word": "death",
+      "start": 157.04,
+      "end": 157.2
+    },
+    {
+      "word": "certificate,",
+      "start": 157.2,
+      "end": 157.78
+    },
+    {
+      "word": "bearing",
+      "start": 158.26,
+      "end": 158.5
+    },
+    {
+      "word": "his",
+      "start": 158.5,
+      "end": 158.72
+    },
+    {
+      "word": "own",
+      "start": 158.72,
+      "end": 158.98
+    },
+    {
+      "word": "name.",
+      "start": 158.98,
+      "end": 159.26
+    },
+    {
+      "word": "There",
+      "start": 160.14,
+      "end": 160.26
+    },
+    {
+      "word": "were",
+      "start": 160.26,
+      "end": 160.42
+    },
+    {
+      "word": "hospital",
+      "start": 160.42,
+      "end": 160.76
+    },
+    {
+      "word": "bills",
+      "start": 160.76,
+      "end": 161.1
+    },
+    {
+      "word": "and",
+      "start": 161.1,
+      "end": 161.54
+    },
+    {
+      "word": "a",
+      "start": 161.54,
+      "end": 161.64
+    },
+    {
+      "word": "receipt",
+      "start": 161.64,
+      "end": 162.0
+    },
+    {
+      "word": "for",
+      "start": 162.0,
+      "end": 162.26
+    },
+    {
+      "word": "the",
+      "start": 162.26,
+      "end": 162.38
+    },
+    {
+      "word": "funeral.",
+      "start": 162.38,
+      "end": 162.66
+    },
+    {
+      "word": "Everything",
+      "start": 163.66,
+      "end": 163.98
+    },
+    {
+      "word": "was",
+      "start": 163.98,
+      "end": 164.26
+    },
+    {
+      "word": "addressed",
+      "start": 164.26,
+      "end": 164.56
+    },
+    {
+      "word": "to",
+      "start": 164.56,
+      "end": 164.82
+    },
+    {
+      "word": "Aaron.",
+      "start": 164.82,
+      "end": 165.06
+    },
+    {
+      "word": "The",
+      "start": 165.56,
+      "end": 165.64
+    },
+    {
+      "word": "only",
+      "start": 165.64,
+      "end": 165.84
+    },
+    {
+      "word": "place",
+      "start": 165.84,
+      "end": 166.12
+    },
+    {
+      "word": "Daniel's",
+      "start": 166.12,
+      "end": 166.62
+    },
+    {
+      "word": "name",
+      "start": 166.62,
+      "end": 166.74
+    },
+    {
+      "word": "appeared",
+      "start": 166.74,
+      "end": 167.12
+    },
+    {
+      "word": "was",
+      "start": 167.12,
+      "end": 167.36
+    },
+    {
+      "word": "on",
+      "start": 167.36,
+      "end": 167.5
+    },
+    {
+      "word": "the",
+      "start": 167.5,
+      "end": 167.64
+    },
+    {
+      "word": "printed",
+      "start": 167.64,
+      "end": 167.88
+    },
+    {
+      "word": "memorial",
+      "start": 167.88,
+      "end": 168.3
+    },
+    {
+      "word": "notice.",
+      "start": 168.3,
+      "end": 168.8
+    },
+    {
+      "word": "“Why?”",
+      "start": 169.52,
+      "end": 169.7
+    },
+    {
+      "word": "he",
+      "start": 169.7,
+      "end": 170.18
+    },
+    {
+      "word": "asked",
+      "start": 170.18,
+      "end": 170.48
+    },
+    {
+      "word": "again.",
+      "start": 170.48,
+      "end": 170.9
+    },
+    {
+      "word": "His",
+      "start": 171.36,
+      "end": 171.5
+    },
+    {
+      "word": "mother",
+      "start": 171.5,
+      "end": 171.78
+    },
+    {
+      "word": "took",
+      "start": 171.78,
+      "end": 172.02
+    },
+    {
+      "word": "out",
+      "start": 172.02,
+      "end": 172.2
+    },
+    {
+      "word": "an",
+      "start": 172.2,
+      "end": 172.34
+    },
+    {
+      "word": "old",
+      "start": 172.34,
+      "end": 172.52
+    },
+    {
+      "word": "phone.",
+      "start": 172.52,
+      "end": 172.88
+    },
+    {
+      "word": "Its",
+      "start": 173.28,
+      "end": 173.38
+    },
+    {
+      "word": "screen",
+      "start": 173.38,
+      "end": 173.74
+    },
+    {
+      "word": "was",
+      "start": 173.74,
+      "end": 173.94
+    },
+    {
+      "word": "cracked.",
+      "start": 173.94,
+      "end": 174.3
+    },
+    {
+      "word": "She",
+      "start": 174.78,
+      "end": 174.9
+    },
+    {
+      "word": "opened",
+      "start": 174.9,
+      "end": 175.22
+    },
+    {
+      "word": "a",
+      "start": 175.22,
+      "end": 175.4
+    },
+    {
+      "word": "folder",
+      "start": 175.4,
+      "end": 175.68
+    },
+    {
+      "word": "of",
+      "start": 175.68,
+      "end": 175.92
+    },
+    {
+      "word": "pictures:",
+      "start": 175.92,
+      "end": 176.34
+    },
+    {
+      "word": "Aaron",
+      "start": 177.04,
+      "end": 177.12
+    },
+    {
+      "word": "at",
+      "start": 177.12,
+      "end": 177.32
+    },
+    {
+      "word": "the",
+      "start": 177.32,
+      "end": 177.44
+    },
+    {
+      "word": "garage,",
+      "start": 177.44,
+      "end": 177.78
+    },
+    {
+      "word": "Aaron",
+      "start": 178.34,
+      "end": 178.62
+    },
+    {
+      "word": "cooking",
+      "start": 178.62,
+      "end": 178.9
+    },
+    {
+      "word": "dinner,",
+      "start": 178.9,
+      "end": 179.3
+    },
+    {
+      "word": "Aaron",
+      "start": 179.82,
+      "end": 179.98
+    },
+    {
+      "word": "holding",
+      "start": 179.98,
+      "end": 180.24
+    },
+    {
+      "word": "a",
+      "start": 180.24,
+      "end": 180.5
+    },
+    {
+      "word": "tiny",
+      "start": 180.5,
+      "end": 180.76
+    },
+    {
+      "word": "baby",
+      "start": 180.76,
+      "end": 181.06
+    },
+    {
+      "word": "in",
+      "start": 181.06,
+      "end": 181.3
+    },
+    {
+      "word": "a",
+      "start": 181.3,
+      "end": 181.38
+    },
+    {
+      "word": "yellow",
+      "start": 181.38,
+      "end": 181.58
+    },
+    {
+      "word": "blanket.",
+      "start": 181.58,
+      "end": 182.0
+    },
+    {
+      "word": "Daniel",
+      "start": 182.8,
+      "end": 182.92
+    },
+    {
+      "word": "hadn't",
+      "start": 182.92,
+      "end": 183.24
+    },
+    {
+      "word": "known",
+      "start": 183.24,
+      "end": 183.52
+    },
+    {
+      "word": "his",
+      "start": 183.52,
+      "end": 183.76
+    },
+    {
+      "word": "brother",
+      "start": 183.76,
+      "end": 184.02
+    },
+    {
+      "word": "had",
+      "start": 184.02,
+      "end": 184.24
+    },
+    {
+      "word": "a",
+      "start": 184.24,
+      "end": 184.38
+    },
+    {
+      "word": "daughter.",
+      "start": 184.38,
+      "end": 184.64
+    },
+    {
+      "word": "“Her",
+      "start": 185.24,
+      "end": 185.38
+    },
+    {
+      "word": "name",
+      "start": 185.38,
+      "end": 185.58
+    },
+    {
+      "word": "is",
+      "start": 185.58,
+      "end": 185.88
+    },
+    {
+      "word": "Lucy,”",
+      "start": 185.88,
+      "end": 186.16
+    },
+    {
+      "word": "his",
+      "start": 186.68,
+      "end": 187.02
+    },
+    {
+      "word": "mother",
+      "start": 187.02,
+      "end": 187.22
+    },
+    {
+      "word": "said.",
+      "start": 187.22,
+      "end": 187.54
+    },
+    {
+      "word": "“She's",
+      "start": 187.92,
+      "end": 188.34
+    },
+    {
+      "word": "seven.”",
+      "start": 188.34,
+      "end": 188.64
+    },
+    {
+      "word": "It",
+      "start": 189.18,
+      "end": 189.46
+    },
+    {
+      "word": "had",
+      "start": 189.46,
+      "end": 189.56
+    },
+    {
+      "word": "begun",
+      "start": 189.56,
+      "end": 189.92
+    },
+    {
+      "word": "years",
+      "start": 189.92,
+      "end": 190.28
+    },
+    {
+      "word": "earlier,",
+      "start": 190.28,
+      "end": 190.76
+    },
+    {
+      "word": "after",
+      "start": 190.8,
+      "end": 191.18
+    },
+    {
+      "word": "their",
+      "start": 191.18,
+      "end": 191.36
+    },
+    {
+      "word": "father",
+      "start": 191.36,
+      "end": 191.62
+    },
+    {
+      "word": "died.",
+      "start": 191.62,
+      "end": 191.98
+    },
+    {
+      "word": "Aaron",
+      "start": 192.7,
+      "end": 192.92
+    },
+    {
+      "word": "had",
+      "start": 192.92,
+      "end": 193.1
+    },
+    {
+      "word": "moved",
+      "start": 193.1,
+      "end": 193.34
+    },
+    {
+      "word": "away",
+      "start": 193.34,
+      "end": 193.66
+    },
+    {
+      "word": "and",
+      "start": 193.66,
+      "end": 193.84
+    },
+    {
+      "word": "introduced",
+      "start": 193.84,
+      "end": 194.18
+    },
+    {
+      "word": "himself",
+      "start": 194.18,
+      "end": 194.58
+    },
+    {
+      "word": "to",
+      "start": 194.58,
+      "end": 194.78
+    },
+    {
+      "word": "almost",
+      "start": 194.78,
+      "end": 195.02
+    },
+    {
+      "word": "everyone",
+      "start": 195.02,
+      "end": 195.44
+    },
+    {
+      "word": "as",
+      "start": 195.44,
+      "end": 195.66
+    },
+    {
+      "word": "Daniel.",
+      "start": 195.66,
+      "end": 196.0
+    },
+    {
+      "word": "At",
+      "start": 196.66,
+      "end": 197.06
+    },
+    {
+      "word": "first,",
+      "start": 197.06,
+      "end": 197.38
+    },
+    {
+      "word": "it",
+      "start": 197.52,
+      "end": 197.8
+    },
+    {
+      "word": "had",
+      "start": 197.8,
+      "end": 197.9
+    },
+    {
+      "word": "been",
+      "start": 197.9,
+      "end": 198.02
+    },
+    {
+      "word": "a",
+      "start": 198.02,
+      "end": 198.16
+    },
+    {
+      "word": "joke",
+      "start": 198.16,
+      "end": 198.38
+    },
+    {
+      "word": "between",
+      "start": 198.38,
+      "end": 198.7
+    },
+    {
+      "word": "mechanics.",
+      "start": 198.7,
+      "end": 199.16
+    },
+    {
+      "word": "The",
+      "start": 199.16,
+      "end": 200.16
+    },
+    {
+      "word": "brothers",
+      "start": 200.16,
+      "end": 200.46
+    },
+    {
+      "word": "had",
+      "start": 200.46,
+      "end": 200.68
+    },
+    {
+      "word": "always",
+      "start": 200.68,
+      "end": 200.94
+    },
+    {
+      "word": "traded",
+      "start": 200.94,
+      "end": 201.24
+    },
+    {
+      "word": "names",
+      "start": 201.24,
+      "end": 201.54
+    },
+    {
+      "word": "as",
+      "start": 201.54,
+      "end": 201.8
+    },
+    {
+      "word": "children",
+      "start": 201.8,
+      "end": 202.14
+    },
+    {
+      "word": "to",
+      "start": 202.14,
+      "end": 202.66
+    },
+    {
+      "word": "confuse",
+      "start": 202.66,
+      "end": 203.04
+    },
+    {
+      "word": "their",
+      "start": 203.04,
+      "end": 203.3
+    },
+    {
+      "word": "teachers.",
+      "start": 203.3,
+      "end": 203.64
+    },
+    {
+      "word": "But",
+      "start": 204.88,
+      "end": 205.02
+    },
+    {
+      "word": "Aaron",
+      "start": 205.02,
+      "end": 205.28
+    },
+    {
+      "word": "had",
+      "start": 205.28,
+      "end": 205.48
+    },
+    {
+      "word": "let",
+      "start": 205.48,
+      "end": 205.66
+    },
+    {
+      "word": "it",
+      "start": 205.66,
+      "end": 205.8
+    },
+    {
+      "word": "become",
+      "start": 205.8,
+      "end": 206.02
+    },
+    {
+      "word": "part",
+      "start": 206.02,
+      "end": 206.32
+    },
+    {
+      "word": "of",
+      "start": 206.32,
+      "end": 206.48
+    },
+    {
+      "word": "his",
+      "start": 206.48,
+      "end": 206.62
+    },
+    {
+      "word": "new",
+      "start": 206.62,
+      "end": 206.84
+    },
+    {
+      "word": "life.",
+      "start": 206.84,
+      "end": 207.12
+    },
+    {
+      "word": "He'd",
+      "start": 207.72,
+      "end": 207.86
+    },
+    {
+      "word": "spent",
+      "start": 207.86,
+      "end": 208.12
+    },
+    {
+      "word": "years",
+      "start": 208.12,
+      "end": 208.54
+    },
+    {
+      "word": "feeling",
+      "start": 208.54,
+      "end": 208.92
+    },
+    {
+      "word": "like",
+      "start": 208.92,
+      "end": 209.18
+    },
+    {
+      "word": "the",
+      "start": 209.18,
+      "end": 209.34
+    },
+    {
+      "word": "disappointing",
+      "start": 209.34,
+      "end": 209.84
+    },
+    {
+      "word": "twin.",
+      "start": 209.84,
+      "end": 210.28
+    },
+    {
+      "word": "Their",
+      "start": 211.02,
+      "end": 211.12
+    },
+    {
+      "word": "father",
+      "start": 211.12,
+      "end": 211.44
+    },
+    {
+      "word": "had",
+      "start": 211.44,
+      "end": 211.68
+    },
+    {
+      "word": "praised",
+      "start": 211.68,
+      "end": 212.0
+    },
+    {
+      "word": "Daniel,",
+      "start": 212.0,
+      "end": 212.42
+    },
+    {
+      "word": "then",
+      "start": 213.02,
+      "end": 213.2
+    },
+    {
+      "word": "compared",
+      "start": 213.2,
+      "end": 213.6
+    },
+    {
+      "word": "every",
+      "start": 213.6,
+      "end": 214.0
+    },
+    {
+      "word": "one",
+      "start": 214.0,
+      "end": 214.3
+    },
+    {
+      "word": "of",
+      "start": 214.3,
+      "end": 214.52
+    },
+    {
+      "word": "Aaron's",
+      "start": 214.52,
+      "end": 215.06
+    },
+    {
+      "word": "mistakes",
+      "start": 215.06,
+      "end": 215.7
+    },
+    {
+      "word": "to",
+      "start": 215.7,
+      "end": 216.0
+    },
+    {
+      "word": "him.",
+      "start": 216.0,
+      "end": 216.24
+    },
+    {
+      "word": "When",
+      "start": 217.06,
+      "end": 217.2
+    },
+    {
+      "word": "Aaron",
+      "start": 217.2,
+      "end": 217.48
+    },
+    {
+      "word": "moved",
+      "start": 217.48,
+      "end": 217.72
+    },
+    {
+      "word": "away,",
+      "start": 217.72,
+      "end": 218.16
+    },
+    {
+      "word": "being",
+      "start": 218.58,
+      "end": 218.8
+    },
+    {
+      "word": "called",
+      "start": 218.8,
+      "end": 219.1
+    },
+    {
+      "word": "Daniel",
+      "start": 219.1,
+      "end": 219.5
+    },
+    {
+      "word": "felt",
+      "start": 219.5,
+      "end": 219.8
+    },
+    {
+      "word": "like",
+      "start": 219.8,
+      "end": 219.98
+    },
+    {
+      "word": "a",
+      "start": 219.98,
+      "end": 220.12
+    },
+    {
+      "word": "chance",
+      "start": 220.12,
+      "end": 220.36
+    },
+    {
+      "word": "to",
+      "start": 220.36,
+      "end": 220.58
+    },
+    {
+      "word": "start",
+      "start": 220.58,
+      "end": 220.84
+    },
+    {
+      "word": "again.",
+      "start": 220.84,
+      "end": 221.2
+    },
+    {
+      "word": "His",
+      "start": 222.0,
+      "end": 222.18
+    },
+    {
+      "word": "mother",
+      "start": 222.18,
+      "end": 222.44
+    },
+    {
+      "word": "had",
+      "start": 222.44,
+      "end": 222.68
+    },
+    {
+      "word": "learned",
+      "start": 222.68,
+      "end": 222.92
+    },
+    {
+      "word": "about",
+      "start": 222.92,
+      "end": 223.18
+    },
+    {
+      "word": "it",
+      "start": 223.18,
+      "end": 223.36
+    },
+    {
+      "word": "too",
+      "start": 223.36,
+      "end": 223.54
+    },
+    {
+      "word": "late.",
+      "start": 223.54,
+      "end": 223.84
+    },
+    {
+      "word": "She",
+      "start": 224.58,
+      "end": 224.8
+    },
+    {
+      "word": "had",
+      "start": 224.8,
+      "end": 224.92
+    },
+    {
+      "word": "urged",
+      "start": 224.92,
+      "end": 225.28
+    },
+    {
+      "word": "him",
+      "start": 225.28,
+      "end": 225.52
+    },
+    {
+      "word": "to",
+      "start": 225.52,
+      "end": 225.72
+    },
+    {
+      "word": "tell",
+      "start": 225.72,
+      "end": 225.92
+    },
+    {
+      "word": "his",
+      "start": 225.92,
+      "end": 226.1
+    },
+    {
+      "word": "friends",
+      "start": 226.1,
+      "end": 226.42
+    },
+    {
+      "word": "the",
+      "start": 226.42,
+      "end": 226.64
+    },
+    {
+      "word": "truth.",
+      "start": 226.64,
+      "end": 227.0
+    },
+    {
+      "word": "He",
+      "start": 227.0,
+      "end": 227.62
+    },
+    {
+      "word": "kept",
+      "start": 227.62,
+      "end": 227.82
+    },
+    {
+      "word": "promising",
+      "start": 227.82,
+      "end": 228.32
+    },
+    {
+      "word": "he",
+      "start": 228.32,
+      "end": 228.62
+    },
+    {
+      "word": "would.",
+      "start": 228.62,
+      "end": 228.86
+    },
+    {
+      "word": "Then",
+      "start": 229.82,
+      "end": 229.98
+    },
+    {
+      "word": "he",
+      "start": 229.98,
+      "end": 230.14
+    },
+    {
+      "word": "became",
+      "start": 230.14,
+      "end": 230.44
+    },
+    {
+      "word": "ill.",
+      "start": 230.44,
+      "end": 230.78
+    },
+    {
+      "word": "In",
+      "start": 231.3,
+      "end": 231.4
+    },
+    {
+      "word": "the",
+      "start": 231.4,
+      "end": 231.52
+    },
+    {
+      "word": "hospital,",
+      "start": 231.52,
+      "end": 231.96
+    },
+    {
+      "word": "he",
+      "start": 232.16,
+      "end": 232.4
+    },
+    {
+      "word": "had",
+      "start": 232.4,
+      "end": 232.48
+    },
+    {
+      "word": "asked",
+      "start": 232.48,
+      "end": 232.72
+    },
+    {
+      "word": "her",
+      "start": 232.72,
+      "end": 232.92
+    },
+    {
+      "word": "to",
+      "start": 232.92,
+      "end": 233.04
+    },
+    {
+      "word": "invite",
+      "start": 233.04,
+      "end": 233.3
+    },
+    {
+      "word": "his",
+      "start": 233.3,
+      "end": 233.52
+    },
+    {
+      "word": "friends",
+      "start": 233.52,
+      "end": 233.84
+    },
+    {
+      "word": "to",
+      "start": 233.84,
+      "end": 234.1
+    },
+    {
+      "word": "his",
+      "start": 234.1,
+      "end": 234.24
+    },
+    {
+      "word": "funeral.",
+      "start": 234.24,
+      "end": 234.54
+    },
+    {
+      "word": "He",
+      "start": 235.3,
+      "end": 235.44
+    },
+    {
+      "word": "had",
+      "start": 235.44,
+      "end": 235.52
+    },
+    {
+      "word": "been",
+      "start": 235.52,
+      "end": 235.64
+    },
+    {
+      "word": "afraid",
+      "start": 235.64,
+      "end": 235.94
+    },
+    {
+      "word": "that",
+      "start": 235.94,
+      "end": 236.14
+    },
+    {
+      "word": "an",
+      "start": 236.14,
+      "end": 236.24
+    },
+    {
+      "word": "invitation",
+      "start": 236.24,
+      "end": 236.7
+    },
+    {
+      "word": "under",
+      "start": 236.7,
+      "end": 237.12
+    },
+    {
+      "word": "the",
+      "start": 237.12,
+      "end": 237.28
+    },
+    {
+      "word": "name",
+      "start": 237.28,
+      "end": 237.56
+    },
+    {
+      "word": "Aaron",
+      "start": 237.56,
+      "end": 237.94
+    },
+    {
+      "word": "would",
+      "start": 237.94,
+      "end": 238.42
+    },
+    {
+      "word": "mean",
+      "start": 238.42,
+      "end": 238.62
+    },
+    {
+      "word": "nothing",
+      "start": 238.62,
+      "end": 238.94
+    },
+    {
+      "word": "to",
+      "start": 238.94,
+      "end": 239.24
+    },
+    {
+      "word": "them.",
+      "start": 239.24,
+      "end": 239.48
+    },
+    {
+      "word": "His",
+      "start": 240.0,
+      "end": 240.12
+    },
+    {
+      "word": "mother",
+      "start": 240.12,
+      "end": 240.32
+    },
+    {
+      "word": "had",
+      "start": 240.32,
+      "end": 240.54
+    },
+    {
+      "word": "arranged",
+      "start": 240.54,
+      "end": 240.92
+    },
+    {
+      "word": "the",
+      "start": 240.92,
+      "end": 241.12
+    },
+    {
+      "word": "memorial",
+      "start": 241.12,
+      "end": 241.46
+    },
+    {
+      "word": "under",
+      "start": 241.46,
+      "end": 241.82
+    },
+    {
+      "word": "the",
+      "start": 241.82,
+      "end": 241.98
+    },
+    {
+      "word": "only",
+      "start": 241.98,
+      "end": 242.26
+    },
+    {
+      "word": "name",
+      "start": 242.26,
+      "end": 242.58
+    },
+    {
+      "word": "they'd",
+      "start": 242.58,
+      "end": 242.92
+    },
+    {
+      "word": "recognize.",
+      "start": 242.92,
+      "end": 243.38
+    },
+    {
+      "word": "She'd",
+      "start": 244.62,
+      "end": 244.94
+    },
+    {
+      "word": "used",
+      "start": 244.94,
+      "end": 245.12
+    },
+    {
+      "word": "an",
+      "start": 245.12,
+      "end": 245.28
+    },
+    {
+      "word": "old",
+      "start": 245.28,
+      "end": 245.5
+    },
+    {
+      "word": "photograph",
+      "start": 245.5,
+      "end": 246.0
+    },
+    {
+      "word": "of",
+      "start": 246.0,
+      "end": 246.26
+    },
+    {
+      "word": "Daniel",
+      "start": 246.26,
+      "end": 246.58
+    },
+    {
+      "word": "that",
+      "start": 246.58,
+      "end": 246.78
+    },
+    {
+      "word": "Aaron",
+      "start": 246.78,
+      "end": 247.04
+    },
+    {
+      "word": "had",
+      "start": 247.04,
+      "end": 247.24
+    },
+    {
+      "word": "kept",
+      "start": 247.24,
+      "end": 247.5
+    },
+    {
+      "word": "as",
+      "start": 247.5,
+      "end": 247.72
+    },
+    {
+      "word": "his",
+      "start": 247.72,
+      "end": 247.9
+    },
+    {
+      "word": "profile",
+      "start": 247.9,
+      "end": 248.3
+    },
+    {
+      "word": "picture.",
+      "start": 248.3,
+      "end": 248.72
+    },
+    {
+      "word": "She",
+      "start": 249.32,
+      "end": 249.5
+    },
+    {
+      "word": "had",
+      "start": 249.5,
+      "end": 249.6
+    },
+    {
+      "word": "meant",
+      "start": 249.6,
+      "end": 249.76
+    },
+    {
+      "word": "to",
+      "start": 249.76,
+      "end": 249.92
+    },
+    {
+      "word": "explain",
+      "start": 249.92,
+      "end": 250.36
+    },
+    {
+      "word": "during",
+      "start": 250.36,
+      "end": 250.62
+    },
+    {
+      "word": "the",
+      "start": 250.62,
+      "end": 250.84
+    },
+    {
+      "word": "service.",
+      "start": 250.84,
+      "end": 251.2
+    },
+    {
+      "word": "But",
+      "start": 251.66,
+      "end": 252.0
+    },
+    {
+      "word": "she",
+      "start": 252.0,
+      "end": 252.16
+    },
+    {
+      "word": "hadn't",
+      "start": 252.16,
+      "end": 252.46
+    },
+    {
+      "word": "found",
+      "start": 252.46,
+      "end": 252.68
+    },
+    {
+      "word": "the",
+      "start": 252.68,
+      "end": 252.86
+    },
+    {
+      "word": "courage.",
+      "start": 252.86,
+      "end": 253.18
+    },
+    {
+      "word": "Daniel",
+      "start": 253.8,
+      "end": 254.02
+    },
+    {
+      "word": "stared",
+      "start": 254.02,
+      "end": 254.44
+    },
+    {
+      "word": "at",
+      "start": 254.44,
+      "end": 254.64
+    },
+    {
+      "word": "the",
+      "start": 254.64,
+      "end": 254.76
+    },
+    {
+      "word": "photo.",
+      "start": 254.76,
+      "end": 255.08
+    },
+    {
+      "word": "“You",
+      "start": 255.08,
+      "end": 255.72
+    },
+    {
+      "word": "let",
+      "start": 255.72,
+      "end": 256.0
+    },
+    {
+      "word": "them",
+      "start": 256.0,
+      "end": 256.24
+    },
+    {
+      "word": "bury",
+      "start": 256.24,
+      "end": 256.48
+    },
+    {
+      "word": "me.”",
+      "start": 256.48,
+      "end": 257.04
+    },
+    {
+      "word": "Her",
+      "start": 257.14,
+      "end": 257.66
+    },
+    {
+      "word": "eyes",
+      "start": 257.66,
+      "end": 258.08
+    },
+    {
+      "word": "filled",
+      "start": 258.08,
+      "end": 258.5
+    },
+    {
+      "word": "with",
+      "start": 258.5,
+      "end": 258.82
+    },
+    {
+      "word": "tears.",
+      "start": 258.82,
+      "end": 259.24
+    },
+    {
+      "word": "“I",
+      "start": 259.9,
+      "end": 260.02
+    },
+    {
+      "word": "let",
+      "start": 260.02,
+      "end": 260.16
+    },
+    {
+      "word": "your",
+      "start": 260.16,
+      "end": 260.34
+    },
+    {
+      "word": "brother",
+      "start": 260.34,
+      "end": 260.58
+    },
+    {
+      "word": "spend",
+      "start": 260.58,
+      "end": 260.92
+    },
+    {
+      "word": "his",
+      "start": 260.92,
+      "end": 261.14
+    },
+    {
+      "word": "life",
+      "start": 261.14,
+      "end": 261.38
+    },
+    {
+      "word": "thinking",
+      "start": 261.38,
+      "end": 261.66
+    },
+    {
+      "word": "he",
+      "start": 261.66,
+      "end": 261.94
+    },
+    {
+      "word": "needed",
+      "start": 261.94,
+      "end": 262.14
+    },
+    {
+      "word": "to",
+      "start": 262.14,
+      "end": 262.28
+    },
+    {
+      "word": "be",
+      "start": 262.28,
+      "end": 262.44
+    },
+    {
+      "word": "someone",
+      "start": 262.44,
+      "end": 262.74
+    },
+    {
+      "word": "else.",
+      "start": 262.74,
+      "end": 263.04
+    },
+    {
+      "word": "I",
+      "start": 263.86,
+      "end": 263.96
+    },
+    {
+      "word": "didn't",
+      "start": 263.96,
+      "end": 264.16
+    },
+    {
+      "word": "know",
+      "start": 264.16,
+      "end": 264.32
+    },
+    {
+      "word": "how",
+      "start": 264.32,
+      "end": 264.5
+    },
+    {
+      "word": "to",
+      "start": 264.5,
+      "end": 264.62
+    },
+    {
+      "word": "undo",
+      "start": 264.62,
+      "end": 264.96
+    },
+    {
+      "word": "that.”",
+      "start": 264.96,
+      "end": 265.3
+    },
+    {
+      "word": "A",
+      "start": 265.76,
+      "end": 265.88
+    },
+    {
+      "word": "little",
+      "start": 265.88,
+      "end": 266.06
+    },
+    {
+      "word": "girl",
+      "start": 266.06,
+      "end": 266.38
+    },
+    {
+      "word": "appeared",
+      "start": 266.38,
+      "end": 266.84
+    },
+    {
+      "word": "in",
+      "start": 266.84,
+      "end": 267.04
+    },
+    {
+      "word": "the",
+      "start": 267.04,
+      "end": 267.16
+    },
+    {
+      "word": "doorway.",
+      "start": 267.16,
+      "end": 267.54
+    },
+    {
+      "word": "She",
+      "start": 268.32,
+      "end": 268.54
+    },
+    {
+      "word": "held",
+      "start": 268.54,
+      "end": 268.74
+    },
+    {
+      "word": "a",
+      "start": 268.74,
+      "end": 268.9
+    },
+    {
+      "word": "funeral",
+      "start": 268.9,
+      "end": 269.24
+    },
+    {
+      "word": "program",
+      "start": 269.24,
+      "end": 269.82
+    },
+    {
+      "word": "against",
+      "start": 269.82,
+      "end": 270.12
+    },
+    {
+      "word": "her",
+      "start": 270.12,
+      "end": 270.38
+    },
+    {
+      "word": "chest.",
+      "start": 270.38,
+      "end": 270.8
+    },
+    {
+      "word": "“Are",
+      "start": 271.34,
+      "end": 271.44
+    },
+    {
+      "word": "you",
+      "start": 271.44,
+      "end": 271.62
+    },
+    {
+      "word": "my",
+      "start": 271.62,
+      "end": 271.84
+    },
+    {
+      "word": "uncle?”",
+      "start": 271.84,
+      "end": 272.26
+    },
+    {
+      "word": "Daniel",
+      "start": 272.96,
+      "end": 273.24
+    },
+    {
+      "word": "nodded.",
+      "start": 273.24,
+      "end": 273.64
+    },
+    {
+      "word": "Lucy",
+      "start": 274.54,
+      "end": 274.7
+    },
+    {
+      "word": "looked",
+      "start": 274.7,
+      "end": 274.98
+    },
+    {
+      "word": "from",
+      "start": 274.98,
+      "end": 275.18
+    },
+    {
+      "word": "his",
+      "start": 275.18,
+      "end": 275.34
+    },
+    {
+      "word": "face",
+      "start": 275.34,
+      "end": 275.54
+    },
+    {
+      "word": "to",
+      "start": 275.54,
+      "end": 275.76
+    },
+    {
+      "word": "the",
+      "start": 275.76,
+      "end": 275.9
+    },
+    {
+      "word": "photograph",
+      "start": 275.9,
+      "end": 276.32
+    },
+    {
+      "word": "in",
+      "start": 276.32,
+      "end": 276.54
+    },
+    {
+      "word": "her",
+      "start": 276.54,
+      "end": 276.66
+    },
+    {
+      "word": "hands.",
+      "start": 276.66,
+      "end": 277.06
+    },
+    {
+      "word": "“Dad",
+      "start": 277.54,
+      "end": 277.72
+    },
+    {
+      "word": "said",
+      "start": 277.72,
+      "end": 277.96
+    },
+    {
+      "word": "you",
+      "start": 277.96,
+      "end": 278.16
+    },
+    {
+      "word": "looked",
+      "start": 278.16,
+      "end": 278.36
+    },
+    {
+      "word": "like",
+      "start": 278.36,
+      "end": 278.6
+    },
+    {
+      "word": "him.",
+      "start": 278.6,
+      "end": 278.9
+    },
+    {
+      "word": "I",
+      "start": 279.58,
+      "end": 279.82
+    },
+    {
+      "word": "thought",
+      "start": 279.82,
+      "end": 280.04
+    },
+    {
+      "word": "he",
+      "start": 280.04,
+      "end": 280.18
+    },
+    {
+      "word": "was",
+      "start": 280.18,
+      "end": 280.32
+    },
+    {
+      "word": "joking.”",
+      "start": 280.32,
+      "end": 280.74
+    },
+    {
+      "word": "She",
+      "start": 281.4,
+      "end": 281.58
+    },
+    {
+      "word": "turned",
+      "start": 281.58,
+      "end": 281.82
+    },
+    {
+      "word": "over",
+      "start": 281.82,
+      "end": 282.06
+    },
+    {
+      "word": "the",
+      "start": 282.06,
+      "end": 282.22
+    },
+    {
+      "word": "program.",
+      "start": 282.22,
+      "end": 282.62
+    },
+    {
+      "word": "On",
+      "start": 282.62,
+      "end": 283.14
+    },
+    {
+      "word": "the",
+      "start": 283.14,
+      "end": 283.24
+    },
+    {
+      "word": "back",
+      "start": 283.24,
+      "end": 283.54
+    },
+    {
+      "word": "she'd",
+      "start": 283.78,
+      "end": 283.94
+    },
+    {
+      "word": "drawn",
+      "start": 283.94,
+      "end": 284.1
+    },
+    {
+      "word": "a",
+      "start": 284.1,
+      "end": 284.26
+    },
+    {
+      "word": "garage",
+      "start": 284.26,
+      "end": 284.64
+    },
+    {
+      "word": "with",
+      "start": 284.64,
+      "end": 284.92
+    },
+    {
+      "word": "three",
+      "start": 284.92,
+      "end": 285.2
+    },
+    {
+      "word": "people",
+      "start": 285.2,
+      "end": 285.56
+    },
+    {
+      "word": "standing",
+      "start": 285.56,
+      "end": 285.92
+    },
+    {
+      "word": "outside:",
+      "start": 285.92,
+      "end": 286.46
+    },
+    {
+      "word": "herself,",
+      "start": 287.02,
+      "end": 287.4
+    },
+    {
+      "word": "her",
+      "start": 287.8,
+      "end": 287.92
+    },
+    {
+      "word": "father,",
+      "start": 287.92,
+      "end": 288.2
+    },
+    {
+      "word": "and",
+      "start": 288.64,
+      "end": 288.82
+    },
+    {
+      "word": "someone",
+      "start": 288.82,
+      "end": 289.14
+    },
+    {
+      "word": "she",
+      "start": 289.14,
+      "end": 289.34
+    },
+    {
+      "word": "had",
+      "start": 289.34,
+      "end": 289.5
+    },
+    {
+      "word": "labeled",
+      "start": 289.5,
+      "end": 289.92
+    },
+    {
+      "word": "UNCLE.",
+      "start": 289.92,
+      "end": 290.64
+    },
+    {
+      "word": "“Sometimes",
+      "start": 291.14,
+      "end": 291.68
+    },
+    {
+      "word": "Dad",
+      "start": 291.68,
+      "end": 292.34
+    },
+    {
+      "word": "said",
+      "start": 292.34,
+      "end": 292.68
+    },
+    {
+      "word": "another",
+      "start": 292.68,
+      "end": 293.02
+    },
+    {
+      "word": "name",
+      "start": 293.02,
+      "end": 293.32
+    },
+    {
+      "word": "when",
+      "start": 293.32,
+      "end": 293.5
+    },
+    {
+      "word": "he",
+      "start": 293.5,
+      "end": 293.66
+    },
+    {
+      "word": "talked",
+      "start": 293.66,
+      "end": 293.9
+    },
+    {
+      "word": "in",
+      "start": 293.9,
+      "end": 294.08
+    },
+    {
+      "word": "his",
+      "start": 294.08,
+      "end": 294.22
+    },
+    {
+      "word": "sleep,”",
+      "start": 294.22,
+      "end": 294.54
+    },
+    {
+      "word": "Lucy",
+      "start": 294.86,
+      "end": 295.06
+    },
+    {
+      "word": "said.",
+      "start": 295.06,
+      "end": 295.46
+    },
+    {
+      "word": "“Was",
+      "start": 295.86,
+      "end": 296.04
+    },
+    {
+      "word": "Aaron",
+      "start": 296.04,
+      "end": 297.18
+    },
+    {
+      "word": "somebody",
+      "start": 297.18,
+      "end": 297.58
+    },
+    {
+      "word": "he",
+      "start": 297.58,
+      "end": 297.9
+    },
+    {
+      "word": "knew?”",
+      "start": 297.9,
+      "end": 298.18
+    },
+    {
+      "word": "Daniel",
+      "start": 298.8,
+      "end": 299.04
+    },
+    {
+      "word": "looked",
+      "start": 299.04,
+      "end": 299.26
+    },
+    {
+      "word": "at",
+      "start": 299.26,
+      "end": 299.42
+    },
+    {
+      "word": "his",
+      "start": 299.42,
+      "end": 299.56
+    },
+    {
+      "word": "mother.",
+      "start": 299.56,
+      "end": 299.84
+    },
+    {
+      "word": "She",
+      "start": 300.38,
+      "end": 300.52
+    },
+    {
+      "word": "began",
+      "start": 300.52,
+      "end": 300.8
+    },
+    {
+      "word": "to",
+      "start": 300.8,
+      "end": 300.98
+    },
+    {
+      "word": "speak.",
+      "start": 300.98,
+      "end": 301.24
+    },
+    {
+      "word": "He",
+      "start": 301.84,
+      "end": 301.96
+    },
+    {
+      "word": "gently",
+      "start": 301.96,
+      "end": 302.26
+    },
+    {
+      "word": "shook",
+      "start": 302.26,
+      "end": 302.56
+    },
+    {
+      "word": "his",
+      "start": 302.56,
+      "end": 302.76
+    },
+    {
+      "word": "head.",
+      "start": 302.76,
+      "end": 303.04
+    },
+    {
+      "word": "“It",
+      "start": 303.52,
+      "end": 303.66
+    },
+    {
+      "word": "was",
+      "start": 303.66,
+      "end": 303.8
+    },
+    {
+      "word": "his",
+      "start": 303.8,
+      "end": 303.98
+    },
+    {
+      "word": "name,”",
+      "start": 303.98,
+      "end": 304.34
+    },
+    {
+      "word": "he",
+      "start": 304.64,
+      "end": 304.76
+    },
+    {
+      "word": "told",
+      "start": 304.76,
+      "end": 305.02
+    },
+    {
+      "word": "Lucy.",
+      "start": 305.02,
+      "end": 305.46
+    },
+    {
+      "word": "She",
+      "start": 306.0,
+      "end": 306.12
+    },
+    {
+      "word": "frowned.",
+      "start": 306.12,
+      "end": 306.44
+    },
+    {
+      "word": "“But",
+      "start": 306.84,
+      "end": 306.94
+    },
+    {
+      "word": "everyone",
+      "start": 306.94,
+      "end": 307.3
+    },
+    {
+      "word": "calls",
+      "start": 307.3,
+      "end": 307.7
+    },
+    {
+      "word": "him",
+      "start": 307.7,
+      "end": 307.98
+    },
+    {
+      "word": "Daniel.”",
+      "start": 307.98,
+      "end": 308.38
+    },
+    {
+      "word": "“Your",
+      "start": 309.08,
+      "end": 309.2
+    },
+    {
+      "word": "dad",
+      "start": 309.2,
+      "end": 309.52
+    },
+    {
+      "word": "was",
+      "start": 309.52,
+      "end": 309.8
+    },
+    {
+      "word": "Aaron.",
+      "start": 309.8,
+      "end": 310.16
+    },
+    {
+      "word": "And",
+      "start": 310.64,
+      "end": 310.88
+    },
+    {
+      "word": "he",
+      "start": 310.88,
+      "end": 311.02
+    },
+    {
+      "word": "was",
+      "start": 311.02,
+      "end": 311.14
+    },
+    {
+      "word": "my",
+      "start": 311.14,
+      "end": 311.34
+    },
+    {
+      "word": "brother.”",
+      "start": 311.34,
+      "end": 311.6
+    },
+    {
+      "word": "He",
+      "start": 311.6,
+      "end": 312.38
+    },
+    {
+      "word": "sat",
+      "start": 312.38,
+      "end": 312.58
+    },
+    {
+      "word": "beside",
+      "start": 312.58,
+      "end": 313.0
+    },
+    {
+      "word": "her",
+      "start": 313.0,
+      "end": 313.2
+    },
+    {
+      "word": "on",
+      "start": 313.2,
+      "end": 313.34
+    },
+    {
+      "word": "the",
+      "start": 313.34,
+      "end": 313.48
+    },
+    {
+      "word": "floor",
+      "start": 313.48,
+      "end": 313.78
+    },
+    {
+      "word": "and",
+      "start": 313.78,
+      "end": 314.08
+    },
+    {
+      "word": "showed",
+      "start": 314.08,
+      "end": 314.32
+    },
+    {
+      "word": "her",
+      "start": 314.32,
+      "end": 314.52
+    },
+    {
+      "word": "a",
+      "start": 314.52,
+      "end": 314.68
+    },
+    {
+      "word": "picture",
+      "start": 314.68,
+      "end": 314.9
+    },
+    {
+      "word": "of",
+      "start": 314.9,
+      "end": 315.12
+    },
+    {
+      "word": "the",
+      "start": 315.12,
+      "end": 315.28
+    },
+    {
+      "word": "twins",
+      "start": 315.28,
+      "end": 315.58
+    },
+    {
+      "word": "when",
+      "start": 315.58,
+      "end": 315.88
+    },
+    {
+      "word": "they",
+      "start": 315.88,
+      "end": 316.0
+    },
+    {
+      "word": "were",
+      "start": 316.0,
+      "end": 316.14
+    },
+    {
+      "word": "little.",
+      "start": 316.14,
+      "end": 316.38
+    },
+    {
+      "word": "Then",
+      "start": 317.24,
+      "end": 317.32
+    },
+    {
+      "word": "he",
+      "start": 317.32,
+      "end": 317.48
+    },
+    {
+      "word": "told",
+      "start": 317.48,
+      "end": 317.7
+    },
+    {
+      "word": "her",
+      "start": 317.7,
+      "end": 317.92
+    },
+    {
+      "word": "about",
+      "start": 317.92,
+      "end": 318.14
+    },
+    {
+      "word": "the",
+      "start": 318.14,
+      "end": 318.32
+    },
+    {
+      "word": "scar,",
+      "start": 318.32,
+      "end": 318.68
+    },
+    {
+      "word": "and",
+      "start": 318.68,
+      "end": 319.36
+    },
+    {
+      "word": "how",
+      "start": 319.36,
+      "end": 319.54
+    },
+    {
+      "word": "Aaron",
+      "start": 319.54,
+      "end": 319.84
+    },
+    {
+      "word": "had",
+      "start": 319.84,
+      "end": 320.06
+    },
+    {
+      "word": "insisted",
+      "start": 320.06,
+      "end": 320.5
+    },
+    {
+      "word": "it",
+      "start": 320.5,
+      "end": 320.78
+    },
+    {
+      "word": "made",
+      "start": 320.78,
+      "end": 320.94
+    },
+    {
+      "word": "him",
+      "start": 320.94,
+      "end": 321.16
+    },
+    {
+      "word": "look",
+      "start": 321.16,
+      "end": 321.3
+    },
+    {
+      "word": "like",
+      "start": 321.3,
+      "end": 321.56
+    },
+    {
+      "word": "a",
+      "start": 321.56,
+      "end": 321.7
+    },
+    {
+      "word": "pirate.",
+      "start": 321.7,
+      "end": 322.04
+    },
+    {
+      "word": "Lucy",
+      "start": 322.64,
+      "end": 322.82
+    },
+    {
+      "word": "laughed.",
+      "start": 322.82,
+      "end": 323.2
+    },
+    {
+      "word": "For",
+      "start": 323.74,
+      "end": 323.8
+    },
+    {
+      "word": "the",
+      "start": 323.8,
+      "end": 323.92
+    },
+    {
+      "word": "first",
+      "start": 323.92,
+      "end": 324.1
+    },
+    {
+      "word": "time",
+      "start": 324.1,
+      "end": 324.38
+    },
+    {
+      "word": "that",
+      "start": 324.38,
+      "end": 324.58
+    },
+    {
+      "word": "afternoon,",
+      "start": 324.58,
+      "end": 325.08
+    },
+    {
+      "word": "Daniel",
+      "start": 325.58,
+      "end": 325.72
+    },
+    {
+      "word": "did",
+      "start": 325.72,
+      "end": 326.02
+    },
+    {
+      "word": "too.",
+      "start": 326.02,
+      "end": 326.36
+    },
+    {
+      "word": "When",
+      "start": 326.82,
+      "end": 326.96
+    },
+    {
+      "word": "the",
+      "start": 326.96,
+      "end": 327.1
+    },
+    {
+      "word": "service",
+      "start": 327.1,
+      "end": 327.36
+    },
+    {
+      "word": "began",
+      "start": 327.36,
+      "end": 327.76
+    },
+    {
+      "word": "again,",
+      "start": 327.76,
+      "end": 328.14
+    },
+    {
+      "word": "he",
+      "start": 328.34,
+      "end": 328.5
+    },
+    {
+      "word": "walked",
+      "start": 328.5,
+      "end": 328.72
+    },
+    {
+      "word": "to",
+      "start": 328.72,
+      "end": 329.06
+    },
+    {
+      "word": "the",
+      "start": 329.06,
+      "end": 329.2
+    },
+    {
+      "word": "front.",
+      "start": 329.2,
+      "end": 329.42
+    },
+    {
+      "word": "The",
+      "start": 330.12,
+      "end": 330.28
+    },
+    {
+      "word": "mechanic",
+      "start": 330.28,
+      "end": 330.58
+    },
+    {
+      "word": "stopped",
+      "start": 330.58,
+      "end": 331.02
+    },
+    {
+      "word": "talking.",
+      "start": 331.02,
+      "end": 331.5
+    },
+    {
+      "word": "The",
+      "start": 332.02,
+      "end": 332.22
+    },
+    {
+      "word": "hall",
+      "start": 332.22,
+      "end": 332.44
+    },
+    {
+      "word": "went",
+      "start": 332.44,
+      "end": 332.68
+    },
+    {
+      "word": "quiet.",
+      "start": 332.68,
+      "end": 333.02
+    },
+    {
+      "word": "Daniel",
+      "start": 333.6,
+      "end": 333.8
+    },
+    {
+      "word": "took",
+      "start": 333.8,
+      "end": 334.06
+    },
+    {
+      "word": "the",
+      "start": 334.06,
+      "end": 334.26
+    },
+    {
+      "word": "printed",
+      "start": 334.26,
+      "end": 334.52
+    },
+    {
+      "word": "memorial",
+      "start": 334.52,
+      "end": 334.9
+    },
+    {
+      "word": "notice",
+      "start": 334.9,
+      "end": 335.26
+    },
+    {
+      "word": "from",
+      "start": 335.26,
+      "end": 335.48
+    },
+    {
+      "word": "its",
+      "start": 335.48,
+      "end": 335.62
+    },
+    {
+      "word": "stand",
+      "start": 335.62,
+      "end": 335.98
+    },
+    {
+      "word": "and",
+      "start": 335.98,
+      "end": 336.26
+    },
+    {
+      "word": "turned",
+      "start": 336.26,
+      "end": 336.48
+    },
+    {
+      "word": "it",
+      "start": 336.48,
+      "end": 336.64
+    },
+    {
+      "word": "around.",
+      "start": 336.64,
+      "end": 336.94
+    },
+    {
+      "word": "On",
+      "start": 336.94,
+      "end": 337.58
+    },
+    {
+      "word": "the",
+      "start": 337.58,
+      "end": 337.7
+    },
+    {
+      "word": "blank",
+      "start": 337.7,
+      "end": 337.92
+    },
+    {
+      "word": "back,",
+      "start": 337.92,
+      "end": 338.3
+    },
+    {
+      "word": "he",
+      "start": 338.74,
+      "end": 338.78
+    },
+    {
+      "word": "wrote",
+      "start": 338.78,
+      "end": 338.94
+    },
+    {
+      "word": "one",
+      "start": 338.94,
+      "end": 339.28
+    },
+    {
+      "word": "name",
+      "start": 339.28,
+      "end": 339.52
+    },
+    {
+      "word": "in",
+      "start": 339.52,
+      "end": 339.72
+    },
+    {
+      "word": "large",
+      "start": 339.72,
+      "end": 339.92
+    },
+    {
+      "word": "letters.",
+      "start": 339.92,
+      "end": 340.4
+    },
+    {
+      "word": "AARON.",
+      "start": 341.32,
+      "end": 342.22
+    },
+    {
+      "word": "He",
+      "start": 342.66,
+      "end": 342.86
+    },
+    {
+      "word": "placed",
+      "start": 342.86,
+      "end": 343.08
+    },
+    {
+      "word": "it",
+      "start": 343.08,
+      "end": 343.3
+    },
+    {
+      "word": "beside",
+      "start": 343.3,
+      "end": 343.54
+    },
+    {
+      "word": "the",
+      "start": 343.54,
+      "end": 343.72
+    },
+    {
+      "word": "photograph.",
+      "start": 343.72,
+      "end": 344.12
+    },
+    {
+      "word": "“There's",
+      "start": 344.72,
+      "end": 344.92
+    },
+    {
+      "word": "been",
+      "start": 344.92,
+      "end": 345.06
+    },
+    {
+      "word": "a",
+      "start": 345.06,
+      "end": 345.16
+    },
+    {
+      "word": "mistake,”",
+      "start": 345.16,
+      "end": 345.44
+    },
+    {
+      "word": "he",
+      "start": 345.86,
+      "end": 346.04
+    },
+    {
+      "word": "told",
+      "start": 346.04,
+      "end": 346.24
+    },
+    {
+      "word": "the",
+      "start": 346.24,
+      "end": 346.44
+    },
+    {
+      "word": "people",
+      "start": 346.44,
+      "end": 346.7
+    },
+    {
+      "word": "gathered",
+      "start": 346.7,
+      "end": 347.08
+    },
+    {
+      "word": "there.",
+      "start": 347.08,
+      "end": 347.44
+    },
+    {
+      "word": "“I'm",
+      "start": 347.78,
+      "end": 347.96
+    },
+    {
+      "word": "Daniel.",
+      "start": 347.96,
+      "end": 348.22
+    },
+    {
+      "word": "The",
+      "start": 348.68,
+      "end": 348.88
+    },
+    {
+      "word": "man",
+      "start": 348.88,
+      "end": 349.04
+    },
+    {
+      "word": "you",
+      "start": 349.04,
+      "end": 349.2
+    },
+    {
+      "word": "came",
+      "start": 349.2,
+      "end": 349.38
+    },
+    {
+      "word": "here",
+      "start": 349.38,
+      "end": 349.58
+    },
+    {
+      "word": "to",
+      "start": 349.58,
+      "end": 349.72
+    },
+    {
+      "word": "remember",
+      "start": 349.72,
+      "end": 349.98
+    },
+    {
+      "word": "was",
+      "start": 349.98,
+      "end": 350.22
+    },
+    {
+      "word": "my",
+      "start": 350.22,
+      "end": 350.4
+    },
+    {
+      "word": "brother.”",
+      "start": 350.4,
+      "end": 350.64
+    },
+    {
+      "word": "He",
+      "start": 351.22,
+      "end": 351.34
+    },
+    {
+      "word": "expected",
+      "start": 351.34,
+      "end": 351.82
+    },
+    {
+      "word": "whispers",
+      "start": 351.82,
+      "end": 352.28
+    },
+    {
+      "word": "and",
+      "start": 352.28,
+      "end": 352.68
+    },
+    {
+      "word": "anger.",
+      "start": 352.68,
+      "end": 353.08
+    },
+    {
+      "word": "Instead,",
+      "start": 354.42,
+      "end": 354.48
+    },
+    {
+      "word": "the",
+      "start": 354.78,
+      "end": 354.94
+    },
+    {
+      "word": "mechanic",
+      "start": 354.94,
+      "end": 355.38
+    },
+    {
+      "word": "slowly",
+      "start": 355.38,
+      "end": 355.9
+    },
+    {
+      "word": "raised",
+      "start": 355.9,
+      "end": 356.38
+    },
+    {
+      "word": "his",
+      "start": 356.38,
+      "end": 356.6
+    },
+    {
+      "word": "hand.",
+      "start": 356.6,
+      "end": 356.94
+    },
+    {
+      "word": "“Whatever",
+      "start": 357.66,
+      "end": 357.88
+    },
+    {
+      "word": "his",
+      "start": 357.88,
+      "end": 358.22
+    },
+    {
+      "word": "name",
+      "start": 358.22,
+      "end": 358.48
+    },
+    {
+      "word": "was,”",
+      "start": 358.48,
+      "end": 358.92
+    },
+    {
+      "word": "he",
+      "start": 359.2,
+      "end": 359.36
+    },
+    {
+      "word": "said,",
+      "start": 359.36,
+      "end": 359.58
+    },
+    {
+      "word": "“he",
+      "start": 359.86,
+      "end": 359.96
+    },
+    {
+      "word": "was",
+      "start": 359.96,
+      "end": 360.08
+    },
+    {
+      "word": "my",
+      "start": 360.08,
+      "end": 360.28
+    },
+    {
+      "word": "friend.”",
+      "start": 360.28,
+      "end": 360.54
+    },
+    {
+      "word": "One",
+      "start": 361.24,
+      "end": 361.36
+    },
+    {
+      "word": "by",
+      "start": 361.36,
+      "end": 361.54
+    },
+    {
+      "word": "one,",
+      "start": 361.54,
+      "end": 361.9
+    },
+    {
+      "word": "the",
+      "start": 362.1,
+      "end": 362.24
+    },
+    {
+      "word": "others",
+      "start": 362.24,
+      "end": 362.54
+    },
+    {
+      "word": "began",
+      "start": 362.54,
+      "end": 362.86
+    },
+    {
+      "word": "to",
+      "start": 362.86,
+      "end": 363.04
+    },
+    {
+      "word": "tell",
+      "start": 363.04,
+      "end": 363.22
+    },
+    {
+      "word": "stories.",
+      "start": 363.22,
+      "end": 363.7
+    },
+    {
+      "word": "And",
+      "start": 364.1,
+      "end": 364.46
+    },
+    {
+      "word": "as",
+      "start": 364.46,
+      "end": 364.66
+    },
+    {
+      "word": "Daniel",
+      "start": 364.66,
+      "end": 365.0
+    },
+    {
+      "word": "listened,",
+      "start": 365.0,
+      "end": 365.36
+    },
+    {
+      "word": "he",
+      "start": 365.66,
+      "end": 365.92
+    },
+    {
+      "word": "realized",
+      "start": 365.92,
+      "end": 366.32
+    },
+    {
+      "word": "something.",
+      "start": 366.32,
+      "end": 366.82
+    },
+    {
+      "word": "For",
+      "start": 366.82,
+      "end": 367.62
+    },
+    {
+      "word": "years,",
+      "start": 367.62,
+      "end": 368.04
+    },
+    {
+      "word": "he'd",
+      "start": 368.28,
+      "end": 368.5
+    },
+    {
+      "word": "believed",
+      "start": 368.5,
+      "end": 368.82
+    },
+    {
+      "word": "Aaron",
+      "start": 368.82,
+      "end": 369.2
+    },
+    {
+      "word": "had",
+      "start": 369.2,
+      "end": 369.42
+    },
+    {
+      "word": "wanted",
+      "start": 369.42,
+      "end": 369.68
+    },
+    {
+      "word": "to",
+      "start": 369.68,
+      "end": 369.88
+    },
+    {
+      "word": "take",
+      "start": 369.88,
+      "end": 370.08
+    },
+    {
+      "word": "his",
+      "start": 370.08,
+      "end": 370.24
+    },
+    {
+      "word": "place.",
+      "start": 370.24,
+      "end": 370.54
+    },
+    {
+      "word": "But",
+      "start": 371.38,
+      "end": 371.5
+    },
+    {
+      "word": "Aaron",
+      "start": 371.5,
+      "end": 372.12
+    },
+    {
+      "word": "hadn't",
+      "start": 372.12,
+      "end": 372.48
+    },
+    {
+      "word": "wanted",
+      "start": 372.48,
+      "end": 372.74
+    },
+    {
+      "word": "Daniel's",
+      "start": 372.74,
+      "end": 373.2
+    },
+    {
+      "word": "life",
+      "start": 373.2,
+      "end": 373.38
+    },
+    {
+      "word": "at",
+      "start": 373.38,
+      "end": 373.56
+    },
+    {
+      "word": "all.",
+      "start": 373.56,
+      "end": 373.82
+    },
+    {
+      "word": "He'd",
+      "start": 374.72,
+      "end": 374.94
+    },
+    {
+      "word": "only",
+      "start": 374.94,
+      "end": 375.18
+    },
+    {
+      "word": "wanted",
+      "start": 375.18,
+      "end": 375.56
+    },
+    {
+      "word": "a",
+      "start": 375.56,
+      "end": 375.76
+    },
+    {
+      "word": "life",
+      "start": 375.76,
+      "end": 375.94
+    },
+    {
+      "word": "where",
+      "start": 375.94,
+      "end": 376.2
+    },
+    {
+      "word": "nobody",
+      "start": 376.2,
+      "end": 376.54
+    },
+    {
+      "word": "told",
+      "start": 376.54,
+      "end": 376.9
+    },
+    {
+      "word": "him",
+      "start": 376.9,
+      "end": 377.14
+    },
+    {
+      "word": "he",
+      "start": 377.14,
+      "end": 377.28
+    },
+    {
+      "word": "was",
+      "start": 377.28,
+      "end": 377.42
+    },
+    {
+      "word": "less.",
+      "start": 377.42,
+      "end": 377.72
+    },
+    {
+      "word": "Daniel",
+      "start": 379.12,
+      "end": 379.48
+    },
+    {
+      "word": "had",
+      "start": 379.48,
+      "end": 379.68
+    },
+    {
+      "word": "walked",
+      "start": 379.68,
+      "end": 379.96
+    },
+    {
+      "word": "into",
+      "start": 379.96,
+      "end": 380.26
+    },
+    {
+      "word": "a",
+      "start": 380.26,
+      "end": 380.42
+    },
+    {
+      "word": "funeral",
+      "start": 380.42,
+      "end": 380.76
+    },
+    {
+      "word": "to",
+      "start": 380.76,
+      "end": 381.02
+    },
+    {
+      "word": "discover",
+      "start": 381.02,
+      "end": 381.36
+    },
+    {
+      "word": "who",
+      "start": 381.36,
+      "end": 381.7
+    },
+    {
+      "word": "had",
+      "start": 381.7,
+      "end": 381.88
+    },
+    {
+      "word": "stolen",
+      "start": 381.88,
+      "end": 382.2
+    },
+    {
+      "word": "his",
+      "start": 382.2,
+      "end": 382.44
+    },
+    {
+      "word": "name.",
+      "start": 382.44,
+      "end": 382.76
+    },
+    {
+      "word": "He",
+      "start": 383.58,
+      "end": 383.86
+    },
+    {
+      "word": "left",
+      "start": 383.86,
+      "end": 384.12
+    },
+    {
+      "word": "knowing",
+      "start": 384.12,
+      "end": 384.5
+    },
+    {
+      "word": "the",
+      "start": 384.5,
+      "end": 384.76
+    },
+    {
+      "word": "name",
+      "start": 384.76,
+      "end": 384.96
+    },
+    {
+      "word": "of",
+      "start": 384.96,
+      "end": 385.12
+    },
+    {
+      "word": "the",
+      "start": 385.12,
+      "end": 385.28
+    },
+    {
+      "word": "brother",
+      "start": 385.28,
+      "end": 385.48
+    },
+    {
+      "word": "he'd",
+      "start": 385.48,
+      "end": 385.76
+    },
+    {
+      "word": "lost.",
+      "start": 385.76,
+      "end": 386.06
+    }
+  ],
+  "shots": [
+    {
+      "id": "S001",
+      "first": 0,
+      "last": 19,
+      "start": 0.0,
+      "end": 5.5,
+      "speech_start": 0.0,
+      "speech_end": 5.5,
+      "text": "Daniel was walking home when he saw his own face outside a funeral home. Beneath the photograph were his"
+    },
+    {
+      "id": "S002",
+      "first": 19,
+      "last": 38,
+      "start": 5.5,
+      "end": 12.58,
+      "speech_start": 5.5,
+      "speech_end": 12.58,
+      "text": "name, his birthday, and the date he had supposedly died. Three days ago. Through the glass doors, he could"
+    },
+    {
+      "id": "S003",
+      "first": 38,
+      "last": 49,
+      "start": 12.58,
+      "end": 16.86,
+      "speech_start": 12.58,
+      "speech_end": 16.14,
+      "text": "see his mother sitting in the front row. She was crying."
+    },
+    {
+      "id": "S004",
+      "first": 49,
+      "last": 52,
+      "start": 16.86,
+      "end": 18.66,
+      "speech_start": 16.86,
+      "speech_end": 17.9,
+      "text": "Daniel stepped inside."
+    },
+    {
+      "id": "S005",
+      "first": 52,
+      "last": 63,
+      "start": 18.66,
+      "end": 21.96,
+      "speech_start": 18.66,
+      "speech_end": 21.38,
+      "text": "A woman near the entrance dropped the flowers she was holding."
+    },
+    {
+      "id": "S006",
+      "first": 63,
+      "last": 71,
+      "start": 21.96,
+      "end": 25.54,
+      "speech_start": 21.96,
+      "speech_end": 24.94,
+      "text": "“You can't be here,” she whispered. “You're dead.”"
+    },
+    {
+      "id": "S007",
+      "first": 71,
+      "last": 79,
+      "start": 25.54,
+      "end": 28.26,
+      "speech_start": 25.54,
+      "speech_end": 28.26,
+      "text": "Daniel almost laughed. Then he noticed the coffin."
+    },
+    {
+      "id": "S008",
+      "first": 79,
+      "last": 98,
+      "start": 28.26,
+      "end": 34.46,
+      "speech_start": 28.26,
+      "speech_end": 34.46,
+      "text": "He had been away for six years. After an argument with his family, he'd moved across the country and"
+    },
+    {
+      "id": "S009",
+      "first": 98,
+      "last": 117,
+      "start": 34.46,
+      "end": 43.42,
+      "speech_start": 34.46,
+      "speech_end": 42.98,
+      "text": "stopped answering their calls. Last week, he'd decided to come home without telling anyone. He'd imagined an awkward dinner,"
+    },
+    {
+      "id": "S010",
+      "first": 117,
+      "last": 123,
+      "start": 43.42,
+      "end": 46.52,
+      "speech_start": 43.42,
+      "speech_end": 45.78,
+      "text": "maybe a few apologies. Not this."
+    },
+    {
+      "id": "S011",
+      "first": 123,
+      "last": 139,
+      "start": 46.52,
+      "end": 52.24,
+      "speech_start": 46.52,
+      "speech_end": 51.62,
+      "text": "His aunt recognized him first. She grabbed his wrist and pulled him into the empty corridor."
+    },
+    {
+      "id": "S012",
+      "first": 139,
+      "last": 146,
+      "start": 52.24,
+      "end": 55.8,
+      "speech_start": 52.24,
+      "speech_end": 55.34,
+      "text": "“Daniel, please. Not in front of everyone.”"
+    },
+    {
+      "id": "S013",
+      "first": 146,
+      "last": 151,
+      "start": 55.8,
+      "end": 57.48,
+      "speech_start": 55.8,
+      "speech_end": 57.48,
+      "text": "“Who is in that coffin?”"
+    },
+    {
+      "id": "S014",
+      "first": 151,
+      "last": 156,
+      "start": 57.48,
+      "end": 60.16,
+      "speech_start": 57.48,
+      "speech_end": 59.52,
+      "text": "She glanced toward the hall."
+    },
+    {
+      "id": "S015",
+      "first": 156,
+      "last": 161,
+      "start": 60.16,
+      "end": 62.74,
+      "speech_start": 60.16,
+      "speech_end": 61.94,
+      "text": "“Your mother needs to explain.”"
+    },
+    {
+      "id": "S016",
+      "first": 161,
+      "last": 180,
+      "start": 62.74,
+      "end": 69.66,
+      "speech_start": 62.74,
+      "speech_end": 69.66,
+      "text": "Daniel pulled away. On a table beside the corridor was a guestbook. He flipped through the pages, expecting to"
+    },
+    {
+      "id": "S017",
+      "first": 180,
+      "last": 199,
+      "start": 69.66,
+      "end": 76.9,
+      "speech_start": 69.66,
+      "speech_end": 76.5,
+      "text": "see relatives. Half the names meant nothing to him. People had written about his kindness, his terrible jokes, and"
+    },
+    {
+      "id": "S018",
+      "first": 199,
+      "last": 208,
+      "start": 76.9,
+      "end": 79.98,
+      "speech_start": 76.9,
+      "speech_end": 79.22,
+      "text": "the hours he'd spent helping them fix their cars."
+    },
+    {
+      "id": "S019",
+      "first": 208,
+      "last": 214,
+      "start": 79.98,
+      "end": 82.24,
+      "speech_start": 79.98,
+      "speech_end": 81.54,
+      "text": "Daniel couldn't even change a tire."
+    },
+    {
+      "id": "S020",
+      "first": 214,
+      "last": 223,
+      "start": 82.24,
+      "end": 86.42,
+      "speech_start": 82.24,
+      "speech_end": 85.94,
+      "text": "A stranger approached. He wore a faded mechanic's jacket."
+    },
+    {
+      "id": "S021",
+      "first": 223,
+      "last": 236,
+      "start": 86.42,
+      "end": 91.16,
+      "speech_start": 86.42,
+      "speech_end": 90.5,
+      "text": "“I worked with him for four years,” he said. “Are you his brother?”"
+    },
+    {
+      "id": "S022",
+      "first": 236,
+      "last": 240,
+      "start": 91.16,
+      "end": 92.76,
+      "speech_start": 91.16,
+      "speech_end": 92.24,
+      "text": "Daniel stared at him."
+    },
+    {
+      "id": "S023",
+      "first": 240,
+      "last": 245,
+      "start": 92.76,
+      "end": 94.28,
+      "speech_start": 92.76,
+      "speech_end": 93.86,
+      "text": "“Who did you work with?”"
+    },
+    {
+      "id": "S024",
+      "first": 245,
+      "last": 249,
+      "start": 94.28,
+      "end": 97.08,
+      "speech_start": 94.28,
+      "speech_end": 96.28,
+      "text": "“Daniel. At the garage.”"
+    },
+    {
+      "id": "S025",
+      "first": 249,
+      "last": 274,
+      "start": 97.08,
+      "end": 106.6,
+      "speech_start": 97.08,
+      "speech_end": 105.92,
+      "text": "The stranger held out a folded photograph. Three men were standing beside an old truck. The one in the middle had Daniel's face. Almost exactly."
+    },
+    {
+      "id": "S026",
+      "first": 274,
+      "last": 284,
+      "start": 106.6,
+      "end": 109.36,
+      "speech_start": 106.6,
+      "speech_end": 108.8,
+      "text": "But there was a small scar above his left eyebrow."
+    },
+    {
+      "id": "S027",
+      "first": 284,
+      "last": 300,
+      "start": 109.36,
+      "end": 114.64,
+      "speech_start": 109.36,
+      "speech_end": 113.9,
+      "text": "Daniel knew that scar. He'd accidentally given it to his twin brother when they were twelve."
+    },
+    {
+      "id": "S028",
+      "first": 300,
+      "last": 301,
+      "start": 114.64,
+      "end": 115.34,
+      "speech_start": 114.64,
+      "speech_end": 114.88,
+      "text": "Aaron."
+    },
+    {
+      "id": "S029",
+      "first": 301,
+      "last": 310,
+      "start": 115.34,
+      "end": 118.76,
+      "speech_start": 115.34,
+      "speech_end": 117.9,
+      "text": "They hadn't spoken since the night Daniel left home."
+    },
+    {
+      "id": "S030",
+      "first": 310,
+      "last": 316,
+      "start": 118.76,
+      "end": 120.88,
+      "speech_start": 118.76,
+      "speech_end": 120.24,
+      "text": "Daniel walked straight to his mother."
+    },
+    {
+      "id": "S031",
+      "first": 316,
+      "last": 322,
+      "start": 120.88,
+      "end": 122.32,
+      "speech_start": 120.88,
+      "speech_end": 122.08,
+      "text": "“That's Aaron in there, isn't it?”"
+    },
+    {
+      "id": "S032",
+      "first": 322,
+      "last": 336,
+      "start": 122.32,
+      "end": 127.72,
+      "speech_start": 122.32,
+      "speech_end": 127.2,
+      "text": "She looked up. For a second, she seemed relieved. Then she took his hand."
+    },
+    {
+      "id": "S033",
+      "first": 336,
+      "last": 337,
+      "start": 127.72,
+      "end": 128.68,
+      "speech_start": 127.72,
+      "speech_end": 128.0,
+      "text": "“Yes.”"
+    },
+    {
+      "id": "S034",
+      "first": 337,
+      "last": 342,
+      "start": 128.68,
+      "end": 130.52,
+      "speech_start": 128.68,
+      "speech_end": 129.9,
+      "text": "“Why is my name outside?”"
+    },
+    {
+      "id": "S035",
+      "first": 342,
+      "last": 347,
+      "start": 130.52,
+      "end": 133.3,
+      "speech_start": 130.52,
+      "speech_end": 131.96,
+      "text": "She didn't answer quickly enough."
+    },
+    {
+      "id": "S036",
+      "first": 347,
+      "last": 379,
+      "start": 133.3,
+      "end": 146.84,
+      "speech_start": 133.3,
+      "speech_end": 146.34,
+      "text": "Daniel imagined the worst: a life insurance policy, a bank account, his signature somewhere he had never signed. Had Aaron stolen more than his face? Had his family helped him do it?"
+    },
+    {
+      "id": "S037",
+      "first": 379,
+      "last": 387,
+      "start": 146.84,
+      "end": 150.26,
+      "speech_start": 146.84,
+      "speech_end": 149.8,
+      "text": "“Where are the paperwork and accounts?” Daniel asked."
+    },
+    {
+      "id": "S038",
+      "first": 387,
+      "last": 393,
+      "start": 150.26,
+      "end": 152.56,
+      "speech_start": 150.26,
+      "speech_end": 152.1,
+      "text": "His mother stood. “Come with me.”"
+    },
+    {
+      "id": "S039",
+      "first": 393,
+      "last": 428,
+      "start": 152.56,
+      "end": 165.56,
+      "speech_start": 152.56,
+      "speech_end": 165.06,
+      "text": "In a small office behind the hall, she opened her bag. There was Aaron's death certificate, bearing his own name. There were hospital bills and a receipt for the funeral. Everything was addressed to Aaron."
+    },
+    {
+      "id": "S040",
+      "first": 428,
+      "last": 440,
+      "start": 165.56,
+      "end": 169.52,
+      "speech_start": 165.56,
+      "speech_end": 168.8,
+      "text": "The only place Daniel's name appeared was on the printed memorial notice."
+    },
+    {
+      "id": "S041",
+      "first": 440,
+      "last": 444,
+      "start": 169.52,
+      "end": 171.36,
+      "speech_start": 169.52,
+      "speech_end": 170.9,
+      "text": "“Why?” he asked again."
+    },
+    {
+      "id": "S042",
+      "first": 444,
+      "last": 477,
+      "start": 171.36,
+      "end": 182.8,
+      "speech_start": 171.36,
+      "speech_end": 182.0,
+      "text": "His mother took out an old phone. Its screen was cracked. She opened a folder of pictures: Aaron at the garage, Aaron cooking dinner, Aaron holding a tiny baby in a yellow blanket."
+    },
+    {
+      "id": "S043",
+      "first": 477,
+      "last": 485,
+      "start": 182.8,
+      "end": 185.24,
+      "speech_start": 182.8,
+      "speech_end": 184.64,
+      "text": "Daniel hadn't known his brother had a daughter."
+    },
+    {
+      "id": "S044",
+      "first": 485,
+      "last": 494,
+      "start": 185.24,
+      "end": 189.18,
+      "speech_start": 185.24,
+      "speech_end": 188.64,
+      "text": "“Her name is Lucy,” his mother said. “She's seven.”"
+    },
+    {
+      "id": "S045",
+      "first": 494,
+      "last": 513,
+      "start": 189.18,
+      "end": 195.44,
+      "speech_start": 189.18,
+      "speech_end": 195.44,
+      "text": "It had begun years earlier, after their father died. Aaron had moved away and introduced himself to almost everyone"
+    },
+    {
+      "id": "S046",
+      "first": 513,
+      "last": 532,
+      "start": 195.44,
+      "end": 202.14,
+      "speech_start": 195.44,
+      "speech_end": 202.14,
+      "text": "as Daniel. At first, it had been a joke between mechanics. The brothers had always traded names as children"
+    },
+    {
+      "id": "S047",
+      "first": 532,
+      "last": 547,
+      "start": 202.14,
+      "end": 207.72,
+      "speech_start": 202.14,
+      "speech_end": 207.12,
+      "text": "to confuse their teachers. But Aaron had let it become part of his new life."
+    },
+    {
+      "id": "S048",
+      "first": 547,
+      "last": 566,
+      "start": 207.72,
+      "end": 215.06,
+      "speech_start": 207.72,
+      "speech_end": 215.06,
+      "text": "He'd spent years feeling like the disappointing twin. Their father had praised Daniel, then compared every one of Aaron's"
+    },
+    {
+      "id": "S049",
+      "first": 566,
+      "last": 583,
+      "start": 215.06,
+      "end": 222.0,
+      "speech_start": 215.06,
+      "speech_end": 221.2,
+      "text": "mistakes to him. When Aaron moved away, being called Daniel felt like a chance to start again."
+    },
+    {
+      "id": "S050",
+      "first": 583,
+      "last": 606,
+      "start": 222.0,
+      "end": 229.82,
+      "speech_start": 222.0,
+      "speech_end": 228.86,
+      "text": "His mother had learned about it too late. She had urged him to tell his friends the truth. He kept promising he would."
+    },
+    {
+      "id": "S051",
+      "first": 606,
+      "last": 610,
+      "start": 229.82,
+      "end": 231.3,
+      "speech_start": 229.82,
+      "speech_end": 230.78,
+      "text": "Then he became ill."
+    },
+    {
+      "id": "S052",
+      "first": 610,
+      "last": 640,
+      "start": 231.3,
+      "end": 240.0,
+      "speech_start": 231.3,
+      "speech_end": 239.48,
+      "text": "In the hospital, he had asked her to invite his friends to his funeral. He had been afraid that an invitation under the name Aaron would mean nothing to them."
+    },
+    {
+      "id": "S053",
+      "first": 640,
+      "last": 659,
+      "start": 240.0,
+      "end": 246.58,
+      "speech_start": 240.0,
+      "speech_end": 246.58,
+      "text": "His mother had arranged the memorial under the only name they'd recognize. She'd used an old photograph of Daniel"
+    },
+    {
+      "id": "S054",
+      "first": 659,
+      "last": 678,
+      "start": 246.58,
+      "end": 252.46,
+      "speech_start": 246.58,
+      "speech_end": 252.46,
+      "text": "that Aaron had kept as his profile picture. She had meant to explain during the service. But she hadn't"
+    },
+    {
+      "id": "S055",
+      "first": 678,
+      "last": 681,
+      "start": 252.46,
+      "end": 253.8,
+      "speech_start": 252.46,
+      "speech_end": 253.18,
+      "text": "found the courage."
+    },
+    {
+      "id": "S056",
+      "first": 681,
+      "last": 686,
+      "start": 253.8,
+      "end": 255.08,
+      "speech_start": 253.8,
+      "speech_end": 255.08,
+      "text": "Daniel stared at the photo."
+    },
+    {
+      "id": "S057",
+      "first": 686,
+      "last": 691,
+      "start": 255.08,
+      "end": 257.14,
+      "speech_start": 255.08,
+      "speech_end": 257.04,
+      "text": "“You let them bury me.”"
+    },
+    {
+      "id": "S058",
+      "first": 691,
+      "last": 696,
+      "start": 257.14,
+      "end": 259.9,
+      "speech_start": 257.14,
+      "speech_end": 259.24,
+      "text": "Her eyes filled with tears."
+    },
+    {
+      "id": "S059",
+      "first": 696,
+      "last": 717,
+      "start": 259.9,
+      "end": 265.76,
+      "speech_start": 259.9,
+      "speech_end": 265.3,
+      "text": "“I let your brother spend his life thinking he needed to be someone else. I didn't know how to undo that.”"
+    },
+    {
+      "id": "S060",
+      "first": 717,
+      "last": 732,
+      "start": 265.76,
+      "end": 271.34,
+      "speech_start": 265.76,
+      "speech_end": 270.8,
+      "text": "A little girl appeared in the doorway. She held a funeral program against her chest."
+    },
+    {
+      "id": "S061",
+      "first": 732,
+      "last": 736,
+      "start": 271.34,
+      "end": 272.96,
+      "speech_start": 271.34,
+      "speech_end": 272.26,
+      "text": "“Are you my uncle?”"
+    },
+    {
+      "id": "S062",
+      "first": 736,
+      "last": 749,
+      "start": 272.96,
+      "end": 277.54,
+      "speech_start": 272.96,
+      "speech_end": 277.06,
+      "text": "Daniel nodded. Lucy looked from his face to the photograph in her hands."
+    },
+    {
+      "id": "S063",
+      "first": 749,
+      "last": 760,
+      "start": 277.54,
+      "end": 281.4,
+      "speech_start": 277.54,
+      "speech_end": 280.74,
+      "text": "“Dad said you looked like him. I thought he was joking.”"
+    },
+    {
+      "id": "S064",
+      "first": 760,
+      "last": 786,
+      "start": 281.4,
+      "end": 291.14,
+      "speech_start": 281.4,
+      "speech_end": 290.64,
+      "text": "She turned over the program. On the back she'd drawn a garage with three people standing outside: herself, her father, and someone she had labeled UNCLE."
+    },
+    {
+      "id": "S065",
+      "first": 786,
+      "last": 804,
+      "start": 291.14,
+      "end": 298.8,
+      "speech_start": 291.14,
+      "speech_end": 298.18,
+      "text": "“Sometimes Dad said another name when he talked in his sleep,” Lucy said. “Was Aaron somebody he knew?”"
+    },
+    {
+      "id": "S066",
+      "first": 804,
+      "last": 818,
+      "start": 298.8,
+      "end": 303.52,
+      "speech_start": 298.8,
+      "speech_end": 303.04,
+      "text": "Daniel looked at his mother. She began to speak. He gently shook his head."
+    },
+    {
+      "id": "S067",
+      "first": 818,
+      "last": 825,
+      "start": 303.52,
+      "end": 306.0,
+      "speech_start": 303.52,
+      "speech_end": 305.46,
+      "text": "“It was his name,” he told Lucy."
+    },
+    {
+      "id": "S068",
+      "first": 825,
+      "last": 832,
+      "start": 306.0,
+      "end": 309.08,
+      "speech_start": 306.0,
+      "speech_end": 308.38,
+      "text": "She frowned. “But everyone calls him Daniel.”"
+    },
+    {
+      "id": "S069",
+      "first": 832,
+      "last": 841,
+      "start": 309.08,
+      "end": 311.6,
+      "speech_start": 309.08,
+      "speech_end": 311.6,
+      "text": "“Your dad was Aaron. And he was my brother.”"
+    },
+    {
+      "id": "S070",
+      "first": 841,
+      "last": 860,
+      "start": 311.6,
+      "end": 317.24,
+      "speech_start": 311.6,
+      "speech_end": 316.38,
+      "text": "He sat beside her on the floor and showed her a picture of the twins when they were little."
+    },
+    {
+      "id": "S071",
+      "first": 860,
+      "last": 879,
+      "start": 317.24,
+      "end": 322.64,
+      "speech_start": 317.24,
+      "speech_end": 322.04,
+      "text": "Then he told her about the scar, and how Aaron had insisted it made him look like a pirate."
+    },
+    {
+      "id": "S072",
+      "first": 879,
+      "last": 890,
+      "start": 322.64,
+      "end": 326.82,
+      "speech_start": 322.64,
+      "speech_end": 326.36,
+      "text": "Lucy laughed. For the first time that afternoon, Daniel did too."
+    },
+    {
+      "id": "S073",
+      "first": 890,
+      "last": 908,
+      "start": 326.82,
+      "end": 333.6,
+      "speech_start": 326.82,
+      "speech_end": 333.02,
+      "text": "When the service began again, he walked to the front. The mechanic stopped talking. The hall went quiet."
+    },
+    {
+      "id": "S074",
+      "first": 908,
+      "last": 932,
+      "start": 333.6,
+      "end": 341.32,
+      "speech_start": 333.6,
+      "speech_end": 340.4,
+      "text": "Daniel took the printed memorial notice from its stand and turned it around. On the blank back, he wrote one name in large letters."
+    },
+    {
+      "id": "S075",
+      "first": 932,
+      "last": 933,
+      "start": 341.32,
+      "end": 342.66,
+      "speech_start": 341.32,
+      "speech_end": 342.22,
+      "text": "AARON."
+    },
+    {
+      "id": "S076",
+      "first": 933,
+      "last": 939,
+      "start": 342.66,
+      "end": 344.72,
+      "speech_start": 342.66,
+      "speech_end": 344.12,
+      "text": "He placed it beside the photograph."
+    },
+    {
+      "id": "S077",
+      "first": 939,
+      "last": 961,
+      "start": 344.72,
+      "end": 351.22,
+      "speech_start": 344.72,
+      "speech_end": 350.64,
+      "text": "“There's been a mistake,” he told the people gathered there. “I'm Daniel. The man you came here to remember was my brother.”"
+    },
+    {
+      "id": "S078",
+      "first": 961,
+      "last": 973,
+      "start": 351.22,
+      "end": 357.66,
+      "speech_start": 351.22,
+      "speech_end": 356.94,
+      "text": "He expected whispers and anger. Instead, the mechanic slowly raised his hand."
+    },
+    {
+      "id": "S079",
+      "first": 973,
+      "last": 983,
+      "start": 357.66,
+      "end": 361.24,
+      "speech_start": 357.66,
+      "speech_end": 360.54,
+      "text": "“Whatever his name was,” he said, “he was my friend.”"
+    },
+    {
+      "id": "S080",
+      "first": 983,
+      "last": 992,
+      "start": 361.24,
+      "end": 364.1,
+      "speech_start": 361.24,
+      "speech_end": 363.7,
+      "text": "One by one, the others began to tell stories."
+    },
+    {
+      "id": "S081",
+      "first": 992,
+      "last": 1011,
+      "start": 364.1,
+      "end": 371.5,
+      "speech_start": 364.1,
+      "speech_end": 371.5,
+      "text": "And as Daniel listened, he realized something. For years, he'd believed Aaron had wanted to take his place. But"
+    },
+    {
+      "id": "S082",
+      "first": 1011,
+      "last": 1030,
+      "start": 371.5,
+      "end": 379.12,
+      "speech_start": 371.5,
+      "speech_end": 377.72,
+      "text": "Aaron hadn't wanted Daniel's life at all. He'd only wanted a life where nobody told him he was less."
+    },
+    {
+      "id": "S083",
+      "first": 1030,
+      "last": 1043,
+      "start": 379.12,
+      "end": 383.58,
+      "speech_start": 379.12,
+      "speech_end": 382.76,
+      "text": "Daniel had walked into a funeral to discover who had stolen his name."
+    },
+    {
+      "id": "S084",
+      "first": 1043,
+      "last": 1053,
+      "start": 383.58,
+      "end": 386.824,
+      "speech_start": 383.58,
+      "speech_end": 386.06,
+      "text": "He left knowing the name of the brother he'd lost."
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.0,
+      "end": 1.68,
+      "text": "Daniel was walking home when he saw",
+      "speaker": "Narrator",
+      "first": 0,
+      "last": 7
+    },
+    {
+      "start": 1.68,
+      "end": 4.3,
+      "text": "his own face outside a funeral home.",
+      "speaker": "Narrator",
+      "first": 7,
+      "last": 14
+    },
+    {
+      "start": 4.3,
+      "end": 5.5,
+      "text": "Beneath the photograph were his",
+      "speaker": "Narrator",
+      "first": 14,
+      "last": 19
+    },
+    {
+      "start": 5.5,
+      "end": 7.94,
+      "text": "name, his birthday, and the date he",
+      "speaker": "Narrator",
+      "first": 19,
+      "last": 26
+    },
+    {
+      "start": 7.94,
+      "end": 9.08,
+      "text": "had supposedly died.",
+      "speaker": "Narrator",
+      "first": 26,
+      "last": 29
+    },
+    {
+      "start": 9.86,
+      "end": 11.1,
+      "text": "Three days ago.",
+      "speaker": "Narrator",
+      "first": 29,
+      "last": 32
+    },
+    {
+      "start": 11.1,
+      "end": 12.58,
+      "text": "Through the glass doors, he could",
+      "speaker": "Narrator",
+      "first": 32,
+      "last": 38
+    },
+    {
+      "start": 12.58,
+      "end": 14.36,
+      "text": "see his mother sitting in the front",
+      "speaker": "Narrator",
+      "first": 38,
+      "last": 45
+    },
+    {
+      "start": 14.36,
+      "end": 16.14,
+      "text": "row. She was crying.",
+      "speaker": "Narrator",
+      "first": 45,
+      "last": 49
+    },
+    {
+      "start": 16.86,
+      "end": 17.9,
+      "text": "Daniel stepped inside.",
+      "speaker": "Narrator",
+      "first": 49,
+      "last": 52
+    },
+    {
+      "start": 18.66,
+      "end": 20.4,
+      "text": "A woman near the entrance dropped the",
+      "speaker": "Narrator",
+      "first": 52,
+      "last": 59
+    },
+    {
+      "start": 20.4,
+      "end": 21.96,
+      "text": "flowers she was holding.",
+      "speaker": "Narrator",
+      "first": 59,
+      "last": 63
+    },
+    {
+      "start": 21.96,
+      "end": 23.46,
+      "text": "“You can't be here,”",
+      "speaker": "Woman",
+      "first": 63,
+      "last": 67
+    },
+    {
+      "start": 23.46,
+      "end": 24.36,
+      "text": "she whispered.",
+      "speaker": "Narrator",
+      "first": 67,
+      "last": 69
+    },
+    {
+      "start": 24.36,
+      "end": 25.54,
+      "text": "“You're dead.”",
+      "speaker": "Woman",
+      "first": 69,
+      "last": 71
+    },
+    {
+      "start": 25.54,
+      "end": 27.08,
+      "text": "Daniel almost laughed.",
+      "speaker": "Narrator",
+      "first": 71,
+      "last": 74
+    },
+    {
+      "start": 27.08,
+      "end": 28.26,
+      "text": "Then he noticed the coffin.",
+      "speaker": "Narrator",
+      "first": 74,
+      "last": 79
+    },
+    {
+      "start": 28.26,
+      "end": 31.12,
+      "text": "He had been away for six years.",
+      "speaker": "Narrator",
+      "first": 79,
+      "last": 86
+    },
+    {
+      "start": 31.12,
+      "end": 32.98,
+      "text": "After an argument with his family, he'd",
+      "speaker": "Narrator",
+      "first": 86,
+      "last": 93
+    },
+    {
+      "start": 32.98,
+      "end": 34.46,
+      "text": "moved across the country and",
+      "speaker": "Narrator",
+      "first": 93,
+      "last": 98
+    },
+    {
+      "start": 34.46,
+      "end": 36.28,
+      "text": "stopped answering their calls.",
+      "speaker": "Narrator",
+      "first": 98,
+      "last": 102
+    },
+    {
+      "start": 37.4,
+      "end": 39.42,
+      "text": "Last week, he'd decided to come home",
+      "speaker": "Narrator",
+      "first": 102,
+      "last": 109
+    },
+    {
+      "start": 39.42,
+      "end": 40.68,
+      "text": "without telling anyone.",
+      "speaker": "Narrator",
+      "first": 109,
+      "last": 112
+    },
+    {
+      "start": 41.36,
+      "end": 43.42,
+      "text": "He'd imagined an awkward dinner,",
+      "speaker": "Narrator",
+      "first": 112,
+      "last": 117
+    },
+    {
+      "start": 43.42,
+      "end": 44.46,
+      "text": "maybe a few apologies.",
+      "speaker": "Narrator",
+      "first": 117,
+      "last": 121
+    },
+    {
+      "start": 45.26,
+      "end": 45.81,
+      "text": "Not this.",
+      "speaker": "Narrator",
+      "first": 121,
+      "last": 123
+    },
+    {
+      "start": 46.52,
+      "end": 48.02,
+      "text": "His aunt recognized him first.",
+      "speaker": "Narrator",
+      "first": 123,
+      "last": 128
+    },
+    {
+      "start": 48.82,
+      "end": 50.46,
+      "text": "She grabbed his wrist and pulled him",
+      "speaker": "Narrator",
+      "first": 128,
+      "last": 135
+    },
+    {
+      "start": 50.46,
+      "end": 51.62,
+      "text": "into the empty corridor.",
+      "speaker": "Narrator",
+      "first": 135,
+      "last": 139
+    },
+    {
+      "start": 52.24,
+      "end": 53.38,
+      "text": "“Daniel, please.",
+      "speaker": "Aunt",
+      "first": 139,
+      "last": 141
+    },
+    {
+      "start": 54.1,
+      "end": 55.8,
+      "text": "Not in front of everyone.”",
+      "speaker": "Aunt",
+      "first": 141,
+      "last": 146
+    },
+    {
+      "start": 55.8,
+      "end": 57.48,
+      "text": "“Who is in that coffin?”",
+      "speaker": "Daniel",
+      "first": 146,
+      "last": 151
+    },
+    {
+      "start": 57.48,
+      "end": 59.52,
+      "text": "She glanced toward the hall.",
+      "speaker": "Narrator",
+      "first": 151,
+      "last": 156
+    },
+    {
+      "start": 60.16,
+      "end": 61.94,
+      "text": "“Your mother needs to explain.”",
+      "speaker": "Aunt",
+      "first": 156,
+      "last": 161
+    },
+    {
+      "start": 62.74,
+      "end": 63.58,
+      "text": "Daniel pulled away.",
+      "speaker": "Narrator",
+      "first": 161,
+      "last": 164
+    },
+    {
+      "start": 64.36,
+      "end": 66.1,
+      "text": "On a table beside the corridor was",
+      "speaker": "Narrator",
+      "first": 164,
+      "last": 171
+    },
+    {
+      "start": 66.1,
+      "end": 66.76,
+      "text": "a guestbook.",
+      "speaker": "Narrator",
+      "first": 171,
+      "last": 173
+    },
+    {
+      "start": 67.44,
+      "end": 69.66,
+      "text": "He flipped through the pages, expecting to",
+      "speaker": "Narrator",
+      "first": 173,
+      "last": 180
+    },
+    {
+      "start": 69.66,
+      "end": 70.28,
+      "text": "see relatives.",
+      "speaker": "Narrator",
+      "first": 180,
+      "last": 182
+    },
+    {
+      "start": 71.14,
+      "end": 72.84,
+      "text": "Half the names meant nothing to him.",
+      "speaker": "Narrator",
+      "first": 182,
+      "last": 189
+    },
+    {
+      "start": 73.46,
+      "end": 75.56,
+      "text": "People had written about his kindness, his",
+      "speaker": "Narrator",
+      "first": 189,
+      "last": 196
+    },
+    {
+      "start": 75.56,
+      "end": 76.9,
+      "text": "terrible jokes, and",
+      "speaker": "Narrator",
+      "first": 196,
+      "last": 199
+    },
+    {
+      "start": 76.9,
+      "end": 78.68,
+      "text": "the hours he'd spent helping them fix",
+      "speaker": "Narrator",
+      "first": 199,
+      "last": 206
+    },
+    {
+      "start": 78.68,
+      "end": 79.23,
+      "text": "their cars.",
+      "speaker": "Narrator",
+      "first": 206,
+      "last": 208
+    },
+    {
+      "start": 79.98,
+      "end": 81.54,
+      "text": "Daniel couldn't even change a tire.",
+      "speaker": "Narrator",
+      "first": 208,
+      "last": 214
+    },
+    {
+      "start": 82.24,
+      "end": 83.28,
+      "text": "A stranger approached.",
+      "speaker": "Narrator",
+      "first": 214,
+      "last": 217
+    },
+    {
+      "start": 84.08,
+      "end": 86.42,
+      "text": "He wore a faded mechanic's jacket.",
+      "speaker": "Narrator",
+      "first": 217,
+      "last": 223
+    },
+    {
+      "start": 86.42,
+      "end": 89.06,
+      "text": "“I worked with him for four years,”",
+      "speaker": "Mechanic",
+      "first": 223,
+      "last": 230
+    },
+    {
+      "start": 89.06,
+      "end": 89.84,
+      "text": "he said.",
+      "speaker": "Narrator",
+      "first": 230,
+      "last": 232
+    },
+    {
+      "start": 89.84,
+      "end": 90.5,
+      "text": "“Are you his brother?”",
+      "speaker": "Mechanic",
+      "first": 232,
+      "last": 236
+    },
+    {
+      "start": 91.16,
+      "end": 92.76,
+      "text": "Daniel stared at him.",
+      "speaker": "Narrator",
+      "first": 236,
+      "last": 240
+    },
+    {
+      "start": 92.76,
+      "end": 94.28,
+      "text": "“Who did you work with?”",
+      "speaker": "Daniel",
+      "first": 240,
+      "last": 245
+    },
+    {
+      "start": 94.28,
+      "end": 96.28,
+      "text": "“Daniel. At the garage.”",
+      "speaker": "Mechanic",
+      "first": 245,
+      "last": 249
+    },
+    {
+      "start": 97.08,
+      "end": 99.1,
+      "text": "The stranger held out a folded photograph.",
+      "speaker": "Narrator",
+      "first": 249,
+      "last": 256
+    },
+    {
+      "start": 99.82,
+      "end": 101.54,
+      "text": "Three men were standing beside an old",
+      "speaker": "Narrator",
+      "first": 256,
+      "last": 263
+    },
+    {
+      "start": 101.54,
+      "end": 103.56,
+      "text": "truck. The one in the middle had",
+      "speaker": "Narrator",
+      "first": 263,
+      "last": 270
+    },
+    {
+      "start": 103.56,
+      "end": 104.28,
+      "text": "Daniel's face.",
+      "speaker": "Narrator",
+      "first": 270,
+      "last": 272
+    },
+    {
+      "start": 105.12,
+      "end": 105.92,
+      "text": "Almost exactly.",
+      "speaker": "Narrator",
+      "first": 272,
+      "last": 274
+    },
+    {
+      "start": 106.6,
+      "end": 108.0,
+      "text": "But there was a small scar above",
+      "speaker": "Narrator",
+      "first": 274,
+      "last": 281
+    },
+    {
+      "start": 108.0,
+      "end": 109.36,
+      "text": "his left eyebrow.",
+      "speaker": "Narrator",
+      "first": 281,
+      "last": 284
+    },
+    {
+      "start": 109.36,
+      "end": 110.84,
+      "text": "Daniel knew that scar.",
+      "speaker": "Narrator",
+      "first": 284,
+      "last": 288
+    },
+    {
+      "start": 110.84,
+      "end": 112.68,
+      "text": "He'd accidentally given it to his twin",
+      "speaker": "Narrator",
+      "first": 288,
+      "last": 295
+    },
+    {
+      "start": 112.68,
+      "end": 113.9,
+      "text": "brother when they were twelve.",
+      "speaker": "Narrator",
+      "first": 295,
+      "last": 300
+    },
+    {
+      "start": 114.64,
+      "end": 116.96,
+      "text": "Aaron. They hadn't spoken since the night",
+      "speaker": "Narrator",
+      "first": 300,
+      "last": 307
+    },
+    {
+      "start": 116.96,
+      "end": 117.9,
+      "text": "Daniel left home.",
+      "speaker": "Narrator",
+      "first": 307,
+      "last": 310
+    },
+    {
+      "start": 118.76,
+      "end": 120.24,
+      "text": "Daniel walked straight to his mother.",
+      "speaker": "Narrator",
+      "first": 310,
+      "last": 316
+    },
+    {
+      "start": 120.88,
+      "end": 122.32,
+      "text": "“That's Aaron in there, isn't it?”",
+      "speaker": "Daniel",
+      "first": 316,
+      "last": 322
+    },
+    {
+      "start": 122.32,
+      "end": 122.96,
+      "text": "She looked up.",
+      "speaker": "Narrator",
+      "first": 322,
+      "last": 325
+    },
+    {
+      "start": 123.74,
+      "end": 125.4,
+      "text": "For a second, she seemed relieved.",
+      "speaker": "Narrator",
+      "first": 325,
+      "last": 331
+    },
+    {
+      "start": 126.08,
+      "end": 127.72,
+      "text": "Then she took his hand.",
+      "speaker": "Narrator",
+      "first": 331,
+      "last": 336
+    },
+    {
+      "start": 127.72,
+      "end": 128.68,
+      "text": "“Yes.”",
+      "speaker": "Mother",
+      "first": 336,
+      "last": 337
+    },
+    {
+      "start": 128.68,
+      "end": 129.9,
+      "text": "“Why is my name outside?”",
+      "speaker": "Daniel",
+      "first": 337,
+      "last": 342
+    },
+    {
+      "start": 130.52,
+      "end": 131.96,
+      "text": "She didn't answer quickly enough.",
+      "speaker": "Narrator",
+      "first": 342,
+      "last": 347
+    },
+    {
+      "start": 133.3,
+      "end": 134.44,
+      "text": "Daniel imagined the worst:",
+      "speaker": "Narrator",
+      "first": 347,
+      "last": 351
+    },
+    {
+      "start": 135.24,
+      "end": 136.64,
+      "text": "a life insurance policy,",
+      "speaker": "Narrator",
+      "first": 351,
+      "last": 355
+    },
+    {
+      "start": 137.4,
+      "end": 138.18,
+      "text": "a bank account,",
+      "speaker": "Narrator",
+      "first": 355,
+      "last": 358
+    },
+    {
+      "start": 138.92,
+      "end": 141.16,
+      "text": "his signature somewhere he had never signed.",
+      "speaker": "Narrator",
+      "first": 358,
+      "last": 365
+    },
+    {
+      "start": 141.9,
+      "end": 144.0,
+      "text": "Had Aaron stolen more than his face?",
+      "speaker": "Narrator",
+      "first": 365,
+      "last": 372
+    },
+    {
+      "start": 145.0,
+      "end": 146.84,
+      "text": "Had his family helped him do it?",
+      "speaker": "Narrator",
+      "first": 372,
+      "last": 379
+    },
+    {
+      "start": 146.84,
+      "end": 149.14,
+      "text": "“Where are the paperwork and accounts?”",
+      "speaker": "Daniel",
+      "first": 379,
+      "last": 385
+    },
+    {
+      "start": 149.14,
+      "end": 150.26,
+      "text": "Daniel asked.",
+      "speaker": "Narrator",
+      "first": 385,
+      "last": 387
+    },
+    {
+      "start": 150.26,
+      "end": 151.48,
+      "text": "His mother stood.",
+      "speaker": "Narrator",
+      "first": 387,
+      "last": 390
+    },
+    {
+      "start": 151.48,
+      "end": 152.56,
+      "text": "“Come with me.”",
+      "speaker": "Mother",
+      "first": 390,
+      "last": 393
+    },
+    {
+      "start": 152.56,
+      "end": 154.74,
+      "text": "In a small office behind the hall,",
+      "speaker": "Narrator",
+      "first": 393,
+      "last": 400
+    },
+    {
+      "start": 154.74,
+      "end": 155.6,
+      "text": "she opened her bag.",
+      "speaker": "Narrator",
+      "first": 400,
+      "last": 404
+    },
+    {
+      "start": 156.34,
+      "end": 158.5,
+      "text": "There was Aaron's death certificate, bearing",
+      "speaker": "Narrator",
+      "first": 404,
+      "last": 410
+    },
+    {
+      "start": 158.5,
+      "end": 159.26,
+      "text": "his own name.",
+      "speaker": "Narrator",
+      "first": 410,
+      "last": 413
+    },
+    {
+      "start": 160.14,
+      "end": 162.0,
+      "text": "There were hospital bills and a receipt",
+      "speaker": "Narrator",
+      "first": 413,
+      "last": 420
+    },
+    {
+      "start": 162.0,
+      "end": 162.66,
+      "text": "for the funeral.",
+      "speaker": "Narrator",
+      "first": 420,
+      "last": 423
+    },
+    {
+      "start": 163.66,
+      "end": 165.56,
+      "text": "Everything was addressed to Aaron.",
+      "speaker": "Narrator",
+      "first": 423,
+      "last": 428
+    },
+    {
+      "start": 165.56,
+      "end": 167.36,
+      "text": "The only place Daniel's name appeared was",
+      "speaker": "Narrator",
+      "first": 428,
+      "last": 435
+    },
+    {
+      "start": 167.36,
+      "end": 168.8,
+      "text": "on the printed memorial notice.",
+      "speaker": "Narrator",
+      "first": 435,
+      "last": 440
+    },
+    {
+      "start": 169.52,
+      "end": 169.7,
+      "text": "“Why?”",
+      "speaker": "Daniel",
+      "first": 440,
+      "last": 441
+    },
+    {
+      "start": 169.7,
+      "end": 171.36,
+      "text": "he asked again.",
+      "speaker": "Narrator",
+      "first": 441,
+      "last": 444
+    },
+    {
+      "start": 171.36,
+      "end": 173.28,
+      "text": "His mother took out an old phone.",
+      "speaker": "Narrator",
+      "first": 444,
+      "last": 451
+    },
+    {
+      "start": 173.28,
+      "end": 174.78,
+      "text": "Its screen was cracked.",
+      "speaker": "Narrator",
+      "first": 451,
+      "last": 455
+    },
+    {
+      "start": 174.78,
+      "end": 176.34,
+      "text": "She opened a folder of pictures:",
+      "speaker": "Narrator",
+      "first": 455,
+      "last": 461
+    },
+    {
+      "start": 177.04,
+      "end": 178.34,
+      "text": "Aaron at the garage,",
+      "speaker": "Narrator",
+      "first": 461,
+      "last": 465
+    },
+    {
+      "start": 178.34,
+      "end": 179.82,
+      "text": "Aaron cooking dinner,",
+      "speaker": "Narrator",
+      "first": 465,
+      "last": 468
+    },
+    {
+      "start": 179.82,
+      "end": 181.38,
+      "text": "Aaron holding a tiny baby in a",
+      "speaker": "Narrator",
+      "first": 468,
+      "last": 475
+    },
+    {
+      "start": 181.38,
+      "end": 182.0,
+      "text": "yellow blanket.",
+      "speaker": "Narrator",
+      "first": 475,
+      "last": 477
+    },
+    {
+      "start": 182.8,
+      "end": 184.64,
+      "text": "Daniel hadn't known his brother had a daughter.",
+      "speaker": "Narrator",
+      "first": 477,
+      "last": 485
+    },
+    {
+      "start": 185.24,
+      "end": 186.68,
+      "text": "“Her name is Lucy,”",
+      "speaker": "Mother",
+      "first": 485,
+      "last": 489
+    },
+    {
+      "start": 186.68,
+      "end": 187.92,
+      "text": "his mother said.",
+      "speaker": "Narrator",
+      "first": 489,
+      "last": 492
+    },
+    {
+      "start": 187.92,
+      "end": 189.18,
+      "text": "“She's seven.”",
+      "speaker": "Mother",
+      "first": 492,
+      "last": 494
+    },
+    {
+      "start": 189.18,
+      "end": 191.36,
+      "text": "It had begun years earlier, after their",
+      "speaker": "Narrator",
+      "first": 494,
+      "last": 501
+    },
+    {
+      "start": 191.36,
+      "end": 191.98,
+      "text": "father died.",
+      "speaker": "Narrator",
+      "first": 501,
+      "last": 503
+    },
+    {
+      "start": 192.7,
+      "end": 194.58,
+      "text": "Aaron had moved away and introduced himself",
+      "speaker": "Narrator",
+      "first": 503,
+      "last": 510
+    },
+    {
+      "start": 194.58,
+      "end": 195.44,
+      "text": "to almost everyone",
+      "speaker": "Narrator",
+      "first": 510,
+      "last": 513
+    },
+    {
+      "start": 195.44,
+      "end": 196.0,
+      "text": "as Daniel.",
+      "speaker": "Narrator",
+      "first": 513,
+      "last": 515
+    },
+    {
+      "start": 196.66,
+      "end": 198.38,
+      "text": "At first, it had been a joke",
+      "speaker": "Narrator",
+      "first": 515,
+      "last": 522
+    },
+    {
+      "start": 198.38,
+      "end": 199.16,
+      "text": "between mechanics.",
+      "speaker": "Narrator",
+      "first": 522,
+      "last": 524
+    },
+    {
+      "start": 199.16,
+      "end": 201.8,
+      "text": "The brothers had always traded names as",
+      "speaker": "Narrator",
+      "first": 524,
+      "last": 531
+    },
+    {
+      "start": 201.8,
+      "end": 203.64,
+      "text": "children to confuse their teachers.",
+      "speaker": "Narrator",
+      "first": 531,
+      "last": 536
+    },
+    {
+      "start": 204.88,
+      "end": 206.32,
+      "text": "But Aaron had let it become part",
+      "speaker": "Narrator",
+      "first": 536,
+      "last": 543
+    },
+    {
+      "start": 206.32,
+      "end": 207.72,
+      "text": "of his new life.",
+      "speaker": "Narrator",
+      "first": 543,
+      "last": 547
+    },
+    {
+      "start": 207.72,
+      "end": 209.34,
+      "text": "He'd spent years feeling like the",
+      "speaker": "Narrator",
+      "first": 547,
+      "last": 553
+    },
+    {
+      "start": 209.34,
+      "end": 210.28,
+      "text": "disappointing twin.",
+      "speaker": "Narrator",
+      "first": 553,
+      "last": 555
+    },
+    {
+      "start": 211.02,
+      "end": 212.42,
+      "text": "Their father had praised Daniel,",
+      "speaker": "Narrator",
+      "first": 555,
+      "last": 560
+    },
+    {
+      "start": 213.02,
+      "end": 215.06,
+      "text": "then compared every one of Aaron's",
+      "speaker": "Narrator",
+      "first": 560,
+      "last": 566
+    },
+    {
+      "start": 215.06,
+      "end": 216.24,
+      "text": "mistakes to him.",
+      "speaker": "Narrator",
+      "first": 566,
+      "last": 569
+    },
+    {
+      "start": 217.06,
+      "end": 219.5,
+      "text": "When Aaron moved away, being called Daniel",
+      "speaker": "Narrator",
+      "first": 569,
+      "last": 576
+    },
+    {
+      "start": 219.5,
+      "end": 221.2,
+      "text": "felt like a chance to start again.",
+      "speaker": "Narrator",
+      "first": 576,
+      "last": 583
+    },
+    {
+      "start": 222.0,
+      "end": 223.54,
+      "text": "His mother had learned about it too",
+      "speaker": "Narrator",
+      "first": 583,
+      "last": 590
+    },
+    {
+      "start": 223.54,
+      "end": 225.92,
+      "text": "late. She had urged him to tell",
+      "speaker": "Narrator",
+      "first": 590,
+      "last": 597
+    },
+    {
+      "start": 225.92,
+      "end": 227.0,
+      "text": "his friends the truth.",
+      "speaker": "Narrator",
+      "first": 597,
+      "last": 601
+    },
+    {
+      "start": 227.0,
+      "end": 228.86,
+      "text": "He kept promising he would.",
+      "speaker": "Narrator",
+      "first": 601,
+      "last": 606
+    },
+    {
+      "start": 229.82,
+      "end": 231.3,
+      "text": "Then he became ill.",
+      "speaker": "Narrator",
+      "first": 606,
+      "last": 610
+    },
+    {
+      "start": 231.3,
+      "end": 232.92,
+      "text": "In the hospital, he had asked her",
+      "speaker": "Narrator",
+      "first": 610,
+      "last": 617
+    },
+    {
+      "start": 232.92,
+      "end": 234.54,
+      "text": "to invite his friends to his funeral.",
+      "speaker": "Narrator",
+      "first": 617,
+      "last": 624
+    },
+    {
+      "start": 235.3,
+      "end": 236.7,
+      "text": "He had been afraid that an invitation",
+      "speaker": "Narrator",
+      "first": 624,
+      "last": 631
+    },
+    {
+      "start": 236.7,
+      "end": 238.94,
+      "text": "under the name Aaron would mean nothing",
+      "speaker": "Narrator",
+      "first": 631,
+      "last": 638
+    },
+    {
+      "start": 238.94,
+      "end": 240.0,
+      "text": "to them.",
+      "speaker": "Narrator",
+      "first": 638,
+      "last": 640
+    },
+    {
+      "start": 240.0,
+      "end": 241.82,
+      "text": "His mother had arranged the memorial under",
+      "speaker": "Narrator",
+      "first": 640,
+      "last": 647
+    },
+    {
+      "start": 241.82,
+      "end": 243.38,
+      "text": "the only name they'd recognize.",
+      "speaker": "Narrator",
+      "first": 647,
+      "last": 652
+    },
+    {
+      "start": 244.62,
+      "end": 246.58,
+      "text": "She'd used an old photograph of Daniel",
+      "speaker": "Narrator",
+      "first": 652,
+      "last": 659
+    },
+    {
+      "start": 246.58,
+      "end": 248.3,
+      "text": "that Aaron had kept as his profile",
+      "speaker": "Narrator",
+      "first": 659,
+      "last": 666
+    },
+    {
+      "start": 248.3,
+      "end": 250.62,
+      "text": "picture. She had meant to explain during",
+      "speaker": "Narrator",
+      "first": 666,
+      "last": 673
+    },
+    {
+      "start": 250.62,
+      "end": 251.66,
+      "text": "the service.",
+      "speaker": "Narrator",
+      "first": 673,
+      "last": 675
+    },
+    {
+      "start": 251.66,
+      "end": 252.46,
+      "text": "But she hadn't",
+      "speaker": "Narrator",
+      "first": 675,
+      "last": 678
+    },
+    {
+      "start": 252.46,
+      "end": 253.18,
+      "text": "found the courage.",
+      "speaker": "Narrator",
+      "first": 678,
+      "last": 681
+    },
+    {
+      "start": 253.8,
+      "end": 255.08,
+      "text": "Daniel stared at the photo.",
+      "speaker": "Narrator",
+      "first": 681,
+      "last": 686
+    },
+    {
+      "start": 255.08,
+      "end": 257.14,
+      "text": "“You let them bury me.”",
+      "speaker": "Daniel",
+      "first": 686,
+      "last": 691
+    },
+    {
+      "start": 257.14,
+      "end": 259.24,
+      "text": "Her eyes filled with tears.",
+      "speaker": "Narrator",
+      "first": 691,
+      "last": 696
+    },
+    {
+      "start": 259.9,
+      "end": 261.38,
+      "text": "“I let your brother spend his life",
+      "speaker": "Mother",
+      "first": 696,
+      "last": 703
+    },
+    {
+      "start": 261.38,
+      "end": 263.04,
+      "text": "thinking he needed to be someone else.",
+      "speaker": "Mother",
+      "first": 703,
+      "last": 710
+    },
+    {
+      "start": 263.86,
+      "end": 265.76,
+      "text": "I didn't know how to undo that.”",
+      "speaker": "Mother",
+      "first": 710,
+      "last": 717
+    },
+    {
+      "start": 265.76,
+      "end": 267.54,
+      "text": "A little girl appeared in the doorway.",
+      "speaker": "Narrator",
+      "first": 717,
+      "last": 724
+    },
+    {
+      "start": 268.32,
+      "end": 271.34,
+      "text": "She held a funeral program against her chest.",
+      "speaker": "Narrator",
+      "first": 724,
+      "last": 732
+    },
+    {
+      "start": 271.34,
+      "end": 272.26,
+      "text": "“Are you my uncle?”",
+      "speaker": "Lucy",
+      "first": 732,
+      "last": 736
+    },
+    {
+      "start": 272.96,
+      "end": 273.64,
+      "text": "Daniel nodded.",
+      "speaker": "Narrator",
+      "first": 736,
+      "last": 738
+    },
+    {
+      "start": 274.54,
+      "end": 275.9,
+      "text": "Lucy looked from his face to the",
+      "speaker": "Narrator",
+      "first": 738,
+      "last": 745
+    },
+    {
+      "start": 275.9,
+      "end": 277.54,
+      "text": "photograph in her hands.",
+      "speaker": "Narrator",
+      "first": 745,
+      "last": 749
+    },
+    {
+      "start": 277.54,
+      "end": 278.9,
+      "text": "“Dad said you looked like him.",
+      "speaker": "Lucy",
+      "first": 749,
+      "last": 755
+    },
+    {
+      "start": 279.58,
+      "end": 280.74,
+      "text": "I thought he was joking.”",
+      "speaker": "Lucy",
+      "first": 755,
+      "last": 760
+    },
+    {
+      "start": 281.4,
+      "end": 282.62,
+      "text": "She turned over the program.",
+      "speaker": "Narrator",
+      "first": 760,
+      "last": 765
+    },
+    {
+      "start": 282.62,
+      "end": 284.64,
+      "text": "On the back she'd drawn a garage",
+      "speaker": "Narrator",
+      "first": 765,
+      "last": 772
+    },
+    {
+      "start": 284.64,
+      "end": 287.02,
+      "text": "with three people standing outside:",
+      "speaker": "Narrator",
+      "first": 772,
+      "last": 777
+    },
+    {
+      "start": 287.02,
+      "end": 289.5,
+      "text": "herself, her father, and someone she had",
+      "speaker": "Narrator",
+      "first": 777,
+      "last": 784
+    },
+    {
+      "start": 289.5,
+      "end": 291.14,
+      "text": "labeled UNCLE.",
+      "speaker": "Narrator",
+      "first": 784,
+      "last": 786
+    },
+    {
+      "start": 291.14,
+      "end": 293.66,
+      "text": "“Sometimes Dad said another name when he",
+      "speaker": "Lucy",
+      "first": 786,
+      "last": 793
+    },
+    {
+      "start": 293.66,
+      "end": 294.86,
+      "text": "talked in his sleep,”",
+      "speaker": "Lucy",
+      "first": 793,
+      "last": 797
+    },
+    {
+      "start": 294.86,
+      "end": 295.86,
+      "text": "Lucy said.",
+      "speaker": "Narrator",
+      "first": 797,
+      "last": 799
+    },
+    {
+      "start": 295.86,
+      "end": 298.18,
+      "text": "“Was Aaron somebody he knew?”",
+      "speaker": "Lucy",
+      "first": 799,
+      "last": 804
+    },
+    {
+      "start": 298.8,
+      "end": 300.38,
+      "text": "Daniel looked at his mother.",
+      "speaker": "Narrator",
+      "first": 804,
+      "last": 809
+    },
+    {
+      "start": 300.38,
+      "end": 301.84,
+      "text": "She began to speak.",
+      "speaker": "Narrator",
+      "first": 809,
+      "last": 813
+    },
+    {
+      "start": 301.84,
+      "end": 303.52,
+      "text": "He gently shook his head.",
+      "speaker": "Narrator",
+      "first": 813,
+      "last": 818
+    },
+    {
+      "start": 303.52,
+      "end": 304.64,
+      "text": "“It was his name,”",
+      "speaker": "Daniel",
+      "first": 818,
+      "last": 822
+    },
+    {
+      "start": 304.64,
+      "end": 306.0,
+      "text": "he told Lucy.",
+      "speaker": "Narrator",
+      "first": 822,
+      "last": 825
+    },
+    {
+      "start": 306.0,
+      "end": 306.84,
+      "text": "She frowned.",
+      "speaker": "Narrator",
+      "first": 825,
+      "last": 827
+    },
+    {
+      "start": 306.84,
+      "end": 308.38,
+      "text": "“But everyone calls him Daniel.”",
+      "speaker": "Lucy",
+      "first": 827,
+      "last": 832
+    },
+    {
+      "start": 309.08,
+      "end": 310.64,
+      "text": "“Your dad was Aaron.",
+      "speaker": "Daniel",
+      "first": 832,
+      "last": 836
+    },
+    {
+      "start": 310.64,
+      "end": 311.6,
+      "text": "And he was my brother.”",
+      "speaker": "Daniel",
+      "first": 836,
+      "last": 841
+    },
+    {
+      "start": 311.6,
+      "end": 313.78,
+      "text": "He sat beside her on the floor",
+      "speaker": "Narrator",
+      "first": 841,
+      "last": 848
+    },
+    {
+      "start": 313.78,
+      "end": 315.28,
+      "text": "and showed her a picture of the",
+      "speaker": "Narrator",
+      "first": 848,
+      "last": 855
+    },
+    {
+      "start": 315.28,
+      "end": 316.38,
+      "text": "twins when they were little.",
+      "speaker": "Narrator",
+      "first": 855,
+      "last": 860
+    },
+    {
+      "start": 317.24,
+      "end": 318.68,
+      "text": "Then he told her about the scar,",
+      "speaker": "Narrator",
+      "first": 860,
+      "last": 867
+    },
+    {
+      "start": 318.68,
+      "end": 320.94,
+      "text": "and how Aaron had insisted it made",
+      "speaker": "Narrator",
+      "first": 867,
+      "last": 874
+    },
+    {
+      "start": 320.94,
+      "end": 322.64,
+      "text": "him look like a pirate.",
+      "speaker": "Narrator",
+      "first": 874,
+      "last": 879
+    },
+    {
+      "start": 322.64,
+      "end": 323.74,
+      "text": "Lucy laughed.",
+      "speaker": "Narrator",
+      "first": 879,
+      "last": 881
+    },
+    {
+      "start": 323.74,
+      "end": 325.58,
+      "text": "For the first time that afternoon,",
+      "speaker": "Narrator",
+      "first": 881,
+      "last": 887
+    },
+    {
+      "start": 325.58,
+      "end": 326.82,
+      "text": "Daniel did too.",
+      "speaker": "Narrator",
+      "first": 887,
+      "last": 890
+    },
+    {
+      "start": 326.82,
+      "end": 328.72,
+      "text": "When the service began again, he walked",
+      "speaker": "Narrator",
+      "first": 890,
+      "last": 897
+    },
+    {
+      "start": 328.72,
+      "end": 329.42,
+      "text": "to the front.",
+      "speaker": "Narrator",
+      "first": 897,
+      "last": 900
+    },
+    {
+      "start": 330.12,
+      "end": 332.02,
+      "text": "The mechanic stopped talking.",
+      "speaker": "Narrator",
+      "first": 900,
+      "last": 904
+    },
+    {
+      "start": 332.02,
+      "end": 333.6,
+      "text": "The hall went quiet.",
+      "speaker": "Narrator",
+      "first": 904,
+      "last": 908
+    },
+    {
+      "start": 333.6,
+      "end": 335.48,
+      "text": "Daniel took the printed memorial notice from",
+      "speaker": "Narrator",
+      "first": 908,
+      "last": 915
+    },
+    {
+      "start": 335.48,
+      "end": 336.94,
+      "text": "its stand and turned it around.",
+      "speaker": "Narrator",
+      "first": 915,
+      "last": 921
+    },
+    {
+      "start": 336.94,
+      "end": 339.28,
+      "text": "On the blank back, he wrote one",
+      "speaker": "Narrator",
+      "first": 921,
+      "last": 928
+    },
+    {
+      "start": 339.28,
+      "end": 340.4,
+      "text": "name in large letters.",
+      "speaker": "Narrator",
+      "first": 928,
+      "last": 932
+    },
+    {
+      "start": 341.32,
+      "end": 344.12,
+      "text": "AARON. He placed it beside the photograph.",
+      "speaker": "Narrator",
+      "first": 932,
+      "last": 939
+    },
+    {
+      "start": 344.72,
+      "end": 345.86,
+      "text": "“There's been a mistake,”",
+      "speaker": "Daniel",
+      "first": 939,
+      "last": 943
+    },
+    {
+      "start": 345.86,
+      "end": 347.78,
+      "text": "he told the people gathered there.",
+      "speaker": "Narrator",
+      "first": 943,
+      "last": 949
+    },
+    {
+      "start": 347.78,
+      "end": 348.68,
+      "text": "“I'm Daniel.",
+      "speaker": "Daniel",
+      "first": 949,
+      "last": 951
+    },
+    {
+      "start": 348.68,
+      "end": 349.98,
+      "text": "The man you came here to remember",
+      "speaker": "Daniel",
+      "first": 951,
+      "last": 958
+    },
+    {
+      "start": 349.98,
+      "end": 351.22,
+      "text": "was my brother.”",
+      "speaker": "Daniel",
+      "first": 958,
+      "last": 961
+    },
+    {
+      "start": 351.22,
+      "end": 353.08,
+      "text": "He expected whispers and anger.",
+      "speaker": "Narrator",
+      "first": 961,
+      "last": 966
+    },
+    {
+      "start": 354.42,
+      "end": 356.94,
+      "text": "Instead, the mechanic slowly raised his hand.",
+      "speaker": "Narrator",
+      "first": 966,
+      "last": 973
+    },
+    {
+      "start": 357.66,
+      "end": 359.2,
+      "text": "“Whatever his name was,”",
+      "speaker": "Mechanic",
+      "first": 973,
+      "last": 977
+    },
+    {
+      "start": 359.2,
+      "end": 359.86,
+      "text": "he said,",
+      "speaker": "Narrator",
+      "first": 977,
+      "last": 979
+    },
+    {
+      "start": 359.86,
+      "end": 360.54,
+      "text": "“he was my friend.”",
+      "speaker": "Mechanic",
+      "first": 979,
+      "last": 983
+    },
+    {
+      "start": 361.24,
+      "end": 363.04,
+      "text": "One by one, the others began to",
+      "speaker": "Narrator",
+      "first": 983,
+      "last": 990
+    },
+    {
+      "start": 363.04,
+      "end": 364.1,
+      "text": "tell stories.",
+      "speaker": "Narrator",
+      "first": 990,
+      "last": 992
+    },
+    {
+      "start": 364.1,
+      "end": 366.32,
+      "text": "And as Daniel listened, he realized",
+      "speaker": "Narrator",
+      "first": 992,
+      "last": 998
+    },
+    {
+      "start": 366.32,
+      "end": 369.2,
+      "text": "something. For years, he'd believed Aaron",
+      "speaker": "Narrator",
+      "first": 998,
+      "last": 1004
+    },
+    {
+      "start": 369.2,
+      "end": 370.54,
+      "text": "had wanted to take his place.",
+      "speaker": "Narrator",
+      "first": 1004,
+      "last": 1010
+    },
+    {
+      "start": 371.38,
+      "end": 373.56,
+      "text": "But Aaron hadn't wanted Daniel's life at",
+      "speaker": "Narrator",
+      "first": 1010,
+      "last": 1017
+    },
+    {
+      "start": 373.56,
+      "end": 376.2,
+      "text": "all. He'd only wanted a life where",
+      "speaker": "Narrator",
+      "first": 1017,
+      "last": 1024
+    },
+    {
+      "start": 376.2,
+      "end": 377.72,
+      "text": "nobody told him he was less.",
+      "speaker": "Narrator",
+      "first": 1024,
+      "last": 1030
+    },
+    {
+      "start": 379.12,
+      "end": 381.02,
+      "text": "Daniel had walked into a funeral to",
+      "speaker": "Narrator",
+      "first": 1030,
+      "last": 1037
+    },
+    {
+      "start": 381.02,
+      "end": 382.76,
+      "text": "discover who had stolen his name.",
+      "speaker": "Narrator",
+      "first": 1037,
+      "last": 1043
+    },
+    {
+      "start": 383.58,
+      "end": 385.28,
+      "text": "He left knowing the name of the",
+      "speaker": "Narrator",
+      "first": 1043,
+      "last": 1050
+    },
+    {
+      "start": 385.28,
+      "end": 386.824,
+      "text": "brother he'd lost.",
+      "speaker": "Narrator",
+      "first": 1050,
+      "last": 1053
+    }
+  ],
+  "stageWords": [
+    79,
+    214,
+    393,
+    444,
+    717,
+    890
+  ],
+  "speakers": [
+    {
+      "clip": 1,
+      "speaker": "Narrator",
+      "is_quote": false,
+      "start": 0.0,
+      "end": 12.58,
+      "first": 0,
+      "last": 38
+    },
+    {
+      "clip": 2,
+      "speaker": "Narrator",
+      "is_quote": false,
+      "start": 12.58,
+      "end": 21.38,
+      "first": 38,
+      "last": 63
+    },
+    {
+      "clip": 3,
+      "speaker": "Woman",
+      "is_quote": true,
+      "start": 21.96,
+      "end": 23.06,
+      "first": 63,
+      "last": 67
+    },
+    {
+      "clip": 4,
+      "speaker": "Narrator",
+      "is_quote": false,
+      "start": 23.46,
+      "end": 23.94,
+      "first": 67,
+      "last": 69
+    },
+    {
+      "clip": 5,
+      "speaker": "Woman",
+      "is_quote": true,
+      "start": 24.36,
+      "end": 24.94,
+      "first": 69,
+      "last": 71
+    },
+    {
+      "clip": 6,
+      "speaker": "Narrator",
+      "is_quote": false,
+      "start": 25.54,
+      "end": 34.46,
+      "first": 71,
+      "last": 98
+    },
+    {
+      "clip": 7,
+      "speaker": "Narrator",
+      "is_quote": false,
+      "start": 34.46,
+      "end": 51.62,
+      "first": 98,
+      "last": 139
+    },
+    {
+      "clip": 8,
+      "speaker": "Aunt",
+      "is_quote": true,
+      "start": 52.24,
+      "end": 55.34,
+      "first": 139,
+      "last": 146
+    },
+    {
+      "clip": 9,
+      "speaker": "Daniel",
+      "is_quote": true,
+      "start": 55.8,
+      "end": 57.48,
+      "first": 146,
+      "last": 151
+    },
+    {
+      "clip": 10,
+      "speaker": "Narrator",
+      "is_quote": false,
+      "start": 57.48,
+      "end": 59.52,
+      "first": 151,
+      "last": 156
+    },
+    {
+      "clip": 11,
+      "speaker": "Aunt",
+      "is_quote": true,
+      "start": 60.16,
+      "end": 61.94,
+      "first": 156,
+      "last": 161
+    },
+    {
+      "clip": 12,
+      "speaker": "Narrator",
+      "is_quote": false,
+      "start": 62.74,
+      "end": 76.5,
+      "first": 161,
+      "last": 199
+    },
+    {
+      "clip": 13,
+      "speaker": "Narrator",
+      "is_quote": false,
+      "start": 76.9,
+      "end": 85.94,
+      "first": 199,
+      "last": 223
+    },
+    {
+      "clip": 14,
+      "speaker": "Mechanic",
+      "is_quote": true,
+      "start": 86.42,
+      "end": 88.86,
+      "first": 223,
+      "last": 230
+    },
+    {
+      "clip": 15,
+      "speaker": "Narrator",
+      "is_quote": false,
+      "start": 89.06,
+      "end": 89.52,
+      "first": 230,
+      "last": 232
+    },
+    {
+      "clip": 16,
+      "speaker": "Mechanic",
+      "is_quote": true,
+      "start": 89.84,
+      "end": 90.5,
+      "first": 232,
+      "last": 236
+    },
+    {
+      "clip": 17,
+      "speaker": "Narrator",
+      "is_quote": false,
+      "start": 91.16,
+      "end": 92.24,
+      "first": 236,
+      "last": 240
+    },
+    {
+      "clip": 18,
+      "speaker": "Daniel",
+      "is_quote": true,
+      "start": 92.76,
+      "end": 93.86,
+      "first": 240,
+      "last": 245
+    },
+    {
+      "clip": 19,
+      "speaker": "Mechanic",
+      "is_quote": true,
+      "start": 94.28,
+      "end": 96.28,
+      "first": 245,
+      "last": 249
+    },
+    {
+      "clip": 20,
+      "speaker": "Narrator",
+      "is_quote": false,
+      "start": 97.08,
+      "end": 108.8,
+      "first": 249,
+      "last": 284
+    },
+    {
+      "clip": 21,
+      "speaker": "Narrator",
+      "is_quote": false,
+      "start": 109.36,
+      "end": 120.24,
+      "first": 284,
+      "last": 316
+    },
+    {
+      "clip": 22,
+      "speaker": "Daniel",
+      "is_quote": true,
+      "start": 120.88,
+      "end": 122.08,
+      "first": 316,
+      "last": 322
+    },
+    {
+      "clip": 23,
+      "speaker": "Narrator",
+      "is_quote": false,
+      "start": 122.32,
+      "end": 127.2,
+      "first": 322,
+      "last": 336
+    },
+    {
+      "clip": 24,
+      "speaker": "Mother",
+      "is_quote": true,
+      "start": 127.72,
+      "end": 128.0,
+      "first": 336,
+      "last": 337
+    },
+    {
+      "clip": 25,
+      "speaker": "Daniel",
+      "is_quote": true,
+      "start": 128.68,
+      "end": 129.9,
+      "first": 337,
+      "last": 342
+    },
+    {
+      "clip": 26,
+      "speaker": "Narrator",
+      "is_quote": false,
+      "start": 130.52,
+      "end": 146.34,
+      "first": 342,
+      "last": 379
+    },
+    {
+      "clip": 27,
+      "speaker": "Daniel",
+      "is_quote": true,
+      "start": 146.84,
+      "end": 148.6,
+      "first": 379,
+      "last": 385
+    },
+    {
+      "clip": 28,
+      "speaker": "Narrator",
+      "is_quote": false,
+      "start": 149.14,
+      "end": 151.06,
+      "first": 385,
+      "last": 390
+    },
+    {
+      "clip": 29,
+      "speaker": "Mother",
+      "is_quote": true,
+      "start": 151.48,
+      "end": 152.1,
+      "first": 390,
+      "last": 393
+    },
+    {
+      "clip": 30,
+      "speaker": "Narrator",
+      "is_quote": false,
+      "start": 152.56,
+      "end": 165.06,
+      "first": 393,
+      "last": 428
+    },
+    {
+      "clip": 31,
+      "speaker": "Narrator",
+      "is_quote": false,
+      "start": 165.56,
+      "end": 168.8,
+      "first": 428,
+      "last": 440
+    },
+    {
+      "clip": 32,
+      "speaker": "Daniel",
+      "is_quote": true,
+      "start": 169.52,
+      "end": 169.7,
+      "first": 440,
+      "last": 441
+    },
+    {
+      "clip": 33,
+      "speaker": "Narrator",
+      "is_quote": false,
+      "start": 169.7,
+      "end": 184.64,
+      "first": 441,
+      "last": 485
+    },
+    {
+      "clip": 34,
+      "speaker": "Mother",
+      "is_quote": true,
+      "start": 185.24,
+      "end": 186.16,
+      "first": 485,
+      "last": 489
+    },
+    {
+      "clip": 35,
+      "speaker": "Narrator",
+      "is_quote": false,
+      "start": 186.68,
+      "end": 187.54,
+      "first": 489,
+      "last": 492
+    },
+    {
+      "clip": 36,
+      "speaker": "Mother",
+      "is_quote": true,
+      "start": 187.92,
+      "end": 188.64,
+      "first": 492,
+      "last": 494
+    },
+    {
+      "clip": 37,
+      "speaker": "Narrator",
+      "is_quote": false,
+      "start": 189.18,
+      "end": 202.14,
+      "first": 494,
+      "last": 532
+    },
+    {
+      "clip": 38,
+      "speaker": "Narrator",
+      "is_quote": false,
+      "start": 202.14,
+      "end": 215.06,
+      "first": 532,
+      "last": 566
+    },
+    {
+      "clip": 39,
+      "speaker": "Narrator",
+      "is_quote": false,
+      "start": 215.06,
+      "end": 230.78,
+      "first": 566,
+      "last": 610
+    },
+    {
+      "clip": 40,
+      "speaker": "Narrator",
+      "is_quote": false,
+      "start": 231.3,
+      "end": 239.48,
+      "first": 610,
+      "last": 640
+    },
+    {
+      "clip": 41,
+      "speaker": "Narrator",
+      "is_quote": false,
+      "start": 240.0,
+      "end": 253.18,
+      "first": 640,
+      "last": 681
+    },
+    {
+      "clip": 42,
+      "speaker": "Narrator",
+      "is_quote": false,
+      "start": 253.8,
+      "end": 255.08,
+      "first": 681,
+      "last": 686
+    },
+    {
+      "clip": 43,
+      "speaker": "Daniel",
+      "is_quote": true,
+      "start": 255.08,
+      "end": 257.04,
+      "first": 686,
+      "last": 691
+    },
+    {
+      "clip": 44,
+      "speaker": "Narrator",
+      "is_quote": false,
+      "start": 257.14,
+      "end": 259.24,
+      "first": 691,
+      "last": 696
+    },
+    {
+      "clip": 45,
+      "speaker": "Mother",
+      "is_quote": true,
+      "start": 259.9,
+      "end": 265.3,
+      "first": 696,
+      "last": 717
+    },
+    {
+      "clip": 46,
+      "speaker": "Narrator",
+      "is_quote": false,
+      "start": 265.76,
+      "end": 270.8,
+      "first": 717,
+      "last": 732
+    },
+    {
+      "clip": 47,
+      "speaker": "Lucy",
+      "is_quote": true,
+      "start": 271.34,
+      "end": 272.26,
+      "first": 732,
+      "last": 736
+    },
+    {
+      "clip": 48,
+      "speaker": "Narrator",
+      "is_quote": false,
+      "start": 272.96,
+      "end": 277.06,
+      "first": 736,
+      "last": 749
+    },
+    {
+      "clip": 49,
+      "speaker": "Lucy",
+      "is_quote": true,
+      "start": 277.54,
+      "end": 280.74,
+      "first": 749,
+      "last": 760
+    },
+    {
+      "clip": 50,
+      "speaker": "Narrator",
+      "is_quote": false,
+      "start": 281.4,
+      "end": 290.64,
+      "first": 760,
+      "last": 786
+    },
+    {
+      "clip": 51,
+      "speaker": "Lucy",
+      "is_quote": true,
+      "start": 291.14,
+      "end": 294.54,
+      "first": 786,
+      "last": 797
+    },
+    {
+      "clip": 52,
+      "speaker": "Narrator",
+      "is_quote": false,
+      "start": 294.86,
+      "end": 295.46,
+      "first": 797,
+      "last": 799
+    },
+    {
+      "clip": 53,
+      "speaker": "Lucy",
+      "is_quote": true,
+      "start": 295.86,
+      "end": 298.18,
+      "first": 799,
+      "last": 804
+    },
+    {
+      "clip": 54,
+      "speaker": "Narrator",
+      "is_quote": false,
+      "start": 298.8,
+      "end": 303.04,
+      "first": 804,
+      "last": 818
+    },
+    {
+      "clip": 55,
+      "speaker": "Daniel",
+      "is_quote": true,
+      "start": 303.52,
+      "end": 304.34,
+      "first": 818,
+      "last": 822
+    },
+    {
+      "clip": 56,
+      "speaker": "Narrator",
+      "is_quote": false,
+      "start": 304.64,
+      "end": 306.44,
+      "first": 822,
+      "last": 827
+    },
+    {
+      "clip": 57,
+      "speaker": "Lucy",
+      "is_quote": true,
+      "start": 306.84,
+      "end": 308.38,
+      "first": 827,
+      "last": 832
+    },
+    {
+      "clip": 58,
+      "speaker": "Daniel",
+      "is_quote": true,
+      "start": 309.08,
+      "end": 311.6,
+      "first": 832,
+      "last": 841
+    },
+    {
+      "clip": 59,
+      "speaker": "Narrator",
+      "is_quote": false,
+      "start": 311.6,
+      "end": 322.04,
+      "first": 841,
+      "last": 879
+    },
+    {
+      "clip": 60,
+      "speaker": "Narrator",
+      "is_quote": false,
+      "start": 322.64,
+      "end": 333.02,
+      "first": 879,
+      "last": 908
+    },
+    {
+      "clip": 61,
+      "speaker": "Narrator",
+      "is_quote": false,
+      "start": 333.6,
+      "end": 344.12,
+      "first": 908,
+      "last": 939
+    },
+    {
+      "clip": 62,
+      "speaker": "Daniel",
+      "is_quote": true,
+      "start": 344.72,
+      "end": 345.44,
+      "first": 939,
+      "last": 943
+    },
+    {
+      "clip": 63,
+      "speaker": "Narrator",
+      "is_quote": false,
+      "start": 345.86,
+      "end": 347.44,
+      "first": 943,
+      "last": 949
+    },
+    {
+      "clip": 64,
+      "speaker": "Daniel",
+      "is_quote": true,
+      "start": 347.78,
+      "end": 350.64,
+      "first": 949,
+      "last": 961
+    },
+    {
+      "clip": 65,
+      "speaker": "Narrator",
+      "is_quote": false,
+      "start": 351.22,
+      "end": 356.94,
+      "first": 961,
+      "last": 973
+    },
+    {
+      "clip": 66,
+      "speaker": "Mechanic",
+      "is_quote": true,
+      "start": 357.66,
+      "end": 358.92,
+      "first": 973,
+      "last": 977
+    },
+    {
+      "clip": 67,
+      "speaker": "Narrator",
+      "is_quote": false,
+      "start": 359.2,
+      "end": 359.58,
+      "first": 977,
+      "last": 979
+    },
+    {
+      "clip": 68,
+      "speaker": "Mechanic",
+      "is_quote": true,
+      "start": 359.86,
+      "end": 360.54,
+      "first": 979,
+      "last": 983
+    },
+    {
+      "clip": 69,
+      "speaker": "Narrator",
+      "is_quote": false,
+      "start": 361.24,
+      "end": 371.5,
+      "first": 983,
+      "last": 1011
+    },
+    {
+      "clip": 70,
+      "speaker": "Narrator",
+      "is_quote": false,
+      "start": 371.5,
+      "end": 386.06,
+      "first": 1011,
+      "last": 1053
+    }
+  ]
+}

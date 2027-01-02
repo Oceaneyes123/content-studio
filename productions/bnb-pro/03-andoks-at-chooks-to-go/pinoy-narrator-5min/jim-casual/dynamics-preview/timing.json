@@ -1,0 +1,652 @@
+{
+  "schema_version": 1,
+  "audio_sha256": "c85514dcdb4df1c8d98440d51fd6d68931339534a74a7da3c8bf29661466e8c5",
+  "script_sha256": "e37d75c775e28671dd46b38e47eb3a784cc01c911456a60f61983328661ef86c",
+  "language": "tl",
+  "duration_seconds": 24.46827083333333,
+  "words": [
+    {
+      "word": "Linggo,",
+      "start": 0.0,
+      "end": 0.4
+    },
+    {
+      "word": "alas",
+      "start": 0.76,
+      "end": 1.04
+    },
+    {
+      "word": "on",
+      "start": 1.04,
+      "end": 1.24
+    },
+    {
+      "word": "sa",
+      "start": 1.24,
+      "end": 1.42
+    },
+    {
+      "word": "imedyan",
+      "start": 1.42,
+      "end": 1.88
+    },
+    {
+      "word": "ng",
+      "start": 1.88,
+      "end": 2.0
+    },
+    {
+      "word": "tanghale.",
+      "start": 2.0,
+      "end": 2.48
+    },
+    {
+      "word": "Trig",
+      "start": 3.1,
+      "end": 3.4
+    },
+    {
+      "word": "ang",
+      "start": 3.4,
+      "end": 3.52
+    },
+    {
+      "word": "araw",
+      "start": 3.52,
+      "end": 3.88
+    },
+    {
+      "word": "sa",
+      "start": 3.88,
+      "end": 4.04
+    },
+    {
+      "word": "abalang",
+      "start": 4.04,
+      "end": 4.38
+    },
+    {
+      "word": "highway.",
+      "start": 4.38,
+      "end": 4.78
+    },
+    {
+      "word": "nakatayaw",
+      "start": 5.14,
+      "end": 5.6
+    },
+    {
+      "word": "ka",
+      "start": 5.6,
+      "end": 5.7
+    },
+    {
+      "word": "sa",
+      "start": 5.7,
+      "end": 5.8
+    },
+    {
+      "word": "counter",
+      "start": 5.8,
+      "end": 6.12
+    },
+    {
+      "word": "ng",
+      "start": 6.12,
+      "end": 6.32
+    },
+    {
+      "word": "bagong",
+      "start": 6.32,
+      "end": 6.72
+    },
+    {
+      "word": "bukas",
+      "start": 6.72,
+      "end": 7.02
+    },
+    {
+      "word": "na",
+      "start": 7.02,
+      "end": 7.18
+    },
+    {
+      "word": "chuks",
+      "start": 7.18,
+      "end": 7.4
+    },
+    {
+      "word": "to",
+      "start": 7.4,
+      "end": 7.56
+    },
+    {
+      "word": "go.",
+      "start": 7.56,
+      "end": 7.74
+    },
+    {
+      "word": "Wala",
+      "start": 8.18,
+      "end": 8.38
+    },
+    {
+      "word": "pang",
+      "start": 8.38,
+      "end": 8.62
+    },
+    {
+      "word": "tatlumpong",
+      "start": 8.62,
+      "end": 9.1
+    },
+    {
+      "word": "hakbang",
+      "start": 9.1,
+      "end": 9.42
+    },
+    {
+      "word": "sa",
+      "start": 9.42,
+      "end": 9.58
+    },
+    {
+      "word": "tapat,",
+      "start": 9.58,
+      "end": 9.98
+    },
+    {
+      "word": "na",
+      "start": 9.98,
+      "end": 10.4
+    },
+    {
+      "word": "sa",
+      "start": 10.4,
+      "end": 10.58
+    },
+    {
+      "word": "lumang",
+      "start": 10.58,
+      "end": 10.9
+    },
+    {
+      "word": "Andok's",
+      "start": 10.9,
+      "end": 11.22
+    },
+    {
+      "word": "ang",
+      "start": 11.22,
+      "end": 11.34
+    },
+    {
+      "word": "tatay",
+      "start": 11.34,
+      "end": 11.74
+    },
+    {
+      "word": "mo.",
+      "start": 11.74,
+      "end": 11.88
+    },
+    {
+      "word": "Dalawang",
+      "start": 12.34,
+      "end": 12.64
+    },
+    {
+      "word": "pungtaon",
+      "start": 12.64,
+      "end": 13.1
+    },
+    {
+      "word": "niyang",
+      "start": 13.1,
+      "end": 13.28
+    },
+    {
+      "word": "iginapang",
+      "start": 13.28,
+      "end": 13.86
+    },
+    {
+      "word": "ang",
+      "start": 13.86,
+      "end": 13.98
+    },
+    {
+      "word": "pamilya",
+      "start": 13.98,
+      "end": 14.46
+    },
+    {
+      "word": "ni",
+      "start": 14.46,
+      "end": 14.54
+    },
+    {
+      "word": "ninyo",
+      "start": 14.54,
+      "end": 14.74
+    },
+    {
+      "word": "ron.",
+      "start": 14.74,
+      "end": 14.92
+    },
+    {
+      "word": "Kumaway",
+      "start": 15.3,
+      "end": 15.7
+    },
+    {
+      "word": "ka",
+      "start": 15.7,
+      "end": 15.78
+    },
+    {
+      "word": "sa",
+      "start": 15.78,
+      "end": 15.9
+    },
+    {
+      "word": "paghitan",
+      "start": 15.9,
+      "end": 16.24
+    },
+    {
+      "word": "ng",
+      "start": 16.24,
+      "end": 16.38
+    },
+    {
+      "word": "mga",
+      "start": 16.38,
+      "end": 16.56
+    },
+    {
+      "word": "jeep.",
+      "start": 16.56,
+      "end": 16.92
+    },
+    {
+      "word": "Nagtagpo",
+      "start": 17.28,
+      "end": 17.78
+    },
+    {
+      "word": "ang",
+      "start": 17.78,
+      "end": 17.9
+    },
+    {
+      "word": "mata",
+      "start": 17.9,
+      "end": 18.1
+    },
+    {
+      "word": "ninyo,",
+      "start": 18.1,
+      "end": 18.56
+    },
+    {
+      "word": "pero",
+      "start": 18.56,
+      "end": 19.08
+    },
+    {
+      "word": "umiwa",
+      "start": 19.08,
+      "end": 19.5
+    },
+    {
+      "word": "siya",
+      "start": 19.5,
+      "end": 19.68
+    },
+    {
+      "word": "agad",
+      "start": 19.68,
+      "end": 19.96
+    },
+    {
+      "word": "at",
+      "start": 19.96,
+      "end": 20.06
+    },
+    {
+      "word": "bumalik",
+      "start": 20.06,
+      "end": 20.4
+    },
+    {
+      "word": "sa",
+      "start": 20.4,
+      "end": 20.52
+    },
+    {
+      "word": "pagbalot",
+      "start": 20.52,
+      "end": 21.04
+    },
+    {
+      "word": "ng",
+      "start": 21.04,
+      "end": 21.14
+    },
+    {
+      "word": "manok.",
+      "start": 21.14,
+      "end": 21.54
+    },
+    {
+      "word": "Kahit",
+      "start": 21.82,
+      "end": 22.12
+    },
+    {
+      "word": "mainit",
+      "start": 22.12,
+      "end": 22.48
+    },
+    {
+      "word": "sa",
+      "start": 22.48,
+      "end": 22.6
+    },
+    {
+      "word": "labas,",
+      "start": 22.6,
+      "end": 23.06
+    },
+    {
+      "word": "nanlamig",
+      "start": 23.24,
+      "end": 23.68
+    },
+    {
+      "word": "ang",
+      "start": 23.68,
+      "end": 23.8
+    },
+    {
+      "word": "dib",
+      "start": 23.8,
+      "end": 23.98
+    },
+    {
+      "word": "-dib",
+      "start": 23.98,
+      "end": 24.2
+    },
+    {
+      "word": "mo.",
+      "start": 24.2,
+      "end": 24.32
+    }
+  ],
+  "segments": [
+    {
+      "text": "Linggo, alas on sa imedyan ng tanghale.",
+      "start": 0.0,
+      "end": 2.48,
+      "word_start": 0,
+      "word_end": 7
+    },
+    {
+      "text": "Trig ang araw sa abalang highway. nakatayaw ka sa counter ng bagong bukas na chuks",
+      "start": 3.1,
+      "end": 7.4,
+      "word_start": 7,
+      "word_end": 22
+    },
+    {
+      "text": "to go.",
+      "start": 7.4,
+      "end": 7.74,
+      "word_start": 22,
+      "word_end": 24
+    },
+    {
+      "text": "Wala pang tatlumpong hakbang sa tapat, na sa lumang Andok's ang tatay mo.",
+      "start": 8.18,
+      "end": 11.88,
+      "word_start": 24,
+      "word_end": 37
+    },
+    {
+      "text": "Dalawang pungtaon niyang iginapang ang pamilya ni ninyo ron.",
+      "start": 12.34,
+      "end": 14.92,
+      "word_start": 37,
+      "word_end": 46
+    },
+    {
+      "text": "Kumaway ka sa paghitan ng mga jeep. Nagtagpo ang mata ninyo, pero umiwa siya agad at",
+      "start": 15.3,
+      "end": 20.06,
+      "word_start": 46,
+      "word_end": 62
+    },
+    {
+      "text": "bumalik sa pagbalot ng manok.",
+      "start": 20.06,
+      "end": 21.54,
+      "word_start": 62,
+      "word_end": 67
+    },
+    {
+      "text": "Kahit mainit sa labas, nanlamig ang dib -dib mo.",
+      "start": 21.82,
+      "end": 24.32,
+      "word_start": 67,
+      "word_end": 76
+    }
+  ],
+  "mismatches": [
+    {
+      "asr_range": [
+        2,
+        5
+      ],
+      "script_range": [
+        2,
+        5
+      ],
+      "asr": [
+        "on",
+        "sa",
+        "imedyan"
+      ],
+      "script": [
+        "onse",
+        "y",
+        "medya"
+      ]
+    },
+    {
+      "asr_range": [
+        6,
+        8
+      ],
+      "script_range": [
+        6,
+        8
+      ],
+      "asr": [
+        "tanghale.",
+        "Trig"
+      ],
+      "script": [
+        "tanghali.",
+        "Tirik"
+      ]
+    },
+    {
+      "asr_range": [
+        13,
+        14
+      ],
+      "script_range": [
+        13,
+        14
+      ],
+      "asr": [
+        "nakatayaw"
+      ],
+      "script": [
+        "Nakatayo"
+      ]
+    },
+    {
+      "asr_range": [
+        21,
+        24
+      ],
+      "script_range": [
+        21,
+        22
+      ],
+      "asr": [
+        "chuks",
+        "to",
+        "go."
+      ],
+      "script": [
+        "Chooks-to-Go."
+      ]
+    },
+    {
+      "asr_range": [
+        26,
+        27
+      ],
+      "script_range": [
+        24,
+        25
+      ],
+      "asr": [
+        "tatlumpong"
+      ],
+      "script": [
+        "tatlumpung"
+      ]
+    },
+    {
+      "asr_range": [
+        30,
+        32
+      ],
+      "script_range": [
+        28,
+        29
+      ],
+      "asr": [
+        "na",
+        "sa"
+      ],
+      "script": [
+        "nasa"
+      ]
+    },
+    {
+      "asr_range": [
+        37,
+        39
+      ],
+      "script_range": [
+        34,
+        36
+      ],
+      "asr": [
+        "Dalawang",
+        "pungtaon"
+      ],
+      "script": [
+        "Dalawampung",
+        "taon"
+      ]
+    },
+    {
+      "asr_range": [
+        43,
+        44
+      ],
+      "script_range": [
+        40,
+        40
+      ],
+      "asr": [
+        "ni"
+      ],
+      "script": []
+    },
+    {
+      "asr_range": [
+        45,
+        46
+      ],
+      "script_range": [
+        41,
+        42
+      ],
+      "asr": [
+        "ron."
+      ],
+      "script": [
+        "roon."
+      ]
+    },
+    {
+      "asr_range": [
+        49,
+        50
+      ],
+      "script_range": [
+        45,
+        46
+      ],
+      "asr": [
+        "paghitan"
+      ],
+      "script": [
+        "pagitan"
+      ]
+    },
+    {
+      "asr_range": [
+        58,
+        59
+      ],
+      "script_range": [
+        54,
+        55
+      ],
+      "asr": [
+        "umiwa"
+      ],
+      "script": [
+        "umiwas"
+      ]
+    },
+    {
+      "asr_range": [
+        73,
+        75
+      ],
+      "script_range": [
+        69,
+        70
+      ],
+      "asr": [
+        "dib",
+        "-dib"
+      ],
+      "script": [
+        "dibdib"
+      ]
+    }
+  ],
+  "word_timing_issues": []
+}

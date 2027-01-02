@@ -1,0 +1,489 @@
+{
+  "schema_version": 1,
+  "audio_sha256": "e2e917f9a049684cf71e927610911759c7e34553cc470cadf7f87e8559ffa9a3",
+  "script_sha256": "2d5c3659fad73ea0944e18f58881df382b631d561c3eb49a148fc4fa56a819b2",
+  "language": "en",
+  "duration_seconds": 28.219729166666667,
+  "words": [
+    {
+      "word": "My",
+      "start": 0.0,
+      "end": 0.2
+    },
+    {
+      "word": "neighbor",
+      "start": 0.2,
+      "end": 0.4
+    },
+    {
+      "word": "was",
+      "start": 0.4,
+      "end": 0.68
+    },
+    {
+      "word": "on",
+      "start": 0.68,
+      "end": 0.84
+    },
+    {
+      "word": "my",
+      "start": 0.84,
+      "end": 1.02
+    },
+    {
+      "word": "phone",
+      "start": 1.02,
+      "end": 1.3
+    },
+    {
+      "word": "and",
+      "start": 1.3,
+      "end": 1.56
+    },
+    {
+      "word": "in",
+      "start": 1.56,
+      "end": 1.66
+    },
+    {
+      "word": "the",
+      "start": 1.66,
+      "end": 1.78
+    },
+    {
+      "word": "kitchen",
+      "start": 1.78,
+      "end": 2.04
+    },
+    {
+      "word": "next",
+      "start": 2.04,
+      "end": 2.26
+    },
+    {
+      "word": "door.",
+      "start": 2.26,
+      "end": 2.56
+    },
+    {
+      "word": "On",
+      "start": 3.42,
+      "end": 3.52
+    },
+    {
+      "word": "my",
+      "start": 3.52,
+      "end": 3.7
+    },
+    {
+      "word": "phone,",
+      "start": 3.7,
+      "end": 4.04
+    },
+    {
+      "word": "Graham",
+      "start": 4.46,
+      "end": 4.48
+    },
+    {
+      "word": "fixed",
+      "start": 4.48,
+      "end": 4.88
+    },
+    {
+      "word": "his",
+      "start": 4.88,
+      "end": 5.08
+    },
+    {
+      "word": "bow",
+      "start": 5.08,
+      "end": 5.28
+    },
+    {
+      "word": "tie.",
+      "start": 5.28,
+      "end": 5.52
+    },
+    {
+      "word": "Next",
+      "start": 6.46,
+      "end": 6.68
+    },
+    {
+      "word": "door,",
+      "start": 6.68,
+      "end": 6.98
+    },
+    {
+      "word": "Graham",
+      "start": 7.26,
+      "end": 7.56
+    },
+    {
+      "word": "poured",
+      "start": 7.56,
+      "end": 7.82
+    },
+    {
+      "word": "coffee.",
+      "start": 7.82,
+      "end": 8.18
+    },
+    {
+      "word": "He",
+      "start": 8.92,
+      "end": 9.12
+    },
+    {
+      "word": "was",
+      "start": 9.12,
+      "end": 9.26
+    },
+    {
+      "word": "calling",
+      "start": 9.26,
+      "end": 9.56
+    },
+    {
+      "word": "from",
+      "start": 9.56,
+      "end": 9.78
+    },
+    {
+      "word": "a",
+      "start": 9.78,
+      "end": 9.9
+    },
+    {
+      "word": "hotel",
+      "start": 9.9,
+      "end": 10.2
+    },
+    {
+      "word": "in",
+      "start": 10.2,
+      "end": 10.44
+    },
+    {
+      "word": "Florida.",
+      "start": 10.44,
+      "end": 10.72
+    },
+    {
+      "word": "I",
+      "start": 11.48,
+      "end": 11.68
+    },
+    {
+      "word": "turned",
+      "start": 11.68,
+      "end": 11.9
+    },
+    {
+      "word": "my",
+      "start": 11.9,
+      "end": 12.14
+    },
+    {
+      "word": "phone",
+      "start": 12.14,
+      "end": 12.42
+    },
+    {
+      "word": "toward",
+      "start": 12.42,
+      "end": 12.64
+    },
+    {
+      "word": "his",
+      "start": 12.64,
+      "end": 12.84
+    },
+    {
+      "word": "kitchen",
+      "start": 12.84,
+      "end": 13.12
+    },
+    {
+      "word": "window",
+      "start": 13.12,
+      "end": 13.44
+    },
+    {
+      "word": "so",
+      "start": 13.44,
+      "end": 13.78
+    },
+    {
+      "word": "he",
+      "start": 13.78,
+      "end": 13.94
+    },
+    {
+      "word": "could",
+      "start": 13.94,
+      "end": 14.08
+    },
+    {
+      "word": "see",
+      "start": 14.08,
+      "end": 14.28
+    },
+    {
+      "word": "the",
+      "start": 14.28,
+      "end": 14.42
+    },
+    {
+      "word": "man",
+      "start": 14.42,
+      "end": 14.64
+    },
+    {
+      "word": "in",
+      "start": 14.64,
+      "end": 14.8
+    },
+    {
+      "word": "the",
+      "start": 14.8,
+      "end": 14.88
+    },
+    {
+      "word": "blue",
+      "start": 14.88,
+      "end": 15.08
+    },
+    {
+      "word": "bathrobe.",
+      "start": 15.08,
+      "end": 15.56
+    },
+    {
+      "word": "“Close",
+      "start": 16.76,
+      "end": 17.06
+    },
+    {
+      "word": "your",
+      "start": 17.06,
+      "end": 17.22
+    },
+    {
+      "word": "curtains,”",
+      "start": 17.22,
+      "end": 17.54
+    },
+    {
+      "word": "Graham",
+      "start": 17.54,
+      "end": 17.84
+    },
+    {
+      "word": "said.",
+      "start": 17.84,
+      "end": 18.14
+    },
+    {
+      "word": "“Should",
+      "start": 18.88,
+      "end": 19.14
+    },
+    {
+      "word": "I",
+      "start": 19.14,
+      "end": 19.28
+    },
+    {
+      "word": "call",
+      "start": 19.28,
+      "end": 19.46
+    },
+    {
+      "word": "somebody?”",
+      "start": 19.46,
+      "end": 20.24
+    },
+    {
+      "word": "“No.",
+      "start": 20.24,
+      "end": 20.82
+    },
+    {
+      "word": "He’s",
+      "start": 21.4,
+      "end": 21.7
+    },
+    {
+      "word": "allowed",
+      "start": 21.7,
+      "end": 21.94
+    },
+    {
+      "word": "in",
+      "start": 21.94,
+      "end": 22.14
+    },
+    {
+      "word": "there.”",
+      "start": 22.14,
+      "end": 23.36
+    },
+    {
+      "word": "His",
+      "start": 23.36,
+      "end": 23.74
+    },
+    {
+      "word": "wife",
+      "start": 23.74,
+      "end": 23.98
+    },
+    {
+      "word": "leaned",
+      "start": 23.98,
+      "end": 24.22
+    },
+    {
+      "word": "into",
+      "start": 24.22,
+      "end": 24.5
+    },
+    {
+      "word": "the",
+      "start": 24.5,
+      "end": 24.64
+    },
+    {
+      "word": "picture.",
+      "start": 24.64,
+      "end": 24.94
+    },
+    {
+      "word": "“Is",
+      "start": 25.86,
+      "end": 26.02
+    },
+    {
+      "word": "that",
+      "start": 26.02,
+      "end": 26.22
+    },
+    {
+      "word": "Pete?”",
+      "start": 26.22,
+      "end": 26.96
+    },
+    {
+      "word": "The",
+      "start": 26.96,
+      "end": 27.58
+    },
+    {
+      "word": "call",
+      "start": 27.58,
+      "end": 27.78
+    },
+    {
+      "word": "ended.",
+      "start": 27.78,
+      "end": 28.08
+    }
+  ],
+  "segments": [
+    {
+      "text": "My neighbor was on my phone and in the kitchen next door.",
+      "start": 0.0,
+      "end": 2.56,
+      "word_start": 0,
+      "word_end": 12
+    },
+    {
+      "text": "On my phone, Graham fixed his bow tie.",
+      "start": 3.42,
+      "end": 5.52,
+      "word_start": 12,
+      "word_end": 20
+    },
+    {
+      "text": "Next door, Graham poured coffee.",
+      "start": 6.46,
+      "end": 8.18,
+      "word_start": 20,
+      "word_end": 25
+    },
+    {
+      "text": "He was calling from a hotel in Florida.",
+      "start": 8.92,
+      "end": 10.72,
+      "word_start": 25,
+      "word_end": 33
+    },
+    {
+      "text": "I turned my phone toward his kitchen window so he could see the man in the blue",
+      "start": 11.48,
+      "end": 15.08,
+      "word_start": 33,
+      "word_end": 50
+    },
+    {
+      "text": "bathrobe.",
+      "start": 15.08,
+      "end": 15.56,
+      "word_start": 50,
+      "word_end": 51
+    },
+    {
+      "text": "“Close your curtains,” Graham said.",
+      "start": 16.76,
+      "end": 18.14,
+      "word_start": 51,
+      "word_end": 56
+    },
+    {
+      "text": "“Should I call somebody?”",
+      "start": 18.88,
+      "end": 20.24,
+      "word_start": 56,
+      "word_end": 60
+    },
+    {
+      "text": "“No.",
+      "start": 20.24,
+      "end": 20.82,
+      "word_start": 60,
+      "word_end": 61
+    },
+    {
+      "text": "He’s allowed in there.”",
+      "start": 21.4,
+      "end": 23.36,
+      "word_start": 61,
+      "word_end": 65
+    },
+    {
+      "text": "His wife leaned into the picture.",
+      "start": 23.36,
+      "end": 24.94,
+      "word_start": 65,
+      "word_end": 71
+    },
+    {
+      "text": "“Is that Pete?”",
+      "start": 25.86,
+      "end": 26.96,
+      "word_start": 71,
+      "word_end": 74
+    },
+    {
+      "text": "The call ended.",
+      "start": 26.96,
+      "end": 28.08,
+      "word_start": 74,
+      "word_end": 77
+    }
+  ],
+  "mismatches": [],
+  "word_timing_issues": []
+}

@@ -1,0 +1,38 @@
+1
+00:00:00,000 --> 00:00:04,440
+Habang pinagmamasdan mo ang dalawang ilaw
+na magkatapat sa gitna ng traffic,
+
+2
+00:00:04,760 --> 00:00:06,100
+napaisip katuloy,
+
+3
+00:00:06,380 --> 00:00:11,080
+Bakit nga ba halos laging magkatabi o
+magkatapat sa kanto ang Andok's at
+
+4
+00:00:11,080 --> 00:00:11,720
+Chooks-to-Go?
+
+5
+00:00:12,400 --> 00:00:16,680
+Sa negosyo, tinatawag yung retail
+clustering o Hotelling's Law.
+
+6
+00:00:17,200 --> 00:00:22,020
+Kapag matagal ng malakas ang isang
+tindahan sa kanto, napatunayan na nitong
+maraming
+
+7
+00:00:22,020 --> 00:00:23,440
+taong bumibili doon,
+
+8
+00:00:23,660 --> 00:00:27,560
+kaya mas ligtas na lumapit ang kalaban
+kaysa maghanap ng tahimik na lugar.
+

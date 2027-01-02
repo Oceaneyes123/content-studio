@@ -20,8 +20,11 @@ pawverse-flow-profile/
 *.mov
 *.webm
 
-# Local episode files and renderer mixes.
-/productions/
+# Local episode files and renderer mixes (keep timing files only).
+/productions/**
+!/productions/**/
+!/productions/**/timing.json
+!/productions/**/timing.srt
 /channels/**/public/**/mix*.wav
 
 # Clipping Studio private media, extracted audio, downloaded models, and local caches.

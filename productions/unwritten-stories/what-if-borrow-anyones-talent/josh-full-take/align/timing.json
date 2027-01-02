@@ -1,0 +1,6529 @@
+{
+  "schema_version": 1,
+  "audio_sha256": "a431826abf08d6a1b5b3aacf0d2a40f5be6546ffd655b550725e4725fd6a5272",
+  "script_sha256": "57dc171e46f0c61ddfb1dd87087743d4cded70993846c608237aa6c48d883865",
+  "language": "en",
+  "duration_seconds": 380.339375,
+  "words": [
+    {
+      "word": "You",
+      "start": 0.0,
+      "end": 0.12
+    },
+    {
+      "word": "hit",
+      "start": 0.12,
+      "end": 0.28
+    },
+    {
+      "word": "the",
+      "start": 0.28,
+      "end": 0.4
+    },
+    {
+      "word": "right",
+      "start": 0.4,
+      "end": 0.58
+    },
+    {
+      "word": "note.",
+      "start": 0.58,
+      "end": 0.92
+    },
+    {
+      "word": "Then",
+      "start": 1.3,
+      "end": 1.72
+    },
+    {
+      "word": "another.",
+      "start": 1.72,
+      "end": 1.98
+    },
+    {
+      "word": "You",
+      "start": 2.8,
+      "end": 2.92
+    },
+    {
+      "word": "have",
+      "start": 2.92,
+      "end": 3.04
+    },
+    {
+      "word": "never",
+      "start": 3.04,
+      "end": 3.44
+    },
+    {
+      "word": "played",
+      "start": 3.44,
+      "end": 3.78
+    },
+    {
+      "word": "this",
+      "start": 3.78,
+      "end": 3.98
+    },
+    {
+      "word": "well.",
+      "start": 3.98,
+      "end": 4.22
+    },
+    {
+      "word": "Across",
+      "start": 5.14,
+      "end": 5.38
+    },
+    {
+      "word": "the",
+      "start": 5.38,
+      "end": 5.72
+    },
+    {
+      "word": "room,",
+      "start": 5.72,
+      "end": 5.92
+    },
+    {
+      "word": "your",
+      "start": 6.0,
+      "end": 6.06
+    },
+    {
+      "word": "teacher",
+      "start": 6.06,
+      "end": 6.38
+    },
+    {
+      "word": "misses",
+      "start": 6.38,
+      "end": 6.8
+    },
+    {
+      "word": "his",
+      "start": 6.8,
+      "end": 7.04
+    },
+    {
+      "word": "note.",
+      "start": 7.04,
+      "end": 7.34
+    },
+    {
+      "word": "Your",
+      "start": 7.96,
+      "end": 8.06
+    },
+    {
+      "word": "phone",
+      "start": 8.06,
+      "end": 8.46
+    },
+    {
+      "word": "glows",
+      "start": 8.46,
+      "end": 8.82
+    },
+    {
+      "word": "between",
+      "start": 8.82,
+      "end": 9.2
+    },
+    {
+      "word": "you.",
+      "start": 9.2,
+      "end": 9.48
+    },
+    {
+      "word": "His",
+      "start": 10.08,
+      "end": 10.24
+    },
+    {
+      "word": "name",
+      "start": 10.24,
+      "end": 10.44
+    },
+    {
+      "word": "is",
+      "start": 10.44,
+      "end": 10.56
+    },
+    {
+      "word": "Daniel.",
+      "start": 10.56,
+      "end": 10.94
+    },
+    {
+      "word": "He",
+      "start": 11.46,
+      "end": 11.66
+    },
+    {
+      "word": "teaches",
+      "start": 11.66,
+      "end": 12.0
+    },
+    {
+      "word": "you",
+      "start": 12.0,
+      "end": 12.18
+    },
+    {
+      "word": "for",
+      "start": 12.18,
+      "end": 12.34
+    },
+    {
+      "word": "free.",
+      "start": 12.34,
+      "end": 12.66
+    },
+    {
+      "word": "You",
+      "start": 13.22,
+      "end": 13.36
+    },
+    {
+      "word": "need",
+      "start": 13.36,
+      "end": 13.5
+    },
+    {
+      "word": "a",
+      "start": 13.5,
+      "end": 13.6
+    },
+    {
+      "word": "scholarship",
+      "start": 13.6,
+      "end": 14.08
+    },
+    {
+      "word": "this",
+      "start": 14.08,
+      "end": 14.38
+    },
+    {
+      "word": "week.",
+      "start": 14.38,
+      "end": 14.62
+    },
+    {
+      "word": "It",
+      "start": 15.06,
+      "end": 15.16
+    },
+    {
+      "word": "pays",
+      "start": 15.16,
+      "end": 15.42
+    },
+    {
+      "word": "for",
+      "start": 15.42,
+      "end": 15.62
+    },
+    {
+      "word": "an",
+      "start": 15.62,
+      "end": 15.74
+    },
+    {
+      "word": "entire",
+      "start": 15.74,
+      "end": 16.14
+    },
+    {
+      "word": "year.",
+      "start": 16.14,
+      "end": 16.64
+    },
+    {
+      "word": "But",
+      "start": 17.0,
+      "end": 17.24
+    },
+    {
+      "word": "you",
+      "start": 17.24,
+      "end": 17.36
+    },
+    {
+      "word": "can",
+      "start": 17.36,
+      "end": 17.5
+    },
+    {
+      "word": "barely",
+      "start": 17.5,
+      "end": 17.88
+    },
+    {
+      "word": "finish",
+      "start": 17.88,
+      "end": 18.28
+    },
+    {
+      "word": "a",
+      "start": 18.28,
+      "end": 18.44
+    },
+    {
+      "word": "piece.",
+      "start": 18.44,
+      "end": 18.64
+    },
+    {
+      "word": "The",
+      "start": 19.36,
+      "end": 19.48
+    },
+    {
+      "word": "strange",
+      "start": 19.48,
+      "end": 19.8
+    },
+    {
+      "word": "app",
+      "start": 19.8,
+      "end": 20.14
+    },
+    {
+      "word": "still",
+      "start": 20.14,
+      "end": 20.44
+    },
+    {
+      "word": "glows",
+      "start": 20.44,
+      "end": 20.82
+    },
+    {
+      "word": "between",
+      "start": 20.82,
+      "end": 21.18
+    },
+    {
+      "word": "you.",
+      "start": 21.18,
+      "end": 21.48
+    },
+    {
+      "word": "It",
+      "start": 22.08,
+      "end": 22.24
+    },
+    {
+      "word": "offers",
+      "start": 22.24,
+      "end": 22.5
+    },
+    {
+      "word": "one",
+      "start": 22.5,
+      "end": 22.98
+    },
+    {
+      "word": "impossible",
+      "start": 22.98,
+      "end": 23.62
+    },
+    {
+      "word": "thing.",
+      "start": 23.62,
+      "end": 24.08
+    },
+    {
+      "word": "Borrow",
+      "start": 24.72,
+      "end": 25.16
+    },
+    {
+      "word": "a",
+      "start": 25.16,
+      "end": 25.44
+    },
+    {
+      "word": "talent",
+      "start": 25.44,
+      "end": 25.84
+    },
+    {
+      "word": "from",
+      "start": 25.84,
+      "end": 26.04
+    },
+    {
+      "word": "anyone.",
+      "start": 26.04,
+      "end": 26.62
+    },
+    {
+      "word": "One",
+      "start": 27.26,
+      "end": 27.58
+    },
+    {
+      "word": "hour",
+      "start": 27.58,
+      "end": 27.98
+    },
+    {
+      "word": "every",
+      "start": 27.98,
+      "end": 28.52
+    },
+    {
+      "word": "day.",
+      "start": 28.52,
+      "end": 28.84
+    },
+    {
+      "word": "You",
+      "start": 28.84,
+      "end": 29.54
+    },
+    {
+      "word": "choose",
+      "start": 29.54,
+      "end": 29.74
+    },
+    {
+      "word": "a",
+      "start": 29.74,
+      "end": 29.9
+    },
+    {
+      "word": "person",
+      "start": 29.9,
+      "end": 30.26
+    },
+    {
+      "word": "and",
+      "start": 30.26,
+      "end": 30.64
+    },
+    {
+      "word": "ability.",
+      "start": 30.64,
+      "end": 31.02
+    },
+    {
+      "word": "They",
+      "start": 31.44,
+      "end": 31.56
+    },
+    {
+      "word": "lose",
+      "start": 31.56,
+      "end": 31.8
+    },
+    {
+      "word": "that",
+      "start": 31.8,
+      "end": 32.0
+    },
+    {
+      "word": "ability",
+      "start": 32.0,
+      "end": 32.36
+    },
+    {
+      "word": "while",
+      "start": 32.36,
+      "end": 32.62
+    },
+    {
+      "word": "you",
+      "start": 32.62,
+      "end": 32.78
+    },
+    {
+      "word": "have",
+      "start": 32.78,
+      "end": 33.04
+    },
+    {
+      "word": "it.",
+      "start": 33.04,
+      "end": 33.18
+    },
+    {
+      "word": "There",
+      "start": 33.62,
+      "end": 33.78
+    },
+    {
+      "word": "is",
+      "start": 33.78,
+      "end": 33.92
+    },
+    {
+      "word": "no",
+      "start": 33.92,
+      "end": 34.16
+    },
+    {
+      "word": "early",
+      "start": 34.16,
+      "end": 34.52
+    },
+    {
+      "word": "return.",
+      "start": 34.52,
+      "end": 34.9
+    },
+    {
+      "word": "You",
+      "start": 35.48,
+      "end": 35.6
+    },
+    {
+      "word": "remember",
+      "start": 35.6,
+      "end": 35.88
+    },
+    {
+      "word": "Daniel",
+      "start": 35.88,
+      "end": 36.24
+    },
+    {
+      "word": "laughing",
+      "start": 36.24,
+      "end": 36.62
+    },
+    {
+      "word": "at",
+      "start": 36.62,
+      "end": 36.8
+    },
+    {
+      "word": "first.",
+      "start": 36.8,
+      "end": 37.04
+    },
+    {
+      "word": "He",
+      "start": 37.76,
+      "end": 37.86
+    },
+    {
+      "word": "has",
+      "start": 37.86,
+      "end": 37.96
+    },
+    {
+      "word": "watched",
+      "start": 37.96,
+      "end": 38.28
+    },
+    {
+      "word": "you",
+      "start": 38.28,
+      "end": 38.46
+    },
+    {
+      "word": "struggle",
+      "start": 38.46,
+      "end": 38.8
+    },
+    {
+      "word": "for",
+      "start": 38.8,
+      "end": 39.02
+    },
+    {
+      "word": "months.",
+      "start": 39.02,
+      "end": 39.36
+    },
+    {
+      "word": "Your",
+      "start": 40.0,
+      "end": 40.1
+    },
+    {
+      "word": "practice",
+      "start": 40.1,
+      "end": 40.42
+    },
+    {
+      "word": "book",
+      "start": 40.42,
+      "end": 40.72
+    },
+    {
+      "word": "is",
+      "start": 40.72,
+      "end": 40.9
+    },
+    {
+      "word": "covered",
+      "start": 40.9,
+      "end": 41.16
+    },
+    {
+      "word": "in",
+      "start": 41.16,
+      "end": 41.32
+    },
+    {
+      "word": "red",
+      "start": 41.32,
+      "end": 41.52
+    },
+    {
+      "word": "circles.",
+      "start": 41.52,
+      "end": 41.88
+    },
+    {
+      "word": "He",
+      "start": 42.48,
+      "end": 42.66
+    },
+    {
+      "word": "offers",
+      "start": 42.66,
+      "end": 42.92
+    },
+    {
+      "word": "to",
+      "start": 42.92,
+      "end": 43.12
+    },
+    {
+      "word": "test",
+      "start": 43.12,
+      "end": 43.4
+    },
+    {
+      "word": "it",
+      "start": 43.4,
+      "end": 43.54
+    },
+    {
+      "word": "with",
+      "start": 43.54,
+      "end": 43.7
+    },
+    {
+      "word": "you.",
+      "start": 43.7,
+      "end": 43.88
+    },
+    {
+      "word": "He",
+      "start": 44.42,
+      "end": 44.58
+    },
+    {
+      "word": "has",
+      "start": 44.58,
+      "end": 44.68
+    },
+    {
+      "word": "nowhere",
+      "start": 44.68,
+      "end": 44.9
+    },
+    {
+      "word": "to",
+      "start": 44.9,
+      "end": 45.1
+    },
+    {
+      "word": "be",
+      "start": 45.1,
+      "end": 45.18
+    },
+    {
+      "word": "today.",
+      "start": 45.18,
+      "end": 45.46
+    },
+    {
+      "word": "“Go",
+      "start": 46.18,
+      "end": 46.44
+    },
+    {
+      "word": "on,”",
+      "start": 46.44,
+      "end": 46.68
+    },
+    {
+      "word": "he",
+      "start": 46.76,
+      "end": 46.82
+    },
+    {
+      "word": "says.",
+      "start": 46.82,
+      "end": 47.06
+    },
+    {
+      "word": "You",
+      "start": 47.66,
+      "end": 47.78
+    },
+    {
+      "word": "press",
+      "start": 47.78,
+      "end": 47.94
+    },
+    {
+      "word": "the",
+      "start": 47.94,
+      "end": 48.1
+    },
+    {
+      "word": "button.",
+      "start": 48.1,
+      "end": 48.32
+    },
+    {
+      "word": "Something",
+      "start": 48.94,
+      "end": 49.24
+    },
+    {
+      "word": "changes",
+      "start": 49.24,
+      "end": 49.72
+    },
+    {
+      "word": "inside",
+      "start": 49.72,
+      "end": 50.06
+    },
+    {
+      "word": "your",
+      "start": 50.06,
+      "end": 50.28
+    },
+    {
+      "word": "hands.",
+      "start": 50.28,
+      "end": 50.58
+    },
+    {
+      "word": "Your",
+      "start": 51.12,
+      "end": 51.26
+    },
+    {
+      "word": "wrists",
+      "start": 51.26,
+      "end": 51.56
+    },
+    {
+      "word": "relax.",
+      "start": 51.56,
+      "end": 51.96
+    },
+    {
+      "word": "A",
+      "start": 52.66,
+      "end": 52.84
+    },
+    {
+      "word": "passage",
+      "start": 52.84,
+      "end": 53.18
+    },
+    {
+      "word": "you",
+      "start": 53.18,
+      "end": 53.4
+    },
+    {
+      "word": "hate",
+      "start": 53.4,
+      "end": 53.64
+    },
+    {
+      "word": "becomes",
+      "start": 53.64,
+      "end": 53.98
+    },
+    {
+      "word": "effortless.",
+      "start": 53.98,
+      "end": 54.62
+    },
+    {
+      "word": "Daniel",
+      "start": 55.16,
+      "end": 55.64
+    },
+    {
+      "word": "turns",
+      "start": 55.64,
+      "end": 55.96
+    },
+    {
+      "word": "to",
+      "start": 55.96,
+      "end": 56.14
+    },
+    {
+      "word": "the",
+      "start": 56.14,
+      "end": 56.24
+    },
+    {
+      "word": "smaller",
+      "start": 56.24,
+      "end": 56.54
+    },
+    {
+      "word": "keyboard.",
+      "start": 56.54,
+      "end": 56.96
+    },
+    {
+      "word": "He",
+      "start": 56.96,
+      "end": 57.58
+    },
+    {
+      "word": "tries",
+      "start": 57.58,
+      "end": 57.84
+    },
+    {
+      "word": "the",
+      "start": 57.84,
+      "end": 58.04
+    },
+    {
+      "word": "simplest",
+      "start": 58.04,
+      "end": 58.42
+    },
+    {
+      "word": "exercise.",
+      "start": 58.42,
+      "end": 59.04
+    },
+    {
+      "word": "He",
+      "start": 59.54,
+      "end": 59.64
+    },
+    {
+      "word": "cannot",
+      "start": 59.64,
+      "end": 59.94
+    },
+    {
+      "word": "get",
+      "start": 59.94,
+      "end": 60.16
+    },
+    {
+      "word": "it",
+      "start": 60.16,
+      "end": 60.28
+    },
+    {
+      "word": "right.",
+      "start": 60.28,
+      "end": 60.48
+    },
+    {
+      "word": "For",
+      "start": 61.18,
+      "end": 61.3
+    },
+    {
+      "word": "a",
+      "start": 61.3,
+      "end": 61.4
+    },
+    {
+      "word": "moment,",
+      "start": 61.4,
+      "end": 61.66
+    },
+    {
+      "word": "neither",
+      "start": 62.06,
+      "end": 62.34
+    },
+    {
+      "word": "of",
+      "start": 62.34,
+      "end": 62.58
+    },
+    {
+      "word": "you",
+      "start": 62.58,
+      "end": 62.7
+    },
+    {
+      "word": "speaks.",
+      "start": 62.7,
+      "end": 63.0
+    },
+    {
+      "word": "Then",
+      "start": 63.68,
+      "end": 63.94
+    },
+    {
+      "word": "you",
+      "start": 63.94,
+      "end": 64.06
+    },
+    {
+      "word": "watch",
+      "start": 64.06,
+      "end": 64.32
+    },
+    {
+      "word": "the",
+      "start": 64.32,
+      "end": 64.46
+    },
+    {
+      "word": "timer.",
+      "start": 64.46,
+      "end": 64.74
+    },
+    {
+      "word": "An",
+      "start": 65.88,
+      "end": 65.96
+    },
+    {
+      "word": "hour",
+      "start": 65.96,
+      "end": 66.2
+    },
+    {
+      "word": "later,",
+      "start": 66.2,
+      "end": 66.52
+    },
+    {
+      "word": "your",
+      "start": 66.66,
+      "end": 66.74
+    },
+    {
+      "word": "gift",
+      "start": 66.74,
+      "end": 67.02
+    },
+    {
+      "word": "disappears.",
+      "start": 67.02,
+      "end": 67.5
+    },
+    {
+      "word": "Your",
+      "start": 68.18,
+      "end": 68.32
+    },
+    {
+      "word": "old",
+      "start": 68.32,
+      "end": 68.58
+    },
+    {
+      "word": "mistakes",
+      "start": 68.58,
+      "end": 68.9
+    },
+    {
+      "word": "return.",
+      "start": 68.9,
+      "end": 69.4
+    },
+    {
+      "word": "Daniel",
+      "start": 70.38,
+      "end": 70.62
+    },
+    {
+      "word": "plays",
+      "start": 70.62,
+      "end": 70.98
+    },
+    {
+      "word": "without",
+      "start": 70.98,
+      "end": 71.3
+    },
+    {
+      "word": "effort",
+      "start": 71.3,
+      "end": 71.62
+    },
+    {
+      "word": "again.",
+      "start": 71.62,
+      "end": 71.9
+    },
+    {
+      "word": "So",
+      "start": 72.54,
+      "end": 72.76
+    },
+    {
+      "word": "the",
+      "start": 72.76,
+      "end": 72.88
+    },
+    {
+      "word": "app",
+      "start": 72.88,
+      "end": 73.18
+    },
+    {
+      "word": "really",
+      "start": 73.18,
+      "end": 73.38
+    },
+    {
+      "word": "works.",
+      "start": 73.38,
+      "end": 73.76
+    },
+    {
+      "word": "Daniel",
+      "start": 74.56,
+      "end": 74.94
+    },
+    {
+      "word": "asks",
+      "start": 74.94,
+      "end": 75.32
+    },
+    {
+      "word": "you",
+      "start": 75.32,
+      "end": 75.54
+    },
+    {
+      "word": "to",
+      "start": 75.54,
+      "end": 75.6
+    },
+    {
+      "word": "play",
+      "start": 75.6,
+      "end": 75.8
+    },
+    {
+      "word": "the",
+      "start": 75.8,
+      "end": 75.94
+    },
+    {
+      "word": "tricky",
+      "start": 75.94,
+      "end": 76.18
+    },
+    {
+      "word": "bar.",
+      "start": 76.18,
+      "end": 76.5
+    },
+    {
+      "word": "You",
+      "start": 77.16,
+      "end": 77.26
+    },
+    {
+      "word": "try",
+      "start": 77.26,
+      "end": 77.48
+    },
+    {
+      "word": "it",
+      "start": 77.48,
+      "end": 77.6
+    },
+    {
+      "word": "with",
+      "start": 77.6,
+      "end": 77.7
+    },
+    {
+      "word": "your",
+      "start": 77.7,
+      "end": 77.82
+    },
+    {
+      "word": "own",
+      "start": 77.82,
+      "end": 77.98
+    },
+    {
+      "word": "ability.",
+      "start": 77.98,
+      "end": 78.32
+    },
+    {
+      "word": "He",
+      "start": 78.9,
+      "end": 79.04
+    },
+    {
+      "word": "circles",
+      "start": 79.04,
+      "end": 79.28
+    },
+    {
+      "word": "the",
+      "start": 79.28,
+      "end": 79.52
+    },
+    {
+      "word": "note",
+      "start": 79.52,
+      "end": 79.68
+    },
+    {
+      "word": "you",
+      "start": 79.68,
+      "end": 79.82
+    },
+    {
+      "word": "keep",
+      "start": 79.82,
+      "end": 80.04
+    },
+    {
+      "word": "missing.",
+      "start": 80.04,
+      "end": 80.28
+    },
+    {
+      "word": "“Slow",
+      "start": 81.0,
+      "end": 81.34
+    },
+    {
+      "word": "down,”",
+      "start": 81.34,
+      "end": 81.66
+    },
+    {
+      "word": "he",
+      "start": 81.76,
+      "end": 81.86
+    },
+    {
+      "word": "tells",
+      "start": 81.86,
+      "end": 82.08
+    },
+    {
+      "word": "you.",
+      "start": 82.08,
+      "end": 82.32
+    },
+    {
+      "word": "This",
+      "start": 82.84,
+      "end": 83.0
+    },
+    {
+      "word": "time,",
+      "start": 83.0,
+      "end": 83.3
+    },
+    {
+      "word": "you",
+      "start": 83.54,
+      "end": 83.66
+    },
+    {
+      "word": "get",
+      "start": 83.66,
+      "end": 83.84
+    },
+    {
+      "word": "one",
+      "start": 83.84,
+      "end": 84.12
+    },
+    {
+      "word": "note",
+      "start": 84.12,
+      "end": 84.36
+    },
+    {
+      "word": "right.",
+      "start": 84.36,
+      "end": 84.58
+    },
+    {
+      "word": "You",
+      "start": 84.58,
+      "end": 85.42
+    },
+    {
+      "word": "look",
+      "start": 85.42,
+      "end": 85.56
+    },
+    {
+      "word": "at",
+      "start": 85.56,
+      "end": 85.7
+    },
+    {
+      "word": "the",
+      "start": 85.7,
+      "end": 85.8
+    },
+    {
+      "word": "scholarship",
+      "start": 85.8,
+      "end": 86.16
+    },
+    {
+      "word": "flyer.",
+      "start": 86.16,
+      "end": 86.7
+    },
+    {
+      "word": "Tomorrow",
+      "start": 87.1,
+      "end": 87.48
+    },
+    {
+      "word": "is",
+      "start": 87.48,
+      "end": 87.88
+    },
+    {
+      "word": "the",
+      "start": 87.88,
+      "end": 88.02
+    },
+    {
+      "word": "preliminary",
+      "start": 88.02,
+      "end": 88.38
+    },
+    {
+      "word": "round.",
+      "start": 88.38,
+      "end": 88.9
+    },
+    {
+      "word": "You",
+      "start": 89.3,
+      "end": 89.42
+    },
+    {
+      "word": "only",
+      "start": 89.42,
+      "end": 89.68
+    },
+    {
+      "word": "need",
+      "start": 89.68,
+      "end": 89.88
+    },
+    {
+      "word": "to",
+      "start": 89.88,
+      "end": 90.0
+    },
+    {
+      "word": "impress",
+      "start": 90.0,
+      "end": 90.34
+    },
+    {
+      "word": "three",
+      "start": 90.34,
+      "end": 90.8
+    },
+    {
+      "word": "judges.",
+      "start": 90.8,
+      "end": 91.16
+    },
+    {
+      "word": "One",
+      "start": 91.78,
+      "end": 92.06
+    },
+    {
+      "word": "borrowed",
+      "start": 92.06,
+      "end": 92.4
+    },
+    {
+      "word": "hour",
+      "start": 92.4,
+      "end": 92.76
+    },
+    {
+      "word": "could",
+      "start": 92.76,
+      "end": 93.0
+    },
+    {
+      "word": "change",
+      "start": 93.0,
+      "end": 93.32
+    },
+    {
+      "word": "everything.",
+      "start": 93.32,
+      "end": 93.84
+    },
+    {
+      "word": "The",
+      "start": 94.5,
+      "end": 94.66
+    },
+    {
+      "word": "next",
+      "start": 94.66,
+      "end": 94.82
+    },
+    {
+      "word": "morning,",
+      "start": 94.82,
+      "end": 95.16
+    },
+    {
+      "word": "you",
+      "start": 95.38,
+      "end": 95.4
+    },
+    {
+      "word": "visit",
+      "start": 95.4,
+      "end": 95.64
+    },
+    {
+      "word": "Daniel.",
+      "start": 95.64,
+      "end": 96.0
+    },
+    {
+      "word": "He",
+      "start": 96.34,
+      "end": 96.44
+    },
+    {
+      "word": "is",
+      "start": 96.44,
+      "end": 96.56
+    },
+    {
+      "word": "wearing",
+      "start": 96.56,
+      "end": 96.8
+    },
+    {
+      "word": "his",
+      "start": 96.8,
+      "end": 97.02
+    },
+    {
+      "word": "best",
+      "start": 97.02,
+      "end": 97.24
+    },
+    {
+      "word": "jacket.",
+      "start": 97.24,
+      "end": 97.58
+    },
+    {
+      "word": "He",
+      "start": 98.0,
+      "end": 98.12
+    },
+    {
+      "word": "carries",
+      "start": 98.12,
+      "end": 98.44
+    },
+    {
+      "word": "a",
+      "start": 98.44,
+      "end": 98.62
+    },
+    {
+      "word": "blue",
+      "start": 98.62,
+      "end": 98.86
+    },
+    {
+      "word": "audition",
+      "start": 98.86,
+      "end": 99.34
+    },
+    {
+      "word": "folder.",
+      "start": 99.34,
+      "end": 99.72
+    },
+    {
+      "word": "The",
+      "start": 100.3,
+      "end": 100.4
+    },
+    {
+      "word": "city",
+      "start": 100.4,
+      "end": 100.62
+    },
+    {
+      "word": "orchestra",
+      "start": 100.62,
+      "end": 100.98
+    },
+    {
+      "word": "needs",
+      "start": 100.98,
+      "end": 101.36
+    },
+    {
+      "word": "a",
+      "start": 101.36,
+      "end": 101.56
+    },
+    {
+      "word": "pianist.",
+      "start": 101.56,
+      "end": 102.0
+    },
+    {
+      "word": "This",
+      "start": 102.52,
+      "end": 102.72
+    },
+    {
+      "word": "is",
+      "start": 102.72,
+      "end": 102.84
+    },
+    {
+      "word": "his",
+      "start": 102.84,
+      "end": 102.98
+    },
+    {
+      "word": "chance",
+      "start": 102.98,
+      "end": 103.24
+    },
+    {
+      "word": "to",
+      "start": 103.24,
+      "end": 103.42
+    },
+    {
+      "word": "join.",
+      "start": 103.42,
+      "end": 103.66
+    },
+    {
+      "word": "His",
+      "start": 104.28,
+      "end": 104.4
+    },
+    {
+      "word": "audition",
+      "start": 104.4,
+      "end": 104.7
+    },
+    {
+      "word": "begins",
+      "start": 104.7,
+      "end": 105.08
+    },
+    {
+      "word": "at",
+      "start": 105.08,
+      "end": 105.26
+    },
+    {
+      "word": "11.",
+      "start": 105.26,
+      "end": 105.5
+    },
+    {
+      "word": "Yours",
+      "start": 106.12,
+      "end": 106.38
+    },
+    {
+      "word": "begins",
+      "start": 106.38,
+      "end": 106.76
+    },
+    {
+      "word": "at",
+      "start": 106.76,
+      "end": 106.94
+    },
+    {
+      "word": "10",
+      "start": 106.94,
+      "end": 107.16
+    },
+    {
+      "word": ".30.",
+      "start": 107.16,
+      "end": 107.48
+    },
+    {
+      "word": "You",
+      "start": 108.1,
+      "end": 108.34
+    },
+    {
+      "word": "do",
+      "start": 108.34,
+      "end": 108.46
+    },
+    {
+      "word": "the",
+      "start": 108.46,
+      "end": 108.56
+    },
+    {
+      "word": "math.",
+      "start": 108.56,
+      "end": 108.82
+    },
+    {
+      "word": "If",
+      "start": 109.12,
+      "end": 109.2
+    },
+    {
+      "word": "you",
+      "start": 109.2,
+      "end": 109.3
+    },
+    {
+      "word": "borrow",
+      "start": 109.3,
+      "end": 109.52
+    },
+    {
+      "word": "at",
+      "start": 109.52,
+      "end": 109.7
+    },
+    {
+      "word": "10",
+      "start": 109.7,
+      "end": 109.92
+    },
+    {
+      "word": ".15,",
+      "start": 109.92,
+      "end": 110.22
+    },
+    {
+      "word": "he",
+      "start": 110.64,
+      "end": 110.82
+    },
+    {
+      "word": "loses",
+      "start": 110.82,
+      "end": 111.12
+    },
+    {
+      "word": "until",
+      "start": 111.12,
+      "end": 111.42
+    },
+    {
+      "word": "11",
+      "start": 111.42,
+      "end": 111.68
+    },
+    {
+      "word": ".15.",
+      "start": 111.68,
+      "end": 112.08
+    },
+    {
+      "word": "You",
+      "start": 112.08,
+      "end": 112.96
+    },
+    {
+      "word": "could",
+      "start": 112.96,
+      "end": 113.1
+    },
+    {
+      "word": "leave",
+      "start": 113.1,
+      "end": 113.26
+    },
+    {
+      "word": "him",
+      "start": 113.26,
+      "end": 113.38
+    },
+    {
+      "word": "alone.",
+      "start": 113.38,
+      "end": 113.68
+    },
+    {
+      "word": "But",
+      "start": 113.92,
+      "end": 114.14
+    },
+    {
+      "word": "you",
+      "start": 114.14,
+      "end": 114.28
+    },
+    {
+      "word": "look",
+      "start": 114.28,
+      "end": 114.44
+    },
+    {
+      "word": "at",
+      "start": 114.44,
+      "end": 114.56
+    },
+    {
+      "word": "the",
+      "start": 114.56,
+      "end": 114.64
+    },
+    {
+      "word": "award.",
+      "start": 114.64,
+      "end": 115.02
+    },
+    {
+      "word": "You",
+      "start": 115.36,
+      "end": 115.44
+    },
+    {
+      "word": "cannot",
+      "start": 115.44,
+      "end": 115.76
+    },
+    {
+      "word": "afford",
+      "start": 115.76,
+      "end": 116.16
+    },
+    {
+      "word": "the",
+      "start": 116.16,
+      "end": 116.4
+    },
+    {
+      "word": "lessons.",
+      "start": 116.4,
+      "end": 116.72
+    },
+    {
+      "word": "You",
+      "start": 117.22,
+      "end": 117.28
+    },
+    {
+      "word": "can",
+      "start": 117.28,
+      "end": 117.44
+    },
+    {
+      "word": "picture",
+      "start": 117.44,
+      "end": 117.68
+    },
+    {
+      "word": "the",
+      "start": 117.68,
+      "end": 117.86
+    },
+    {
+      "word": "new",
+      "start": 117.86,
+      "end": 118.02
+    },
+    {
+      "word": "practice",
+      "start": 118.02,
+      "end": 118.36
+    },
+    {
+      "word": "room.",
+      "start": 118.36,
+      "end": 118.7
+    },
+    {
+      "word": "A",
+      "start": 119.1,
+      "end": 119.2
+    },
+    {
+      "word": "real",
+      "start": 119.2,
+      "end": 119.54
+    },
+    {
+      "word": "teacher,",
+      "start": 119.54,
+      "end": 119.94
+    },
+    {
+      "word": "every",
+      "start": 120.38,
+      "end": 120.64
+    },
+    {
+      "word": "single",
+      "start": 120.64,
+      "end": 120.88
+    },
+    {
+      "word": "day.",
+      "start": 120.88,
+      "end": 121.2
+    },
+    {
+      "word": "Daniel",
+      "start": 122.04,
+      "end": 122.34
+    },
+    {
+      "word": "can",
+      "start": 122.34,
+      "end": 122.54
+    },
+    {
+      "word": "only",
+      "start": 122.54,
+      "end": 122.94
+    },
+    {
+      "word": "see",
+      "start": 122.94,
+      "end": 123.18
+    },
+    {
+      "word": "you",
+      "start": 123.18,
+      "end": 123.34
+    },
+    {
+      "word": "once",
+      "start": 123.34,
+      "end": 123.62
+    },
+    {
+      "word": "a",
+      "start": 123.62,
+      "end": 123.8
+    },
+    {
+      "word": "week.",
+      "start": 123.8,
+      "end": 124.0
+    },
+    {
+      "word": "Daniel",
+      "start": 124.56,
+      "end": 124.92
+    },
+    {
+      "word": "tells",
+      "start": 124.92,
+      "end": 125.2
+    },
+    {
+      "word": "you",
+      "start": 125.2,
+      "end": 125.38
+    },
+    {
+      "word": "to",
+      "start": 125.38,
+      "end": 125.46
+    },
+    {
+      "word": "trust",
+      "start": 125.46,
+      "end": 125.76
+    },
+    {
+      "word": "yourself.",
+      "start": 125.76,
+      "end": 126.22
+    },
+    {
+      "word": "Even",
+      "start": 126.68,
+      "end": 127.02
+    },
+    {
+      "word": "with",
+      "start": 127.02,
+      "end": 127.22
+    },
+    {
+      "word": "the",
+      "start": 127.22,
+      "end": 127.36
+    },
+    {
+      "word": "wrong",
+      "start": 127.36,
+      "end": 127.6
+    },
+    {
+      "word": "notes.",
+      "start": 127.6,
+      "end": 128.04
+    },
+    {
+      "word": "You",
+      "start": 128.38,
+      "end": 128.52
+    },
+    {
+      "word": "promise",
+      "start": 128.52,
+      "end": 128.9
+    },
+    {
+      "word": "you",
+      "start": 128.9,
+      "end": 129.1
+    },
+    {
+      "word": "will.",
+      "start": 129.1,
+      "end": 129.32
+    },
+    {
+      "word": "Then",
+      "start": 130.1,
+      "end": 130.44
+    },
+    {
+      "word": "you",
+      "start": 130.44,
+      "end": 130.66
+    },
+    {
+      "word": "walk",
+      "start": 130.66,
+      "end": 130.9
+    },
+    {
+      "word": "into",
+      "start": 130.9,
+      "end": 131.06
+    },
+    {
+      "word": "the",
+      "start": 131.06,
+      "end": 131.2
+    },
+    {
+      "word": "competition",
+      "start": 131.2,
+      "end": 131.52
+    },
+    {
+      "word": "hall.",
+      "start": 131.52,
+      "end": 131.98
+    },
+    {
+      "word": "The",
+      "start": 132.52,
+      "end": 132.64
+    },
+    {
+      "word": "other",
+      "start": 132.64,
+      "end": 132.86
+    },
+    {
+      "word": "students",
+      "start": 132.86,
+      "end": 133.24
+    },
+    {
+      "word": "sound",
+      "start": 133.24,
+      "end": 133.58
+    },
+    {
+      "word": "incredible.",
+      "start": 133.58,
+      "end": 134.08
+    },
+    {
+      "word": "You",
+      "start": 134.68,
+      "end": 134.9
+    },
+    {
+      "word": "open",
+      "start": 134.9,
+      "end": 135.16
+    },
+    {
+      "word": "the",
+      "start": 135.16,
+      "end": 135.34
+    },
+    {
+      "word": "app",
+      "start": 135.34,
+      "end": 135.54
+    },
+    {
+      "word": "again.",
+      "start": 135.54,
+      "end": 135.78
+    },
+    {
+      "word": "Daniel's",
+      "start": 136.22,
+      "end": 136.7
+    },
+    {
+      "word": "name",
+      "start": 136.7,
+      "end": 136.86
+    },
+    {
+      "word": "is",
+      "start": 136.86,
+      "end": 136.98
+    },
+    {
+      "word": "still",
+      "start": 136.98,
+      "end": 137.2
+    },
+    {
+      "word": "there.",
+      "start": 137.2,
+      "end": 137.48
+    },
+    {
+      "word": "It",
+      "start": 137.8,
+      "end": 137.92
+    },
+    {
+      "word": "is",
+      "start": 137.92,
+      "end": 138.06
+    },
+    {
+      "word": "1015.",
+      "start": 138.06,
+      "end": 138.74
+    },
+    {
+      "word": "You",
+      "start": 139.3,
+      "end": 139.46
+    },
+    {
+      "word": "know",
+      "start": 139.46,
+      "end": 139.56
+    },
+    {
+      "word": "exactly",
+      "start": 139.56,
+      "end": 139.96
+    },
+    {
+      "word": "what",
+      "start": 139.96,
+      "end": 140.2
+    },
+    {
+      "word": "this",
+      "start": 140.2,
+      "end": 140.36
+    },
+    {
+      "word": "means.",
+      "start": 140.36,
+      "end": 140.64
+    },
+    {
+      "word": "means.",
+      "start": 140.64,
+      "end": 140.78
+    },
+    {
+      "word": "You",
+      "start": 141.18,
+      "end": 141.32
+    },
+    {
+      "word": "borrow",
+      "start": 141.32,
+      "end": 141.6
+    },
+    {
+      "word": "anyway.",
+      "start": 141.6,
+      "end": 141.96
+    },
+    {
+      "word": "His",
+      "start": 142.62,
+      "end": 142.76
+    },
+    {
+      "word": "audition",
+      "start": 142.76,
+      "end": 143.12
+    },
+    {
+      "word": "time",
+      "start": 143.12,
+      "end": 143.42
+    },
+    {
+      "word": "flashes",
+      "start": 143.42,
+      "end": 143.94
+    },
+    {
+      "word": "beneath",
+      "start": 143.94,
+      "end": 144.26
+    },
+    {
+      "word": "his",
+      "start": 144.26,
+      "end": 144.5
+    },
+    {
+      "word": "name.",
+      "start": 144.5,
+      "end": 144.74
+    },
+    {
+      "word": "You",
+      "start": 145.14,
+      "end": 145.24
+    },
+    {
+      "word": "tell",
+      "start": 145.24,
+      "end": 145.46
+    },
+    {
+      "word": "yourself",
+      "start": 145.46,
+      "end": 145.86
+    },
+    {
+      "word": "you",
+      "start": 145.86,
+      "end": 146.32
+    },
+    {
+      "word": "will",
+      "start": 146.32,
+      "end": 146.44
+    },
+    {
+      "word": "make",
+      "start": 146.44,
+      "end": 146.68
+    },
+    {
+      "word": "it",
+      "start": 146.68,
+      "end": 146.82
+    },
+    {
+      "word": "up",
+      "start": 146.82,
+      "end": 146.96
+    },
+    {
+      "word": "to",
+      "start": 146.96,
+      "end": 147.1
+    },
+    {
+      "word": "him.",
+      "start": 147.1,
+      "end": 147.3
+    },
+    {
+      "word": "On",
+      "start": 147.96,
+      "end": 148.22
+    },
+    {
+      "word": "stage,",
+      "start": 148.22,
+      "end": 148.5
+    },
+    {
+      "word": "your",
+      "start": 148.88,
+      "end": 148.94
+    },
+    {
+      "word": "fingers",
+      "start": 148.94,
+      "end": 149.24
+    },
+    {
+      "word": "fly.",
+      "start": 149.24,
+      "end": 149.66
+    },
+    {
+      "word": "You",
+      "start": 150.26,
+      "end": 150.4
+    },
+    {
+      "word": "play",
+      "start": 150.4,
+      "end": 150.62
+    },
+    {
+      "word": "every",
+      "start": 150.62,
+      "end": 151.08
+    },
+    {
+      "word": "difficult",
+      "start": 151.08,
+      "end": 151.46
+    },
+    {
+      "word": "passage.",
+      "start": 151.46,
+      "end": 151.92
+    },
+    {
+      "word": "The",
+      "start": 152.62,
+      "end": 152.72
+    },
+    {
+      "word": "piece",
+      "start": 152.72,
+      "end": 152.96
+    },
+    {
+      "word": "no",
+      "start": 152.96,
+      "end": 153.2
+    },
+    {
+      "word": "longer",
+      "start": 153.2,
+      "end": 153.5
+    },
+    {
+      "word": "scares",
+      "start": 153.5,
+      "end": 153.84
+    },
+    {
+      "word": "you.",
+      "start": 153.84,
+      "end": 154.14
+    },
+    {
+      "word": "You",
+      "start": 154.6,
+      "end": 154.78
+    },
+    {
+      "word": "barely",
+      "start": 154.78,
+      "end": 155.14
+    },
+    {
+      "word": "need",
+      "start": 155.14,
+      "end": 155.4
+    },
+    {
+      "word": "to",
+      "start": 155.4,
+      "end": 155.56
+    },
+    {
+      "word": "look",
+      "start": 155.56,
+      "end": 155.68
+    },
+    {
+      "word": "down.",
+      "start": 155.68,
+      "end": 155.98
+    },
+    {
+      "word": "One",
+      "start": 156.76,
+      "end": 157.04
+    },
+    {
+      "word": "judge",
+      "start": 157.04,
+      "end": 157.3
+    },
+    {
+      "word": "lowers",
+      "start": 157.3,
+      "end": 157.74
+    },
+    {
+      "word": "her",
+      "start": 157.74,
+      "end": 157.94
+    },
+    {
+      "word": "pen.",
+      "start": 157.94,
+      "end": 158.18
+    },
+    {
+      "word": "Another",
+      "start": 158.78,
+      "end": 159.08
+    },
+    {
+      "word": "begins",
+      "start": 159.08,
+      "end": 159.5
+    },
+    {
+      "word": "to",
+      "start": 159.5,
+      "end": 159.68
+    },
+    {
+      "word": "smile.",
+      "start": 159.68,
+      "end": 160.0
+    },
+    {
+      "word": "The",
+      "start": 160.92,
+      "end": 161.06
+    },
+    {
+      "word": "final",
+      "start": 161.06,
+      "end": 161.38
+    },
+    {
+      "word": "chord",
+      "start": 161.38,
+      "end": 161.72
+    },
+    {
+      "word": "rings",
+      "start": 161.72,
+      "end": 162.04
+    },
+    {
+      "word": "out.",
+      "start": 162.04,
+      "end": 162.32
+    },
+    {
+      "word": "Everyone",
+      "start": 163.1,
+      "end": 163.46
+    },
+    {
+      "word": "rises",
+      "start": 163.46,
+      "end": 163.94
+    },
+    {
+      "word": "to",
+      "start": 163.94,
+      "end": 164.2
+    },
+    {
+      "word": "applaud.",
+      "start": 164.2,
+      "end": 164.56
+    },
+    {
+      "word": "You",
+      "start": 165.34,
+      "end": 165.56
+    },
+    {
+      "word": "advance",
+      "start": 165.56,
+      "end": 165.86
+    },
+    {
+      "word": "to",
+      "start": 165.86,
+      "end": 166.12
+    },
+    {
+      "word": "the",
+      "start": 166.12,
+      "end": 166.22
+    },
+    {
+      "word": "final.",
+      "start": 166.22,
+      "end": 166.52
+    },
+    {
+      "word": "Your",
+      "start": 167.12,
+      "end": 167.28
+    },
+    {
+      "word": "Your",
+      "start": 167.28,
+      "end": 167.28
+    },
+    {
+      "word": "name",
+      "start": 167.28,
+      "end": 167.48
+    },
+    {
+      "word": "is",
+      "start": 167.48,
+      "end": 167.62
+    },
+    {
+      "word": "at",
+      "start": 167.62,
+      "end": 167.74
+    },
+    {
+      "word": "the",
+      "start": 167.74,
+      "end": 167.82
+    },
+    {
+      "word": "top.",
+      "start": 167.82,
+      "end": 168.12
+    },
+    {
+      "word": "You",
+      "start": 168.6,
+      "end": 168.78
+    },
+    {
+      "word": "feel",
+      "start": 168.78,
+      "end": 169.0
+    },
+    {
+      "word": "taller",
+      "start": 169.0,
+      "end": 169.38
+    },
+    {
+      "word": "than",
+      "start": 169.38,
+      "end": 169.6
+    },
+    {
+      "word": "everyone.",
+      "start": 169.6,
+      "end": 170.06
+    },
+    {
+      "word": "Then",
+      "start": 170.86,
+      "end": 171.3
+    },
+    {
+      "word": "a",
+      "start": 171.3,
+      "end": 171.56
+    },
+    {
+      "word": "message",
+      "start": 171.56,
+      "end": 171.82
+    },
+    {
+      "word": "appears.",
+      "start": 171.82,
+      "end": 172.2
+    },
+    {
+      "word": "It",
+      "start": 173.04,
+      "end": 173.12
+    },
+    {
+      "word": "is",
+      "start": 173.12,
+      "end": 173.24
+    },
+    {
+      "word": "from",
+      "start": 173.24,
+      "end": 173.44
+    },
+    {
+      "word": "Daniel.",
+      "start": 173.44,
+      "end": 173.82
+    },
+    {
+      "word": "Something",
+      "start": 174.6,
+      "end": 174.88
+    },
+    {
+      "word": "is",
+      "start": 174.88,
+      "end": 175.1
+    },
+    {
+      "word": "wrong",
+      "start": 175.1,
+      "end": 175.34
+    },
+    {
+      "word": "with",
+      "start": 175.34,
+      "end": 175.52
+    },
+    {
+      "word": "my",
+      "start": 175.52,
+      "end": 175.7
+    },
+    {
+      "word": "hands.",
+      "start": 175.7,
+      "end": 176.08
+    },
+    {
+      "word": "You",
+      "start": 176.78,
+      "end": 176.92
+    },
+    {
+      "word": "stop",
+      "start": 176.92,
+      "end": 177.24
+    },
+    {
+      "word": "smiling.",
+      "start": 177.24,
+      "end": 177.72
+    },
+    {
+      "word": "It",
+      "start": 178.2,
+      "end": 178.3
+    },
+    {
+      "word": "is",
+      "start": 178.3,
+      "end": 178.4
+    },
+    {
+      "word": "eleven",
+      "start": 178.4,
+      "end": 178.7
+    },
+    {
+      "word": "o",
+      "start": 178.7,
+      "end": 178.84
+    },
+    {
+      "word": "'clock.",
+      "start": 178.84,
+      "end": 179.12
+    },
+    {
+      "word": "Daniel",
+      "start": 179.86,
+      "end": 180.24
+    },
+    {
+      "word": "sits",
+      "start": 180.24,
+      "end": 180.56
+    },
+    {
+      "word": "before",
+      "start": 180.56,
+      "end": 180.82
+    },
+    {
+      "word": "the",
+      "start": 180.82,
+      "end": 181.0
+    },
+    {
+      "word": "panel.",
+      "start": 181.0,
+      "end": 181.28
+    },
+    {
+      "word": "He",
+      "start": 181.7,
+      "end": 181.78
+    },
+    {
+      "word": "lifts",
+      "start": 181.78,
+      "end": 182.0
+    },
+    {
+      "word": "his",
+      "start": 182.0,
+      "end": 182.18
+    },
+    {
+      "word": "fingers.",
+      "start": 182.18,
+      "end": 182.48
+    },
+    {
+      "word": "Nothing",
+      "start": 183.04,
+      "end": 183.36
+    },
+    {
+      "word": "feels",
+      "start": 183.36,
+      "end": 183.66
+    },
+    {
+      "word": "familiar.",
+      "start": 183.66,
+      "end": 184.1
+    },
+    {
+      "word": "He",
+      "start": 184.48,
+      "end": 184.56
+    },
+    {
+      "word": "misses",
+      "start": 184.56,
+      "end": 184.9
+    },
+    {
+      "word": "the",
+      "start": 184.9,
+      "end": 185.12
+    },
+    {
+      "word": "opening",
+      "start": 185.12,
+      "end": 185.46
+    },
+    {
+      "word": "note.",
+      "start": 185.46,
+      "end": 185.78
+    },
+    {
+      "word": "The",
+      "start": 186.4,
+      "end": 186.5
+    },
+    {
+      "word": "judges",
+      "start": 186.5,
+      "end": 186.74
+    },
+    {
+      "word": "glance",
+      "start": 186.74,
+      "end": 187.1
+    },
+    {
+      "word": "at",
+      "start": 187.1,
+      "end": 187.3
+    },
+    {
+      "word": "each",
+      "start": 187.3,
+      "end": 187.46
+    },
+    {
+      "word": "other.",
+      "start": 187.46,
+      "end": 187.62
+    },
+    {
+      "word": "He",
+      "start": 188.18,
+      "end": 188.3
+    },
+    {
+      "word": "starts",
+      "start": 188.3,
+      "end": 188.54
+    },
+    {
+      "word": "again.",
+      "start": 188.54,
+      "end": 188.88
+    },
+    {
+      "word": "His",
+      "start": 189.3,
+      "end": 189.4
+    },
+    {
+      "word": "hands",
+      "start": 189.4,
+      "end": 189.68
+    },
+    {
+      "word": "stumble",
+      "start": 189.68,
+      "end": 190.0
+    },
+    {
+      "word": "over",
+      "start": 190.0,
+      "end": 190.32
+    },
+    {
+      "word": "each",
+      "start": 190.32,
+      "end": 190.54
+    },
+    {
+      "word": "other.",
+      "start": 190.54,
+      "end": 190.72
+    },
+    {
+      "word": "He",
+      "start": 191.28,
+      "end": 191.44
+    },
+    {
+      "word": "has",
+      "start": 191.44,
+      "end": 191.54
+    },
+    {
+      "word": "played",
+      "start": 191.54,
+      "end": 191.8
+    },
+    {
+      "word": "this",
+      "start": 191.8,
+      "end": 192.02
+    },
+    {
+      "word": "piece",
+      "start": 192.02,
+      "end": 192.26
+    },
+    {
+      "word": "for",
+      "start": 192.26,
+      "end": 192.46
+    },
+    {
+      "word": "years.",
+      "start": 192.46,
+      "end": 192.84
+    },
+    {
+      "word": "The",
+      "start": 193.32,
+      "end": 193.54
+    },
+    {
+      "word": "panel",
+      "start": 193.54,
+      "end": 193.84
+    },
+    {
+      "word": "ends",
+      "start": 193.84,
+      "end": 194.12
+    },
+    {
+      "word": "the",
+      "start": 194.12,
+      "end": 194.26
+    },
+    {
+      "word": "audition.",
+      "start": 194.26,
+      "end": 194.62
+    },
+    {
+      "word": "His",
+      "start": 194.62,
+      "end": 195.18
+    },
+    {
+      "word": "application",
+      "start": 195.18,
+      "end": 195.64
+    },
+    {
+      "word": "is",
+      "start": 195.64,
+      "end": 196.02
+    },
+    {
+      "word": "marked",
+      "start": 196.02,
+      "end": 196.36
+    },
+    {
+      "word": "incomplete.",
+      "start": 196.36,
+      "end": 197.0
+    },
+    {
+      "word": "Daniel",
+      "start": 197.78,
+      "end": 198.14
+    },
+    {
+      "word": "asks",
+      "start": 198.14,
+      "end": 198.56
+    },
+    {
+      "word": "for",
+      "start": 198.56,
+      "end": 198.8
+    },
+    {
+      "word": "just",
+      "start": 198.8,
+      "end": 199.04
+    },
+    {
+      "word": "five",
+      "start": 199.04,
+      "end": 199.4
+    },
+    {
+      "word": "more",
+      "start": 199.4,
+      "end": 199.64
+    },
+    {
+      "word": "minutes.",
+      "start": 199.64,
+      "end": 199.92
+    },
+    {
+      "word": "The",
+      "start": 200.5,
+      "end": 200.64
+    },
+    {
+      "word": "next",
+      "start": 200.64,
+      "end": 200.88
+    },
+    {
+      "word": "candidate",
+      "start": 200.88,
+      "end": 201.3
+    },
+    {
+      "word": "is",
+      "start": 201.3,
+      "end": 201.58
+    },
+    {
+      "word": "already",
+      "start": 201.58,
+      "end": 201.98
+    },
+    {
+      "word": "waiting.",
+      "start": 201.98,
+      "end": 202.26
+    },
+    {
+      "word": "Daniel",
+      "start": 202.82,
+      "end": 203.26
+    },
+    {
+      "word": "closes",
+      "start": 203.26,
+      "end": 203.72
+    },
+    {
+      "word": "his",
+      "start": 203.72,
+      "end": 203.94
+    },
+    {
+      "word": "music",
+      "start": 203.94,
+      "end": 204.24
+    },
+    {
+      "word": "and",
+      "start": 204.24,
+      "end": 204.42
+    },
+    {
+      "word": "stands.",
+      "start": 204.42,
+      "end": 204.68
+    },
+    {
+      "word": "He",
+      "start": 205.4,
+      "end": 205.52
+    },
+    {
+      "word": "walks",
+      "start": 205.52,
+      "end": 205.74
+    },
+    {
+      "word": "past",
+      "start": 205.74,
+      "end": 206.1
+    },
+    {
+      "word": "the",
+      "start": 206.1,
+      "end": 206.32
+    },
+    {
+      "word": "next",
+      "start": 206.32,
+      "end": 206.5
+    },
+    {
+      "word": "musician.",
+      "start": 206.5,
+      "end": 206.92
+    },
+    {
+      "word": "You",
+      "start": 207.56,
+      "end": 207.74
+    },
+    {
+      "word": "read",
+      "start": 207.74,
+      "end": 207.92
+    },
+    {
+      "word": "his",
+      "start": 207.92,
+      "end": 208.06
+    },
+    {
+      "word": "message",
+      "start": 208.06,
+      "end": 208.34
+    },
+    {
+      "word": "backstage.",
+      "start": 208.34,
+      "end": 208.7
+    },
+    {
+      "word": "The",
+      "start": 209.34,
+      "end": 209.46
+    },
+    {
+      "word": "timer",
+      "start": 209.46,
+      "end": 209.76
+    },
+    {
+      "word": "still",
+      "start": 209.76,
+      "end": 210.08
+    },
+    {
+      "word": "has",
+      "start": 210.08,
+      "end": 210.34
+    },
+    {
+      "word": "13",
+      "start": 210.34,
+      "end": 210.74
+    },
+    {
+      "word": "minutes.",
+      "start": 210.74,
+      "end": 211.08
+    },
+    {
+      "word": "You",
+      "start": 211.76,
+      "end": 211.96
+    },
+    {
+      "word": "search",
+      "start": 211.96,
+      "end": 212.22
+    },
+    {
+      "word": "for",
+      "start": 212.22,
+      "end": 212.42
+    },
+    {
+      "word": "a",
+      "start": 212.42,
+      "end": 212.54
+    },
+    {
+      "word": "stop",
+      "start": 212.54,
+      "end": 212.74
+    },
+    {
+      "word": "button.",
+      "start": 212.74,
+      "end": 213.12
+    },
+    {
+      "word": "There",
+      "start": 213.52,
+      "end": 213.66
+    },
+    {
+      "word": "is",
+      "start": 213.66,
+      "end": 213.78
+    },
+    {
+      "word": "no",
+      "start": 213.78,
+      "end": 214.04
+    },
+    {
+      "word": "way",
+      "start": 214.04,
+      "end": 214.26
+    },
+    {
+      "word": "out.",
+      "start": 214.26,
+      "end": 214.48
+    },
+    {
+      "word": "You",
+      "start": 215.04,
+      "end": 215.14
+    },
+    {
+      "word": "wait",
+      "start": 215.14,
+      "end": 215.42
+    },
+    {
+      "word": "for",
+      "start": 215.42,
+      "end": 215.62
+    },
+    {
+      "word": "every",
+      "start": 215.62,
+      "end": 216.0
+    },
+    {
+      "word": "minute.",
+      "start": 216.0,
+      "end": 216.32
+    },
+    {
+      "word": "At",
+      "start": 217.16,
+      "end": 217.3
+    },
+    {
+      "word": "11",
+      "start": 217.3,
+      "end": 217.54
+    },
+    {
+      "word": ".15,",
+      "start": 217.54,
+      "end": 217.98
+    },
+    {
+      "word": "the",
+      "start": 218.56,
+      "end": 218.7
+    },
+    {
+      "word": "gift",
+      "start": 218.7,
+      "end": 218.96
+    },
+    {
+      "word": "leaves",
+      "start": 218.96,
+      "end": 219.3
+    },
+    {
+      "word": "you.",
+      "start": 219.3,
+      "end": 219.52
+    },
+    {
+      "word": "Your",
+      "start": 220.18,
+      "end": 220.32
+    },
+    {
+      "word": "hands",
+      "start": 220.32,
+      "end": 220.66
+    },
+    {
+      "word": "feel",
+      "start": 220.66,
+      "end": 220.88
+    },
+    {
+      "word": "ordinary",
+      "start": 220.88,
+      "end": 221.34
+    },
+    {
+      "word": "again.",
+      "start": 221.34,
+      "end": 221.82
+    },
+    {
+      "word": "Daniel",
+      "start": 222.56,
+      "end": 222.94
+    },
+    {
+      "word": "sends",
+      "start": 222.94,
+      "end": 223.28
+    },
+    {
+      "word": "another",
+      "start": 223.28,
+      "end": 223.54
+    },
+    {
+      "word": "message.",
+      "start": 223.54,
+      "end": 223.94
+    },
+    {
+      "word": "My",
+      "start": 223.94,
+      "end": 224.82
+    },
+    {
+      "word": "hands",
+      "start": 224.82,
+      "end": 225.14
+    },
+    {
+      "word": "work",
+      "start": 225.14,
+      "end": 225.38
+    },
+    {
+      "word": "now.",
+      "start": 225.38,
+      "end": 225.7
+    },
+    {
+      "word": "Too",
+      "start": 226.06,
+      "end": 226.32
+    },
+    {
+      "word": "late.",
+      "start": 226.32,
+      "end": 226.58
+    },
+    {
+      "word": "You",
+      "start": 227.32,
+      "end": 227.48
+    },
+    {
+      "word": "hide",
+      "start": 227.48,
+      "end": 227.78
+    },
+    {
+      "word": "the",
+      "start": 227.78,
+      "end": 227.98
+    },
+    {
+      "word": "finalist",
+      "start": 227.98,
+      "end": 228.42
+    },
+    {
+      "word": "envelope.",
+      "start": 228.42,
+      "end": 228.78
+    },
+    {
+      "word": "Just",
+      "start": 229.36,
+      "end": 229.64
+    },
+    {
+      "word": "minutes",
+      "start": 229.64,
+      "end": 229.88
+    },
+    {
+      "word": "ago,",
+      "start": 229.88,
+      "end": 230.22
+    },
+    {
+      "word": "it",
+      "start": 230.56,
+      "end": 230.72
+    },
+    {
+      "word": "felt",
+      "start": 230.72,
+      "end": 230.98
+    },
+    {
+      "word": "like",
+      "start": 230.98,
+      "end": 231.2
+    },
+    {
+      "word": "a",
+      "start": 231.2,
+      "end": 231.3
+    },
+    {
+      "word": "prize.",
+      "start": 231.3,
+      "end": 231.62
+    },
+    {
+      "word": "Now",
+      "start": 232.36,
+      "end": 232.56
+    },
+    {
+      "word": "you",
+      "start": 232.56,
+      "end": 232.72
+    },
+    {
+      "word": "cannot",
+      "start": 232.72,
+      "end": 232.96
+    },
+    {
+      "word": "look",
+      "start": 232.96,
+      "end": 233.24
+    },
+    {
+      "word": "at",
+      "start": 233.24,
+      "end": 233.4
+    },
+    {
+      "word": "it.",
+      "start": 233.4,
+      "end": 233.58
+    },
+    {
+      "word": "That",
+      "start": 234.24,
+      "end": 234.42
+    },
+    {
+      "word": "evening,",
+      "start": 234.42,
+      "end": 234.7
+    },
+    {
+      "word": "you",
+      "start": 235.1,
+      "end": 235.18
+    },
+    {
+      "word": "return",
+      "start": 235.18,
+      "end": 235.48
+    },
+    {
+      "word": "to",
+      "start": 235.48,
+      "end": 235.66
+    },
+    {
+      "word": "his",
+      "start": 235.66,
+      "end": 235.8
+    },
+    {
+      "word": "studio.",
+      "start": 235.8,
+      "end": 236.16
+    },
+    {
+      "word": "The",
+      "start": 236.76,
+      "end": 236.88
+    },
+    {
+      "word": "blue",
+      "start": 236.88,
+      "end": 237.1
+    },
+    {
+      "word": "folder",
+      "start": 237.1,
+      "end": 237.46
+    },
+    {
+      "word": "lies",
+      "start": 237.46,
+      "end": 237.78
+    },
+    {
+      "word": "unopened.",
+      "start": 237.78,
+      "end": 238.36
+    },
+    {
+      "word": "You",
+      "start": 238.92,
+      "end": 239.06
+    },
+    {
+      "word": "put",
+      "start": 239.06,
+      "end": 239.22
+    },
+    {
+      "word": "your",
+      "start": 239.22,
+      "end": 239.34
+    },
+    {
+      "word": "phone",
+      "start": 239.34,
+      "end": 239.56
+    },
+    {
+      "word": "on",
+      "start": 239.56,
+      "end": 239.7
+    },
+    {
+      "word": "the",
+      "start": 239.7,
+      "end": 239.8
+    },
+    {
+      "word": "table.",
+      "start": 239.8,
+      "end": 240.06
+    },
+    {
+      "word": "You",
+      "start": 240.42,
+      "end": 240.54
+    },
+    {
+      "word": "could",
+      "start": 240.54,
+      "end": 240.66
+    },
+    {
+      "word": "invent",
+      "start": 240.66,
+      "end": 240.96
+    },
+    {
+      "word": "an",
+      "start": 240.96,
+      "end": 241.12
+    },
+    {
+      "word": "excuse.",
+      "start": 241.12,
+      "end": 241.54
+    },
+    {
+      "word": "Instead,",
+      "start": 241.94,
+      "end": 242.42
+    },
+    {
+      "word": "you",
+      "start": 242.42,
+      "end": 242.76
+    },
+    {
+      "word": "tell",
+      "start": 242.76,
+      "end": 243.02
+    },
+    {
+      "word": "him",
+      "start": 243.02,
+      "end": 243.24
+    },
+    {
+      "word": "everything.",
+      "start": 243.24,
+      "end": 243.76
+    },
+    {
+      "word": "You",
+      "start": 244.34,
+      "end": 244.58
+    },
+    {
+      "word": "show",
+      "start": 244.58,
+      "end": 244.82
+    },
+    {
+      "word": "him",
+      "start": 244.82,
+      "end": 245.04
+    },
+    {
+      "word": "the",
+      "start": 245.04,
+      "end": 245.18
+    },
+    {
+      "word": "1015",
+      "start": 245.18,
+      "end": 245.78
+    },
+    {
+      "word": "stamp.",
+      "start": 245.78,
+      "end": 246.28
+    },
+    {
+      "word": "He",
+      "start": 246.92,
+      "end": 247.14
+    },
+    {
+      "word": "does",
+      "start": 247.14,
+      "end": 247.28
+    },
+    {
+      "word": "not",
+      "start": 247.28,
+      "end": 247.48
+    },
+    {
+      "word": "raise",
+      "start": 247.48,
+      "end": 247.76
+    },
+    {
+      "word": "his",
+      "start": 247.76,
+      "end": 247.92
+    },
+    {
+      "word": "voice.",
+      "start": 247.92,
+      "end": 248.18
+    },
+    {
+      "word": "He",
+      "start": 248.5,
+      "end": 248.7
+    },
+    {
+      "word": "just",
+      "start": 248.7,
+      "end": 248.94
+    },
+    {
+      "word": "looks",
+      "start": 248.94,
+      "end": 249.22
+    },
+    {
+      "word": "at",
+      "start": 249.22,
+      "end": 249.42
+    },
+    {
+      "word": "his",
+      "start": 249.42,
+      "end": 249.54
+    },
+    {
+      "word": "hands.",
+      "start": 249.54,
+      "end": 249.88
+    },
+    {
+      "word": "“You",
+      "start": 250.5,
+      "end": 250.84
+    },
+    {
+      "word": "knew",
+      "start": 250.84,
+      "end": 250.98
+    },
+    {
+      "word": "the",
+      "start": 250.98,
+      "end": 251.12
+    },
+    {
+      "word": "time,”",
+      "start": 251.12,
+      "end": 251.44
+    },
+    {
+      "word": "he",
+      "start": 251.56,
+      "end": 251.64
+    },
+    {
+      "word": "says.",
+      "start": 251.64,
+      "end": 251.88
+    },
+    {
+      "word": "You",
+      "start": 252.46,
+      "end": 252.62
+    },
+    {
+      "word": "nod.",
+      "start": 252.62,
+      "end": 252.92
+    },
+    {
+      "word": "God,",
+      "start": 252.92,
+      "end": 253.0
+    },
+    {
+      "word": "You",
+      "start": 253.32,
+      "end": 253.46
+    },
+    {
+      "word": "cannot",
+      "start": 253.46,
+      "end": 253.8
+    },
+    {
+      "word": "give",
+      "start": 253.8,
+      "end": 254.1
+    },
+    {
+      "word": "him",
+      "start": 254.1,
+      "end": 254.22
+    },
+    {
+      "word": "the",
+      "start": 254.22,
+      "end": 254.34
+    },
+    {
+      "word": "job",
+      "start": 254.34,
+      "end": 254.56
+    },
+    {
+      "word": "back.",
+      "start": 254.56,
+      "end": 254.82
+    },
+    {
+      "word": "You",
+      "start": 255.42,
+      "end": 255.62
+    },
+    {
+      "word": "cannot",
+      "start": 255.62,
+      "end": 255.86
+    },
+    {
+      "word": "promise",
+      "start": 255.86,
+      "end": 256.36
+    },
+    {
+      "word": "he",
+      "start": 256.36,
+      "end": 256.62
+    },
+    {
+      "word": "will",
+      "start": 256.62,
+      "end": 256.76
+    },
+    {
+      "word": "forgive",
+      "start": 256.76,
+      "end": 257.14
+    },
+    {
+      "word": "you.",
+      "start": 257.14,
+      "end": 257.44
+    },
+    {
+      "word": "He",
+      "start": 258.2,
+      "end": 258.34
+    },
+    {
+      "word": "folds",
+      "start": 258.34,
+      "end": 258.64
+    },
+    {
+      "word": "the",
+      "start": 258.64,
+      "end": 258.88
+    },
+    {
+      "word": "blue",
+      "start": 258.88,
+      "end": 259.06
+    },
+    {
+      "word": "folder",
+      "start": 259.06,
+      "end": 259.4
+    },
+    {
+      "word": "shut.",
+      "start": 259.4,
+      "end": 259.7
+    },
+    {
+      "word": "“Tomorrow,”",
+      "start": 260.48,
+      "end": 260.96
+    },
+    {
+      "word": "he",
+      "start": 261.14,
+      "end": 261.26
+    },
+    {
+      "word": "says,",
+      "start": 261.26,
+      "end": 261.5
+    },
+    {
+      "word": "“you",
+      "start": 262.22,
+      "end": 262.36
+    },
+    {
+      "word": "play",
+      "start": 262.36,
+      "end": 262.6
+    },
+    {
+      "word": "alone.”",
+      "start": 262.6,
+      "end": 262.96
+    },
+    {
+      "word": "You",
+      "start": 263.78,
+      "end": 264.0
+    },
+    {
+      "word": "stand",
+      "start": 264.0,
+      "end": 264.26
+    },
+    {
+      "word": "at",
+      "start": 264.26,
+      "end": 264.44
+    },
+    {
+      "word": "the",
+      "start": 264.44,
+      "end": 264.52
+    },
+    {
+      "word": "door.",
+      "start": 264.52,
+      "end": 264.74
+    },
+    {
+      "word": "The",
+      "start": 265.48,
+      "end": 265.62
+    },
+    {
+      "word": "scholarship",
+      "start": 265.62,
+      "end": 266.02
+    },
+    {
+      "word": "still",
+      "start": 266.02,
+      "end": 266.38
+    },
+    {
+      "word": "needs",
+      "start": 266.38,
+      "end": 266.58
+    },
+    {
+      "word": "a",
+      "start": 266.58,
+      "end": 266.72
+    },
+    {
+      "word": "winner.",
+      "start": 266.72,
+      "end": 266.9
+    },
+    {
+      "word": "The",
+      "start": 267.62,
+      "end": 267.82
+    },
+    {
+      "word": "app",
+      "start": 267.82,
+      "end": 268.14
+    },
+    {
+      "word": "resets",
+      "start": 268.14,
+      "end": 268.56
+    },
+    {
+      "word": "at",
+      "start": 268.56,
+      "end": 268.74
+    },
+    {
+      "word": "midnight.",
+      "start": 268.74,
+      "end": 269.04
+    },
+    {
+      "word": "And",
+      "start": 269.5,
+      "end": 270.06
+    },
+    {
+      "word": "you",
+      "start": 270.06,
+      "end": 270.18
+    },
+    {
+      "word": "know",
+      "start": 270.18,
+      "end": 270.32
+    },
+    {
+      "word": "another",
+      "start": 270.32,
+      "end": 270.66
+    },
+    {
+      "word": "brilliant",
+      "start": 270.66,
+      "end": 271.0
+    },
+    {
+      "word": "pianist.",
+      "start": 271.0,
+      "end": 271.56
+    },
+    {
+      "word": "The",
+      "start": 271.9,
+      "end": 271.98
+    },
+    {
+      "word": "final",
+      "start": 271.98,
+      "end": 272.3
+    },
+    {
+      "word": "arrives",
+      "start": 272.3,
+      "end": 272.8
+    },
+    {
+      "word": "the",
+      "start": 272.8,
+      "end": 272.96
+    },
+    {
+      "word": "next",
+      "start": 272.96,
+      "end": 273.12
+    },
+    {
+      "word": "afternoon.",
+      "start": 273.12,
+      "end": 273.58
+    },
+    {
+      "word": "You",
+      "start": 274.06,
+      "end": 274.24
+    },
+    {
+      "word": "are",
+      "start": 274.24,
+      "end": 274.32
+    },
+    {
+      "word": "contestant",
+      "start": 274.32,
+      "end": 275.0
+    },
+    {
+      "word": "17.",
+      "start": 275.4,
+      "end": 275.88
+    },
+    {
+      "word": "The",
+      "start": 276.84,
+      "end": 277.1
+    },
+    {
+      "word": "empty",
+      "start": 277.1,
+      "end": 277.36
+    },
+    {
+      "word": "chair",
+      "start": 277.36,
+      "end": 277.7
+    },
+    {
+      "word": "beside",
+      "start": 277.7,
+      "end": 277.94
+    },
+    {
+      "word": "the",
+      "start": 277.94,
+      "end": 278.2
+    },
+    {
+      "word": "stage",
+      "start": 278.2,
+      "end": 278.54
+    },
+    {
+      "word": "bothers",
+      "start": 278.54,
+      "end": 278.86
+    },
+    {
+      "word": "you.",
+      "start": 278.86,
+      "end": 279.16
+    },
+    {
+      "word": "You",
+      "start": 279.8,
+      "end": 279.96
+    },
+    {
+      "word": "open",
+      "start": 279.96,
+      "end": 280.26
+    },
+    {
+      "word": "the",
+      "start": 280.26,
+      "end": 280.42
+    },
+    {
+      "word": "app",
+      "start": 280.42,
+      "end": 280.7
+    },
+    {
+      "word": "one",
+      "start": 280.7,
+      "end": 280.94
+    },
+    {
+      "word": "last",
+      "start": 280.94,
+      "end": 281.26
+    },
+    {
+      "word": "time.",
+      "start": 281.26,
+      "end": 281.6
+    },
+    {
+      "word": "A",
+      "start": 281.6,
+      "end": 282.22
+    },
+    {
+      "word": "different",
+      "start": 282.22,
+      "end": 282.52
+    },
+    {
+      "word": "pianist",
+      "start": 282.52,
+      "end": 283.06
+    },
+    {
+      "word": "appears",
+      "start": 283.06,
+      "end": 283.34
+    },
+    {
+      "word": "on",
+      "start": 283.34,
+      "end": 283.6
+    },
+    {
+      "word": "your",
+      "start": 283.6,
+      "end": 283.72
+    },
+    {
+      "word": "screen.",
+      "start": 283.72,
+      "end": 284.06
+    },
+    {
+      "word": "You",
+      "start": 284.76,
+      "end": 284.86
+    },
+    {
+      "word": "could",
+      "start": 284.86,
+      "end": 285.0
+    },
+    {
+      "word": "take",
+      "start": 285.0,
+      "end": 285.18
+    },
+    {
+      "word": "her",
+      "start": 285.18,
+      "end": 285.36
+    },
+    {
+      "word": "hour",
+      "start": 285.36,
+      "end": 285.66
+    },
+    {
+      "word": "instead.",
+      "start": 285.66,
+      "end": 286.04
+    },
+    {
+      "word": "Maybe",
+      "start": 286.72,
+      "end": 286.96
+    },
+    {
+      "word": "she",
+      "start": 286.96,
+      "end": 287.18
+    },
+    {
+      "word": "has",
+      "start": 287.18,
+      "end": 287.34
+    },
+    {
+      "word": "nothing",
+      "start": 287.34,
+      "end": 287.64
+    },
+    {
+      "word": "to",
+      "start": 287.64,
+      "end": 287.86
+    },
+    {
+      "word": "lose.",
+      "start": 287.86,
+      "end": 288.1
+    },
+    {
+      "word": "Maybe",
+      "start": 288.66,
+      "end": 288.92
+    },
+    {
+      "word": "she",
+      "start": 288.92,
+      "end": 289.16
+    },
+    {
+      "word": "does.",
+      "start": 289.16,
+      "end": 289.4
+    },
+    {
+      "word": "Your",
+      "start": 290.08,
+      "end": 290.22
+    },
+    {
+      "word": "thumb",
+      "start": 290.22,
+      "end": 290.52
+    },
+    {
+      "word": "hovers",
+      "start": 290.52,
+      "end": 290.96
+    },
+    {
+      "word": "over",
+      "start": 290.96,
+      "end": 291.2
+    },
+    {
+      "word": "the",
+      "start": 291.2,
+      "end": 291.32
+    },
+    {
+      "word": "button.",
+      "start": 291.32,
+      "end": 291.58
+    },
+    {
+      "word": "Then",
+      "start": 292.4,
+      "end": 292.66
+    },
+    {
+      "word": "the",
+      "start": 292.66,
+      "end": 292.82
+    },
+    {
+      "word": "announcer",
+      "start": 292.82,
+      "end": 293.1
+    },
+    {
+      "word": "calls",
+      "start": 293.1,
+      "end": 293.5
+    },
+    {
+      "word": "your",
+      "start": 293.5,
+      "end": 293.66
+    },
+    {
+      "word": "number.",
+      "start": 293.66,
+      "end": 293.94
+    },
+    {
+      "word": "You",
+      "start": 294.68,
+      "end": 294.82
+    },
+    {
+      "word": "press",
+      "start": 294.82,
+      "end": 295.04
+    },
+    {
+      "word": "the",
+      "start": 295.04,
+      "end": 295.26
+    },
+    {
+      "word": "small",
+      "start": 295.26,
+      "end": 295.62
+    },
+    {
+      "word": "close",
+      "start": 295.62,
+      "end": 295.94
+    },
+    {
+      "word": "icon.",
+      "start": 295.94,
+      "end": 296.44
+    },
+    {
+      "word": "You",
+      "start": 296.94,
+      "end": 297.16
+    },
+    {
+      "word": "walk",
+      "start": 297.16,
+      "end": 297.42
+    },
+    {
+      "word": "out",
+      "start": 297.42,
+      "end": 297.64
+    },
+    {
+      "word": "with",
+      "start": 297.64,
+      "end": 297.82
+    },
+    {
+      "word": "your",
+      "start": 297.82,
+      "end": 297.96
+    },
+    {
+      "word": "own",
+      "start": 297.96,
+      "end": 298.12
+    },
+    {
+      "word": "hands.",
+      "start": 298.12,
+      "end": 298.46
+    },
+    {
+      "word": "The",
+      "start": 299.1,
+      "end": 299.24
+    },
+    {
+      "word": "judges",
+      "start": 299.24,
+      "end": 299.5
+    },
+    {
+      "word": "open",
+      "start": 299.5,
+      "end": 299.84
+    },
+    {
+      "word": "their",
+      "start": 299.84,
+      "end": 300.0
+    },
+    {
+      "word": "scorecards.",
+      "start": 300.0,
+      "end": 300.62
+    },
+    {
+      "word": "Without",
+      "start": 301.28,
+      "end": 301.52
+    },
+    {
+      "word": "the",
+      "start": 301.52,
+      "end": 301.72
+    },
+    {
+      "word": "app,",
+      "start": 301.72,
+      "end": 302.0
+    },
+    {
+      "word": "your",
+      "start": 302.36,
+      "end": 302.44
+    },
+    {
+      "word": "wrists",
+      "start": 302.44,
+      "end": 302.8
+    },
+    {
+      "word": "feel",
+      "start": 302.8,
+      "end": 303.16
+    },
+    {
+      "word": "stiff.",
+      "start": 303.16,
+      "end": 303.46
+    },
+    {
+      "word": "You",
+      "start": 303.86,
+      "end": 304.0
+    },
+    {
+      "word": "see",
+      "start": 304.0,
+      "end": 304.16
+    },
+    {
+      "word": "the",
+      "start": 304.16,
+      "end": 304.28
+    },
+    {
+      "word": "empty",
+      "start": 304.28,
+      "end": 304.5
+    },
+    {
+      "word": "score",
+      "start": 304.5,
+      "end": 304.86
+    },
+    {
+      "word": "sheet",
+      "start": 304.86,
+      "end": 305.1
+    },
+    {
+      "word": "clearly.",
+      "start": 305.1,
+      "end": 305.48
+    },
+    {
+      "word": "You",
+      "start": 305.96,
+      "end": 306.04
+    },
+    {
+      "word": "begin",
+      "start": 306.04,
+      "end": 306.32
+    },
+    {
+      "word": "slowly.",
+      "start": 306.32,
+      "end": 306.68
+    },
+    {
+      "word": "The",
+      "start": 307.36,
+      "end": 307.48
+    },
+    {
+      "word": "wrong",
+      "start": 307.48,
+      "end": 307.74
+    },
+    {
+      "word": "note",
+      "start": 307.74,
+      "end": 308.08
+    },
+    {
+      "word": "comes",
+      "start": 308.08,
+      "end": 308.4
+    },
+    {
+      "word": "immediately.",
+      "start": 308.4,
+      "end": 309.0
+    },
+    {
+      "word": "Your",
+      "start": 309.6,
+      "end": 309.7
+    },
+    {
+      "word": "stomach",
+      "start": 309.7,
+      "end": 309.98
+    },
+    {
+      "word": "drops.",
+      "start": 309.98,
+      "end": 310.4
+    },
+    {
+      "word": "drops.",
+      "start": 310.4,
+      "end": 310.48
+    },
+    {
+      "word": "You",
+      "start": 311.2,
+      "end": 311.48
+    },
+    {
+      "word": "glance",
+      "start": 311.48,
+      "end": 311.74
+    },
+    {
+      "word": "at",
+      "start": 311.74,
+      "end": 311.94
+    },
+    {
+      "word": "the",
+      "start": 311.94,
+      "end": 312.02
+    },
+    {
+      "word": "doorway.",
+      "start": 312.02,
+      "end": 312.36
+    },
+    {
+      "word": "Daniel",
+      "start": 312.8,
+      "end": 313.1
+    },
+    {
+      "word": "is",
+      "start": 313.1,
+      "end": 313.32
+    },
+    {
+      "word": "standing",
+      "start": 313.32,
+      "end": 313.58
+    },
+    {
+      "word": "there.",
+      "start": 313.58,
+      "end": 313.84
+    },
+    {
+      "word": "He",
+      "start": 314.54,
+      "end": 314.7
+    },
+    {
+      "word": "does",
+      "start": 314.7,
+      "end": 314.88
+    },
+    {
+      "word": "not",
+      "start": 314.88,
+      "end": 315.06
+    },
+    {
+      "word": "smile.",
+      "start": 315.06,
+      "end": 315.5
+    },
+    {
+      "word": "But",
+      "start": 315.94,
+      "end": 316.1
+    },
+    {
+      "word": "he",
+      "start": 316.1,
+      "end": 316.22
+    },
+    {
+      "word": "nods",
+      "start": 316.22,
+      "end": 316.56
+    },
+    {
+      "word": "once.",
+      "start": 316.56,
+      "end": 316.74
+    },
+    {
+      "word": "You",
+      "start": 317.5,
+      "end": 317.64
+    },
+    {
+      "word": "remember",
+      "start": 317.64,
+      "end": 317.86
+    },
+    {
+      "word": "yesterday's",
+      "start": 317.86,
+      "end": 318.48
+    },
+    {
+      "word": "pencil",
+      "start": 318.48,
+      "end": 318.74
+    },
+    {
+      "word": "mark.",
+      "start": 318.74,
+      "end": 319.0
+    },
+    {
+      "word": "You",
+      "start": 319.68,
+      "end": 319.88
+    },
+    {
+      "word": "slow",
+      "start": 319.88,
+      "end": 320.12
+    },
+    {
+      "word": "the",
+      "start": 320.12,
+      "end": 320.3
+    },
+    {
+      "word": "difficult",
+      "start": 320.3,
+      "end": 320.56
+    },
+    {
+      "word": "passage",
+      "start": 320.56,
+      "end": 320.98
+    },
+    {
+      "word": "down.",
+      "start": 320.98,
+      "end": 321.34
+    },
+    {
+      "word": "The",
+      "start": 321.88,
+      "end": 322.04
+    },
+    {
+      "word": "audience",
+      "start": 322.04,
+      "end": 322.42
+    },
+    {
+      "word": "can",
+      "start": 322.42,
+      "end": 322.62
+    },
+    {
+      "word": "hear",
+      "start": 322.62,
+      "end": 322.78
+    },
+    {
+      "word": "the",
+      "start": 322.78,
+      "end": 322.9
+    },
+    {
+      "word": "hesitation.",
+      "start": 322.9,
+      "end": 323.32
+    },
+    {
+      "word": "Your",
+      "start": 324.04,
+      "end": 324.18
+    },
+    {
+      "word": "hands",
+      "start": 324.18,
+      "end": 324.48
+    },
+    {
+      "word": "are",
+      "start": 324.48,
+      "end": 324.62
+    },
+    {
+      "word": "not",
+      "start": 324.62,
+      "end": 324.78
+    },
+    {
+      "word": "remarkable",
+      "start": 324.78,
+      "end": 325.22
+    },
+    {
+      "word": "anymore.",
+      "start": 325.22,
+      "end": 325.62
+    },
+    {
+      "word": "But",
+      "start": 326.46,
+      "end": 326.7
+    },
+    {
+      "word": "each",
+      "start": 326.7,
+      "end": 326.88
+    },
+    {
+      "word": "corrected",
+      "start": 326.88,
+      "end": 327.22
+    },
+    {
+      "word": "note",
+      "start": 327.22,
+      "end": 327.52
+    },
+    {
+      "word": "belongs",
+      "start": 327.52,
+      "end": 327.9
+    },
+    {
+      "word": "to",
+      "start": 327.9,
+      "end": 328.16
+    },
+    {
+      "word": "you.",
+      "start": 328.16,
+      "end": 328.38
+    },
+    {
+      "word": "You",
+      "start": 328.9,
+      "end": 329.12
+    },
+    {
+      "word": "leave",
+      "start": 329.12,
+      "end": 329.28
+    },
+    {
+      "word": "space",
+      "start": 329.28,
+      "end": 329.64
+    },
+    {
+      "word": "for",
+      "start": 329.64,
+      "end": 329.84
+    },
+    {
+      "word": "the",
+      "start": 329.84,
+      "end": 329.94
+    },
+    {
+      "word": "mistakes.",
+      "start": 329.94,
+      "end": 330.3
+    },
+    {
+      "word": "And",
+      "start": 330.66,
+      "end": 331.06
+    },
+    {
+      "word": "you",
+      "start": 331.06,
+      "end": 331.16
+    },
+    {
+      "word": "finish",
+      "start": 331.16,
+      "end": 331.42
+    },
+    {
+      "word": "the",
+      "start": 331.42,
+      "end": 331.6
+    },
+    {
+      "word": "piece.",
+      "start": 331.6,
+      "end": 331.82
+    },
+    {
+      "word": "A",
+      "start": 332.66,
+      "end": 332.86
+    },
+    {
+      "word": "few",
+      "start": 332.86,
+      "end": 333.0
+    },
+    {
+      "word": "people",
+      "start": 333.0,
+      "end": 333.26
+    },
+    {
+      "word": "clap.",
+      "start": 333.26,
+      "end": 333.56
+    },
+    {
+      "word": "The",
+      "start": 334.0,
+      "end": 334.1
+    },
+    {
+      "word": "judges",
+      "start": 334.1,
+      "end": 334.32
+    },
+    {
+      "word": "choose",
+      "start": 334.32,
+      "end": 334.74
+    },
+    {
+      "word": "someone",
+      "start": 334.74,
+      "end": 335.08
+    },
+    {
+      "word": "better.",
+      "start": 335.08,
+      "end": 335.38
+    },
+    {
+      "word": "You",
+      "start": 335.82,
+      "end": 335.98
+    },
+    {
+      "word": "receive",
+      "start": 335.98,
+      "end": 336.3
+    },
+    {
+      "word": "no",
+      "start": 336.3,
+      "end": 336.62
+    },
+    {
+      "word": "tuition",
+      "start": 336.62,
+      "end": 337.06
+    },
+    {
+      "word": "award.",
+      "start": 337.06,
+      "end": 337.44
+    },
+    {
+      "word": "The",
+      "start": 338.04,
+      "end": 338.24
+    },
+    {
+      "word": "winner",
+      "start": 338.24,
+      "end": 338.42
+    },
+    {
+      "word": "opens",
+      "start": 338.42,
+      "end": 338.82
+    },
+    {
+      "word": "an",
+      "start": 338.82,
+      "end": 339.0
+    },
+    {
+      "word": "envelope",
+      "start": 339.0,
+      "end": 339.3
+    },
+    {
+      "word": "of",
+      "start": 339.3,
+      "end": 339.5
+    },
+    {
+      "word": "promises.",
+      "start": 339.5,
+      "end": 339.98
+    },
+    {
+      "word": "You",
+      "start": 340.62,
+      "end": 340.74
+    },
+    {
+      "word": "put",
+      "start": 340.74,
+      "end": 340.94
+    },
+    {
+      "word": "your",
+      "start": 340.94,
+      "end": 341.06
+    },
+    {
+      "word": "empty",
+      "start": 341.06,
+      "end": 341.34
+    },
+    {
+      "word": "wallet",
+      "start": 341.34,
+      "end": 341.7
+    },
+    {
+      "word": "away.",
+      "start": 341.7,
+      "end": 342.02
+    },
+    {
+      "word": "It",
+      "start": 342.64,
+      "end": 342.8
+    },
+    {
+      "word": "hurts.",
+      "start": 342.8,
+      "end": 344.0
+    },
+    {
+      "word": "Daniel",
+      "start": 344.0,
+      "end": 344.52
+    },
+    {
+      "word": "meets",
+      "start": 344.52,
+      "end": 344.88
+    },
+    {
+      "word": "you",
+      "start": 344.88,
+      "end": 345.04
+    },
+    {
+      "word": "by",
+      "start": 345.04,
+      "end": 345.2
+    },
+    {
+      "word": "the",
+      "start": 345.2,
+      "end": 345.3
+    },
+    {
+      "word": "piano.",
+      "start": 345.3,
+      "end": 345.68
+    },
+    {
+      "word": "He",
+      "start": 346.02,
+      "end": 346.18
+    },
+    {
+      "word": "asks",
+      "start": 346.18,
+      "end": 346.44
+    },
+    {
+      "word": "to",
+      "start": 346.44,
+      "end": 346.62
+    },
+    {
+      "word": "hear",
+      "start": 346.62,
+      "end": 346.82
+    },
+    {
+      "word": "that",
+      "start": 346.82,
+      "end": 347.0
+    },
+    {
+      "word": "passage",
+      "start": 347.0,
+      "end": 347.4
+    },
+    {
+      "word": "again.",
+      "start": 347.4,
+      "end": 347.8
+    },
+    {
+      "word": "“Not",
+      "start": 348.56,
+      "end": 349.04
+    },
+    {
+      "word": "today,”",
+      "start": 349.04,
+      "end": 349.4
+    },
+    {
+      "word": "he",
+      "start": 350.08,
+      "end": 350.22
+    },
+    {
+      "word": "says.",
+      "start": 350.22,
+      "end": 350.48
+    },
+    {
+      "word": "“Next",
+      "start": 351.38,
+      "end": 351.8
+    },
+    {
+      "word": "week.”",
+      "start": 351.8,
+      "end": 352.12
+    },
+    {
+      "word": "You",
+      "start": 352.86,
+      "end": 353.0
+    },
+    {
+      "word": "know",
+      "start": 353.0,
+      "end": 353.1
+    },
+    {
+      "word": "what",
+      "start": 353.1,
+      "end": 353.24
+    },
+    {
+      "word": "that",
+      "start": 353.24,
+      "end": 353.38
+    },
+    {
+      "word": "means.",
+      "start": 353.38,
+      "end": 353.68
+    },
+    {
+      "word": "You",
+      "start": 354.34,
+      "end": 354.58
+    },
+    {
+      "word": "ask",
+      "start": 354.58,
+      "end": 354.86
+    },
+    {
+      "word": "about",
+      "start": 354.86,
+      "end": 355.06
+    },
+    {
+      "word": "his",
+      "start": 355.06,
+      "end": 355.22
+    },
+    {
+      "word": "audition.",
+      "start": 355.22,
+      "end": 355.62
+    },
+    {
+      "word": "He",
+      "start": 356.28,
+      "end": 356.46
+    },
+    {
+      "word": "says",
+      "start": 356.46,
+      "end": 356.64
+    },
+    {
+      "word": "the",
+      "start": 356.64,
+      "end": 356.8
+    },
+    {
+      "word": "job",
+      "start": 356.8,
+      "end": 357.04
+    },
+    {
+      "word": "is",
+      "start": 357.04,
+      "end": 357.18
+    },
+    {
+      "word": "gone.",
+      "start": 357.18,
+      "end": 357.48
+    },
+    {
+      "word": "You",
+      "start": 358.16,
+      "end": 358.34
+    },
+    {
+      "word": "say",
+      "start": 358.34,
+      "end": 358.54
+    },
+    {
+      "word": "you",
+      "start": 358.54,
+      "end": 358.7
+    },
+    {
+      "word": "are",
+      "start": 358.7,
+      "end": 358.78
+    },
+    {
+      "word": "sorry",
+      "start": 358.78,
+      "end": 359.14
+    },
+    {
+      "word": "again.",
+      "start": 359.14,
+      "end": 359.5
+    },
+    {
+      "word": "He",
+      "start": 359.84,
+      "end": 360.0
+    },
+    {
+      "word": "tells",
+      "start": 360.0,
+      "end": 360.22
+    },
+    {
+      "word": "you",
+      "start": 360.22,
+      "end": 360.44
+    },
+    {
+      "word": "it",
+      "start": 360.44,
+      "end": 360.62
+    },
+    {
+      "word": "will",
+      "start": 360.62,
+      "end": 360.7
+    },
+    {
+      "word": "take",
+      "start": 360.7,
+      "end": 360.9
+    },
+    {
+      "word": "time.",
+      "start": 360.9,
+      "end": 361.2
+    },
+    {
+      "word": "This",
+      "start": 361.8,
+      "end": 362.08
+    },
+    {
+      "word": "is",
+      "start": 362.08,
+      "end": 362.26
+    },
+    {
+      "word": "not",
+      "start": 362.26,
+      "end": 362.44
+    },
+    {
+      "word": "forgiveness",
+      "start": 362.44,
+      "end": 362.84
+    },
+    {
+      "word": "in",
+      "start": 362.84,
+      "end": 363.2
+    },
+    {
+      "word": "an",
+      "start": 363.2,
+      "end": 363.32
+    },
+    {
+      "word": "instant.",
+      "start": 363.32,
+      "end": 363.66
+    },
+    {
+      "word": "Nothing",
+      "start": 364.3,
+      "end": 364.74
+    },
+    {
+      "word": "you",
+      "start": 364.74,
+      "end": 364.98
+    },
+    {
+      "word": "do",
+      "start": 364.98,
+      "end": 365.22
+    },
+    {
+      "word": "can",
+      "start": 365.22,
+      "end": 365.44
+    },
+    {
+      "word": "replace",
+      "start": 365.44,
+      "end": 365.76
+    },
+    {
+      "word": "it.",
+      "start": 365.76,
+      "end": 366.04
+    },
+    {
+      "word": "You",
+      "start": 366.44,
+      "end": 366.66
+    },
+    {
+      "word": "turn",
+      "start": 366.66,
+      "end": 366.86
+    },
+    {
+      "word": "back",
+      "start": 366.86,
+      "end": 367.06
+    },
+    {
+      "word": "to",
+      "start": 367.06,
+      "end": 367.22
+    },
+    {
+      "word": "the",
+      "start": 367.22,
+      "end": 367.32
+    },
+    {
+      "word": "keys.",
+      "start": 367.32,
+      "end": 367.64
+    },
+    {
+      "word": "You",
+      "start": 368.08,
+      "end": 368.14
+    },
+    {
+      "word": "hit",
+      "start": 368.14,
+      "end": 368.34
+    },
+    {
+      "word": "the",
+      "start": 368.34,
+      "end": 368.48
+    },
+    {
+      "word": "wrong",
+      "start": 368.48,
+      "end": 368.72
+    },
+    {
+      "word": "note.",
+      "start": 368.72,
+      "end": 369.06
+    },
+    {
+      "word": "Then",
+      "start": 369.7,
+      "end": 369.86
+    },
+    {
+      "word": "you",
+      "start": 369.86,
+      "end": 370.02
+    },
+    {
+      "word": "correct",
+      "start": 370.02,
+      "end": 370.38
+    },
+    {
+      "word": "it",
+      "start": 370.38,
+      "end": 370.5
+    },
+    {
+      "word": "yourself.",
+      "start": 370.5,
+      "end": 370.86
+    },
+    {
+      "word": "Daniel",
+      "start": 371.68,
+      "end": 372.02
+    },
+    {
+      "word": "sits",
+      "start": 372.02,
+      "end": 372.28
+    },
+    {
+      "word": "beside",
+      "start": 372.28,
+      "end": 372.74
+    },
+    {
+      "word": "you.",
+      "start": 372.74,
+      "end": 373.0
+    },
+    {
+      "word": "The",
+      "start": 373.58,
+      "end": 373.64
+    },
+    {
+      "word": "borrowed",
+      "start": 373.64,
+      "end": 374.02
+    },
+    {
+      "word": "hour",
+      "start": 374.02,
+      "end": 374.32
+    },
+    {
+      "word": "stays",
+      "start": 374.32,
+      "end": 374.74
+    },
+    {
+      "word": "untouched.",
+      "start": 374.74,
+      "end": 375.5
+    },
+    {
+      "word": "If",
+      "start": 376.22,
+      "end": 376.34
+    },
+    {
+      "word": "greatness",
+      "start": 376.34,
+      "end": 376.74
+    },
+    {
+      "word": "required",
+      "start": 376.74,
+      "end": 377.2
+    },
+    {
+      "word": "stealing",
+      "start": 377.2,
+      "end": 377.66
+    },
+    {
+      "word": "someone",
+      "start": 377.66,
+      "end": 378.04
+    },
+    {
+      "word": "else's",
+      "start": 378.04,
+      "end": 378.48
+    },
+    {
+      "word": "chance,",
+      "start": 378.48,
+      "end": 378.84
+    },
+    {
+      "word": "would",
+      "start": 379.5,
+      "end": 379.7
+    },
+    {
+      "word": "you",
+      "start": 379.7,
+      "end": 379.86
+    },
+    {
+      "word": "take",
+      "start": 379.86,
+      "end": 380.06
+    },
+    {
+      "word": "it?",
+      "start": 380.06,
+      "end": 380.2
+    }
+  ],
+  "segments": [
+    {
+      "text": "You hit the right note. Then another.",
+      "start": 0.0,
+      "end": 1.98,
+      "word_start": 0,
+      "word_end": 7
+    },
+    {
+      "text": "You have never played this well.",
+      "start": 2.8,
+      "end": 4.22,
+      "word_start": 7,
+      "word_end": 13
+    },
+    {
+      "text": "Across the room, your teacher misses his note.",
+      "start": 5.14,
+      "end": 7.34,
+      "word_start": 13,
+      "word_end": 21
+    },
+    {
+      "text": "Your phone glows between you.",
+      "start": 7.96,
+      "end": 9.48,
+      "word_start": 21,
+      "word_end": 26
+    },
+    {
+      "text": "His name is Daniel.",
+      "start": 10.08,
+      "end": 10.94,
+      "word_start": 26,
+      "word_end": 30
+    },
+    {
+      "text": "He teaches you for free.",
+      "start": 11.46,
+      "end": 12.66,
+      "word_start": 30,
+      "word_end": 35
+    },
+    {
+      "text": "You need a scholarship this week.",
+      "start": 13.22,
+      "end": 14.62,
+      "word_start": 35,
+      "word_end": 41
+    },
+    {
+      "text": "It pays for an entire year.",
+      "start": 15.06,
+      "end": 16.64,
+      "word_start": 41,
+      "word_end": 47
+    },
+    {
+      "text": "But you can barely finish a piece.",
+      "start": 17.0,
+      "end": 18.64,
+      "word_start": 47,
+      "word_end": 54
+    },
+    {
+      "text": "The strange app still glows between you.",
+      "start": 19.36,
+      "end": 21.48,
+      "word_start": 54,
+      "word_end": 61
+    },
+    {
+      "text": "It offers one impossible thing.",
+      "start": 22.08,
+      "end": 24.08,
+      "word_start": 61,
+      "word_end": 66
+    },
+    {
+      "text": "Borrow a talent from anyone.",
+      "start": 24.72,
+      "end": 26.62,
+      "word_start": 66,
+      "word_end": 71
+    },
+    {
+      "text": "One hour every day.",
+      "start": 27.26,
+      "end": 28.84,
+      "word_start": 71,
+      "word_end": 75
+    },
+    {
+      "text": "You choose a person and ability.",
+      "start": 28.84,
+      "end": 31.02,
+      "word_start": 75,
+      "word_end": 81
+    },
+    {
+      "text": "They lose that ability while you have it.",
+      "start": 31.44,
+      "end": 33.18,
+      "word_start": 81,
+      "word_end": 89
+    },
+    {
+      "text": "There is no early return.",
+      "start": 33.62,
+      "end": 34.9,
+      "word_start": 89,
+      "word_end": 94
+    },
+    {
+      "text": "You remember Daniel laughing at first.",
+      "start": 35.48,
+      "end": 37.04,
+      "word_start": 94,
+      "word_end": 100
+    },
+    {
+      "text": "He has watched you struggle for months.",
+      "start": 37.76,
+      "end": 39.36,
+      "word_start": 100,
+      "word_end": 107
+    },
+    {
+      "text": "Your practice book is covered in red circles.",
+      "start": 40.0,
+      "end": 41.88,
+      "word_start": 107,
+      "word_end": 115
+    },
+    {
+      "text": "He offers to test it with you.",
+      "start": 42.48,
+      "end": 43.88,
+      "word_start": 115,
+      "word_end": 122
+    },
+    {
+      "text": "He has nowhere to be today.",
+      "start": 44.42,
+      "end": 45.46,
+      "word_start": 122,
+      "word_end": 128
+    },
+    {
+      "text": "“Go on,” he says.",
+      "start": 46.18,
+      "end": 47.06,
+      "word_start": 128,
+      "word_end": 132
+    },
+    {
+      "text": "You press the button.",
+      "start": 47.66,
+      "end": 48.32,
+      "word_start": 132,
+      "word_end": 136
+    },
+    {
+      "text": "Something changes inside your hands.",
+      "start": 48.94,
+      "end": 50.58,
+      "word_start": 136,
+      "word_end": 141
+    },
+    {
+      "text": "Your wrists relax.",
+      "start": 51.12,
+      "end": 51.96,
+      "word_start": 141,
+      "word_end": 144
+    },
+    {
+      "text": "A passage you hate becomes effortless.",
+      "start": 52.66,
+      "end": 54.62,
+      "word_start": 144,
+      "word_end": 150
+    },
+    {
+      "text": "Daniel turns to the smaller keyboard.",
+      "start": 55.16,
+      "end": 56.96,
+      "word_start": 150,
+      "word_end": 156
+    },
+    {
+      "text": "He tries the simplest exercise.",
+      "start": 56.96,
+      "end": 59.04,
+      "word_start": 156,
+      "word_end": 161
+    },
+    {
+      "text": "He cannot get it right.",
+      "start": 59.54,
+      "end": 60.48,
+      "word_start": 161,
+      "word_end": 166
+    },
+    {
+      "text": "For a moment, neither of you speaks.",
+      "start": 61.18,
+      "end": 63.0,
+      "word_start": 166,
+      "word_end": 173
+    },
+    {
+      "text": "Then you watch the timer.",
+      "start": 63.68,
+      "end": 64.74,
+      "word_start": 173,
+      "word_end": 178
+    },
+    {
+      "text": "An hour later, your gift disappears.",
+      "start": 65.88,
+      "end": 67.5,
+      "word_start": 178,
+      "word_end": 184
+    },
+    {
+      "text": "Your old mistakes return.",
+      "start": 68.18,
+      "end": 69.4,
+      "word_start": 184,
+      "word_end": 188
+    },
+    {
+      "text": "Daniel plays without effort again.",
+      "start": 70.38,
+      "end": 71.9,
+      "word_start": 188,
+      "word_end": 193
+    },
+    {
+      "text": "So the app really works.",
+      "start": 72.54,
+      "end": 73.76,
+      "word_start": 193,
+      "word_end": 198
+    },
+    {
+      "text": "Daniel asks you to play the tricky bar.",
+      "start": 74.56,
+      "end": 76.5,
+      "word_start": 198,
+      "word_end": 206
+    },
+    {
+      "text": "You try it with your own ability.",
+      "start": 77.16,
+      "end": 78.32,
+      "word_start": 206,
+      "word_end": 213
+    },
+    {
+      "text": "He circles the note you keep missing.",
+      "start": 78.9,
+      "end": 80.28,
+      "word_start": 213,
+      "word_end": 220
+    },
+    {
+      "text": "“Slow down,” he tells you.",
+      "start": 81.0,
+      "end": 82.32,
+      "word_start": 220,
+      "word_end": 225
+    },
+    {
+      "text": "This time, you get one note right.",
+      "start": 82.84,
+      "end": 84.58,
+      "word_start": 225,
+      "word_end": 232
+    },
+    {
+      "text": "You look at the scholarship flyer.",
+      "start": 84.58,
+      "end": 86.7,
+      "word_start": 232,
+      "word_end": 238
+    },
+    {
+      "text": "Tomorrow is the preliminary round.",
+      "start": 87.1,
+      "end": 88.9,
+      "word_start": 238,
+      "word_end": 243
+    },
+    {
+      "text": "You only need to impress three judges.",
+      "start": 89.3,
+      "end": 91.16,
+      "word_start": 243,
+      "word_end": 250
+    },
+    {
+      "text": "One borrowed hour could change everything.",
+      "start": 91.78,
+      "end": 93.84,
+      "word_start": 250,
+      "word_end": 256
+    },
+    {
+      "text": "The next morning, you visit Daniel.",
+      "start": 94.5,
+      "end": 96.0,
+      "word_start": 256,
+      "word_end": 262
+    },
+    {
+      "text": "He is wearing his best jacket.",
+      "start": 96.34,
+      "end": 97.58,
+      "word_start": 262,
+      "word_end": 268
+    },
+    {
+      "text": "He carries a blue audition folder.",
+      "start": 98.0,
+      "end": 99.72,
+      "word_start": 268,
+      "word_end": 274
+    },
+    {
+      "text": "The city orchestra needs a pianist.",
+      "start": 100.3,
+      "end": 102.0,
+      "word_start": 274,
+      "word_end": 280
+    },
+    {
+      "text": "This is his chance to join.",
+      "start": 102.52,
+      "end": 103.66,
+      "word_start": 280,
+      "word_end": 286
+    },
+    {
+      "text": "His audition begins at 11.",
+      "start": 104.28,
+      "end": 105.5,
+      "word_start": 286,
+      "word_end": 291
+    },
+    {
+      "text": "Yours begins at 10 .30.",
+      "start": 106.12,
+      "end": 107.48,
+      "word_start": 291,
+      "word_end": 296
+    },
+    {
+      "text": "You do the math.",
+      "start": 108.1,
+      "end": 108.82,
+      "word_start": 296,
+      "word_end": 300
+    },
+    {
+      "text": "If you borrow at 10 .15, he loses until 11 .15.",
+      "start": 109.12,
+      "end": 112.08,
+      "word_start": 300,
+      "word_end": 311
+    },
+    {
+      "text": "You could leave him alone. But you look at the award.",
+      "start": 112.08,
+      "end": 115.02,
+      "word_start": 311,
+      "word_end": 322
+    },
+    {
+      "text": "You cannot afford the lessons.",
+      "start": 115.36,
+      "end": 116.72,
+      "word_start": 322,
+      "word_end": 327
+    },
+    {
+      "text": "You can picture the new practice room. A real teacher, every single day.",
+      "start": 117.22,
+      "end": 121.2,
+      "word_start": 327,
+      "word_end": 340
+    },
+    {
+      "text": "Daniel can only see you once a week.",
+      "start": 122.04,
+      "end": 124.0,
+      "word_start": 340,
+      "word_end": 348
+    },
+    {
+      "text": "Daniel tells you to trust yourself.",
+      "start": 124.56,
+      "end": 126.22,
+      "word_start": 348,
+      "word_end": 354
+    },
+    {
+      "text": "Even with the wrong notes. You promise you will.",
+      "start": 126.68,
+      "end": 129.32,
+      "word_start": 354,
+      "word_end": 363
+    },
+    {
+      "text": "Then you walk into the competition hall.",
+      "start": 130.1,
+      "end": 131.98,
+      "word_start": 363,
+      "word_end": 370
+    },
+    {
+      "text": "The other students sound incredible.",
+      "start": 132.52,
+      "end": 134.08,
+      "word_start": 370,
+      "word_end": 375
+    },
+    {
+      "text": "You open the app again.",
+      "start": 134.68,
+      "end": 135.78,
+      "word_start": 375,
+      "word_end": 380
+    },
+    {
+      "text": "Daniel's name is still there.",
+      "start": 136.22,
+      "end": 137.48,
+      "word_start": 380,
+      "word_end": 385
+    },
+    {
+      "text": "It is 1015.",
+      "start": 137.8,
+      "end": 138.74,
+      "word_start": 385,
+      "word_end": 388
+    },
+    {
+      "text": "You know exactly what this means.",
+      "start": 139.3,
+      "end": 140.64,
+      "word_start": 388,
+      "word_end": 394
+    },
+    {
+      "text": "means. You borrow anyway. His audition time flashes beneath his name. You tell",
+      "start": 140.64,
+      "end": 145.46,
+      "word_start": 394,
+      "word_end": 407
+    },
+    {
+      "text": "yourself",
+      "start": 145.46,
+      "end": 145.86,
+      "word_start": 407,
+      "word_end": 408
+    },
+    {
+      "text": "you will make it up to him. On stage, your fingers fly. You play every difficult",
+      "start": 145.86,
+      "end": 151.46,
+      "word_start": 408,
+      "word_end": 424
+    },
+    {
+      "text": "passage.",
+      "start": 151.46,
+      "end": 151.92,
+      "word_start": 424,
+      "word_end": 425
+    },
+    {
+      "text": "The piece no longer scares you. You barely need to look down.",
+      "start": 152.62,
+      "end": 155.98,
+      "word_start": 425,
+      "word_end": 437
+    },
+    {
+      "text": "One judge lowers her pen. Another begins to smile.",
+      "start": 156.76,
+      "end": 160.0,
+      "word_start": 437,
+      "word_end": 446
+    },
+    {
+      "text": "The final chord rings out. Everyone rises to applaud. You advance to the final. Your",
+      "start": 160.92,
+      "end": 167.28,
+      "word_start": 446,
+      "word_end": 461
+    },
+    {
+      "text": "Your name is at the top.",
+      "start": 167.28,
+      "end": 168.12,
+      "word_start": 461,
+      "word_end": 467
+    },
+    {
+      "text": "You feel taller than everyone.",
+      "start": 168.6,
+      "end": 170.06,
+      "word_start": 467,
+      "word_end": 472
+    },
+    {
+      "text": "Then a message appears.",
+      "start": 170.86,
+      "end": 172.2,
+      "word_start": 472,
+      "word_end": 476
+    },
+    {
+      "text": "It is from Daniel.",
+      "start": 173.04,
+      "end": 173.82,
+      "word_start": 476,
+      "word_end": 480
+    },
+    {
+      "text": "Something is wrong with my hands.",
+      "start": 174.6,
+      "end": 176.08,
+      "word_start": 480,
+      "word_end": 486
+    },
+    {
+      "text": "You stop smiling.",
+      "start": 176.78,
+      "end": 177.72,
+      "word_start": 486,
+      "word_end": 489
+    },
+    {
+      "text": "It is eleven o 'clock.",
+      "start": 178.2,
+      "end": 179.12,
+      "word_start": 489,
+      "word_end": 494
+    },
+    {
+      "text": "Daniel sits before the panel.",
+      "start": 179.86,
+      "end": 181.28,
+      "word_start": 494,
+      "word_end": 499
+    },
+    {
+      "text": "He lifts his fingers.",
+      "start": 181.7,
+      "end": 182.48,
+      "word_start": 499,
+      "word_end": 503
+    },
+    {
+      "text": "Nothing feels familiar.",
+      "start": 183.04,
+      "end": 184.1,
+      "word_start": 503,
+      "word_end": 506
+    },
+    {
+      "text": "He misses the opening note.",
+      "start": 184.48,
+      "end": 185.78,
+      "word_start": 506,
+      "word_end": 511
+    },
+    {
+      "text": "The judges glance at each other.",
+      "start": 186.4,
+      "end": 187.62,
+      "word_start": 511,
+      "word_end": 517
+    },
+    {
+      "text": "He starts again.",
+      "start": 188.18,
+      "end": 188.88,
+      "word_start": 517,
+      "word_end": 520
+    },
+    {
+      "text": "His hands stumble over each other.",
+      "start": 189.3,
+      "end": 190.72,
+      "word_start": 520,
+      "word_end": 526
+    },
+    {
+      "text": "He has played this piece for years.",
+      "start": 191.28,
+      "end": 192.84,
+      "word_start": 526,
+      "word_end": 533
+    },
+    {
+      "text": "The panel ends the audition.",
+      "start": 193.32,
+      "end": 194.62,
+      "word_start": 533,
+      "word_end": 538
+    },
+    {
+      "text": "His application is marked incomplete.",
+      "start": 194.62,
+      "end": 197.0,
+      "word_start": 538,
+      "word_end": 543
+    },
+    {
+      "text": "Daniel asks for just five more minutes.",
+      "start": 197.78,
+      "end": 199.92,
+      "word_start": 543,
+      "word_end": 550
+    },
+    {
+      "text": "The next candidate is already waiting.",
+      "start": 200.5,
+      "end": 202.26,
+      "word_start": 550,
+      "word_end": 556
+    },
+    {
+      "text": "Daniel closes his music and stands.",
+      "start": 202.82,
+      "end": 204.68,
+      "word_start": 556,
+      "word_end": 562
+    },
+    {
+      "text": "He walks past the next musician.",
+      "start": 205.4,
+      "end": 206.92,
+      "word_start": 562,
+      "word_end": 568
+    },
+    {
+      "text": "You read his message backstage.",
+      "start": 207.56,
+      "end": 208.7,
+      "word_start": 568,
+      "word_end": 573
+    },
+    {
+      "text": "The timer still has 13 minutes.",
+      "start": 209.34,
+      "end": 211.08,
+      "word_start": 573,
+      "word_end": 579
+    },
+    {
+      "text": "You search for a stop button.",
+      "start": 211.76,
+      "end": 213.12,
+      "word_start": 579,
+      "word_end": 585
+    },
+    {
+      "text": "There is no way out.",
+      "start": 213.52,
+      "end": 214.48,
+      "word_start": 585,
+      "word_end": 590
+    },
+    {
+      "text": "You wait for every minute.",
+      "start": 215.04,
+      "end": 216.32,
+      "word_start": 590,
+      "word_end": 595
+    },
+    {
+      "text": "At 11 .15, the gift leaves you.",
+      "start": 217.16,
+      "end": 219.52,
+      "word_start": 595,
+      "word_end": 602
+    },
+    {
+      "text": "Your hands feel ordinary again.",
+      "start": 220.18,
+      "end": 221.82,
+      "word_start": 602,
+      "word_end": 607
+    },
+    {
+      "text": "Daniel sends another message.",
+      "start": 222.56,
+      "end": 223.94,
+      "word_start": 607,
+      "word_end": 611
+    },
+    {
+      "text": "My hands work now. Too late.",
+      "start": 223.94,
+      "end": 226.58,
+      "word_start": 611,
+      "word_end": 617
+    },
+    {
+      "text": "You hide the finalist envelope.",
+      "start": 227.32,
+      "end": 228.78,
+      "word_start": 617,
+      "word_end": 622
+    },
+    {
+      "text": "Just minutes ago, it felt like a prize.",
+      "start": 229.36,
+      "end": 231.62,
+      "word_start": 622,
+      "word_end": 630
+    },
+    {
+      "text": "Now you cannot look at it.",
+      "start": 232.36,
+      "end": 233.58,
+      "word_start": 630,
+      "word_end": 636
+    },
+    {
+      "text": "That evening, you return to his studio.",
+      "start": 234.24,
+      "end": 236.16,
+      "word_start": 636,
+      "word_end": 643
+    },
+    {
+      "text": "The blue folder lies unopened.",
+      "start": 236.76,
+      "end": 238.36,
+      "word_start": 643,
+      "word_end": 648
+    },
+    {
+      "text": "You put your phone on the table.",
+      "start": 238.92,
+      "end": 240.06,
+      "word_start": 648,
+      "word_end": 655
+    },
+    {
+      "text": "You could invent an excuse. Instead, you tell him everything.",
+      "start": 240.42,
+      "end": 243.76,
+      "word_start": 655,
+      "word_end": 665
+    },
+    {
+      "text": "You show him the 1015 stamp.",
+      "start": 244.34,
+      "end": 246.28,
+      "word_start": 665,
+      "word_end": 671
+    },
+    {
+      "text": "He does not raise his voice. He just looks at his hands.",
+      "start": 246.92,
+      "end": 249.88,
+      "word_start": 671,
+      "word_end": 683
+    },
+    {
+      "text": "“You knew the time,” he says.",
+      "start": 250.5,
+      "end": 251.88,
+      "word_start": 683,
+      "word_end": 689
+    },
+    {
+      "text": "You nod.",
+      "start": 252.46,
+      "end": 252.92,
+      "word_start": 689,
+      "word_end": 691
+    },
+    {
+      "text": "God, You cannot give him the job back.",
+      "start": 252.92,
+      "end": 254.82,
+      "word_start": 691,
+      "word_end": 699
+    },
+    {
+      "text": "You cannot promise he will forgive you.",
+      "start": 255.42,
+      "end": 257.44,
+      "word_start": 699,
+      "word_end": 706
+    },
+    {
+      "text": "He folds the blue folder shut.",
+      "start": 258.2,
+      "end": 259.7,
+      "word_start": 706,
+      "word_end": 712
+    },
+    {
+      "text": "“Tomorrow,” he says, “you play alone.”",
+      "start": 260.48,
+      "end": 262.96,
+      "word_start": 712,
+      "word_end": 718
+    },
+    {
+      "text": "You stand at the door.",
+      "start": 263.78,
+      "end": 264.74,
+      "word_start": 718,
+      "word_end": 723
+    },
+    {
+      "text": "The scholarship still needs a winner.",
+      "start": 265.48,
+      "end": 266.9,
+      "word_start": 723,
+      "word_end": 729
+    },
+    {
+      "text": "The app resets at midnight. And you know another brilliant pianist.",
+      "start": 267.62,
+      "end": 271.56,
+      "word_start": 729,
+      "word_end": 740
+    },
+    {
+      "text": "The final arrives the next afternoon.",
+      "start": 271.9,
+      "end": 273.58,
+      "word_start": 740,
+      "word_end": 746
+    },
+    {
+      "text": "You are contestant 17.",
+      "start": 274.06,
+      "end": 275.88,
+      "word_start": 746,
+      "word_end": 750
+    },
+    {
+      "text": "The empty chair beside the stage bothers you.",
+      "start": 276.84,
+      "end": 279.16,
+      "word_start": 750,
+      "word_end": 758
+    },
+    {
+      "text": "You open the app one last time.",
+      "start": 279.8,
+      "end": 281.6,
+      "word_start": 758,
+      "word_end": 765
+    },
+    {
+      "text": "A different pianist appears on your screen.",
+      "start": 281.6,
+      "end": 284.06,
+      "word_start": 765,
+      "word_end": 772
+    },
+    {
+      "text": "You could take her hour instead.",
+      "start": 284.76,
+      "end": 286.04,
+      "word_start": 772,
+      "word_end": 778
+    },
+    {
+      "text": "Maybe she has nothing to lose.",
+      "start": 286.72,
+      "end": 288.1,
+      "word_start": 778,
+      "word_end": 784
+    },
+    {
+      "text": "Maybe she does.",
+      "start": 288.66,
+      "end": 289.4,
+      "word_start": 784,
+      "word_end": 787
+    },
+    {
+      "text": "Your thumb hovers over the button.",
+      "start": 290.08,
+      "end": 291.58,
+      "word_start": 787,
+      "word_end": 793
+    },
+    {
+      "text": "Then the announcer calls your number.",
+      "start": 292.4,
+      "end": 293.94,
+      "word_start": 793,
+      "word_end": 799
+    },
+    {
+      "text": "You press the small close icon.",
+      "start": 294.68,
+      "end": 296.44,
+      "word_start": 799,
+      "word_end": 805
+    },
+    {
+      "text": "You walk out with your own hands.",
+      "start": 296.94,
+      "end": 298.46,
+      "word_start": 805,
+      "word_end": 812
+    },
+    {
+      "text": "The judges open their scorecards.",
+      "start": 299.1,
+      "end": 300.62,
+      "word_start": 812,
+      "word_end": 817
+    },
+    {
+      "text": "Without the app, your wrists feel stiff.",
+      "start": 301.28,
+      "end": 303.46,
+      "word_start": 817,
+      "word_end": 824
+    },
+    {
+      "text": "You see the empty score sheet clearly.",
+      "start": 303.86,
+      "end": 305.48,
+      "word_start": 824,
+      "word_end": 831
+    },
+    {
+      "text": "You begin slowly.",
+      "start": 305.96,
+      "end": 306.68,
+      "word_start": 831,
+      "word_end": 834
+    },
+    {
+      "text": "The wrong note comes immediately.",
+      "start": 307.36,
+      "end": 309.0,
+      "word_start": 834,
+      "word_end": 839
+    },
+    {
+      "text": "Your stomach drops.",
+      "start": 309.6,
+      "end": 310.4,
+      "word_start": 839,
+      "word_end": 842
+    },
+    {
+      "text": "drops. You glance at the doorway. Daniel is standing there. He does not smile. But",
+      "start": 310.4,
+      "end": 316.1,
+      "word_start": 842,
+      "word_end": 857
+    },
+    {
+      "text": "he nods",
+      "start": 316.1,
+      "end": 316.56,
+      "word_start": 857,
+      "word_end": 859
+    },
+    {
+      "text": "once. You remember yesterday's pencil mark. You slow the difficult passage down. The",
+      "start": 316.56,
+      "end": 322.04,
+      "word_start": 859,
+      "word_end": 872
+    },
+    {
+      "text": "audience",
+      "start": 322.04,
+      "end": 322.42,
+      "word_start": 872,
+      "word_end": 873
+    },
+    {
+      "text": "can hear the hesitation. Your hands are not remarkable anymore. But each corrected",
+      "start": 322.42,
+      "end": 327.22,
+      "word_start": 873,
+      "word_end": 886
+    },
+    {
+      "text": "note",
+      "start": 327.22,
+      "end": 327.52,
+      "word_start": 886,
+      "word_end": 887
+    },
+    {
+      "text": "belongs to you. You leave space for the mistakes. And you finish the piece. A few",
+      "start": 327.52,
+      "end": 333.0,
+      "word_start": 887,
+      "word_end": 903
+    },
+    {
+      "text": "people clap.",
+      "start": 333.0,
+      "end": 333.56,
+      "word_start": 903,
+      "word_end": 905
+    },
+    {
+      "text": "The judges choose someone better. You receive no tuition award. The winner opens an",
+      "start": 334.0,
+      "end": 339.0,
+      "word_start": 905,
+      "word_end": 919
+    },
+    {
+      "text": "envelope",
+      "start": 339.0,
+      "end": 339.3,
+      "word_start": 919,
+      "word_end": 920
+    },
+    {
+      "text": "of promises. You put your empty wallet away. It hurts. Daniel meets you by the",
+      "start": 339.3,
+      "end": 345.3,
+      "word_start": 920,
+      "word_end": 935
+    },
+    {
+      "text": "piano.",
+      "start": 345.3,
+      "end": 345.68,
+      "word_start": 935,
+      "word_end": 936
+    },
+    {
+      "text": "He asks to hear that passage again.",
+      "start": 346.02,
+      "end": 347.8,
+      "word_start": 936,
+      "word_end": 943
+    },
+    {
+      "text": "“Not today,” he says.",
+      "start": 348.56,
+      "end": 350.48,
+      "word_start": 943,
+      "word_end": 947
+    },
+    {
+      "text": "“Next week.” You know what that means. You ask about his audition. He says the job",
+      "start": 351.38,
+      "end": 357.04,
+      "word_start": 947,
+      "word_end": 963
+    },
+    {
+      "text": "is gone.",
+      "start": 357.04,
+      "end": 357.48,
+      "word_start": 963,
+      "word_end": 965
+    },
+    {
+      "text": "You say you are sorry again. He tells you it will take time.",
+      "start": 358.16,
+      "end": 361.2,
+      "word_start": 965,
+      "word_end": 978
+    },
+    {
+      "text": "This is not forgiveness in an instant. Nothing you do can replace it. You turn back",
+      "start": 361.8,
+      "end": 367.06,
+      "word_start": 978,
+      "word_end": 994
+    },
+    {
+      "text": "to the",
+      "start": 367.06,
+      "end": 367.32,
+      "word_start": 994,
+      "word_end": 996
+    },
+    {
+      "text": "keys. You hit the wrong note. Then you correct it yourself. Daniel sits beside you.",
+      "start": 367.32,
+      "end": 373.0,
+      "word_start": 996,
+      "word_end": 1011
+    },
+    {
+      "text": "The borrowed",
+      "start": 373.58,
+      "end": 374.02,
+      "word_start": 1011,
+      "word_end": 1013
+    },
+    {
+      "text": "hour stays untouched. If greatness required stealing someone else's chance, would",
+      "start": 374.02,
+      "end": 379.7,
+      "word_start": 1013,
+      "word_end": 1024
+    },
+    {
+      "text": "you",
+      "start": 379.7,
+      "end": 379.86,
+      "word_start": 1024,
+      "word_end": 1025
+    },
+    {
+      "text": "take it?",
+      "start": 379.86,
+      "end": 380.2,
+      "word_start": 1025,
+      "word_end": 1027
+    }
+  ],
+  "mismatches": [
+    {
+      "asr_range": [
+        290,
+        291
+      ],
+      "script_range": [
+        290,
+        291
+      ],
+      "asr": [
+        "11."
+      ],
+      "script": [
+        "eleven."
+      ]
+    },
+    {
+      "asr_range": [
+        294,
+        296
+      ],
+      "script_range": [
+        294,
+        296
+      ],
+      "asr": [
+        "10",
+        ".30."
+      ],
+      "script": [
+        "ten",
+        "thirty."
+      ]
+    },
+    {
+      "asr_range": [
+        304,
+        306
+      ],
+      "script_range": [
+        304,
+        306
+      ],
+      "asr": [
+        "10",
+        ".15,"
+      ],
+      "script": [
+        "ten",
+        "fifteen,"
+      ]
+    },
+    {
+      "asr_range": [
+        309,
+        311
+      ],
+      "script_range": [
+        309,
+        311
+      ],
+      "asr": [
+        "11",
+        ".15."
+      ],
+      "script": [
+        "eleven",
+        "fifteen."
+      ]
+    },
+    {
+      "asr_range": [
+        387,
+        388
+      ],
+      "script_range": [
+        387,
+        389
+      ],
+      "asr": [
+        "1015."
+      ],
+      "script": [
+        "ten",
+        "fifteen."
+      ]
+    },
+    {
+      "asr_range": [
+        393,
+        394
+      ],
+      "script_range": [
+        394,
+        394
+      ],
+      "asr": [
+        "means."
+      ],
+      "script": []
+    },
+    {
+      "asr_range": [
+        415,
+        417
+      ],
+      "script_range": [
+        415,
+        416
+      ],
+      "asr": [
+        "On",
+        "stage,"
+      ],
+      "script": [
+        "Onstage,"
+      ]
+    },
+    {
+      "asr_range": [
+        461,
+        462
+      ],
+      "script_range": [
+        460,
+        460
+      ],
+      "asr": [
+        "Your"
+      ],
+      "script": []
+    },
+    {
+      "asr_range": [
+        492,
+        494
+      ],
+      "script_range": [
+        490,
+        491
+      ],
+      "asr": [
+        "o",
+        "'clock."
+      ],
+      "script": [
+        "o'clock."
+      ]
+    },
+    {
+      "asr_range": [
+        577,
+        578
+      ],
+      "script_range": [
+        574,
+        575
+      ],
+      "asr": [
+        "13"
+      ],
+      "script": [
+        "thirteen"
+      ]
+    },
+    {
+      "asr_range": [
+        596,
+        598
+      ],
+      "script_range": [
+        593,
+        595
+      ],
+      "asr": [
+        "11",
+        ".15,"
+      ],
+      "script": [
+        "eleven",
+        "fifteen,"
+      ]
+    },
+    {
+      "asr_range": [
+        669,
+        670
+      ],
+      "script_range": [
+        666,
+        668
+      ],
+      "asr": [
+        "1015"
+      ],
+      "script": [
+        "ten",
+        "fifteen"
+      ]
+    },
+    {
+      "asr_range": [
+        691,
+        692
+      ],
+      "script_range": [
+        689,
+        689
+      ],
+      "asr": [
+        "God,"
+      ],
+      "script": []
+    },
+    {
+      "asr_range": [
+        749,
+        750
+      ],
+      "script_range": [
+        746,
+        747
+      ],
+      "asr": [
+        "17."
+      ],
+      "script": [
+        "seventeen."
+      ]
+    },
+    {
+      "asr_range": [
+        841,
+        842
+      ],
+      "script_range": [
+        838,
+        838
+      ],
+      "asr": [
+        "drops."
+      ],
+      "script": []
+    }
+  ],
+  "word_timing_issues": [
+    461
+  ]
+}

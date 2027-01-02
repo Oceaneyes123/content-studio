@@ -1,0 +1,536 @@
+{
+  "schema_version": 1,
+  "audio_sha256": "b966a72dcb6665c6fbd655e035628b17e0c1f31bd3d7d061829bc28a7fa58408",
+  "script_sha256": "038555fb908a462b94d27cf9f050e4cee3361f7a77d24ce2ebcc847b8c825e03",
+  "language": "en",
+  "duration_seconds": 28.8391875,
+  "words": [
+    {
+      "word": "By",
+      "start": 0.0,
+      "end": 0.16
+    },
+    {
+      "word": "six",
+      "start": 0.16,
+      "end": 0.48
+    },
+    {
+      "word": "tonight,",
+      "start": 0.48,
+      "end": 0.82
+    },
+    {
+      "word": "you",
+      "start": 1.24,
+      "end": 1.36
+    },
+    {
+      "word": "lose",
+      "start": 1.36,
+      "end": 1.66
+    },
+    {
+      "word": "your",
+      "start": 1.66,
+      "end": 1.82
+    },
+    {
+      "word": "home.",
+      "start": 1.82,
+      "end": 2.14
+    },
+    {
+      "word": "Your",
+      "start": 2.82,
+      "end": 2.92
+    },
+    {
+      "word": "phone",
+      "start": 2.92,
+      "end": 3.24
+    },
+    {
+      "word": "offers",
+      "start": 3.24,
+      "end": 3.62
+    },
+    {
+      "word": "$1",
+      "start": 3.62,
+      "end": 3.86
+    },
+    {
+      "word": ",000.",
+      "start": 3.86,
+      "end": 4.2
+    },
+    {
+      "word": "You",
+      "start": 5.14,
+      "end": 5.28
+    },
+    {
+      "word": "press",
+      "start": 5.28,
+      "end": 5.48
+    },
+    {
+      "word": "sell.",
+      "start": 5.48,
+      "end": 5.9
+    },
+    {
+      "word": "The",
+      "start": 6.52,
+      "end": 6.62
+    },
+    {
+      "word": "money",
+      "start": 6.62,
+      "end": 6.82
+    },
+    {
+      "word": "arrives.",
+      "start": 6.82,
+      "end": 7.24
+    },
+    {
+      "word": "Then",
+      "start": 8.1,
+      "end": 8.36
+    },
+    {
+      "word": "a",
+      "start": 8.36,
+      "end": 8.58
+    },
+    {
+      "word": "morning",
+      "start": 8.58,
+      "end": 8.88
+    },
+    {
+      "word": "with",
+      "start": 8.88,
+      "end": 9.1
+    },
+    {
+      "word": "your",
+      "start": 9.1,
+      "end": 9.22
+    },
+    {
+      "word": "father",
+      "start": 9.22,
+      "end": 9.56
+    },
+    {
+      "word": "vanishes",
+      "start": 9.56,
+      "end": 10.26
+    },
+    {
+      "word": "from",
+      "start": 10.26,
+      "end": 10.52
+    },
+    {
+      "word": "your",
+      "start": 10.52,
+      "end": 10.64
+    },
+    {
+      "word": "mind.",
+      "start": 10.64,
+      "end": 10.98
+    },
+    {
+      "word": "20",
+      "start": 11.72,
+      "end": 11.96
+    },
+    {
+      "word": "minutes",
+      "start": 11.96,
+      "end": 12.16
+    },
+    {
+      "word": "earlier,",
+      "start": 12.16,
+      "end": 12.58
+    },
+    {
+      "word": "your",
+      "start": 12.96,
+      "end": 13.04
+    },
+    {
+      "word": "daughter",
+      "start": 13.04,
+      "end": 13.3
+    },
+    {
+      "word": "doesn't",
+      "start": 13.3,
+      "end": 13.58
+    },
+    {
+      "word": "know",
+      "start": 13.58,
+      "end": 13.78
+    },
+    {
+      "word": "what's",
+      "start": 13.78,
+      "end": 14.02
+    },
+    {
+      "word": "happening.",
+      "start": 14.02,
+      "end": 14.28
+    },
+    {
+      "word": "She's",
+      "start": 14.8,
+      "end": 14.98
+    },
+    {
+      "word": "drawing",
+      "start": 14.98,
+      "end": 15.18
+    },
+    {
+      "word": "flowers",
+      "start": 15.18,
+      "end": 15.58
+    },
+    {
+      "word": "on",
+      "start": 15.58,
+      "end": 15.88
+    },
+    {
+      "word": "a",
+      "start": 15.88,
+      "end": 16.0
+    },
+    {
+      "word": "cardboard",
+      "start": 16.0,
+      "end": 16.26
+    },
+    {
+      "word": "box.",
+      "start": 16.26,
+      "end": 16.72
+    },
+    {
+      "word": "\"Are",
+      "start": 17.42,
+      "end": 17.52
+    },
+    {
+      "word": "we",
+      "start": 17.52,
+      "end": 17.64
+    },
+    {
+      "word": "going",
+      "start": 17.64,
+      "end": 17.78
+    },
+    {
+      "word": "on",
+      "start": 17.78,
+      "end": 17.96
+    },
+    {
+      "word": "a",
+      "start": 17.96,
+      "end": 18.06
+    },
+    {
+      "word": "trip?\"",
+      "start": 18.06,
+      "end": 18.28
+    },
+    {
+      "word": "You",
+      "start": 19.08,
+      "end": 19.3
+    },
+    {
+      "word": "tell",
+      "start": 19.3,
+      "end": 19.5
+    },
+    {
+      "word": "her",
+      "start": 19.5,
+      "end": 19.64
+    },
+    {
+      "word": "you're",
+      "start": 19.64,
+      "end": 19.82
+    },
+    {
+      "word": "just",
+      "start": 19.82,
+      "end": 20.0
+    },
+    {
+      "word": "cleaning.",
+      "start": 20.0,
+      "end": 20.32
+    },
+    {
+      "word": "The",
+      "start": 21.12,
+      "end": 21.3
+    },
+    {
+      "word": "bank",
+      "start": 21.3,
+      "end": 21.58
+    },
+    {
+      "word": "wants",
+      "start": 21.58,
+      "end": 21.84
+    },
+    {
+      "word": "$6",
+      "start": 21.84,
+      "end": 22.3
+    },
+    {
+      "word": ",000.",
+      "start": 22.3,
+      "end": 22.88
+    },
+    {
+      "word": "The",
+      "start": 23.66,
+      "end": 23.82
+    },
+    {
+      "word": "final",
+      "start": 23.82,
+      "end": 24.14
+    },
+    {
+      "word": "deadline",
+      "start": 24.14,
+      "end": 24.52
+    },
+    {
+      "word": "is",
+      "start": 24.52,
+      "end": 24.88
+    },
+    {
+      "word": "tonight.",
+      "start": 24.88,
+      "end": 25.2
+    },
+    {
+      "word": "You've",
+      "start": 25.9,
+      "end": 26.1
+    },
+    {
+      "word": "already",
+      "start": 26.1,
+      "end": 26.3
+    },
+    {
+      "word": "tried",
+      "start": 26.3,
+      "end": 26.58
+    },
+    {
+      "word": "borrowing",
+      "start": 26.58,
+      "end": 26.96
+    },
+    {
+      "word": "it.",
+      "start": 26.96,
+      "end": 27.24
+    },
+    {
+      "word": "Nobody",
+      "start": 27.64,
+      "end": 27.98
+    },
+    {
+      "word": "can",
+      "start": 27.98,
+      "end": 28.26
+    },
+    {
+      "word": "help.",
+      "start": 28.26,
+      "end": 28.5
+    }
+  ],
+  "segments": [
+    {
+      "text": "By six tonight, you lose your home.",
+      "start": 0.0,
+      "end": 2.14,
+      "word_start": 0,
+      "word_end": 7
+    },
+    {
+      "text": "Your phone offers $1 ,000.",
+      "start": 2.82,
+      "end": 4.2,
+      "word_start": 7,
+      "word_end": 12
+    },
+    {
+      "text": "You press sell.",
+      "start": 5.14,
+      "end": 5.9,
+      "word_start": 12,
+      "word_end": 15
+    },
+    {
+      "text": "The money arrives.",
+      "start": 6.52,
+      "end": 7.24,
+      "word_start": 15,
+      "word_end": 18
+    },
+    {
+      "text": "Then a morning with your father vanishes from your mind.",
+      "start": 8.1,
+      "end": 10.98,
+      "word_start": 18,
+      "word_end": 28
+    },
+    {
+      "text": "20 minutes earlier, your daughter doesn't know",
+      "start": 11.72,
+      "end": 13.78,
+      "word_start": 28,
+      "word_end": 35
+    },
+    {
+      "text": "what's happening.",
+      "start": 13.78,
+      "end": 14.28,
+      "word_start": 35,
+      "word_end": 37
+    },
+    {
+      "text": "She's drawing flowers on a cardboard box.",
+      "start": 14.8,
+      "end": 16.72,
+      "word_start": 37,
+      "word_end": 44
+    },
+    {
+      "text": "\"Are we going on a trip?\"",
+      "start": 17.42,
+      "end": 18.28,
+      "word_start": 44,
+      "word_end": 50
+    },
+    {
+      "text": "You tell her you're just cleaning.",
+      "start": 19.08,
+      "end": 20.32,
+      "word_start": 50,
+      "word_end": 56
+    },
+    {
+      "text": "The bank wants $6 ,000.",
+      "start": 21.12,
+      "end": 22.88,
+      "word_start": 56,
+      "word_end": 61
+    },
+    {
+      "text": "The final deadline is tonight.",
+      "start": 23.66,
+      "end": 25.2,
+      "word_start": 61,
+      "word_end": 66
+    },
+    {
+      "text": "You've already tried borrowing it.",
+      "start": 25.9,
+      "end": 27.24,
+      "word_start": 66,
+      "word_end": 71
+    },
+    {
+      "text": "Nobody can help.",
+      "start": 27.64,
+      "end": 28.5,
+      "word_start": 71,
+      "word_end": 74
+    }
+  ],
+  "mismatches": [
+    {
+      "asr_range": [
+        10,
+        12
+      ],
+      "script_range": [
+        10,
+        13
+      ],
+      "asr": [
+        "$1",
+        ",000."
+      ],
+      "script": [
+        "a",
+        "thousand",
+        "dollars."
+      ]
+    },
+    {
+      "asr_range": [
+        28,
+        29
+      ],
+      "script_range": [
+        29,
+        30
+      ],
+      "asr": [
+        "20"
+      ],
+      "script": [
+        "Twenty"
+      ]
+    },
+    {
+      "asr_range": [
+        59,
+        61
+      ],
+      "script_range": [
+        60,
+        63
+      ],
+      "asr": [
+        "$6",
+        ",000."
+      ],
+      "script": [
+        "six",
+        "thousand",
+        "dollars."
+      ]
+    }
+  ],
+  "word_timing_issues": []
+}

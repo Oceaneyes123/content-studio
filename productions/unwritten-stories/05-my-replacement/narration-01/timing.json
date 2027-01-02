@@ -1,0 +1,6318 @@
+{
+  "schema_version": 1,
+  "audio_sha256": "f06ff81219ff4717116be7d1c33fcbc14b6d483d43ec17dd18613e5c2490bfad",
+  "script_sha256": "63bad8978e9383e37715aeadd9a26e2efb9f66f61dba81f99d6f9e17fdc65bf9",
+  "language": "en",
+  "duration_seconds": 351.33475,
+  "words": [
+    {
+      "word": "I",
+      "start": 0.0,
+      "end": 0.18
+    },
+    {
+      "word": "trained",
+      "start": 0.18,
+      "end": 0.46
+    },
+    {
+      "word": "my",
+      "start": 0.46,
+      "end": 0.7
+    },
+    {
+      "word": "replacement",
+      "start": 0.7,
+      "end": 1.18
+    },
+    {
+      "word": "for",
+      "start": 1.18,
+      "end": 1.46
+    },
+    {
+      "word": "three",
+      "start": 1.46,
+      "end": 1.72
+    },
+    {
+      "word": "nights.",
+      "start": 1.72,
+      "end": 2.08
+    },
+    {
+      "word": "Friday",
+      "start": 3.64,
+      "end": 3.82
+    },
+    {
+      "word": "morning,",
+      "start": 3.82,
+      "end": 4.26
+    },
+    {
+      "word": "my",
+      "start": 4.68,
+      "end": 4.78
+    },
+    {
+      "word": "boss",
+      "start": 4.78,
+      "end": 5.04
+    },
+    {
+      "word": "took",
+      "start": 5.04,
+      "end": 5.3
+    },
+    {
+      "word": "one",
+      "start": 5.3,
+      "end": 5.56
+    },
+    {
+      "word": "look",
+      "start": 5.56,
+      "end": 5.74
+    },
+    {
+      "word": "at",
+      "start": 5.74,
+      "end": 5.88
+    },
+    {
+      "word": "him.",
+      "start": 5.88,
+      "end": 6.14
+    },
+    {
+      "word": "“June,",
+      "start": 7.08,
+      "end": 7.34
+    },
+    {
+      "word": "we",
+      "start": 7.82,
+      "end": 8.02
+    },
+    {
+      "word": "never",
+      "start": 8.02,
+      "end": 8.22
+    },
+    {
+      "word": "hired",
+      "start": 8.22,
+      "end": 8.58
+    },
+    {
+      "word": "that",
+      "start": 8.58,
+      "end": 8.8
+    },
+    {
+      "word": "man.”",
+      "start": 8.8,
+      "end": 9.1
+    },
+    {
+      "word": "Behind",
+      "start": 10.42,
+      "end": 10.66
+    },
+    {
+      "word": "my",
+      "start": 10.66,
+      "end": 10.88
+    },
+    {
+      "word": "boss,",
+      "start": 10.88,
+      "end": 11.26
+    },
+    {
+      "word": "Daniel",
+      "start": 12.02,
+      "end": 12.02
+    },
+    {
+      "word": "lifted",
+      "start": 12.02,
+      "end": 12.32
+    },
+    {
+      "word": "our",
+      "start": 12.32,
+      "end": 12.56
+    },
+    {
+      "word": "old",
+      "start": 12.56,
+      "end": 12.76
+    },
+    {
+      "word": "staff",
+      "start": 12.76,
+      "end": 13.06
+    },
+    {
+      "word": "photo",
+      "start": 13.06,
+      "end": 13.4
+    },
+    {
+      "word": "off",
+      "start": 13.4,
+      "end": 13.64
+    },
+    {
+      "word": "the",
+      "start": 13.64,
+      "end": 13.82
+    },
+    {
+      "word": "wall",
+      "start": 13.82,
+      "end": 14.1
+    },
+    {
+      "word": "and",
+      "start": 14.1,
+      "end": 14.6
+    },
+    {
+      "word": "slipped",
+      "start": 14.6,
+      "end": 14.84
+    },
+    {
+      "word": "it",
+      "start": 14.84,
+      "end": 15.06
+    },
+    {
+      "word": "inside",
+      "start": 15.06,
+      "end": 15.32
+    },
+    {
+      "word": "his",
+      "start": 15.32,
+      "end": 15.54
+    },
+    {
+      "word": "jacket.",
+      "start": 15.54,
+      "end": 15.86
+    },
+    {
+      "word": "I",
+      "start": 16.96,
+      "end": 17.1
+    },
+    {
+      "word": "beat",
+      "start": 17.1,
+      "end": 17.3
+    },
+    {
+      "word": "him",
+      "start": 17.3,
+      "end": 17.48
+    },
+    {
+      "word": "to",
+      "start": 17.48,
+      "end": 17.64
+    },
+    {
+      "word": "the",
+      "start": 17.64,
+      "end": 17.78
+    },
+    {
+      "word": "front",
+      "start": 17.78,
+      "end": 17.98
+    },
+    {
+      "word": "doors",
+      "start": 17.98,
+      "end": 18.3
+    },
+    {
+      "word": "of",
+      "start": 18.3,
+      "end": 18.5
+    },
+    {
+      "word": "the",
+      "start": 18.5,
+      "end": 18.62
+    },
+    {
+      "word": "Bellwether",
+      "start": 18.62,
+      "end": 19.04
+    },
+    {
+      "word": "Hotel.",
+      "start": 19.04,
+      "end": 19.42
+    },
+    {
+      "word": "“Give",
+      "start": 20.68,
+      "end": 20.86
+    },
+    {
+      "word": "me",
+      "start": 20.86,
+      "end": 21.08
+    },
+    {
+      "word": "the",
+      "start": 21.08,
+      "end": 21.26
+    },
+    {
+      "word": "picture.”",
+      "start": 21.26,
+      "end": 21.6
+    },
+    {
+      "word": "He",
+      "start": 22.78,
+      "end": 23.08
+    },
+    {
+      "word": "handed",
+      "start": 23.08,
+      "end": 23.34
+    },
+    {
+      "word": "it",
+      "start": 23.34,
+      "end": 23.52
+    },
+    {
+      "word": "back.",
+      "start": 23.52,
+      "end": 23.82
+    },
+    {
+      "word": "There",
+      "start": 24.64,
+      "end": 24.76
+    },
+    {
+      "word": "was",
+      "start": 24.76,
+      "end": 24.96
+    },
+    {
+      "word": "powdered",
+      "start": 24.96,
+      "end": 25.3
+    },
+    {
+      "word": "sugar",
+      "start": 25.3,
+      "end": 25.68
+    },
+    {
+      "word": "on",
+      "start": 25.68,
+      "end": 25.9
+    },
+    {
+      "word": "the",
+      "start": 25.9,
+      "end": 26.02
+    },
+    {
+      "word": "glass",
+      "start": 26.02,
+      "end": 26.3
+    },
+    {
+      "word": "from",
+      "start": 26.3,
+      "end": 26.54
+    },
+    {
+      "word": "the",
+      "start": 26.54,
+      "end": 26.7
+    },
+    {
+      "word": "donuts",
+      "start": 26.7,
+      "end": 27.04
+    },
+    {
+      "word": "we’d",
+      "start": 27.04,
+      "end": 27.3
+    },
+    {
+      "word": "just",
+      "start": 27.3,
+      "end": 27.46
+    },
+    {
+      "word": "shared.",
+      "start": 27.46,
+      "end": 27.86
+    },
+    {
+      "word": "He",
+      "start": 28.700000000000003,
+      "end": 29.14
+    },
+    {
+      "word": "wiped",
+      "start": 29.14,
+      "end": 29.36
+    },
+    {
+      "word": "it",
+      "start": 29.36,
+      "end": 29.52
+    },
+    {
+      "word": "off",
+      "start": 29.52,
+      "end": 29.76
+    },
+    {
+      "word": "with",
+      "start": 29.76,
+      "end": 29.94
+    },
+    {
+      "word": "his",
+      "start": 29.94,
+      "end": 30.1
+    },
+    {
+      "word": "sleeve",
+      "start": 30.1,
+      "end": 30.46
+    },
+    {
+      "word": "and",
+      "start": 30.46,
+      "end": 30.82
+    },
+    {
+      "word": "pointed",
+      "start": 30.82,
+      "end": 31.12
+    },
+    {
+      "word": "to",
+      "start": 31.12,
+      "end": 31.38
+    },
+    {
+      "word": "the",
+      "start": 31.38,
+      "end": 31.5
+    },
+    {
+      "word": "woman",
+      "start": 31.5,
+      "end": 31.74
+    },
+    {
+      "word": "beside",
+      "start": 31.74,
+      "end": 32.14
+    },
+    {
+      "word": "me.",
+      "start": 32.14,
+      "end": 32.64
+    },
+    {
+      "word": "Rose.",
+      "start": 33.96,
+      "end": 34.02
+    },
+    {
+      "word": "She’d",
+      "start": 34.48,
+      "end": 34.76
+    },
+    {
+      "word": "disappeared",
+      "start": 34.76,
+      "end": 35.16
+    },
+    {
+      "word": "after",
+      "start": 35.16,
+      "end": 35.46
+    },
+    {
+      "word": "a",
+      "start": 35.46,
+      "end": 35.66
+    },
+    {
+      "word": "shift",
+      "start": 35.66,
+      "end": 35.86
+    },
+    {
+      "word": "at",
+      "start": 35.86,
+      "end": 36.04
+    },
+    {
+      "word": "our",
+      "start": 36.04,
+      "end": 36.16
+    },
+    {
+      "word": "hotel",
+      "start": 36.16,
+      "end": 36.5
+    },
+    {
+      "word": "three",
+      "start": 36.5,
+      "end": 36.74
+    },
+    {
+      "word": "years",
+      "start": 36.74,
+      "end": 36.96
+    },
+    {
+      "word": "ago.",
+      "start": 36.96,
+      "end": 37.24
+    },
+    {
+      "word": "Then",
+      "start": 38.3,
+      "end": 38.44
+    },
+    {
+      "word": "he",
+      "start": 38.44,
+      "end": 38.56
+    },
+    {
+      "word": "showed",
+      "start": 38.56,
+      "end": 38.76
+    },
+    {
+      "word": "me",
+      "start": 38.76,
+      "end": 38.94
+    },
+    {
+      "word": "his",
+      "start": 38.94,
+      "end": 39.08
+    },
+    {
+      "word": "graduation",
+      "start": 39.08,
+      "end": 39.5
+    },
+    {
+      "word": "picture.",
+      "start": 39.5,
+      "end": 39.98
+    },
+    {
+      "word": "There",
+      "start": 41.04,
+      "end": 41.24
+    },
+    {
+      "word": "was",
+      "start": 41.24,
+      "end": 41.38
+    },
+    {
+      "word": "Rose,",
+      "start": 41.38,
+      "end": 41.76
+    },
+    {
+      "word": "trying",
+      "start": 41.76,
+      "end": 42.22
+    },
+    {
+      "word": "to",
+      "start": 42.22,
+      "end": 42.38
+    },
+    {
+      "word": "squeeze",
+      "start": 42.38,
+      "end": 42.58
+    },
+    {
+      "word": "her",
+      "start": 42.58,
+      "end": 42.76
+    },
+    {
+      "word": "head",
+      "start": 42.76,
+      "end": 42.94
+    },
+    {
+      "word": "under",
+      "start": 42.94,
+      "end": 43.16
+    },
+    {
+      "word": "his",
+      "start": 43.16,
+      "end": 43.34
+    },
+    {
+      "word": "cap.",
+      "start": 43.34,
+      "end": 43.6
+    },
+    {
+      "word": "“She’s",
+      "start": 44.96,
+      "end": 45.18
+    },
+    {
+      "word": "my",
+      "start": 45.18,
+      "end": 45.32
+    },
+    {
+      "word": "big",
+      "start": 45.32,
+      "end": 45.52
+    },
+    {
+      "word": "sister,”",
+      "start": 45.52,
+      "end": 45.9
+    },
+    {
+      "word": "he",
+      "start": 46.04,
+      "end": 46.14
+    },
+    {
+      "word": "said.",
+      "start": 46.14,
+      "end": 46.4
+    },
+    {
+      "word": "My",
+      "start": 47.0,
+      "end": 47.12
+    },
+    {
+      "word": "manager",
+      "start": 47.12,
+      "end": 47.42
+    },
+    {
+      "word": "was",
+      "start": 47.42,
+      "end": 47.66
+    },
+    {
+      "word": "coming",
+      "start": 47.66,
+      "end": 47.86
+    },
+    {
+      "word": "across",
+      "start": 47.86,
+      "end": 48.18
+    },
+    {
+      "word": "the",
+      "start": 48.18,
+      "end": 48.38
+    },
+    {
+      "word": "lobby.",
+      "start": 48.38,
+      "end": 48.62
+    },
+    {
+      "word": "Daniel",
+      "start": 50.22,
+      "end": 50.42
+    },
+    {
+      "word": "asked",
+      "start": 50.42,
+      "end": 50.7
+    },
+    {
+      "word": "me",
+      "start": 50.7,
+      "end": 50.92
+    },
+    {
+      "word": "for",
+      "start": 50.92,
+      "end": 51.1
+    },
+    {
+      "word": "five",
+      "start": 51.1,
+      "end": 51.34
+    },
+    {
+      "word": "minutes",
+      "start": 51.34,
+      "end": 51.6
+    },
+    {
+      "word": "before",
+      "start": 51.6,
+      "end": 51.9
+    },
+    {
+      "word": "I",
+      "start": 51.9,
+      "end": 52.02
+    },
+    {
+      "word": "let",
+      "start": 52.02,
+      "end": 52.16
+    },
+    {
+      "word": "him",
+      "start": 52.16,
+      "end": 52.26
+    },
+    {
+      "word": "get",
+      "start": 52.26,
+      "end": 52.4
+    },
+    {
+      "word": "thrown",
+      "start": 52.4,
+      "end": 52.62
+    },
+    {
+      "word": "out.",
+      "start": 52.62,
+      "end": 52.92
+    },
+    {
+      "word": "I",
+      "start": 53.7,
+      "end": 54.02
+    },
+    {
+      "word": "wanted",
+      "start": 54.02,
+      "end": 54.18
+    },
+    {
+      "word": "to",
+      "start": 54.18,
+      "end": 54.36
+    },
+    {
+      "word": "know",
+      "start": 54.36,
+      "end": 54.5
+    },
+    {
+      "word": "how",
+      "start": 54.5,
+      "end": 54.66
+    },
+    {
+      "word": "he’d",
+      "start": 54.66,
+      "end": 54.84
+    },
+    {
+      "word": "gotten",
+      "start": 54.84,
+      "end": 55.02
+    },
+    {
+      "word": "my",
+      "start": 55.02,
+      "end": 55.22
+    },
+    {
+      "word": "name",
+      "start": 55.22,
+      "end": 55.48
+    },
+    {
+      "word": "and",
+      "start": 55.48,
+      "end": 55.66
+    },
+    {
+      "word": "my",
+      "start": 55.66,
+      "end": 55.8
+    },
+    {
+      "word": "hours.",
+      "start": 55.8,
+      "end": 56.14
+    },
+    {
+      "word": "He",
+      "start": 57.160000000000004,
+      "end": 57.64
+    },
+    {
+      "word": "unfolded",
+      "start": 57.64,
+      "end": 57.96
+    },
+    {
+      "word": "the",
+      "start": 57.96,
+      "end": 58.2
+    },
+    {
+      "word": "assignment",
+      "start": 58.2,
+      "end": 58.52
+    },
+    {
+      "word": "sheet",
+      "start": 58.52,
+      "end": 58.82
+    },
+    {
+      "word": "he’d",
+      "start": 58.82,
+      "end": 59.04
+    },
+    {
+      "word": "brought",
+      "start": 59.04,
+      "end": 59.22
+    },
+    {
+      "word": "in",
+      "start": 59.22,
+      "end": 59.42
+    },
+    {
+      "word": "on",
+      "start": 59.42,
+      "end": 59.56
+    },
+    {
+      "word": "Tuesday.",
+      "start": 59.56,
+      "end": 59.92
+    },
+    {
+      "word": "My",
+      "start": 61.2,
+      "end": 61.34
+    },
+    {
+      "word": "manager",
+      "start": 61.34,
+      "end": 61.64
+    },
+    {
+      "word": "took",
+      "start": 61.64,
+      "end": 61.88
+    },
+    {
+      "word": "it",
+      "start": 61.88,
+      "end": 62.0
+    },
+    {
+      "word": "over",
+      "start": 62.0,
+      "end": 62.14
+    },
+    {
+      "word": "to",
+      "start": 62.14,
+      "end": 62.3
+    },
+    {
+      "word": "the",
+      "start": 62.3,
+      "end": 62.42
+    },
+    {
+      "word": "desk",
+      "start": 62.42,
+      "end": 62.64
+    },
+    {
+      "word": "and",
+      "start": 62.64,
+      "end": 62.84
+    },
+    {
+      "word": "laid",
+      "start": 62.84,
+      "end": 63.0
+    },
+    {
+      "word": "it",
+      "start": 63.0,
+      "end": 63.14
+    },
+    {
+      "word": "beside",
+      "start": 63.14,
+      "end": 63.38
+    },
+    {
+      "word": "the",
+      "start": 63.38,
+      "end": 63.54
+    },
+    {
+      "word": "copy",
+      "start": 63.54,
+      "end": 63.78
+    },
+    {
+      "word": "he’d",
+      "start": 63.78,
+      "end": 64.04
+    },
+    {
+      "word": "left",
+      "start": 64.04,
+      "end": 64.22
+    },
+    {
+      "word": "for",
+      "start": 64.22,
+      "end": 64.44
+    },
+    {
+      "word": "me.",
+      "start": 64.44,
+      "end": 64.64
+    },
+    {
+      "word": "They",
+      "start": 64.9,
+      "end": 65.0
+    },
+    {
+      "word": "matched.",
+      "start": 65.0,
+      "end": 65.34
+    },
+    {
+      "word": "So",
+      "start": 66.18,
+      "end": 66.4
+    },
+    {
+      "word": "had",
+      "start": 66.4,
+      "end": 66.58
+    },
+    {
+      "word": "the",
+      "start": 66.58,
+      "end": 66.74
+    },
+    {
+      "word": "name",
+      "start": 66.74,
+      "end": 66.98
+    },
+    {
+      "word": "on",
+      "start": 66.98,
+      "end": 67.28
+    },
+    {
+      "word": "Daniel’s",
+      "start": 67.28,
+      "end": 67.8
+    },
+    {
+      "word": "driver’s",
+      "start": 67.8,
+      "end": 68.22
+    },
+    {
+      "word": "license.",
+      "start": 68.22,
+      "end": 68.5
+    },
+    {
+      "word": "Then",
+      "start": 69.34,
+      "end": 69.58
+    },
+    {
+      "word": "my",
+      "start": 69.58,
+      "end": 69.76
+    },
+    {
+      "word": "manager",
+      "start": 69.76,
+      "end": 70.16
+    },
+    {
+      "word": "showed",
+      "start": 70.16,
+      "end": 70.4
+    },
+    {
+      "word": "me",
+      "start": 70.4,
+      "end": 70.58
+    },
+    {
+      "word": "the",
+      "start": 70.58,
+      "end": 70.74
+    },
+    {
+      "word": "cancellation",
+      "start": 70.74,
+      "end": 71.08
+    },
+    {
+      "word": "on",
+      "start": 71.08,
+      "end": 71.48
+    },
+    {
+      "word": "his",
+      "start": 71.48,
+      "end": 71.64
+    },
+    {
+      "word": "phone.",
+      "start": 71.64,
+      "end": 71.98
+    },
+    {
+      "word": "Daniel",
+      "start": 73.02,
+      "end": 73.26
+    },
+    {
+      "word": "had",
+      "start": 73.26,
+      "end": 73.46
+    },
+    {
+      "word": "backed",
+      "start": 73.46,
+      "end": 73.72
+    },
+    {
+      "word": "out",
+      "start": 73.72,
+      "end": 74.0
+    },
+    {
+      "word": "on",
+      "start": 74.0,
+      "end": 74.18
+    },
+    {
+      "word": "Monday.",
+      "start": 74.18,
+      "end": 74.52
+    },
+    {
+      "word": "The",
+      "start": 75.36,
+      "end": 75.52
+    },
+    {
+      "word": "agency",
+      "start": 75.52,
+      "end": 75.82
+    },
+    {
+      "word": "had",
+      "start": 75.82,
+      "end": 76.16
+    },
+    {
+      "word": "called",
+      "start": 76.16,
+      "end": 76.42
+    },
+    {
+      "word": "my",
+      "start": 76.42,
+      "end": 76.64
+    },
+    {
+      "word": "manager",
+      "start": 76.64,
+      "end": 77.06
+    },
+    {
+      "word": "while",
+      "start": 77.06,
+      "end": 77.28
+    },
+    {
+      "word": "he",
+      "start": 77.28,
+      "end": 77.42
+    },
+    {
+      "word": "was",
+      "start": 77.42,
+      "end": 77.54
+    },
+    {
+      "word": "away,",
+      "start": 77.54,
+      "end": 77.9
+    },
+    {
+      "word": "and",
+      "start": 78.3,
+      "end": 78.52
+    },
+    {
+      "word": "he’d",
+      "start": 78.52,
+      "end": 78.68
+    },
+    {
+      "word": "forgotten",
+      "start": 78.68,
+      "end": 79.02
+    },
+    {
+      "word": "to",
+      "start": 79.02,
+      "end": 79.26
+    },
+    {
+      "word": "tell",
+      "start": 79.26,
+      "end": 79.46
+    },
+    {
+      "word": "me.",
+      "start": 79.46,
+      "end": 79.72
+    },
+    {
+      "word": "For",
+      "start": 80.62,
+      "end": 80.8
+    },
+    {
+      "word": "three",
+      "start": 80.8,
+      "end": 81.06
+    },
+    {
+      "word": "nights",
+      "start": 81.06,
+      "end": 81.34
+    },
+    {
+      "word": "I’d",
+      "start": 81.34,
+      "end": 81.6
+    },
+    {
+      "word": "had",
+      "start": 81.6,
+      "end": 81.74
+    },
+    {
+      "word": "Daniel",
+      "start": 81.74,
+      "end": 82.12
+    },
+    {
+      "word": "sitting",
+      "start": 82.12,
+      "end": 82.38
+    },
+    {
+      "word": "on",
+      "start": 82.38,
+      "end": 82.62
+    },
+    {
+      "word": "the",
+      "start": 82.62,
+      "end": 82.74
+    },
+    {
+      "word": "guest",
+      "start": 82.74,
+      "end": 82.94
+    },
+    {
+      "word": "side",
+      "start": 82.94,
+      "end": 83.2
+    },
+    {
+      "word": "of",
+      "start": 83.2,
+      "end": 83.32
+    },
+    {
+      "word": "the",
+      "start": 83.32,
+      "end": 83.44
+    },
+    {
+      "word": "counter",
+      "start": 83.44,
+      "end": 83.74
+    },
+    {
+      "word": "while",
+      "start": 83.74,
+      "end": 83.94
+    },
+    {
+      "word": "I",
+      "start": 83.94,
+      "end": 84.12
+    },
+    {
+      "word": "showed",
+      "start": 84.12,
+      "end": 84.3
+    },
+    {
+      "word": "him",
+      "start": 84.3,
+      "end": 84.48
+    },
+    {
+      "word": "how",
+      "start": 84.48,
+      "end": 84.6
+    },
+    {
+      "word": "to",
+      "start": 84.6,
+      "end": 84.72
+    },
+    {
+      "word": "run",
+      "start": 84.72,
+      "end": 84.86
+    },
+    {
+      "word": "the",
+      "start": 84.86,
+      "end": 85.02
+    },
+    {
+      "word": "desk.",
+      "start": 85.02,
+      "end": 85.34
+    },
+    {
+      "word": "He’d",
+      "start": 85.98,
+      "end": 86.42
+    },
+    {
+      "word": "even",
+      "start": 86.42,
+      "end": 86.6
+    },
+    {
+      "word": "practiced",
+      "start": 86.6,
+      "end": 87.02
+    },
+    {
+      "word": "my",
+      "start": 87.02,
+      "end": 87.26
+    },
+    {
+      "word": "little",
+      "start": 87.26,
+      "end": 87.48
+    },
+    {
+      "word": "speech",
+      "start": 87.48,
+      "end": 87.78
+    },
+    {
+      "word": "about",
+      "start": 87.78,
+      "end": 88.04
+    },
+    {
+      "word": "the",
+      "start": 88.04,
+      "end": 88.22
+    },
+    {
+      "word": "breakfast",
+      "start": 88.22,
+      "end": 88.56
+    },
+    {
+      "word": "buffet.",
+      "start": 88.56,
+      "end": 88.9
+    },
+    {
+      "word": "I",
+      "start": 89.96,
+      "end": 90.02
+    },
+    {
+      "word": "asked",
+      "start": 90.02,
+      "end": 90.24
+    },
+    {
+      "word": "him",
+      "start": 90.24,
+      "end": 90.4
+    },
+    {
+      "word": "why",
+      "start": 90.4,
+      "end": 90.58
+    },
+    {
+      "word": "he’d",
+      "start": 90.58,
+      "end": 90.78
+    },
+    {
+      "word": "bothered.",
+      "start": 90.78,
+      "end": 91.08
+    },
+    {
+      "word": "He",
+      "start": 92.04,
+      "end": 92.18
+    },
+    {
+      "word": "said",
+      "start": 92.18,
+      "end": 92.38
+    },
+    {
+      "word": "he’d",
+      "start": 92.38,
+      "end": 92.62
+    },
+    {
+      "word": "written",
+      "start": 92.62,
+      "end": 92.78
+    },
+    {
+      "word": "to",
+      "start": 92.78,
+      "end": 92.96
+    },
+    {
+      "word": "me",
+      "start": 92.96,
+      "end": 93.1
+    },
+    {
+      "word": "about",
+      "start": 93.1,
+      "end": 93.34
+    },
+    {
+      "word": "Rose",
+      "start": 93.34,
+      "end": 93.58
+    },
+    {
+      "word": "once.",
+      "start": 93.58,
+      "end": 93.92
+    },
+    {
+      "word": "I",
+      "start": 94.32,
+      "end": 94.42
+    },
+    {
+      "word": "remembered",
+      "start": 94.42,
+      "end": 94.68
+    },
+    {
+      "word": "the",
+      "start": 94.68,
+      "end": 94.9
+    },
+    {
+      "word": "letter.",
+      "start": 94.9,
+      "end": 95.1
+    },
+    {
+      "word": "He’d",
+      "start": 95.92,
+      "end": 96.18
+    },
+    {
+      "word": "wanted",
+      "start": 96.18,
+      "end": 96.38
+    },
+    {
+      "word": "me",
+      "start": 96.38,
+      "end": 96.6
+    },
+    {
+      "word": "to",
+      "start": 96.6,
+      "end": 96.72
+    },
+    {
+      "word": "watch",
+      "start": 96.72,
+      "end": 96.88
+    },
+    {
+      "word": "a",
+      "start": 96.88,
+      "end": 97.06
+    },
+    {
+      "word": "video",
+      "start": 97.06,
+      "end": 97.34
+    },
+    {
+      "word": "of",
+      "start": 97.34,
+      "end": 97.56
+    },
+    {
+      "word": "the",
+      "start": 97.56,
+      "end": 97.72
+    },
+    {
+      "word": "last",
+      "start": 97.72,
+      "end": 97.94
+    },
+    {
+      "word": "time",
+      "start": 97.94,
+      "end": 98.28
+    },
+    {
+      "word": "anybody",
+      "start": 98.28,
+      "end": 98.58
+    },
+    {
+      "word": "saw",
+      "start": 98.58,
+      "end": 98.94
+    },
+    {
+      "word": "her.",
+      "start": 98.94,
+      "end": 99.18
+    },
+    {
+      "word": "I’d",
+      "start": 99.96,
+      "end": 100.14
+    },
+    {
+      "word": "written",
+      "start": 100.14,
+      "end": 100.34
+    },
+    {
+      "word": "back",
+      "start": 100.34,
+      "end": 100.66
+    },
+    {
+      "word": "that",
+      "start": 100.66,
+      "end": 100.86
+    },
+    {
+      "word": "I’d",
+      "start": 100.86,
+      "end": 101.06
+    },
+    {
+      "word": "seen",
+      "start": 101.06,
+      "end": 101.22
+    },
+    {
+      "word": "it",
+      "start": 101.22,
+      "end": 101.42
+    },
+    {
+      "word": "plenty",
+      "start": 101.42,
+      "end": 101.62
+    },
+    {
+      "word": "of",
+      "start": 101.62,
+      "end": 101.86
+    },
+    {
+      "word": "times.",
+      "start": 101.86,
+      "end": 102.22
+    },
+    {
+      "word": "He’d",
+      "start": 103.16,
+      "end": 103.38
+    },
+    {
+      "word": "taken",
+      "start": 103.38,
+      "end": 103.6
+    },
+    {
+      "word": "the",
+      "start": 103.6,
+      "end": 103.78
+    },
+    {
+      "word": "hotel",
+      "start": 103.78,
+      "end": 104.1
+    },
+    {
+      "word": "assignment",
+      "start": 104.1,
+      "end": 104.56
+    },
+    {
+      "word": "just",
+      "start": 104.56,
+      "end": 104.9
+    },
+    {
+      "word": "to",
+      "start": 104.9,
+      "end": 105.1
+    },
+    {
+      "word": "get",
+      "start": 105.1,
+      "end": 105.18
+    },
+    {
+      "word": "a",
+      "start": 105.18,
+      "end": 105.38
+    },
+    {
+      "word": "chance",
+      "start": 105.38,
+      "end": 105.52
+    },
+    {
+      "word": "to",
+      "start": 105.52,
+      "end": 105.74
+    },
+    {
+      "word": "talk",
+      "start": 105.74,
+      "end": 105.94
+    },
+    {
+      "word": "to",
+      "start": 105.94,
+      "end": 106.1
+    },
+    {
+      "word": "me.",
+      "start": 106.1,
+      "end": 106.32
+    },
+    {
+      "word": "When",
+      "start": 106.98,
+      "end": 107.16
+    },
+    {
+      "word": "he",
+      "start": 107.16,
+      "end": 107.3
+    },
+    {
+      "word": "learned",
+      "start": 107.3,
+      "end": 107.5
+    },
+    {
+      "word": "the",
+      "start": 107.5,
+      "end": 107.7
+    },
+    {
+      "word": "job",
+      "start": 107.7,
+      "end": 107.98
+    },
+    {
+      "word": "included",
+      "start": 107.98,
+      "end": 108.36
+    },
+    {
+      "word": "weekends,",
+      "start": 108.36,
+      "end": 108.84
+    },
+    {
+      "word": "he’d",
+      "start": 109.26,
+      "end": 109.42
+    },
+    {
+      "word": "had",
+      "start": 109.42,
+      "end": 109.56
+    },
+    {
+      "word": "to",
+      "start": 109.56,
+      "end": 109.7
+    },
+    {
+      "word": "turn",
+      "start": 109.7,
+      "end": 109.86
+    },
+    {
+      "word": "it",
+      "start": 109.86,
+      "end": 110.02
+    },
+    {
+      "word": "down.",
+      "start": 110.02,
+      "end": 110.3
+    },
+    {
+      "word": "But",
+      "start": 111.22,
+      "end": 111.42
+    },
+    {
+      "word": "he",
+      "start": 111.42,
+      "end": 111.56
+    },
+    {
+      "word": "knew",
+      "start": 111.56,
+      "end": 111.74
+    },
+    {
+      "word": "from",
+      "start": 111.74,
+      "end": 111.94
+    },
+    {
+      "word": "the",
+      "start": 111.94,
+      "end": 112.1
+    },
+    {
+      "word": "paperwork",
+      "start": 112.1,
+      "end": 112.5
+    },
+    {
+      "word": "that",
+      "start": 112.5,
+      "end": 112.8
+    },
+    {
+      "word": "this",
+      "start": 112.8,
+      "end": 112.98
+    },
+    {
+      "word": "was",
+      "start": 112.98,
+      "end": 113.14
+    },
+    {
+      "word": "my",
+      "start": 113.14,
+      "end": 113.32
+    },
+    {
+      "word": "last",
+      "start": 113.32,
+      "end": 113.6
+    },
+    {
+      "word": "week.",
+      "start": 113.6,
+      "end": 113.9
+    },
+    {
+      "word": "And",
+      "start": 114.5,
+      "end": 114.98
+    },
+    {
+      "word": "now",
+      "start": 114.98,
+      "end": 115.18
+    },
+    {
+      "word": "he",
+      "start": 115.18,
+      "end": 115.36
+    },
+    {
+      "word": "had",
+      "start": 115.36,
+      "end": 115.48
+    },
+    {
+      "word": "a",
+      "start": 115.48,
+      "end": 115.62
+    },
+    {
+      "word": "part",
+      "start": 115.62,
+      "end": 115.8
+    },
+    {
+      "word": "of",
+      "start": 115.8,
+      "end": 115.94
+    },
+    {
+      "word": "the",
+      "start": 115.94,
+      "end": 116.04
+    },
+    {
+      "word": "video",
+      "start": 116.04,
+      "end": 116.3
+    },
+    {
+      "word": "I’d",
+      "start": 116.3,
+      "end": 116.56
+    },
+    {
+      "word": "never",
+      "start": 116.56,
+      "end": 116.86
+    },
+    {
+      "word": "seen.",
+      "start": 116.86,
+      "end": 117.28
+    },
+    {
+      "word": "My",
+      "start": 118.3,
+      "end": 118.48
+    },
+    {
+      "word": "suitcase",
+      "start": 118.48,
+      "end": 118.78
+    },
+    {
+      "word": "was",
+      "start": 118.78,
+      "end": 119.2
+    },
+    {
+      "word": "behind",
+      "start": 119.2,
+      "end": 119.5
+    },
+    {
+      "word": "the",
+      "start": 119.5,
+      "end": 119.66
+    },
+    {
+      "word": "desk.",
+      "start": 119.66,
+      "end": 119.96
+    },
+    {
+      "word": "I",
+      "start": 120.32,
+      "end": 120.42
+    },
+    {
+      "word": "had",
+      "start": 120.42,
+      "end": 120.54
+    },
+    {
+      "word": "a",
+      "start": 120.54,
+      "end": 120.66
+    },
+    {
+      "word": "train",
+      "start": 120.66,
+      "end": 120.84
+    },
+    {
+      "word": "to",
+      "start": 120.84,
+      "end": 121.04
+    },
+    {
+      "word": "catch",
+      "start": 121.04,
+      "end": 121.28
+    },
+    {
+      "word": "and",
+      "start": 121.28,
+      "end": 121.76
+    },
+    {
+      "word": "a",
+      "start": 121.76,
+      "end": 121.88
+    },
+    {
+      "word": "new",
+      "start": 121.88,
+      "end": 122.04
+    },
+    {
+      "word": "apartment",
+      "start": 122.04,
+      "end": 122.42
+    },
+    {
+      "word": "waiting",
+      "start": 122.42,
+      "end": 122.74
+    },
+    {
+      "word": "for",
+      "start": 122.74,
+      "end": 123.0
+    },
+    {
+      "word": "me",
+      "start": 123.0,
+      "end": 123.12
+    },
+    {
+      "word": "in",
+      "start": 123.12,
+      "end": 123.28
+    },
+    {
+      "word": "Chicago.",
+      "start": 123.28,
+      "end": 123.58
+    },
+    {
+      "word": "I",
+      "start": 124.5,
+      "end": 124.74
+    },
+    {
+      "word": "asked",
+      "start": 124.74,
+      "end": 124.94
+    },
+    {
+      "word": "my",
+      "start": 124.94,
+      "end": 125.14
+    },
+    {
+      "word": "manager",
+      "start": 125.14,
+      "end": 125.42
+    },
+    {
+      "word": "to",
+      "start": 125.42,
+      "end": 125.68
+    },
+    {
+      "word": "stay",
+      "start": 125.68,
+      "end": 125.84
+    },
+    {
+      "word": "with",
+      "start": 125.84,
+      "end": 126.02
+    },
+    {
+      "word": "us.",
+      "start": 126.02,
+      "end": 126.5
+    },
+    {
+      "word": "Daniel",
+      "start": 127.36,
+      "end": 127.46
+    },
+    {
+      "word": "set",
+      "start": 127.46,
+      "end": 127.74
+    },
+    {
+      "word": "his",
+      "start": 127.74,
+      "end": 127.92
+    },
+    {
+      "word": "phone",
+      "start": 127.92,
+      "end": 128.12
+    },
+    {
+      "word": "on",
+      "start": 128.12,
+      "end": 128.3
+    },
+    {
+      "word": "the",
+      "start": 128.3,
+      "end": 128.42
+    },
+    {
+      "word": "counter.",
+      "start": 128.42,
+      "end": 128.74
+    },
+    {
+      "word": "A",
+      "start": 129.74,
+      "end": 129.84
+    },
+    {
+      "word": "bride",
+      "start": 129.84,
+      "end": 130.14
+    },
+    {
+      "word": "was",
+      "start": 130.14,
+      "end": 130.38
+    },
+    {
+      "word": "dancing",
+      "start": 130.38,
+      "end": 130.66
+    },
+    {
+      "word": "with",
+      "start": 130.66,
+      "end": 130.92
+    },
+    {
+      "word": "her",
+      "start": 130.92,
+      "end": 131.06
+    },
+    {
+      "word": "dad",
+      "start": 131.06,
+      "end": 131.3
+    },
+    {
+      "word": "on",
+      "start": 131.3,
+      "end": 131.5
+    },
+    {
+      "word": "the",
+      "start": 131.5,
+      "end": 131.64
+    },
+    {
+      "word": "lobby",
+      "start": 131.64,
+      "end": 131.84
+    },
+    {
+      "word": "carpet.",
+      "start": 131.84,
+      "end": 132.16
+    },
+    {
+      "word": "Behind",
+      "start": 133.38,
+      "end": 133.5
+    },
+    {
+      "word": "them,",
+      "start": 133.5,
+      "end": 133.9
+    },
+    {
+      "word": "Rose",
+      "start": 134.16,
+      "end": 134.42
+    },
+    {
+      "word": "came",
+      "start": 134.42,
+      "end": 134.68
+    },
+    {
+      "word": "into",
+      "start": 134.68,
+      "end": 134.92
+    },
+    {
+      "word": "view",
+      "start": 134.92,
+      "end": 135.14
+    },
+    {
+      "word": "in",
+      "start": 135.14,
+      "end": 135.3
+    },
+    {
+      "word": "her",
+      "start": 135.3,
+      "end": 135.44
+    },
+    {
+      "word": "red",
+      "start": 135.44,
+      "end": 135.64
+    },
+    {
+      "word": "coat.",
+      "start": 135.64,
+      "end": 135.92
+    },
+    {
+      "word": "She",
+      "start": 136.68,
+      "end": 136.86
+    },
+    {
+      "word": "walked",
+      "start": 136.86,
+      "end": 137.1
+    },
+    {
+      "word": "to",
+      "start": 137.1,
+      "end": 137.4
+    },
+    {
+      "word": "the",
+      "start": 137.4,
+      "end": 137.52
+    },
+    {
+      "word": "right",
+      "start": 137.52,
+      "end": 137.76
+    },
+    {
+      "word": "and",
+      "start": 137.76,
+      "end": 138.1
+    },
+    {
+      "word": "disappeared",
+      "start": 138.1,
+      "end": 138.56
+    },
+    {
+      "word": "behind",
+      "start": 138.56,
+      "end": 138.96
+    },
+    {
+      "word": "a",
+      "start": 138.96,
+      "end": 139.12
+    },
+    {
+      "word": "pillar.",
+      "start": 139.12,
+      "end": 139.34
+    },
+    {
+      "word": "That",
+      "start": 140.12,
+      "end": 140.5
+    },
+    {
+      "word": "was",
+      "start": 140.5,
+      "end": 140.64
+    },
+    {
+      "word": "where",
+      "start": 140.64,
+      "end": 140.82
+    },
+    {
+      "word": "the",
+      "start": 140.82,
+      "end": 140.96
+    },
+    {
+      "word": "clip",
+      "start": 140.96,
+      "end": 141.22
+    },
+    {
+      "word": "the",
+      "start": 141.22,
+      "end": 141.46
+    },
+    {
+      "word": "police",
+      "start": 141.46,
+      "end": 141.76
+    },
+    {
+      "word": "had",
+      "start": 141.76,
+      "end": 141.96
+    },
+    {
+      "word": "shown",
+      "start": 141.96,
+      "end": 142.22
+    },
+    {
+      "word": "me",
+      "start": 142.22,
+      "end": 142.44
+    },
+    {
+      "word": "ended.",
+      "start": 142.44,
+      "end": 142.74
+    },
+    {
+      "word": "I",
+      "start": 143.42,
+      "end": 143.98
+    },
+    {
+      "word": "turned",
+      "start": 143.98,
+      "end": 144.22
+    },
+    {
+      "word": "around.",
+      "start": 144.22,
+      "end": 144.6
+    },
+    {
+      "word": "From",
+      "start": 145.46,
+      "end": 145.56
+    },
+    {
+      "word": "the",
+      "start": 145.56,
+      "end": 145.72
+    },
+    {
+      "word": "ballroom",
+      "start": 145.72,
+      "end": 146.16
+    },
+    {
+      "word": "doors,",
+      "start": 146.16,
+      "end": 146.58
+    },
+    {
+      "word": "looking",
+      "start": 146.58,
+      "end": 146.86
+    },
+    {
+      "word": "straight",
+      "start": 146.86,
+      "end": 147.22
+    },
+    {
+      "word": "at",
+      "start": 147.22,
+      "end": 147.4
+    },
+    {
+      "word": "our",
+      "start": 147.4,
+      "end": 147.54
+    },
+    {
+      "word": "desk,",
+      "start": 147.54,
+      "end": 147.88
+    },
+    {
+      "word": "the",
+      "start": 148.42,
+      "end": 148.56
+    },
+    {
+      "word": "luggage",
+      "start": 148.56,
+      "end": 148.84
+    },
+    {
+      "word": "room",
+      "start": 148.84,
+      "end": 149.12
+    },
+    {
+      "word": "was",
+      "start": 149.12,
+      "end": 149.28
+    },
+    {
+      "word": "on",
+      "start": 149.28,
+      "end": 149.42
+    },
+    {
+      "word": "the",
+      "start": 149.42,
+      "end": 149.56
+    },
+    {
+      "word": "left.",
+      "start": 149.56,
+      "end": 149.84
+    },
+    {
+      "word": "Off",
+      "start": 150.32,
+      "end": 150.38
+    },
+    {
+      "word": "to",
+      "start": 150.38,
+      "end": 150.58
+    },
+    {
+      "word": "the",
+      "start": 150.58,
+      "end": 150.7
+    },
+    {
+      "word": "right",
+      "start": 150.7,
+      "end": 150.98
+    },
+    {
+      "word": "were",
+      "start": 150.98,
+      "end": 151.38
+    },
+    {
+      "word": "the",
+      "start": 151.38,
+      "end": 151.54
+    },
+    {
+      "word": "glass",
+      "start": 151.54,
+      "end": 151.8
+    },
+    {
+      "word": "doors",
+      "start": 151.8,
+      "end": 152.16
+    },
+    {
+      "word": "to",
+      "start": 152.16,
+      "end": 152.44
+    },
+    {
+      "word": "the",
+      "start": 152.44,
+      "end": 152.54
+    },
+    {
+      "word": "street.",
+      "start": 152.54,
+      "end": 152.82
+    },
+    {
+      "word": "I’d",
+      "start": 153.68,
+      "end": 153.88
+    },
+    {
+      "word": "told",
+      "start": 153.88,
+      "end": 154.08
+    },
+    {
+      "word": "the",
+      "start": 154.08,
+      "end": 154.28
+    },
+    {
+      "word": "police",
+      "start": 154.28,
+      "end": 154.58
+    },
+    {
+      "word": "I",
+      "start": 154.58,
+      "end": 154.8
+    },
+    {
+      "word": "saw",
+      "start": 154.8,
+      "end": 155.06
+    },
+    {
+      "word": "Rose",
+      "start": 155.06,
+      "end": 155.4
+    },
+    {
+      "word": "heading",
+      "start": 155.4,
+      "end": 155.7
+    },
+    {
+      "word": "outside.",
+      "start": 155.7,
+      "end": 156.18
+    },
+    {
+      "word": "On",
+      "start": 157.12,
+      "end": 157.32
+    },
+    {
+      "word": "Daniel’s",
+      "start": 157.32,
+      "end": 157.82
+    },
+    {
+      "word": "phone,",
+      "start": 157.82,
+      "end": 158.08
+    },
+    {
+      "word": "the",
+      "start": 158.48,
+      "end": 158.58
+    },
+    {
+      "word": "bride",
+      "start": 158.58,
+      "end": 158.86
+    },
+    {
+      "word": "kept",
+      "start": 158.86,
+      "end": 159.12
+    },
+    {
+      "word": "dancing.",
+      "start": 159.12,
+      "end": 159.6
+    },
+    {
+      "word": "A",
+      "start": 160.54,
+      "end": 160.78
+    },
+    {
+      "word": "brass",
+      "start": 160.78,
+      "end": 161.06
+    },
+    {
+      "word": "luggage",
+      "start": 161.06,
+      "end": 161.44
+    },
+    {
+      "word": "cart",
+      "start": 161.44,
+      "end": 161.78
+    },
+    {
+      "word": "rolled",
+      "start": 161.78,
+      "end": 162.1
+    },
+    {
+      "word": "past",
+      "start": 162.1,
+      "end": 162.4
+    },
+    {
+      "word": "the",
+      "start": 162.4,
+      "end": 162.64
+    },
+    {
+      "word": "pillar,",
+      "start": 162.64,
+      "end": 162.94
+    },
+    {
+      "word": "loaded",
+      "start": 163.24,
+      "end": 163.54
+    },
+    {
+      "word": "with",
+      "start": 163.54,
+      "end": 163.84
+    },
+    {
+      "word": "six",
+      "start": 163.84,
+      "end": 164.14
+    },
+    {
+      "word": "blue",
+      "start": 164.14,
+      "end": 164.52
+    },
+    {
+      "word": "garment",
+      "start": 164.52,
+      "end": 164.82
+    },
+    {
+      "word": "bags.",
+      "start": 164.82,
+      "end": 165.3
+    },
+    {
+      "word": "A",
+      "start": 165.96,
+      "end": 166.2
+    },
+    {
+      "word": "hand",
+      "start": 166.2,
+      "end": 166.46
+    },
+    {
+      "word": "came",
+      "start": 166.46,
+      "end": 166.68
+    },
+    {
+      "word": "out",
+      "start": 166.68,
+      "end": 166.92
+    },
+    {
+      "word": "between",
+      "start": 166.92,
+      "end": 167.2
+    },
+    {
+      "word": "two",
+      "start": 167.2,
+      "end": 167.5
+    },
+    {
+      "word": "of",
+      "start": 167.5,
+      "end": 167.6
+    },
+    {
+      "word": "the",
+      "start": 167.6,
+      "end": 167.74
+    },
+    {
+      "word": "bags",
+      "start": 167.74,
+      "end": 168.02
+    },
+    {
+      "word": "to",
+      "start": 168.02,
+      "end": 168.22
+    },
+    {
+      "word": "push",
+      "start": 168.22,
+      "end": 168.38
+    },
+    {
+      "word": "a",
+      "start": 168.38,
+      "end": 168.58
+    },
+    {
+      "word": "chair",
+      "start": 168.58,
+      "end": 168.84
+    },
+    {
+      "word": "out",
+      "start": 168.84,
+      "end": 169.06
+    },
+    {
+      "word": "of",
+      "start": 169.06,
+      "end": 169.18
+    },
+    {
+      "word": "the",
+      "start": 169.18,
+      "end": 169.3
+    },
+    {
+      "word": "way.",
+      "start": 169.3,
+      "end": 169.5
+    },
+    {
+      "word": "That",
+      "start": 170.16,
+      "end": 170.38
+    },
+    {
+      "word": "was",
+      "start": 170.38,
+      "end": 170.52
+    },
+    {
+      "word": "my",
+      "start": 170.52,
+      "end": 170.7
+    },
+    {
+      "word": "hand.",
+      "start": 170.7,
+      "end": 171.02
+    },
+    {
+      "word": "I’d",
+      "start": 171.02,
+      "end": 171.96
+    },
+    {
+      "word": "spent",
+      "start": 171.96,
+      "end": 172.2
+    },
+    {
+      "word": "half",
+      "start": 172.2,
+      "end": 172.48
+    },
+    {
+      "word": "that",
+      "start": 172.48,
+      "end": 172.7
+    },
+    {
+      "word": "reception",
+      "start": 172.7,
+      "end": 173.16
+    },
+    {
+      "word": "getting",
+      "start": 173.16,
+      "end": 173.44
+    },
+    {
+      "word": "the",
+      "start": 173.44,
+      "end": 173.64
+    },
+    {
+      "word": "bridesmaids’",
+      "start": 173.64,
+      "end": 174.3
+    },
+    {
+      "word": "dresses",
+      "start": 174.3,
+      "end": 174.5
+    },
+    {
+      "word": "into",
+      "start": 174.5,
+      "end": 174.9
+    },
+    {
+      "word": "the",
+      "start": 174.9,
+      "end": 175.08
+    },
+    {
+      "word": "luggage",
+      "start": 175.08,
+      "end": 175.28
+    },
+    {
+      "word": "room.",
+      "start": 175.28,
+      "end": 175.6
+    },
+    {
+      "word": "I",
+      "start": 176.3,
+      "end": 176.54
+    },
+    {
+      "word": "could",
+      "start": 176.54,
+      "end": 176.66
+    },
+    {
+      "word": "still",
+      "start": 176.66,
+      "end": 176.96
+    },
+    {
+      "word": "feel",
+      "start": 176.96,
+      "end": 177.24
+    },
+    {
+      "word": "the",
+      "start": 177.24,
+      "end": 177.52
+    },
+    {
+      "word": "wheels",
+      "start": 177.52,
+      "end": 177.82
+    },
+    {
+      "word": "catching",
+      "start": 177.82,
+      "end": 178.16
+    },
+    {
+      "word": "on",
+      "start": 178.16,
+      "end": 178.44
+    },
+    {
+      "word": "the",
+      "start": 178.44,
+      "end": 178.54
+    },
+    {
+      "word": "edge",
+      "start": 178.54,
+      "end": 178.68
+    },
+    {
+      "word": "of",
+      "start": 178.68,
+      "end": 178.78
+    },
+    {
+      "word": "the",
+      "start": 178.78,
+      "end": 178.9
+    },
+    {
+      "word": "carpet.",
+      "start": 178.9,
+      "end": 179.16
+    },
+    {
+      "word": "I",
+      "start": 179.58,
+      "end": 179.68
+    },
+    {
+      "word": "took",
+      "start": 179.68,
+      "end": 179.82
+    },
+    {
+      "word": "the",
+      "start": 179.82,
+      "end": 180.02
+    },
+    {
+      "word": "phone",
+      "start": 180.02,
+      "end": 180.28
+    },
+    {
+      "word": "and",
+      "start": 180.28,
+      "end": 180.52
+    },
+    {
+      "word": "played",
+      "start": 180.52,
+      "end": 180.74
+    },
+    {
+      "word": "it",
+      "start": 180.74,
+      "end": 180.88
+    },
+    {
+      "word": "again.",
+      "start": 180.88,
+      "end": 181.16
+    },
+    {
+      "word": "The",
+      "start": 182.02,
+      "end": 182.24
+    },
+    {
+      "word": "cart",
+      "start": 182.24,
+      "end": 182.44
+    },
+    {
+      "word": "went",
+      "start": 182.44,
+      "end": 182.66
+    },
+    {
+      "word": "right.",
+      "start": 182.66,
+      "end": 182.9
+    },
+    {
+      "word": "I",
+      "start": 183.62,
+      "end": 183.74
+    },
+    {
+      "word": "looked",
+      "start": 183.74,
+      "end": 183.88
+    },
+    {
+      "word": "over",
+      "start": 183.88,
+      "end": 184.16
+    },
+    {
+      "word": "at",
+      "start": 184.16,
+      "end": 184.28
+    },
+    {
+      "word": "the",
+      "start": 184.28,
+      "end": 184.4
+    },
+    {
+      "word": "luggage",
+      "start": 184.4,
+      "end": 184.6
+    },
+    {
+      "word": "room,",
+      "start": 184.6,
+      "end": 184.92
+    },
+    {
+      "word": "on",
+      "start": 184.92,
+      "end": 185.34
+    },
+    {
+      "word": "my",
+      "start": 185.34,
+      "end": 185.5
+    },
+    {
+      "word": "left.",
+      "start": 185.5,
+      "end": 185.8
+    },
+    {
+      "word": "Daniel",
+      "start": 187.22,
+      "end": 187.22
+    },
+    {
+      "word": "said",
+      "start": 187.22,
+      "end": 187.5
+    },
+    {
+      "word": "the",
+      "start": 187.5,
+      "end": 187.68
+    },
+    {
+      "word": "wedding",
+      "start": 187.68,
+      "end": 187.9
+    },
+    {
+      "word": "guest",
+      "start": 187.9,
+      "end": 188.18
+    },
+    {
+      "word": "who’d",
+      "start": 188.18,
+      "end": 188.46
+    },
+    {
+      "word": "sent",
+      "start": 188.46,
+      "end": 188.62
+    },
+    {
+      "word": "him",
+      "start": 188.62,
+      "end": 188.8
+    },
+    {
+      "word": "the",
+      "start": 188.8,
+      "end": 188.92
+    },
+    {
+      "word": "recording",
+      "start": 188.92,
+      "end": 189.36
+    },
+    {
+      "word": "had",
+      "start": 189.36,
+      "end": 189.8
+    },
+    {
+      "word": "been",
+      "start": 189.8,
+      "end": 189.96
+    },
+    {
+      "word": "standing",
+      "start": 189.96,
+      "end": 190.3
+    },
+    {
+      "word": "in",
+      "start": 190.3,
+      "end": 190.5
+    },
+    {
+      "word": "the",
+      "start": 190.5,
+      "end": 190.62
+    },
+    {
+      "word": "ballroom",
+      "start": 190.62,
+      "end": 191.02
+    },
+    {
+      "word": "doorway.",
+      "start": 191.02,
+      "end": 191.38
+    },
+    {
+      "word": "I",
+      "start": 191.98,
+      "end": 192.3
+    },
+    {
+      "word": "went",
+      "start": 192.3,
+      "end": 192.5
+    },
+    {
+      "word": "and",
+      "start": 192.5,
+      "end": 192.76
+    },
+    {
+      "word": "stood",
+      "start": 192.76,
+      "end": 192.98
+    },
+    {
+      "word": "there",
+      "start": 192.98,
+      "end": 193.2
+    },
+    {
+      "word": "myself.",
+      "start": 193.2,
+      "end": 193.58
+    },
+    {
+      "word": "On",
+      "start": 194.6,
+      "end": 194.84
+    },
+    {
+      "word": "the",
+      "start": 194.84,
+      "end": 194.96
+    },
+    {
+      "word": "edge",
+      "start": 194.96,
+      "end": 195.1
+    },
+    {
+      "word": "of",
+      "start": 195.1,
+      "end": 195.2
+    },
+    {
+      "word": "the",
+      "start": 195.2,
+      "end": 195.34
+    },
+    {
+      "word": "video,",
+      "start": 195.34,
+      "end": 195.68
+    },
+    {
+      "word": "right",
+      "start": 195.96,
+      "end": 196.18
+    },
+    {
+      "word": "beside",
+      "start": 196.18,
+      "end": 196.48
+    },
+    {
+      "word": "the",
+      "start": 196.48,
+      "end": 196.66
+    },
+    {
+      "word": "bride’s",
+      "start": 196.66,
+      "end": 197.0
+    },
+    {
+      "word": "elbow,",
+      "start": 197.0,
+      "end": 197.28
+    },
+    {
+      "word": "was",
+      "start": 197.48,
+      "end": 197.86
+    },
+    {
+      "word": "a",
+      "start": 197.86,
+      "end": 198.06
+    },
+    {
+      "word": "strip",
+      "start": 198.06,
+      "end": 198.18
+    },
+    {
+      "word": "of",
+      "start": 198.18,
+      "end": 198.38
+    },
+    {
+      "word": "gold.",
+      "start": 198.38,
+      "end": 198.62
+    },
+    {
+      "word": "I",
+      "start": 199.26,
+      "end": 199.7
+    },
+    {
+      "word": "turned",
+      "start": 199.7,
+      "end": 199.94
+    },
+    {
+      "word": "around.",
+      "start": 199.94,
+      "end": 200.28
+    },
+    {
+      "word": "There",
+      "start": 201.18,
+      "end": 201.32
+    },
+    {
+      "word": "was",
+      "start": 201.32,
+      "end": 201.42
+    },
+    {
+      "word": "a",
+      "start": 201.42,
+      "end": 201.58
+    },
+    {
+      "word": "long,",
+      "start": 201.58,
+      "end": 201.88
+    },
+    {
+      "word": "pale",
+      "start": 202.0,
+      "end": 202.3
+    },
+    {
+      "word": "rectangle",
+      "start": 202.3,
+      "end": 202.82
+    },
+    {
+      "word": "on",
+      "start": 202.82,
+      "end": 203.1
+    },
+    {
+      "word": "the",
+      "start": 203.1,
+      "end": 203.24
+    },
+    {
+      "word": "ballroom",
+      "start": 203.24,
+      "end": 203.64
+    },
+    {
+      "word": "wall",
+      "start": 203.64,
+      "end": 203.92
+    },
+    {
+      "word": "where",
+      "start": 203.92,
+      "end": 204.48
+    },
+    {
+      "word": "a",
+      "start": 204.48,
+      "end": 204.64
+    },
+    {
+      "word": "gold",
+      "start": 204.64,
+      "end": 204.86
+    },
+    {
+      "word": "mirror",
+      "start": 204.86,
+      "end": 205.24
+    },
+    {
+      "word": "used",
+      "start": 205.24,
+      "end": 205.46
+    },
+    {
+      "word": "to",
+      "start": 205.46,
+      "end": 205.66
+    },
+    {
+      "word": "hang.",
+      "start": 205.66,
+      "end": 205.86
+    },
+    {
+      "word": "We",
+      "start": 206.9,
+      "end": 207.12
+    },
+    {
+      "word": "found",
+      "start": 207.12,
+      "end": 207.32
+    },
+    {
+      "word": "it",
+      "start": 207.32,
+      "end": 207.5
+    },
+    {
+      "word": "downstairs",
+      "start": 207.5,
+      "end": 207.92
+    },
+    {
+      "word": "in",
+      "start": 207.92,
+      "end": 208.26
+    },
+    {
+      "word": "storage.",
+      "start": 208.26,
+      "end": 208.56
+    },
+    {
+      "word": "My",
+      "start": 209.02,
+      "end": 209.14
+    },
+    {
+      "word": "manager",
+      "start": 209.14,
+      "end": 209.5
+    },
+    {
+      "word": "helped",
+      "start": 209.5,
+      "end": 209.78
+    },
+    {
+      "word": "us",
+      "start": 209.78,
+      "end": 210.02
+    },
+    {
+      "word": "wheel",
+      "start": 210.02,
+      "end": 210.2
+    },
+    {
+      "word": "it",
+      "start": 210.2,
+      "end": 210.38
+    },
+    {
+      "word": "up",
+      "start": 210.38,
+      "end": 210.54
+    },
+    {
+      "word": "and",
+      "start": 210.54,
+      "end": 210.72
+    },
+    {
+      "word": "set",
+      "start": 210.72,
+      "end": 210.98
+    },
+    {
+      "word": "it",
+      "start": 210.98,
+      "end": 211.12
+    },
+    {
+      "word": "against",
+      "start": 211.12,
+      "end": 211.34
+    },
+    {
+      "word": "the",
+      "start": 211.34,
+      "end": 211.56
+    },
+    {
+      "word": "wall.",
+      "start": 211.56,
+      "end": 211.78
+    },
+    {
+      "word": "I",
+      "start": 212.42,
+      "end": 212.58
+    },
+    {
+      "word": "had",
+      "start": 212.58,
+      "end": 212.74
+    },
+    {
+      "word": "Daniel",
+      "start": 212.74,
+      "end": 213.04
+    },
+    {
+      "word": "stand",
+      "start": 213.04,
+      "end": 213.38
+    },
+    {
+      "word": "in",
+      "start": 213.38,
+      "end": 213.56
+    },
+    {
+      "word": "the",
+      "start": 213.56,
+      "end": 213.68
+    },
+    {
+      "word": "doorway",
+      "start": 213.68,
+      "end": 213.98
+    },
+    {
+      "word": "and",
+      "start": 213.98,
+      "end": 214.2
+    },
+    {
+      "word": "point",
+      "start": 214.2,
+      "end": 214.38
+    },
+    {
+      "word": "his",
+      "start": 214.38,
+      "end": 214.58
+    },
+    {
+      "word": "phone",
+      "start": 214.58,
+      "end": 214.78
+    },
+    {
+      "word": "at",
+      "start": 214.78,
+      "end": 214.94
+    },
+    {
+      "word": "the",
+      "start": 214.94,
+      "end": 215.04
+    },
+    {
+      "word": "mirror.",
+      "start": 215.04,
+      "end": 215.26
+    },
+    {
+      "word": "Then",
+      "start": 216.12,
+      "end": 216.28
+    },
+    {
+      "word": "I",
+      "start": 216.28,
+      "end": 216.44
+    },
+    {
+      "word": "pushed",
+      "start": 216.44,
+      "end": 216.64
+    },
+    {
+      "word": "the",
+      "start": 216.64,
+      "end": 216.88
+    },
+    {
+      "word": "empty",
+      "start": 216.88,
+      "end": 217.16
+    },
+    {
+      "word": "cart",
+      "start": 217.16,
+      "end": 217.38
+    },
+    {
+      "word": "to",
+      "start": 217.38,
+      "end": 217.58
+    },
+    {
+      "word": "the",
+      "start": 217.58,
+      "end": 217.72
+    },
+    {
+      "word": "luggage",
+      "start": 217.72,
+      "end": 217.9
+    },
+    {
+      "word": "room.",
+      "start": 217.9,
+      "end": 218.24
+    },
+    {
+      "word": "When",
+      "start": 219.2,
+      "end": 219.54
+    },
+    {
+      "word": "I",
+      "start": 219.54,
+      "end": 219.66
+    },
+    {
+      "word": "got",
+      "start": 219.66,
+      "end": 219.8
+    },
+    {
+      "word": "back,",
+      "start": 219.8,
+      "end": 220.16
+    },
+    {
+      "word": "he",
+      "start": 220.36,
+      "end": 220.52
+    },
+    {
+      "word": "played",
+      "start": 220.52,
+      "end": 220.72
+    },
+    {
+      "word": "it",
+      "start": 220.72,
+      "end": 220.88
+    },
+    {
+      "word": "for",
+      "start": 220.88,
+      "end": 221.06
+    },
+    {
+      "word": "me.",
+      "start": 221.06,
+      "end": 221.28
+    },
+    {
+      "word": "On",
+      "start": 221.9,
+      "end": 222.1
+    },
+    {
+      "word": "his",
+      "start": 222.1,
+      "end": 222.3
+    },
+    {
+      "word": "screen,",
+      "start": 222.3,
+      "end": 222.68
+    },
+    {
+      "word": "the",
+      "start": 222.94,
+      "end": 223.1
+    },
+    {
+      "word": "cart",
+      "start": 223.1,
+      "end": 223.32
+    },
+    {
+      "word": "went",
+      "start": 223.32,
+      "end": 223.54
+    },
+    {
+      "word": "right.",
+      "start": 223.54,
+      "end": 223.88
+    },
+    {
+      "word": "And",
+      "start": 224.44,
+      "end": 224.68
+    },
+    {
+      "word": "this",
+      "start": 224.68,
+      "end": 224.84
+    },
+    {
+      "word": "time",
+      "start": 224.84,
+      "end": 225.14
+    },
+    {
+      "word": "I",
+      "start": 225.14,
+      "end": 225.46
+    },
+    {
+      "word": "could",
+      "start": 225.46,
+      "end": 225.58
+    },
+    {
+      "word": "see",
+      "start": 225.58,
+      "end": 225.8
+    },
+    {
+      "word": "it",
+      "start": 225.8,
+      "end": 225.94
+    },
+    {
+      "word": "go",
+      "start": 225.94,
+      "end": 226.12
+    },
+    {
+      "word": "all",
+      "start": 226.12,
+      "end": 226.4
+    },
+    {
+      "word": "the",
+      "start": 226.4,
+      "end": 226.54
+    },
+    {
+      "word": "way",
+      "start": 226.54,
+      "end": 226.72
+    },
+    {
+      "word": "through",
+      "start": 226.72,
+      "end": 226.96
+    },
+    {
+      "word": "the",
+      "start": 226.96,
+      "end": 227.14
+    },
+    {
+      "word": "luggage",
+      "start": 227.14,
+      "end": 227.4
+    },
+    {
+      "word": "room",
+      "start": 227.4,
+      "end": 227.68
+    },
+    {
+      "word": "door.",
+      "start": 227.68,
+      "end": 228.04
+    },
+    {
+      "word": "The",
+      "start": 228.86,
+      "end": 229.02
+    },
+    {
+      "word": "wedding",
+      "start": 229.02,
+      "end": 229.28
+    },
+    {
+      "word": "guest",
+      "start": 229.28,
+      "end": 229.6
+    },
+    {
+      "word": "had",
+      "start": 229.6,
+      "end": 229.78
+    },
+    {
+      "word": "filmed",
+      "start": 229.78,
+      "end": 230.08
+    },
+    {
+      "word": "the",
+      "start": 230.08,
+      "end": 230.3
+    },
+    {
+      "word": "dance",
+      "start": 230.3,
+      "end": 230.56
+    },
+    {
+      "word": "in",
+      "start": 230.56,
+      "end": 230.74
+    },
+    {
+      "word": "the",
+      "start": 230.74,
+      "end": 230.8
+    },
+    {
+      "word": "mirror.",
+      "start": 230.8,
+      "end": 231.1
+    },
+    {
+      "word": "Rose",
+      "start": 231.88,
+      "end": 232.04
+    },
+    {
+      "word": "had",
+      "start": 232.04,
+      "end": 232.26
+    },
+    {
+      "word": "gone",
+      "start": 232.26,
+      "end": 232.46
+    },
+    {
+      "word": "the",
+      "start": 232.46,
+      "end": 232.64
+    },
+    {
+      "word": "same",
+      "start": 232.64,
+      "end": 232.88
+    },
+    {
+      "word": "way",
+      "start": 232.88,
+      "end": 233.06
+    },
+    {
+      "word": "I",
+      "start": 233.06,
+      "end": 233.24
+    },
+    {
+      "word": "had.",
+      "start": 233.24,
+      "end": 233.52
+    },
+    {
+      "word": "Daniel",
+      "start": 233.94,
+      "end": 234.22
+    },
+    {
+      "word": "dragged",
+      "start": 234.22,
+      "end": 234.54
+    },
+    {
+      "word": "the",
+      "start": 234.54,
+      "end": 234.82
+    },
+    {
+      "word": "video",
+      "start": 234.82,
+      "end": 235.1
+    },
+    {
+      "word": "back",
+      "start": 235.1,
+      "end": 235.38
+    },
+    {
+      "word": "to",
+      "start": 235.38,
+      "end": 235.6
+    },
+    {
+      "word": "Rose.",
+      "start": 235.6,
+      "end": 235.86
+    },
+    {
+      "word": "Just",
+      "start": 236.66,
+      "end": 236.98
+    },
+    {
+      "word": "before",
+      "start": 236.98,
+      "end": 237.34
+    },
+    {
+      "word": "she",
+      "start": 237.34,
+      "end": 237.56
+    },
+    {
+      "word": "reached",
+      "start": 237.56,
+      "end": 237.78
+    },
+    {
+      "word": "the",
+      "start": 237.78,
+      "end": 238.02
+    },
+    {
+      "word": "pillar,",
+      "start": 238.02,
+      "end": 238.3
+    },
+    {
+      "word": "a",
+      "start": 238.86,
+      "end": 238.98
+    },
+    {
+      "word": "woman",
+      "start": 238.98,
+      "end": 239.16
+    },
+    {
+      "word": "in",
+      "start": 239.16,
+      "end": 239.46
+    },
+    {
+      "word": "a",
+      "start": 239.46,
+      "end": 239.6
+    },
+    {
+      "word": "green",
+      "start": 239.6,
+      "end": 239.86
+    },
+    {
+      "word": "scarf",
+      "start": 239.86,
+      "end": 240.34
+    },
+    {
+      "word": "stepped",
+      "start": 240.34,
+      "end": 240.66
+    },
+    {
+      "word": "out",
+      "start": 240.66,
+      "end": 240.92
+    },
+    {
+      "word": "to",
+      "start": 240.92,
+      "end": 241.12
+    },
+    {
+      "word": "meet",
+      "start": 241.12,
+      "end": 241.28
+    },
+    {
+      "word": "her.",
+      "start": 241.28,
+      "end": 241.48
+    },
+    {
+      "word": "He",
+      "start": 242.26,
+      "end": 242.46
+    },
+    {
+      "word": "laid",
+      "start": 242.46,
+      "end": 242.64
+    },
+    {
+      "word": "the",
+      "start": 242.64,
+      "end": 242.86
+    },
+    {
+      "word": "staff",
+      "start": 242.86,
+      "end": 243.18
+    },
+    {
+      "word": "photo",
+      "start": 243.18,
+      "end": 243.52
+    },
+    {
+      "word": "beside",
+      "start": 243.52,
+      "end": 243.88
+    },
+    {
+      "word": "the",
+      "start": 243.88,
+      "end": 244.06
+    },
+    {
+      "word": "phone.",
+      "start": 244.06,
+      "end": 244.36
+    },
+    {
+      "word": "There",
+      "start": 245.12,
+      "end": 245.24
+    },
+    {
+      "word": "was",
+      "start": 245.24,
+      "end": 245.36
+    },
+    {
+      "word": "the",
+      "start": 245.36,
+      "end": 245.58
+    },
+    {
+      "word": "same",
+      "start": 245.58,
+      "end": 245.88
+    },
+    {
+      "word": "green",
+      "start": 245.88,
+      "end": 246.28
+    },
+    {
+      "word": "scarf,",
+      "start": 246.28,
+      "end": 246.8
+    },
+    {
+      "word": "right",
+      "start": 246.8,
+      "end": 247.44
+    },
+    {
+      "word": "next",
+      "start": 247.44,
+      "end": 247.72
+    },
+    {
+      "word": "to",
+      "start": 247.72,
+      "end": 247.94
+    },
+    {
+      "word": "Rose.",
+      "start": 247.94,
+      "end": 248.2
+    },
+    {
+      "word": "“I",
+      "start": 249.28,
+      "end": 249.52
+    },
+    {
+      "word": "thought",
+      "start": 249.52,
+      "end": 249.72
+    },
+    {
+      "word": "he",
+      "start": 249.72,
+      "end": 249.9
+    },
+    {
+      "word": "was",
+      "start": 249.9,
+      "end": 250.02
+    },
+    {
+      "word": "about",
+      "start": 250.02,
+      "end": 250.26
+    },
+    {
+      "word": "to",
+      "start": 250.26,
+      "end": 250.46
+    },
+    {
+      "word": "throw",
+      "start": 250.46,
+      "end": 250.72
+    },
+    {
+      "word": "me",
+      "start": 250.72,
+      "end": 250.9
+    },
+    {
+      "word": "out,”",
+      "start": 250.9,
+      "end": 251.18
+    },
+    {
+      "word": "Daniel",
+      "start": 251.44,
+      "end": 251.62
+    },
+    {
+      "word": "said.",
+      "start": 251.62,
+      "end": 251.96
+    },
+    {
+      "word": "“I",
+      "start": 252.78,
+      "end": 253.08
+    },
+    {
+      "word": "wanted",
+      "start": 253.08,
+      "end": 253.3
+    },
+    {
+      "word": "to",
+      "start": 253.3,
+      "end": 253.52
+    },
+    {
+      "word": "take",
+      "start": 253.52,
+      "end": 253.68
+    },
+    {
+      "word": "her",
+      "start": 253.68,
+      "end": 253.84
+    },
+    {
+      "word": "picture",
+      "start": 253.84,
+      "end": 254.12
+    },
+    {
+      "word": "around",
+      "start": 254.12,
+      "end": 254.46
+    },
+    {
+      "word": "to",
+      "start": 254.46,
+      "end": 254.64
+    },
+    {
+      "word": "the",
+      "start": 254.64,
+      "end": 254.74
+    },
+    {
+      "word": "other",
+      "start": 254.74,
+      "end": 254.92
+    },
+    {
+      "word": "hotels.",
+      "start": 254.92,
+      "end": 255.34
+    },
+    {
+      "word": "Somebody",
+      "start": 256.28,
+      "end": 256.6
+    },
+    {
+      "word": "had",
+      "start": 256.6,
+      "end": 256.84
+    },
+    {
+      "word": "to",
+      "start": 256.84,
+      "end": 256.98
+    },
+    {
+      "word": "know",
+      "start": 256.98,
+      "end": 257.16
+    },
+    {
+      "word": "her.”",
+      "start": 257.16,
+      "end": 257.36
+    },
+    {
+      "word": "I",
+      "start": 258.1,
+      "end": 258.3
+    },
+    {
+      "word": "knew",
+      "start": 258.3,
+      "end": 258.44
+    },
+    {
+      "word": "it",
+      "start": 258.44,
+      "end": 258.6
+    },
+    {
+      "word": "well.",
+      "start": 258.6,
+      "end": 258.84
+    },
+    {
+      "word": "I",
+      "start": 259.8,
+      "end": 259.94
+    },
+    {
+      "word": "used",
+      "start": 259.94,
+      "end": 260.08
+    },
+    {
+      "word": "to",
+      "start": 260.08,
+      "end": 260.28
+    },
+    {
+      "word": "move",
+      "start": 260.28,
+      "end": 260.44
+    },
+    {
+      "word": "it",
+      "start": 260.44,
+      "end": 260.56
+    },
+    {
+      "word": "off",
+      "start": 260.56,
+      "end": 260.7
+    },
+    {
+      "word": "the",
+      "start": 260.7,
+      "end": 260.88
+    },
+    {
+      "word": "radiator",
+      "start": 260.88,
+      "end": 261.28
+    },
+    {
+      "word": "in",
+      "start": 261.28,
+      "end": 261.5
+    },
+    {
+      "word": "the",
+      "start": 261.5,
+      "end": 261.62
+    },
+    {
+      "word": "luggage",
+      "start": 261.62,
+      "end": 261.86
+    },
+    {
+      "word": "room",
+      "start": 261.86,
+      "end": 262.14
+    },
+    {
+      "word": "every",
+      "start": 262.14,
+      "end": 262.42
+    },
+    {
+      "word": "time",
+      "start": 262.42,
+      "end": 262.66
+    },
+    {
+      "word": "I",
+      "start": 262.66,
+      "end": 262.84
+    },
+    {
+      "word": "wanted",
+      "start": 262.84,
+      "end": 263.06
+    },
+    {
+      "word": "to",
+      "start": 263.06,
+      "end": 263.26
+    },
+    {
+      "word": "dry",
+      "start": 263.26,
+      "end": 263.42
+    },
+    {
+      "word": "my",
+      "start": 263.42,
+      "end": 263.62
+    },
+    {
+      "word": "gloves.",
+      "start": 263.62,
+      "end": 263.92
+    },
+    {
+      "word": "It",
+      "start": 264.38,
+      "end": 264.48
+    },
+    {
+      "word": "belonged",
+      "start": 264.48,
+      "end": 264.78
+    },
+    {
+      "word": "to",
+      "start": 264.78,
+      "end": 265.34
+    },
+    {
+      "word": "Connie,",
+      "start": 265.34,
+      "end": 265.34
+    },
+    {
+      "word": "our",
+      "start": 265.78,
+      "end": 265.92
+    },
+    {
+      "word": "shuttle",
+      "start": 265.92,
+      "end": 266.18
+    },
+    {
+      "word": "driver.",
+      "start": 266.18,
+      "end": 266.54
+    },
+    {
+      "word": "She",
+      "start": 267.18,
+      "end": 267.34
+    },
+    {
+      "word": "had",
+      "start": 267.34,
+      "end": 267.46
+    },
+    {
+      "word": "a",
+      "start": 267.46,
+      "end": 267.6
+    },
+    {
+      "word": "key",
+      "start": 267.6,
+      "end": 267.78
+    },
+    {
+      "word": "to",
+      "start": 267.78,
+      "end": 267.96
+    },
+    {
+      "word": "that",
+      "start": 267.96,
+      "end": 268.12
+    },
+    {
+      "word": "room.",
+      "start": 268.12,
+      "end": 268.36
+    },
+    {
+      "word": "Daniel",
+      "start": 269.22,
+      "end": 269.42
+    },
+    {
+      "word": "asked",
+      "start": 269.42,
+      "end": 269.74
+    },
+    {
+      "word": "for",
+      "start": 269.74,
+      "end": 269.98
+    },
+    {
+      "word": "her",
+      "start": 269.98,
+      "end": 270.14
+    },
+    {
+      "word": "number.",
+      "start": 270.14,
+      "end": 270.36
+    },
+    {
+      "word": "I",
+      "start": 271.0,
+      "end": 271.24
+    },
+    {
+      "word": "remembered",
+      "start": 271.24,
+      "end": 271.54
+    },
+    {
+      "word": "finding",
+      "start": 271.54,
+      "end": 272.0
+    },
+    {
+      "word": "Rose",
+      "start": 272.0,
+      "end": 272.24
+    },
+    {
+      "word": "in",
+      "start": 272.24,
+      "end": 272.44
+    },
+    {
+      "word": "there",
+      "start": 272.44,
+      "end": 272.58
+    },
+    {
+      "word": "once,",
+      "start": 272.58,
+      "end": 272.92
+    },
+    {
+      "word": "sitting",
+      "start": 273.3,
+      "end": 273.42
+    },
+    {
+      "word": "on",
+      "start": 273.42,
+      "end": 273.66
+    },
+    {
+      "word": "an",
+      "start": 273.66,
+      "end": 273.78
+    },
+    {
+      "word": "upside",
+      "start": 273.78,
+      "end": 274.12
+    },
+    {
+      "word": "-down",
+      "start": 274.12,
+      "end": 274.48
+    },
+    {
+      "word": "bucket",
+      "start": 274.48,
+      "end": 274.76
+    },
+    {
+      "word": "with",
+      "start": 274.76,
+      "end": 274.94
+    },
+    {
+      "word": "a",
+      "start": 274.94,
+      "end": 275.04
+    },
+    {
+      "word": "cup",
+      "start": 275.04,
+      "end": 275.14
+    },
+    {
+      "word": "of",
+      "start": 275.14,
+      "end": 275.32
+    },
+    {
+      "word": "tea",
+      "start": 275.32,
+      "end": 275.54
+    },
+    {
+      "word": "Connie",
+      "start": 275.54,
+      "end": 275.86
+    },
+    {
+      "word": "had",
+      "start": 275.86,
+      "end": 276.1
+    },
+    {
+      "word": "brought",
+      "start": 276.1,
+      "end": 276.3
+    },
+    {
+      "word": "her.",
+      "start": 276.3,
+      "end": 276.5
+    },
+    {
+      "word": "She’d",
+      "start": 277.18,
+      "end": 277.44
+    },
+    {
+      "word": "asked",
+      "start": 277.44,
+      "end": 277.62
+    },
+    {
+      "word": "me",
+      "start": 277.62,
+      "end": 277.78
+    },
+    {
+      "word": "to",
+      "start": 277.78,
+      "end": 277.9
+    },
+    {
+      "word": "tell",
+      "start": 277.9,
+      "end": 278.08
+    },
+    {
+      "word": "her",
+      "start": 278.08,
+      "end": 278.22
+    },
+    {
+      "word": "when",
+      "start": 278.22,
+      "end": 278.38
+    },
+    {
+      "word": "her",
+      "start": 278.38,
+      "end": 278.54
+    },
+    {
+      "word": "father",
+      "start": 278.54,
+      "end": 278.76
+    },
+    {
+      "word": "left",
+      "start": 278.76,
+      "end": 279.02
+    },
+    {
+      "word": "the",
+      "start": 279.02,
+      "end": 279.22
+    },
+    {
+      "word": "lobby.",
+      "start": 279.22,
+      "end": 279.44
+    },
+    {
+      "word": "I",
+      "start": 280.06,
+      "end": 280.3
+    },
+    {
+      "word": "told",
+      "start": 280.3,
+      "end": 280.52
+    },
+    {
+      "word": "Daniel",
+      "start": 280.52,
+      "end": 280.92
+    },
+    {
+      "word": "I’d",
+      "start": 281.28,
+      "end": 281.34
+    },
+    {
+      "word": "let",
+      "start": 281.34,
+      "end": 281.5
+    },
+    {
+      "word": "Connie",
+      "start": 281.5,
+      "end": 281.78
+    },
+    {
+      "word": "decide",
+      "start": 281.78,
+      "end": 282.2
+    },
+    {
+      "word": "who",
+      "start": 282.2,
+      "end": 282.42
+    },
+    {
+      "word": "got",
+      "start": 282.42,
+      "end": 282.56
+    },
+    {
+      "word": "her",
+      "start": 282.56,
+      "end": 282.74
+    },
+    {
+      "word": "number.",
+      "start": 282.74,
+      "end": 282.94
+    },
+    {
+      "word": "Then",
+      "start": 283.6,
+      "end": 283.74
+    },
+    {
+      "word": "I",
+      "start": 283.74,
+      "end": 283.86
+    },
+    {
+      "word": "called",
+      "start": 283.86,
+      "end": 284.06
+    },
+    {
+      "word": "the",
+      "start": 284.06,
+      "end": 284.24
+    },
+    {
+      "word": "detective",
+      "start": 284.24,
+      "end": 284.64
+    },
+    {
+      "word": "who’d",
+      "start": 284.64,
+      "end": 284.98
+    },
+    {
+      "word": "taken",
+      "start": 284.98,
+      "end": 285.18
+    },
+    {
+      "word": "my",
+      "start": 285.18,
+      "end": 285.4
+    },
+    {
+      "word": "statement",
+      "start": 285.4,
+      "end": 285.78
+    },
+    {
+      "word": "and",
+      "start": 285.78,
+      "end": 286.26
+    },
+    {
+      "word": "gave",
+      "start": 286.26,
+      "end": 286.44
+    },
+    {
+      "word": "her",
+      "start": 286.44,
+      "end": 286.64
+    },
+    {
+      "word": "Connie’s",
+      "start": 286.64,
+      "end": 287.1
+    },
+    {
+      "word": "name",
+      "start": 287.1,
+      "end": 287.26
+    },
+    {
+      "word": "and",
+      "start": 287.26,
+      "end": 287.62
+    },
+    {
+      "word": "number.",
+      "start": 287.62,
+      "end": 287.9
+    },
+    {
+      "word": "My",
+      "start": 288.82,
+      "end": 289.0
+    },
+    {
+      "word": "train",
+      "start": 289.0,
+      "end": 289.24
+    },
+    {
+      "word": "left",
+      "start": 289.24,
+      "end": 289.56
+    },
+    {
+      "word": "while",
+      "start": 289.56,
+      "end": 289.88
+    },
+    {
+      "word": "Daniel",
+      "start": 289.88,
+      "end": 290.2
+    },
+    {
+      "word": "and",
+      "start": 290.2,
+      "end": 290.36
+    },
+    {
+      "word": "I",
+      "start": 290.36,
+      "end": 290.52
+    },
+    {
+      "word": "were",
+      "start": 290.52,
+      "end": 290.68
+    },
+    {
+      "word": "still",
+      "start": 290.68,
+      "end": 290.88
+    },
+    {
+      "word": "at",
+      "start": 290.88,
+      "end": 291.02
+    },
+    {
+      "word": "the",
+      "start": 291.02,
+      "end": 291.12
+    },
+    {
+      "word": "desk.",
+      "start": 291.12,
+      "end": 291.42
+    },
+    {
+      "word": "He",
+      "start": 291.8,
+      "end": 291.9
+    },
+    {
+      "word": "told",
+      "start": 291.9,
+      "end": 292.06
+    },
+    {
+      "word": "the",
+      "start": 292.06,
+      "end": 292.24
+    },
+    {
+      "word": "detective",
+      "start": 292.24,
+      "end": 292.58
+    },
+    {
+      "word": "how",
+      "start": 292.58,
+      "end": 292.84
+    },
+    {
+      "word": "he’d",
+      "start": 292.84,
+      "end": 293.02
+    },
+    {
+      "word": "gotten",
+      "start": 293.02,
+      "end": 293.26
+    },
+    {
+      "word": "in.",
+      "start": 293.26,
+      "end": 293.52
+    },
+    {
+      "word": "I",
+      "start": 294.42,
+      "end": 294.68
+    },
+    {
+      "word": "told",
+      "start": 294.68,
+      "end": 294.82
+    },
+    {
+      "word": "her",
+      "start": 294.82,
+      "end": 295.02
+    },
+    {
+      "word": "I’d",
+      "start": 295.02,
+      "end": 295.22
+    },
+    {
+      "word": "sent",
+      "start": 295.22,
+      "end": 295.36
+    },
+    {
+      "word": "her",
+      "start": 295.36,
+      "end": 295.5
+    },
+    {
+      "word": "the",
+      "start": 295.5,
+      "end": 295.6
+    },
+    {
+      "word": "wrong",
+      "start": 295.6,
+      "end": 295.78
+    },
+    {
+      "word": "way.",
+      "start": 295.78,
+      "end": 296.18
+    },
+    {
+      "word": "Three",
+      "start": 297.32,
+      "end": 297.6
+    },
+    {
+      "word": "weeks",
+      "start": 297.6,
+      "end": 297.82
+    },
+    {
+      "word": "later,",
+      "start": 297.82,
+      "end": 298.14
+    },
+    {
+      "word": "the",
+      "start": 298.3,
+      "end": 298.48
+    },
+    {
+      "word": "detective",
+      "start": 298.48,
+      "end": 298.78
+    },
+    {
+      "word": "called",
+      "start": 298.78,
+      "end": 299.12
+    },
+    {
+      "word": "me",
+      "start": 299.12,
+      "end": 299.34
+    },
+    {
+      "word": "in",
+      "start": 299.34,
+      "end": 299.5
+    },
+    {
+      "word": "Chicago.",
+      "start": 299.5,
+      "end": 299.84
+    },
+    {
+      "word": "Rose",
+      "start": 301.22,
+      "end": 301.32
+    },
+    {
+      "word": "was",
+      "start": 301.32,
+      "end": 301.52
+    },
+    {
+      "word": "alive.",
+      "start": 301.52,
+      "end": 301.9
+    },
+    {
+      "word": "She",
+      "start": 302.78,
+      "end": 303.12
+    },
+    {
+      "word": "wanted",
+      "start": 303.12,
+      "end": 303.28
+    },
+    {
+      "word": "to",
+      "start": 303.28,
+      "end": 303.5
+    },
+    {
+      "word": "talk",
+      "start": 303.5,
+      "end": 303.66
+    },
+    {
+      "word": "to",
+      "start": 303.66,
+      "end": 303.84
+    },
+    {
+      "word": "me.",
+      "start": 303.84,
+      "end": 304.16
+    },
+    {
+      "word": "When",
+      "start": 304.92,
+      "end": 305.16
+    },
+    {
+      "word": "Rose",
+      "start": 305.16,
+      "end": 305.36
+    },
+    {
+      "word": "called,",
+      "start": 305.36,
+      "end": 305.7
+    },
+    {
+      "word": "I",
+      "start": 305.92,
+      "end": 306.16
+    },
+    {
+      "word": "was",
+      "start": 306.16,
+      "end": 306.26
+    },
+    {
+      "word": "sitting",
+      "start": 306.26,
+      "end": 306.42
+    },
+    {
+      "word": "on",
+      "start": 306.42,
+      "end": 306.62
+    },
+    {
+      "word": "the",
+      "start": 306.62,
+      "end": 306.74
+    },
+    {
+      "word": "floor",
+      "start": 306.74,
+      "end": 306.96
+    },
+    {
+      "word": "of",
+      "start": 306.96,
+      "end": 307.12
+    },
+    {
+      "word": "my",
+      "start": 307.12,
+      "end": 307.26
+    },
+    {
+      "word": "new",
+      "start": 307.26,
+      "end": 307.42
+    },
+    {
+      "word": "apartment,",
+      "start": 307.42,
+      "end": 307.86
+    },
+    {
+      "word": "trying",
+      "start": 308.1,
+      "end": 308.58
+    },
+    {
+      "word": "to",
+      "start": 308.58,
+      "end": 308.74
+    },
+    {
+      "word": "put",
+      "start": 308.74,
+      "end": 308.86
+    },
+    {
+      "word": "together",
+      "start": 308.86,
+      "end": 309.18
+    },
+    {
+      "word": "a",
+      "start": 309.18,
+      "end": 309.34
+    },
+    {
+      "word": "book",
+      "start": 309.34,
+      "end": 309.5
+    },
+    {
+      "word": "case.",
+      "start": 309.5,
+      "end": 309.8
+    },
+    {
+      "word": "She",
+      "start": 311.1,
+      "end": 311.34
+    },
+    {
+      "word": "told",
+      "start": 311.34,
+      "end": 311.56
+    },
+    {
+      "word": "me",
+      "start": 311.56,
+      "end": 311.76
+    },
+    {
+      "word": "Connie",
+      "start": 311.76,
+      "end": 311.98
+    },
+    {
+      "word": "had",
+      "start": 311.98,
+      "end": 312.22
+    },
+    {
+      "word": "driven",
+      "start": 312.22,
+      "end": 312.44
+    },
+    {
+      "word": "her",
+      "start": 312.44,
+      "end": 312.6
+    },
+    {
+      "word": "out",
+      "start": 312.6,
+      "end": 312.8
+    },
+    {
+      "word": "through",
+      "start": 312.8,
+      "end": 313.0
+    },
+    {
+      "word": "the",
+      "start": 313.0,
+      "end": 313.14
+    },
+    {
+      "word": "loading",
+      "start": 313.14,
+      "end": 313.38
+    },
+    {
+      "word": "bay",
+      "start": 313.38,
+      "end": 313.58
+    },
+    {
+      "word": "that",
+      "start": 313.58,
+      "end": 313.78
+    },
+    {
+      "word": "night.",
+      "start": 313.78,
+      "end": 314.04
+    },
+    {
+      "word": "She’d",
+      "start": 315.34,
+      "end": 315.6
+    },
+    {
+      "word": "finally",
+      "start": 315.6,
+      "end": 315.84
+    },
+    {
+      "word": "found",
+      "start": 315.84,
+      "end": 316.18
+    },
+    {
+      "word": "somewhere",
+      "start": 316.18,
+      "end": 316.58
+    },
+    {
+      "word": "her",
+      "start": 316.58,
+      "end": 316.74
+    },
+    {
+      "word": "father",
+      "start": 316.74,
+      "end": 316.98
+    },
+    {
+      "word": "couldn’t",
+      "start": 316.98,
+      "end": 317.36
+    },
+    {
+      "word": "find",
+      "start": 317.36,
+      "end": 317.58
+    },
+    {
+      "word": "her.",
+      "start": 317.58,
+      "end": 317.82
+    },
+    {
+      "word": "Then",
+      "start": 319.22,
+      "end": 319.44
+    },
+    {
+      "word": "she",
+      "start": 319.44,
+      "end": 319.6
+    },
+    {
+      "word": "asked",
+      "start": 319.6,
+      "end": 319.82
+    },
+    {
+      "word": "if",
+      "start": 319.82,
+      "end": 320.06
+    },
+    {
+      "word": "Daniel",
+      "start": 320.06,
+      "end": 320.3
+    },
+    {
+      "word": "still",
+      "start": 320.3,
+      "end": 320.64
+    },
+    {
+      "word": "lived",
+      "start": 320.64,
+      "end": 320.88
+    },
+    {
+      "word": "with",
+      "start": 320.88,
+      "end": 321.08
+    },
+    {
+      "word": "him.",
+      "start": 321.08,
+      "end": 321.22
+    },
+    {
+      "word": "I",
+      "start": 321.54,
+      "end": 321.62
+    },
+    {
+      "word": "told",
+      "start": 321.62,
+      "end": 321.84
+    },
+    {
+      "word": "her",
+      "start": 321.84,
+      "end": 322.0
+    },
+    {
+      "word": "what",
+      "start": 322.0,
+      "end": 322.18
+    },
+    {
+      "word": "Daniel",
+      "start": 322.18,
+      "end": 322.46
+    },
+    {
+      "word": "had",
+      "start": 322.46,
+      "end": 322.66
+    },
+    {
+      "word": "told",
+      "start": 322.66,
+      "end": 322.86
+    },
+    {
+      "word": "me",
+      "start": 322.86,
+      "end": 323.08
+    },
+    {
+      "word": "while",
+      "start": 323.08,
+      "end": 323.22
+    },
+    {
+      "word": "we",
+      "start": 323.22,
+      "end": 323.38
+    },
+    {
+      "word": "waited",
+      "start": 323.38,
+      "end": 323.58
+    },
+    {
+      "word": "at",
+      "start": 323.58,
+      "end": 323.76
+    },
+    {
+      "word": "the",
+      "start": 323.76,
+      "end": 323.88
+    },
+    {
+      "word": "desk.",
+      "start": 323.88,
+      "end": 324.14
+    },
+    {
+      "word": "He’d",
+      "start": 324.96,
+      "end": 325.2
+    },
+    {
+      "word": "had",
+      "start": 325.2,
+      "end": 325.32
+    },
+    {
+      "word": "his",
+      "start": 325.32,
+      "end": 325.44
+    },
+    {
+      "word": "own",
+      "start": 325.44,
+      "end": 325.6
+    },
+    {
+      "word": "place",
+      "start": 325.6,
+      "end": 325.88
+    },
+    {
+      "word": "for",
+      "start": 325.88,
+      "end": 326.08
+    },
+    {
+      "word": "over",
+      "start": 326.08,
+      "end": 326.32
+    },
+    {
+      "word": "a",
+      "start": 326.32,
+      "end": 326.5
+    },
+    {
+      "word": "year.",
+      "start": 326.5,
+      "end": 326.68
+    },
+    {
+      "word": "Rose",
+      "start": 327.72,
+      "end": 327.72
+    },
+    {
+      "word": "said",
+      "start": 327.72,
+      "end": 327.98
+    },
+    {
+      "word": "she’d",
+      "start": 327.98,
+      "end": 328.26
+    },
+    {
+      "word": "been",
+      "start": 328.26,
+      "end": 328.38
+    },
+    {
+      "word": "staring",
+      "start": 328.38,
+      "end": 328.68
+    },
+    {
+      "word": "at",
+      "start": 328.68,
+      "end": 328.88
+    },
+    {
+      "word": "his",
+      "start": 328.88,
+      "end": 329.0
+    },
+    {
+      "word": "number",
+      "start": 329.0,
+      "end": 329.2
+    },
+    {
+      "word": "for",
+      "start": 329.2,
+      "end": 329.44
+    },
+    {
+      "word": "an",
+      "start": 329.44,
+      "end": 329.58
+    },
+    {
+      "word": "hour.",
+      "start": 329.58,
+      "end": 329.78
+    },
+    {
+      "word": "Would",
+      "start": 330.74,
+      "end": 330.94
+    },
+    {
+      "word": "I",
+      "start": 330.94,
+      "end": 331.06
+    },
+    {
+      "word": "stay",
+      "start": 331.06,
+      "end": 331.28
+    },
+    {
+      "word": "on",
+      "start": 331.28,
+      "end": 331.42
+    },
+    {
+      "word": "the",
+      "start": 331.42,
+      "end": 331.54
+    },
+    {
+      "word": "line",
+      "start": 331.54,
+      "end": 331.72
+    },
+    {
+      "word": "with",
+      "start": 331.72,
+      "end": 331.9
+    },
+    {
+      "word": "her?",
+      "start": 331.9,
+      "end": 332.06
+    },
+    {
+      "word": "Daniel",
+      "start": 333.0,
+      "end": 333.44
+    },
+    {
+      "word": "picked",
+      "start": 333.44,
+      "end": 333.64
+    },
+    {
+      "word": "up",
+      "start": 333.64,
+      "end": 333.88
+    },
+    {
+      "word": "before",
+      "start": 333.88,
+      "end": 334.12
+    },
+    {
+      "word": "the",
+      "start": 334.12,
+      "end": 334.34000000000003
+    },
+    {
+      "word": "ring",
+      "start": 334.34,
+      "end": 334.68
+    },
+    {
+      "word": "was",
+      "start": 334.68,
+      "end": 334.86
+    },
+    {
+      "word": "over.",
+      "start": 334.86,
+      "end": 335.14
+    },
+    {
+      "word": "For",
+      "start": 335.8,
+      "end": 336.0
+    },
+    {
+      "word": "a",
+      "start": 336.0,
+      "end": 336.12
+    },
+    {
+      "word": "few",
+      "start": 336.12,
+      "end": 336.26
+    },
+    {
+      "word": "seconds,",
+      "start": 336.26,
+      "end": 336.62
+    },
+    {
+      "word": "I",
+      "start": 336.62,
+      "end": 336.8
+    },
+    {
+      "word": "could",
+      "start": 336.8,
+      "end": 336.92
+    },
+    {
+      "word": "hear",
+      "start": 336.92,
+      "end": 337.16
+    },
+    {
+      "word": "Rose",
+      "start": 337.16,
+      "end": 337.4
+    },
+    {
+      "word": "breathing.",
+      "start": 337.4,
+      "end": 337.78
+    },
+    {
+      "word": "Then",
+      "start": 338.3,
+      "end": 338.36
+    },
+    {
+      "word": "she",
+      "start": 338.36,
+      "end": 338.58
+    },
+    {
+      "word": "asked",
+      "start": 338.58,
+      "end": 338.86
+    },
+    {
+      "word": "him",
+      "start": 338.86,
+      "end": 339.1
+    },
+    {
+      "word": "if",
+      "start": 339.1,
+      "end": 339.34
+    },
+    {
+      "word": "he",
+      "start": 339.34,
+      "end": 339.5
+    },
+    {
+      "word": "still",
+      "start": 339.5,
+      "end": 339.88
+    },
+    {
+      "word": "ate",
+      "start": 339.88,
+      "end": 340.22
+    },
+    {
+      "word": "those",
+      "start": 340.22,
+      "end": 340.5
+    },
+    {
+      "word": "powdered",
+      "start": 340.5,
+      "end": 340.88
+    },
+    {
+      "word": "donuts",
+      "start": 340.88,
+      "end": 341.36
+    },
+    {
+      "word": "she",
+      "start": 341.36,
+      "end": 341.6
+    },
+    {
+      "word": "used",
+      "start": 341.6,
+      "end": 341.72
+    },
+    {
+      "word": "to",
+      "start": 341.72,
+      "end": 341.9
+    },
+    {
+      "word": "bring",
+      "start": 341.9,
+      "end": 342.04
+    },
+    {
+      "word": "home",
+      "start": 342.04,
+      "end": 342.32
+    },
+    {
+      "word": "from",
+      "start": 342.32,
+      "end": 342.54
+    },
+    {
+      "word": "the",
+      "start": 342.54,
+      "end": 342.66
+    },
+    {
+      "word": "hotel.",
+      "start": 342.66,
+      "end": 343.0
+    },
+    {
+      "word": "“Yeah,”",
+      "start": 343.7,
+      "end": 344.06
+    },
+    {
+      "word": "he",
+      "start": 344.18,
+      "end": 344.3
+    },
+    {
+      "word": "said.",
+      "start": 344.3,
+      "end": 344.52
+    },
+    {
+      "word": "“I",
+      "start": 345.06,
+      "end": 345.26
+    },
+    {
+      "word": "still",
+      "start": 345.26,
+      "end": 345.5
+    },
+    {
+      "word": "get",
+      "start": 345.5,
+      "end": 345.7
+    },
+    {
+      "word": "sugar",
+      "start": 345.7,
+      "end": 346.02
+    },
+    {
+      "word": "all",
+      "start": 346.02,
+      "end": 346.32
+    },
+    {
+      "word": "over",
+      "start": 346.32,
+      "end": 346.54
+    },
+    {
+      "word": "my",
+      "start": 346.54,
+      "end": 346.72
+    },
+    {
+      "word": "shirt.”",
+      "start": 346.72,
+      "end": 346.98
+    },
+    {
+      "word": "I",
+      "start": 347.72,
+      "end": 347.86
+    },
+    {
+      "word": "set",
+      "start": 347.86,
+      "end": 348.04
+    },
+    {
+      "word": "the",
+      "start": 348.04,
+      "end": 348.2
+    },
+    {
+      "word": "bookcase",
+      "start": 348.2,
+      "end": 348.6
+    },
+    {
+      "word": "instructions",
+      "start": 348.6,
+      "end": 348.98
+    },
+    {
+      "word": "on",
+      "start": 348.98,
+      "end": 349.34
+    },
+    {
+      "word": "the",
+      "start": 349.34,
+      "end": 349.46
+    },
+    {
+      "word": "floor",
+      "start": 349.46,
+      "end": 349.72
+    },
+    {
+      "word": "and",
+      "start": 349.72,
+      "end": 350.0
+    },
+    {
+      "word": "took",
+      "start": 350.0,
+      "end": 350.16
+    },
+    {
+      "word": "myself",
+      "start": 350.16,
+      "end": 350.52
+    },
+    {
+      "word": "off",
+      "start": 350.52,
+      "end": 350.78
+    },
+    {
+      "word": "the",
+      "start": 350.78,
+      "end": 350.96
+    },
+    {
+      "word": "call.",
+      "start": 350.96,
+      "end": 351.18
+    }
+  ],
+  "segments": [
+    {
+      "text": "I trained my replacement for three nights.",
+      "start": 0.0,
+      "end": 2.08,
+      "word_start": 0,
+      "word_end": 7
+    },
+    {
+      "text": "Friday morning, my boss took one look at him.",
+      "start": 3.64,
+      "end": 6.14,
+      "word_start": 7,
+      "word_end": 16
+    },
+    {
+      "text": "“June, we never hired that man.”",
+      "start": 7.08,
+      "end": 9.1,
+      "word_start": 16,
+      "word_end": 22
+    },
+    {
+      "text": "Behind my boss, Daniel lifted our old staff photo off the wall and slipped it inside",
+      "start": 10.42,
+      "end": 15.32,
+      "word_start": 22,
+      "word_end": 38
+    },
+    {
+      "text": "his",
+      "start": 15.32,
+      "end": 15.54,
+      "word_start": 38,
+      "word_end": 39
+    },
+    {
+      "text": "jacket.",
+      "start": 15.54,
+      "end": 15.86,
+      "word_start": 39,
+      "word_end": 40
+    },
+    {
+      "text": "I beat him to the front doors of the Bellwether Hotel.",
+      "start": 16.96,
+      "end": 19.42,
+      "word_start": 40,
+      "word_end": 51
+    },
+    {
+      "text": "“Give me the picture.”",
+      "start": 20.68,
+      "end": 21.6,
+      "word_start": 51,
+      "word_end": 55
+    },
+    {
+      "text": "He handed it back.",
+      "start": 22.78,
+      "end": 23.82,
+      "word_start": 55,
+      "word_end": 59
+    },
+    {
+      "text": "There was powdered sugar on the glass from the donuts we’d just shared.",
+      "start": 24.64,
+      "end": 27.86,
+      "word_start": 59,
+      "word_end": 72
+    },
+    {
+      "text": "He wiped it off with his sleeve and pointed to the woman beside me.",
+      "start": 28.700000000000003,
+      "end": 32.64,
+      "word_start": 72,
+      "word_end": 86
+    },
+    {
+      "text": "Rose. She’d disappeared after a shift at our hotel three years ago.",
+      "start": 33.96,
+      "end": 37.24,
+      "word_start": 86,
+      "word_end": 98
+    },
+    {
+      "text": "Then he showed me his graduation picture.",
+      "start": 38.3,
+      "end": 39.98,
+      "word_start": 98,
+      "word_end": 105
+    },
+    {
+      "text": "There was Rose, trying to squeeze her head under his cap.",
+      "start": 41.04,
+      "end": 43.6,
+      "word_start": 105,
+      "word_end": 116
+    },
+    {
+      "text": "“She’s my big sister,” he said.",
+      "start": 44.96,
+      "end": 46.4,
+      "word_start": 116,
+      "word_end": 122
+    },
+    {
+      "text": "My manager was coming across the lobby.",
+      "start": 47.0,
+      "end": 48.62,
+      "word_start": 122,
+      "word_end": 129
+    },
+    {
+      "text": "Daniel asked me for five minutes before I let him get thrown out.",
+      "start": 50.22,
+      "end": 52.92,
+      "word_start": 129,
+      "word_end": 142
+    },
+    {
+      "text": "I wanted to know how he’d gotten my name and my hours.",
+      "start": 53.7,
+      "end": 56.14,
+      "word_start": 142,
+      "word_end": 154
+    },
+    {
+      "text": "He unfolded the assignment sheet he’d brought in on Tuesday.",
+      "start": 57.160000000000004,
+      "end": 59.92,
+      "word_start": 154,
+      "word_end": 164
+    },
+    {
+      "text": "My manager took it over to the desk and laid it beside the copy he’d left for me.",
+      "start": 61.2,
+      "end": 64.64,
+      "word_start": 164,
+      "word_end": 182
+    },
+    {
+      "text": "They matched.",
+      "start": 64.9,
+      "end": 65.34,
+      "word_start": 182,
+      "word_end": 184
+    },
+    {
+      "text": "So had the name on Daniel’s driver’s license.",
+      "start": 66.18,
+      "end": 68.5,
+      "word_start": 184,
+      "word_end": 192
+    },
+    {
+      "text": "Then my manager showed me the cancellation on his phone.",
+      "start": 69.34,
+      "end": 71.98,
+      "word_start": 192,
+      "word_end": 202
+    },
+    {
+      "text": "Daniel had backed out on Monday.",
+      "start": 73.02,
+      "end": 74.52,
+      "word_start": 202,
+      "word_end": 208
+    },
+    {
+      "text": "The agency had called my manager while he was away, and he’d forgotten to tell me.",
+      "start": 75.36,
+      "end": 79.72,
+      "word_start": 208,
+      "word_end": 224
+    },
+    {
+      "text": "For three nights I’d had Daniel sitting on the guest side of the counter while",
+      "start": 80.62,
+      "end": 83.94,
+      "word_start": 224,
+      "word_end": 239
+    },
+    {
+      "text": "I showed him how to run the desk.",
+      "start": 83.94,
+      "end": 85.34,
+      "word_start": 239,
+      "word_end": 247
+    },
+    {
+      "text": "He’d even practiced my little speech about the breakfast buffet.",
+      "start": 85.98,
+      "end": 88.9,
+      "word_start": 247,
+      "word_end": 257
+    },
+    {
+      "text": "I asked him why he’d bothered.",
+      "start": 89.96,
+      "end": 91.08,
+      "word_start": 257,
+      "word_end": 263
+    },
+    {
+      "text": "He said he’d written to me about Rose once.",
+      "start": 92.04,
+      "end": 93.92,
+      "word_start": 263,
+      "word_end": 272
+    },
+    {
+      "text": "I remembered the letter.",
+      "start": 94.32,
+      "end": 95.1,
+      "word_start": 272,
+      "word_end": 276
+    },
+    {
+      "text": "He’d wanted me to watch a video of the last time anybody saw her.",
+      "start": 95.92,
+      "end": 99.18,
+      "word_start": 276,
+      "word_end": 290
+    },
+    {
+      "text": "I’d written back that I’d seen it plenty of times.",
+      "start": 99.96,
+      "end": 102.22,
+      "word_start": 290,
+      "word_end": 300
+    },
+    {
+      "text": "He’d taken the hotel assignment just to get a chance to talk to me.",
+      "start": 103.16,
+      "end": 106.32,
+      "word_start": 300,
+      "word_end": 314
+    },
+    {
+      "text": "When he learned the job included weekends, he’d had to turn it down.",
+      "start": 106.98,
+      "end": 110.3,
+      "word_start": 314,
+      "word_end": 327
+    },
+    {
+      "text": "But he knew from the paperwork that this was my last week.",
+      "start": 111.22,
+      "end": 113.9,
+      "word_start": 327,
+      "word_end": 339
+    },
+    {
+      "text": "And now he had a part of the video I’d never seen. My suitcase was behind the desk.",
+      "start": 114.5,
+      "end": 119.96,
+      "word_start": 339,
+      "word_end": 357
+    },
+    {
+      "text": "I had a train",
+      "start": 120.32,
+      "end": 120.84,
+      "word_start": 357,
+      "word_end": 361
+    },
+    {
+      "text": "to catch and a new apartment waiting for me in Chicago. I asked my manager to stay",
+      "start": 120.84,
+      "end": 125.84,
+      "word_start": 361,
+      "word_end": 378
+    },
+    {
+      "text": "with us.",
+      "start": 125.84,
+      "end": 126.5,
+      "word_start": 378,
+      "word_end": 380
+    },
+    {
+      "text": "Daniel set his phone on the counter. A bride was dancing with her dad on the lobby",
+      "start": 127.36,
+      "end": 131.84,
+      "word_start": 380,
+      "word_end": 397
+    },
+    {
+      "text": "carpet.",
+      "start": 131.84,
+      "end": 132.16,
+      "word_start": 397,
+      "word_end": 398
+    },
+    {
+      "text": "Behind them, Rose came into view in her red coat. She walked to the right and",
+      "start": 133.38,
+      "end": 138.1,
+      "word_start": 398,
+      "word_end": 414
+    },
+    {
+      "text": "disappeared behind a pillar. That was where the clip the police had shown me ended.",
+      "start": 138.1,
+      "end": 142.74,
+      "word_start": 414,
+      "word_end": 429
+    },
+    {
+      "text": "I turned around. From the ballroom doors, looking straight at our desk,",
+      "start": 143.42,
+      "end": 147.88,
+      "word_start": 429,
+      "word_end": 441
+    },
+    {
+      "text": "the luggage room was on the left. Off to the right were the glass doors to the",
+      "start": 148.42,
+      "end": 152.54,
+      "word_start": 441,
+      "word_end": 458
+    },
+    {
+      "text": "street.",
+      "start": 152.54,
+      "end": 152.82,
+      "word_start": 458,
+      "word_end": 459
+    },
+    {
+      "text": "I’d told the police I saw Rose heading outside. On Daniel’s phone, the bride kept",
+      "start": 153.68,
+      "end": 159.12,
+      "word_start": 459,
+      "word_end": 474
+    },
+    {
+      "text": "dancing.",
+      "start": 159.12,
+      "end": 159.6,
+      "word_start": 474,
+      "word_end": 475
+    },
+    {
+      "text": "A brass luggage cart rolled past the pillar, loaded with six blue garment bags.",
+      "start": 160.54,
+      "end": 165.3,
+      "word_start": 475,
+      "word_end": 489
+    },
+    {
+      "text": "A hand came out between two of the bags to push a chair out of the way. That was my",
+      "start": 165.96,
+      "end": 170.7,
+      "word_start": 489,
+      "word_end": 509
+    },
+    {
+      "text": "hand.",
+      "start": 170.7,
+      "end": 171.02,
+      "word_start": 509,
+      "word_end": 510
+    },
+    {
+      "text": "I’d spent half that reception getting the bridesmaids’ dresses into the luggage",
+      "start": 171.02,
+      "end": 175.28,
+      "word_start": 510,
+      "word_end": 522
+    },
+    {
+      "text": "room.",
+      "start": 175.28,
+      "end": 175.6,
+      "word_start": 522,
+      "word_end": 523
+    },
+    {
+      "text": "I could still feel the wheels catching on the edge of the carpet.",
+      "start": 176.3,
+      "end": 179.16,
+      "word_start": 523,
+      "word_end": 536
+    },
+    {
+      "text": "I took the phone and played it again.",
+      "start": 179.58,
+      "end": 181.16,
+      "word_start": 536,
+      "word_end": 544
+    },
+    {
+      "text": "The cart went right.",
+      "start": 182.02,
+      "end": 182.9,
+      "word_start": 544,
+      "word_end": 548
+    },
+    {
+      "text": "I looked over at the luggage room, on my left.",
+      "start": 183.62,
+      "end": 185.8,
+      "word_start": 548,
+      "word_end": 558
+    },
+    {
+      "text": "Daniel said the wedding guest who’d sent him the recording had been standing in the",
+      "start": 187.22,
+      "end": 190.62,
+      "word_start": 558,
+      "word_end": 573
+    },
+    {
+      "text": "ballroom doorway.",
+      "start": 190.62,
+      "end": 191.38,
+      "word_start": 573,
+      "word_end": 575
+    },
+    {
+      "text": "I went and stood there myself.",
+      "start": 191.98,
+      "end": 193.58,
+      "word_start": 575,
+      "word_end": 581
+    },
+    {
+      "text": "On the edge of the video, right beside the bride’s elbow, was a strip of gold.",
+      "start": 194.6,
+      "end": 198.62,
+      "word_start": 581,
+      "word_end": 597
+    },
+    {
+      "text": "I turned around. There was a long, pale rectangle on the ballroom wall where a gold",
+      "start": 199.26,
+      "end": 204.86,
+      "word_start": 597,
+      "word_end": 613
+    },
+    {
+      "text": "mirror used",
+      "start": 204.86,
+      "end": 205.46,
+      "word_start": 613,
+      "word_end": 615
+    },
+    {
+      "text": "to hang. We found it downstairs in storage. My manager helped us wheel it up and set",
+      "start": 205.46,
+      "end": 210.98,
+      "word_start": 615,
+      "word_end": 632
+    },
+    {
+      "text": "it",
+      "start": 210.98,
+      "end": 211.12,
+      "word_start": 632,
+      "word_end": 633
+    },
+    {
+      "text": "against the wall. I had Daniel stand in the doorway and point his phone at the",
+      "start": 211.12,
+      "end": 215.04,
+      "word_start": 633,
+      "word_end": 649
+    },
+    {
+      "text": "mirror.",
+      "start": 215.04,
+      "end": 215.26,
+      "word_start": 649,
+      "word_end": 650
+    },
+    {
+      "text": "Then I pushed the empty cart to the luggage room. When I got back, he played it for",
+      "start": 216.12,
+      "end": 221.06,
+      "word_start": 650,
+      "word_end": 668
+    },
+    {
+      "text": "me.",
+      "start": 221.06,
+      "end": 221.28,
+      "word_start": 668,
+      "word_end": 669
+    },
+    {
+      "text": "On his screen, the cart went right. And this time I could see it go all the way",
+      "start": 221.9,
+      "end": 226.72,
+      "word_start": 669,
+      "word_end": 687
+    },
+    {
+      "text": "through",
+      "start": 226.72,
+      "end": 226.96,
+      "word_start": 687,
+      "word_end": 688
+    },
+    {
+      "text": "the luggage room door. The wedding guest had filmed the dance in the mirror. Rose",
+      "start": 226.96,
+      "end": 232.04,
+      "word_start": 688,
+      "word_end": 703
+    },
+    {
+      "text": "had gone",
+      "start": 232.04,
+      "end": 232.46,
+      "word_start": 703,
+      "word_end": 705
+    },
+    {
+      "text": "the same way I had. Daniel dragged the video back to Rose. Just before she reached",
+      "start": 232.46,
+      "end": 237.78,
+      "word_start": 705,
+      "word_end": 721
+    },
+    {
+      "text": "the pillar,",
+      "start": 237.78,
+      "end": 238.3,
+      "word_start": 721,
+      "word_end": 723
+    },
+    {
+      "text": "a woman in a green scarf stepped out to meet her. He laid the staff photo beside the",
+      "start": 238.86,
+      "end": 244.06,
+      "word_start": 723,
+      "word_end": 741
+    },
+    {
+      "text": "phone.",
+      "start": 244.06,
+      "end": 244.36,
+      "word_start": 741,
+      "word_end": 742
+    },
+    {
+      "text": "There was the same green scarf, right next to Rose.",
+      "start": 245.12,
+      "end": 248.2,
+      "word_start": 742,
+      "word_end": 752
+    },
+    {
+      "text": "“I thought he was about to throw me out,” Daniel said. “I wanted to take her picture",
+      "start": 249.28,
+      "end": 254.12,
+      "word_start": 752,
+      "word_end": 769
+    },
+    {
+      "text": "around",
+      "start": 254.12,
+      "end": 254.46,
+      "word_start": 769,
+      "word_end": 770
+    },
+    {
+      "text": "to the other hotels. Somebody had to know her.” I knew it well. I used to move it",
+      "start": 254.46,
+      "end": 260.56,
+      "word_start": 770,
+      "word_end": 788
+    },
+    {
+      "text": "off the radiator",
+      "start": 260.56,
+      "end": 261.28,
+      "word_start": 788,
+      "word_end": 791
+    },
+    {
+      "text": "in the luggage room every time I wanted to dry my gloves. It belonged to Connie, our",
+      "start": 261.28,
+      "end": 265.92,
+      "word_start": 791,
+      "word_end": 808
+    },
+    {
+      "text": "shuttle driver. She had a key to that room. Daniel asked for her number. I",
+      "start": 265.92,
+      "end": 271.24,
+      "word_start": 808,
+      "word_end": 823
+    },
+    {
+      "text": "remembered",
+      "start": 271.24,
+      "end": 271.54,
+      "word_start": 823,
+      "word_end": 824
+    },
+    {
+      "text": "finding Rose in there once, sitting on an upside -down bucket with a cup of tea",
+      "start": 271.54,
+      "end": 275.54,
+      "word_start": 824,
+      "word_end": 840
+    },
+    {
+      "text": "Connie",
+      "start": 275.54,
+      "end": 275.86,
+      "word_start": 840,
+      "word_end": 841
+    },
+    {
+      "text": "had brought her. She’d asked me to tell her when her father left the lobby. I told",
+      "start": 275.86,
+      "end": 280.52,
+      "word_start": 841,
+      "word_end": 858
+    },
+    {
+      "text": "Daniel I’d let Connie decide who got her number. Then I called the detective who’d",
+      "start": 280.52,
+      "end": 284.98,
+      "word_start": 858,
+      "word_end": 873
+    },
+    {
+      "text": "taken my statement",
+      "start": 284.98,
+      "end": 285.78,
+      "word_start": 873,
+      "word_end": 876
+    },
+    {
+      "text": "and gave her Connie’s name and number. My train left while Daniel and I were still",
+      "start": 285.78,
+      "end": 290.88,
+      "word_start": 876,
+      "word_end": 892
+    },
+    {
+      "text": "at the desk.",
+      "start": 290.88,
+      "end": 291.42,
+      "word_start": 892,
+      "word_end": 895
+    },
+    {
+      "text": "He told the detective how he’d gotten in. I told her I’d sent her the wrong way.",
+      "start": 291.8,
+      "end": 296.18,
+      "word_start": 895,
+      "word_end": 912
+    },
+    {
+      "text": "Three weeks later, the detective called me in Chicago. Rose was alive. She wanted to",
+      "start": 297.32,
+      "end": 303.5,
+      "word_start": 912,
+      "word_end": 927
+    },
+    {
+      "text": "talk to",
+      "start": 303.5,
+      "end": 303.84,
+      "word_start": 927,
+      "word_end": 929
+    },
+    {
+      "text": "me. When Rose called, I was sitting on the floor of my new apartment, trying to put",
+      "start": 303.84,
+      "end": 308.86,
+      "word_start": 929,
+      "word_end": 946
+    },
+    {
+      "text": "together a book",
+      "start": 308.86,
+      "end": 309.5,
+      "word_start": 946,
+      "word_end": 949
+    },
+    {
+      "text": "case. She told me Connie had driven her out through the loading bay that night.",
+      "start": 309.5,
+      "end": 314.04,
+      "word_start": 949,
+      "word_end": 964
+    },
+    {
+      "text": "She’d finally found somewhere her father couldn’t find her.",
+      "start": 315.34,
+      "end": 317.82,
+      "word_start": 964,
+      "word_end": 973
+    },
+    {
+      "text": "Then she asked if Daniel still lived with him. I told her what Daniel had told me",
+      "start": 319.22,
+      "end": 323.08,
+      "word_start": 973,
+      "word_end": 990
+    },
+    {
+      "text": "while we",
+      "start": 323.08,
+      "end": 323.38,
+      "word_start": 990,
+      "word_end": 992
+    },
+    {
+      "text": "waited at the desk. He’d had his own place for over a year. Rose said she’d been",
+      "start": 323.38,
+      "end": 328.38,
+      "word_start": 992,
+      "word_end": 1009
+    },
+    {
+      "text": "staring at",
+      "start": 328.38,
+      "end": 328.88,
+      "word_start": 1009,
+      "word_end": 1011
+    },
+    {
+      "text": "his number for an hour. Would I stay on the line with her? Daniel picked up before",
+      "start": 328.88,
+      "end": 334.12,
+      "word_start": 1011,
+      "word_end": 1028
+    },
+    {
+      "text": "the",
+      "start": 334.12,
+      "end": 334.34000000000003,
+      "word_start": 1028,
+      "word_end": 1029
+    },
+    {
+      "text": "ring was over. For a few seconds, I could hear Rose breathing. Then she asked him if",
+      "start": 334.34000000000003,
+      "end": 339.34,
+      "word_start": 1029,
+      "word_end": 1046
+    },
+    {
+      "text": "he still",
+      "start": 339.34,
+      "end": 339.88,
+      "word_start": 1046,
+      "word_end": 1048
+    },
+    {
+      "text": "ate those powdered donuts she used to bring home from the hotel.",
+      "start": 339.88,
+      "end": 343.0,
+      "word_start": 1048,
+      "word_end": 1060
+    },
+    {
+      "text": "“Yeah,” he said. “I still get sugar all over my shirt.”",
+      "start": 343.7,
+      "end": 346.98,
+      "word_start": 1060,
+      "word_end": 1071
+    },
+    {
+      "text": "I set the bookcase instructions on the floor and took myself off the call.",
+      "start": 347.72,
+      "end": 351.18,
+      "word_start": 1071,
+      "word_end": 1085
+    }
+  ],
+  "mismatches": [
+    {
+      "asr_range": [
+        49,
+        50
+      ],
+      "script_range": [
+        49,
+        50
+      ],
+      "asr": [
+        "Bellwether"
+      ],
+      "script": [
+        "Bellweather"
+      ]
+    },
+    {
+      "asr_range": [
+        68,
+        69
+      ],
+      "script_range": [
+        68,
+        69
+      ],
+      "asr": [
+        "donuts"
+      ],
+      "script": [
+        "doughnuts"
+      ]
+    },
+    {
+      "asr_range": [
+        832,
+        834
+      ],
+      "script_range": [
+        832,
+        833
+      ],
+      "asr": [
+        "upside",
+        "-down"
+      ],
+      "script": [
+        "upside-down"
+      ]
+    },
+    {
+      "asr_range": [
+        948,
+        950
+      ],
+      "script_range": [
+        947,
+        948
+      ],
+      "asr": [
+        "book",
+        "case."
+      ],
+      "script": [
+        "bookcase."
+      ]
+    },
+    {
+      "asr_range": [
+        1029,
+        1029
+      ],
+      "script_range": [
+        1027,
+        1028
+      ],
+      "asr": [],
+      "script": [
+        "first"
+      ]
+    },
+    {
+      "asr_range": [
+        1051,
+        1052
+      ],
+      "script_range": [
+        1050,
+        1051
+      ],
+      "asr": [
+        "donuts"
+      ],
+      "script": [
+        "doughnuts"
+      ]
+    }
+  ],
+  "word_timing_issues": [
+    25,
+    558,
+    806,
+    1005,
+    1029
+  ]
+}

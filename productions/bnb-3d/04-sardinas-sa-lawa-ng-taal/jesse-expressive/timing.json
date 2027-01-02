@@ -1,0 +1,1463 @@
+{
+  "schema_version": 1,
+  "audio_sha256": "564f3b5b4890cc6c38c62e90ecc7897843a9edff18b68587f41aa43467713e58",
+  "script_sha256": "de6f19322e31177fe88985e37720b0678473210ac285fa83818c2cfd4be61c5a",
+  "language": "tl",
+  "duration_seconds": 84.921875,
+  "words": [
+    {
+      "word": "Bakit",
+      "start": 0.0,
+      "end": 0.5
+    },
+    {
+      "word": "nga",
+      "start": 0.5,
+      "end": 0.72
+    },
+    {
+      "word": "ba",
+      "start": 0.72,
+      "end": 0.84
+    },
+    {
+      "word": "may",
+      "start": 0.84,
+      "end": 1.02
+    },
+    {
+      "word": "sardinas",
+      "start": 1.02,
+      "end": 1.54
+    },
+    {
+      "word": "sa",
+      "start": 1.54,
+      "end": 1.76
+    },
+    {
+      "word": "Lawa",
+      "start": 1.76,
+      "end": 2.1
+    },
+    {
+      "word": "ng",
+      "start": 2.1,
+      "end": 2.22
+    },
+    {
+      "word": "Taal,",
+      "start": 2.22,
+      "end": 2.9
+    },
+    {
+      "word": "kahit",
+      "start": 3.14,
+      "end": 3.46
+    },
+    {
+      "word": "tabang",
+      "start": 3.46,
+      "end": 3.86
+    },
+    {
+      "word": "ang",
+      "start": 3.86,
+      "end": 4.04
+    },
+    {
+      "word": "tubig",
+      "start": 4.04,
+      "end": 4.46
+    },
+    {
+      "word": "doon?",
+      "start": 4.46,
+      "end": 5.22
+    },
+    {
+      "word": "Unang",
+      "start": 5.56,
+      "end": 5.9
+    },
+    {
+      "word": "beses",
+      "start": 5.9,
+      "end": 6.26
+    },
+    {
+      "word": "ni",
+      "start": 6.26,
+      "end": 6.52
+    },
+    {
+      "word": "Mara",
+      "start": 6.52,
+      "end": 6.76
+    },
+    {
+      "word": "na",
+      "start": 6.76,
+      "end": 6.94
+    },
+    {
+      "word": "sumama",
+      "start": 6.94,
+      "end": 7.36
+    },
+    {
+      "word": "sa",
+      "start": 7.36,
+      "end": 7.54
+    },
+    {
+      "word": "lola",
+      "start": 7.54,
+      "end": 7.82
+    },
+    {
+      "word": "nya",
+      "start": 7.82,
+      "end": 7.94
+    },
+    {
+      "word": "sa",
+      "start": 7.94,
+      "end": 8.16
+    },
+    {
+      "word": "palenke",
+      "start": 8.16,
+      "end": 8.64
+    },
+    {
+      "word": "sa",
+      "start": 8.64,
+      "end": 8.8
+    },
+    {
+      "word": "Batangas.",
+      "start": 8.8,
+      "end": 9.82
+    },
+    {
+      "word": "Nung",
+      "start": 10.08,
+      "end": 10.12
+    },
+    {
+      "word": "ituro",
+      "start": 10.12,
+      "end": 10.6
+    },
+    {
+      "word": "ng",
+      "start": 10.6,
+      "end": 10.78
+    },
+    {
+      "word": "lola",
+      "start": 10.78,
+      "end": 11.08
+    },
+    {
+      "word": "nya",
+      "start": 11.08,
+      "end": 11.2
+    },
+    {
+      "word": "ang",
+      "start": 11.2,
+      "end": 11.32
+    },
+    {
+      "word": "tawilis,",
+      "start": 11.32,
+      "end": 12.14
+    },
+    {
+      "word": "sigurado",
+      "start": 12.38,
+      "end": 12.82
+    },
+    {
+      "word": "siyang",
+      "start": 12.82,
+      "end": 13.08
+    },
+    {
+      "word": "galing",
+      "start": 13.08,
+      "end": 13.48
+    },
+    {
+      "word": "yun",
+      "start": 13.48,
+      "end": 13.7
+    },
+    {
+      "word": "sa",
+      "start": 13.7,
+      "end": 13.94
+    },
+    {
+      "word": "dagat.",
+      "start": 13.94,
+      "end": 15.1
+    },
+    {
+      "word": "Sardinas",
+      "start": 15.64,
+      "end": 16.16
+    },
+    {
+      "word": "daw",
+      "start": 16.16,
+      "end": 16.3
+    },
+    {
+      "word": "kasi",
+      "start": 16.3,
+      "end": 16.66
+    },
+    {
+      "word": "yun,",
+      "start": 16.66,
+      "end": 16.98
+    },
+    {
+      "word": "sabi",
+      "start": 17.24,
+      "end": 17.48
+    },
+    {
+      "word": "ng",
+      "start": 17.48,
+      "end": 17.62
+    },
+    {
+      "word": "tindera.",
+      "start": 17.62,
+      "end": 18.3
+    },
+    {
+      "word": "Pag",
+      "start": 18.76,
+      "end": 19.04
+    },
+    {
+      "word": "uwe,",
+      "start": 19.04,
+      "end": 19.46
+    },
+    {
+      "word": "binuksan",
+      "start": 19.7,
+      "end": 20.2
+    },
+    {
+      "word": "ni",
+      "start": 20.2,
+      "end": 20.34
+    },
+    {
+      "word": "Mara",
+      "start": 20.34,
+      "end": 20.72
+    },
+    {
+      "word": "ang",
+      "start": 20.72,
+      "end": 20.9
+    },
+    {
+      "word": "mapa.",
+      "start": 20.9,
+      "end": 21.4
+    },
+    {
+      "word": "Na",
+      "start": 22.24,
+      "end": 22.4
+    },
+    {
+      "word": "sa",
+      "start": 22.4,
+      "end": 22.56
+    },
+    {
+      "word": "loob",
+      "start": 22.56,
+      "end": 22.82
+    },
+    {
+      "word": "ng",
+      "start": 22.82,
+      "end": 22.92
+    },
+    {
+      "word": "Batangas",
+      "start": 22.92,
+      "end": 23.5
+    },
+    {
+      "word": "ang",
+      "start": 23.5,
+      "end": 23.66
+    },
+    {
+      "word": "lawa.",
+      "start": 23.66,
+      "end": 24.44
+    },
+    {
+      "word": "Pero",
+      "start": 24.62,
+      "end": 24.84
+    },
+    {
+      "word": "sa",
+      "start": 24.84,
+      "end": 25.04
+    },
+    {
+      "word": "bandang",
+      "start": 25.04,
+      "end": 25.4
+    },
+    {
+      "word": "iba",
+      "start": 25.4,
+      "end": 25.6
+    },
+    {
+      "word": "ba,",
+      "start": 25.6,
+      "end": 25.94
+    },
+    {
+      "word": "may",
+      "start": 26.2,
+      "end": 26.32
+    },
+    {
+      "word": "manipis",
+      "start": 26.32,
+      "end": 26.76
+    },
+    {
+      "word": "na",
+      "start": 26.76,
+      "end": 26.94
+    },
+    {
+      "word": "guhit",
+      "start": 26.94,
+      "end": 27.22
+    },
+    {
+      "word": "na",
+      "start": 27.22,
+      "end": 27.42
+    },
+    {
+      "word": "umaabot",
+      "start": 27.42,
+      "end": 28.02
+    },
+    {
+      "word": "hanggang",
+      "start": 28.02,
+      "end": 28.32
+    },
+    {
+      "word": "dagat.",
+      "start": 28.32,
+      "end": 28.84
+    },
+    {
+      "word": "Pancipit",
+      "start": 28.84,
+      "end": 29.8
+    },
+    {
+      "word": "River",
+      "start": 29.8,
+      "end": 30.1
+    },
+    {
+      "word": "yun.",
+      "start": 30.1,
+      "end": 30.84
+    },
+    {
+      "word": "Bago",
+      "start": 32.76,
+      "end": 33.0
+    },
+    {
+      "word": "ang",
+      "start": 33.0,
+      "end": 33.22
+    },
+    {
+      "word": "malaking",
+      "start": 33.22,
+      "end": 33.58
+    },
+    {
+      "word": "pagputok",
+      "start": 33.58,
+      "end": 34.3
+    },
+    {
+      "word": "noong",
+      "start": 34.3,
+      "end": 34.6
+    },
+    {
+      "word": "1754,",
+      "start": 34.6,
+      "end": 35.86
+    },
+    {
+      "word": "mas",
+      "start": 36.28,
+      "end": 36.54
+    },
+    {
+      "word": "malawang",
+      "start": 36.54,
+      "end": 37.0
+    },
+    {
+      "word": "ang",
+      "start": 37.0,
+      "end": 37.14
+    },
+    {
+      "word": "daanan",
+      "start": 37.14,
+      "end": 37.58
+    },
+    {
+      "word": "sa",
+      "start": 37.58,
+      "end": 37.8
+    },
+    {
+      "word": "pagitan",
+      "start": 37.8,
+      "end": 38.22
+    },
+    {
+      "word": "ng",
+      "start": 38.22,
+      "end": 38.44
+    },
+    {
+      "word": "lawa",
+      "start": 38.44,
+      "end": 38.82
+    },
+    {
+      "word": "at",
+      "start": 38.82,
+      "end": 39.1
+    },
+    {
+      "word": "Balayan",
+      "start": 39.1,
+      "end": 39.58
+    },
+    {
+      "word": "Bay.",
+      "start": 39.58,
+      "end": 40.02
+    },
+    {
+      "word": "Nakakapasok",
+      "start": 40.72,
+      "end": 41.44
+    },
+    {
+      "word": "noon",
+      "start": 41.44,
+      "end": 41.68
+    },
+    {
+      "word": "ang",
+      "start": 41.68,
+      "end": 41.94
+    },
+    {
+      "word": "tubig-dagat.",
+      "start": 41.94,
+      "end": 42.98
+    },
+    {
+      "word": "Nung",
+      "start": 43.26,
+      "end": 43.46
+    },
+    {
+      "word": "pumutok",
+      "start": 43.46,
+      "end": 43.92
+    },
+    {
+      "word": "ang",
+      "start": 43.92,
+      "end": 44.06
+    },
+    {
+      "word": "vulkan,",
+      "start": 44.06,
+      "end": 44.68
+    },
+    {
+      "word": "naipon",
+      "start": 45.0,
+      "end": 45.46
+    },
+    {
+      "word": "ang",
+      "start": 45.46,
+      "end": 45.58
+    },
+    {
+      "word": "mga",
+      "start": 45.58,
+      "end": 45.82
+    },
+    {
+      "word": "ibinuga",
+      "start": 45.82,
+      "end": 46.36
+    },
+    {
+      "word": "nito",
+      "start": 46.36,
+      "end": 46.66
+    },
+    {
+      "word": "sa",
+      "start": 46.66,
+      "end": 46.92
+    },
+    {
+      "word": "dating",
+      "start": 46.92,
+      "end": 47.2
+    },
+    {
+      "word": "daanan.",
+      "start": 47.2,
+      "end": 47.94
+    },
+    {
+      "word": "Kaya",
+      "start": 48.2,
+      "end": 48.44
+    },
+    {
+      "word": "kumipot",
+      "start": 48.44,
+      "end": 48.96
+    },
+    {
+      "word": "ang",
+      "start": 48.96,
+      "end": 49.18
+    },
+    {
+      "word": "labasa",
+      "start": 49.18,
+      "end": 49.6
+    },
+    {
+      "word": "ng",
+      "start": 49.6,
+      "end": 49.76
+    },
+    {
+      "word": "lawa.",
+      "start": 49.76,
+      "end": 50.32
+    },
+    {
+      "word": "Mailog",
+      "start": 52.0,
+      "end": 52.54
+    },
+    {
+      "word": "pa",
+      "start": 52.54,
+      "end": 52.7
+    },
+    {
+      "word": "ring",
+      "start": 52.7,
+      "end": 52.82
+    },
+    {
+      "word": "dumadaloy",
+      "start": 52.82,
+      "end": 53.46
+    },
+    {
+      "word": "palabas",
+      "start": 53.46,
+      "end": 53.96
+    },
+    {
+      "word": "papuntang",
+      "start": 53.96,
+      "end": 54.54
+    },
+    {
+      "word": "dagat,",
+      "start": 54.54,
+      "end": 55.48
+    },
+    {
+      "word": "pero",
+      "start": 55.68,
+      "end": 55.94
+    },
+    {
+      "word": "sa",
+      "start": 55.94,
+      "end": 56.14
+    },
+    {
+      "word": "paglipas",
+      "start": 56.14,
+      "end": 56.78
+    },
+    {
+      "word": "ng",
+      "start": 56.78,
+      "end": 56.96
+    },
+    {
+      "word": "panahon,",
+      "start": 56.96,
+      "end": 57.6
+    },
+    {
+      "word": "tumabang",
+      "start": 57.6,
+      "end": 58.36
+    },
+    {
+      "word": "ang",
+      "start": 58.36,
+      "end": 58.6
+    },
+    {
+      "word": "tubig",
+      "start": 58.6,
+      "end": 59.04
+    },
+    {
+      "word": "sa",
+      "start": 59.04,
+      "end": 59.24
+    },
+    {
+      "word": "lawa.",
+      "start": 59.24,
+      "end": 59.6
+    },
+    {
+      "word": "Matagal",
+      "start": 60.48,
+      "end": 60.98
+    },
+    {
+      "word": "na",
+      "start": 60.98,
+      "end": 61.1
+    },
+    {
+      "word": "ring",
+      "start": 61.1,
+      "end": 61.24
+    },
+    {
+      "word": "hiwala",
+      "start": 61.24,
+      "end": 61.72
+    },
+    {
+      "word": "yung",
+      "start": 61.72,
+      "end": 61.9
+    },
+    {
+      "word": "lahi",
+      "start": 61.9,
+      "end": 62.32
+    },
+    {
+      "word": "ng",
+      "start": 62.32,
+      "end": 62.46
+    },
+    {
+      "word": "tawilis",
+      "start": 62.46,
+      "end": 63.0
+    },
+    {
+      "word": "sa",
+      "start": 63.0,
+      "end": 63.28
+    },
+    {
+      "word": "pinakamalapik",
+      "start": 63.28,
+      "end": 64.24
+    },
+    {
+      "word": "nitong",
+      "start": 64.24,
+      "end": 64.48
+    },
+    {
+      "word": "kamag",
+      "start": 64.48,
+      "end": 64.9
+    },
+    {
+      "word": "-anak",
+      "start": 64.9,
+      "end": 65.18
+    },
+    {
+      "word": "sa",
+      "start": 65.18,
+      "end": 65.38
+    },
+    {
+      "word": "dagat.",
+      "start": 65.38,
+      "end": 65.74
+    },
+    {
+      "word": "Nauna",
+      "start": 66.76,
+      "end": 67.1
+    },
+    {
+      "word": "pa",
+      "start": 67.1,
+      "end": 67.32
+    },
+    {
+      "word": "yun",
+      "start": 67.32,
+      "end": 67.5
+    },
+    {
+      "word": "sa",
+      "start": 67.5,
+      "end": 67.74
+    },
+    {
+      "word": "malaking",
+      "start": 67.74,
+      "end": 68.06
+    },
+    {
+      "word": "pagputok.",
+      "start": 68.06,
+      "end": 69.02
+    },
+    {
+      "word": "At",
+      "start": 70.34,
+      "end": 70.52
+    },
+    {
+      "word": "sa",
+      "start": 70.52,
+      "end": 70.72
+    },
+    {
+      "word": "tubig",
+      "start": 70.72,
+      "end": 71.32
+    },
+    {
+      "word": "tabang",
+      "start": 71.32,
+      "end": 71.7
+    },
+    {
+      "word": "ng",
+      "start": 71.7,
+      "end": 71.86
+    },
+    {
+      "word": "Taal",
+      "start": 71.86,
+      "end": 72.38
+    },
+    {
+      "word": "nabubuhay",
+      "start": 72.7,
+      "end": 73.38
+    },
+    {
+      "word": "ang",
+      "start": 73.38,
+      "end": 73.5
+    },
+    {
+      "word": "tawilis",
+      "start": 73.5,
+      "end": 74.1
+    },
+    {
+      "word": "ngayon.",
+      "start": 74.1,
+      "end": 74.66
+    },
+    {
+      "word": "Tinitigan",
+      "start": 74.94,
+      "end": 75.54
+    },
+    {
+      "word": "ulit",
+      "start": 75.54,
+      "end": 75.86
+    },
+    {
+      "word": "ni",
+      "start": 75.86,
+      "end": 76.06
+    },
+    {
+      "word": "Mara",
+      "start": 76.06,
+      "end": 76.54
+    },
+    {
+      "word": "ang",
+      "start": 76.54,
+      "end": 77.0
+    },
+    {
+      "word": "manipis",
+      "start": 77.0,
+      "end": 77.58
+    },
+    {
+      "word": "na",
+      "start": 77.58,
+      "end": 77.74
+    },
+    {
+      "word": "guhit",
+      "start": 77.74,
+      "end": 78.1
+    },
+    {
+      "word": "sa",
+      "start": 78.1,
+      "end": 78.34
+    },
+    {
+      "word": "mapa.",
+      "start": 78.34,
+      "end": 78.74
+    },
+    {
+      "word": "Kanina,",
+      "start": 79.68,
+      "end": 80.3
+    },
+    {
+      "word": "parang",
+      "start": 80.72,
+      "end": 81.0
+    },
+    {
+      "word": "wala",
+      "start": 81.0,
+      "end": 81.38
+    },
+    {
+      "word": "lang",
+      "start": 81.38,
+      "end": 81.52
+    },
+    {
+      "word": "yun.",
+      "start": 81.52,
+      "end": 81.96
+    },
+    {
+      "word": "Bakas",
+      "start": 82.34,
+      "end": 82.74
+    },
+    {
+      "word": "pala",
+      "start": 82.74,
+      "end": 83.02
+    },
+    {
+      "word": "yun",
+      "start": 83.02,
+      "end": 83.24
+    },
+    {
+      "word": "ang",
+      "start": 83.24,
+      "end": 83.42
+    },
+    {
+      "word": "dating",
+      "start": 83.42,
+      "end": 83.78
+    },
+    {
+      "word": "daanan",
+      "start": 83.78,
+      "end": 84.28
+    },
+    {
+      "word": "ng",
+      "start": 84.28,
+      "end": 84.5
+    },
+    {
+      "word": "dagat.",
+      "start": 84.5,
+      "end": 84.9
+    }
+  ],
+  "segments": [
+    {
+      "text": "Bakit nga ba may sardinas sa Lawa ng Taal, kahit tabang ang tubig doon?",
+      "start": 0.0,
+      "end": 5.22,
+      "word_start": 0,
+      "word_end": 14
+    },
+    {
+      "text": "Unang beses ni Mara na sumama sa lola nya sa palenke sa Batangas.",
+      "start": 5.56,
+      "end": 9.82,
+      "word_start": 14,
+      "word_end": 27
+    },
+    {
+      "text": "Nung ituro ng lola nya ang tawilis, sigurado siyang galing yun sa dagat.",
+      "start": 10.08,
+      "end": 15.1,
+      "word_start": 27,
+      "word_end": 40
+    },
+    {
+      "text": "Sardinas daw kasi yun, sabi ng tindera.",
+      "start": 15.64,
+      "end": 18.3,
+      "word_start": 40,
+      "word_end": 47
+    },
+    {
+      "text": "Pag uwe, binuksan ni Mara ang mapa.",
+      "start": 18.76,
+      "end": 21.4,
+      "word_start": 47,
+      "word_end": 54
+    },
+    {
+      "text": "Na sa loob ng Batangas ang lawa. Pero sa bandang iba ba, may manipis na guhit na",
+      "start": 22.24,
+      "end": 27.42,
+      "word_start": 54,
+      "word_end": 71
+    },
+    {
+      "text": "umaabot hanggang dagat.",
+      "start": 27.42,
+      "end": 28.84,
+      "word_start": 71,
+      "word_end": 74
+    },
+    {
+      "text": "Pancipit River yun.",
+      "start": 28.84,
+      "end": 30.84,
+      "word_start": 74,
+      "word_end": 77
+    },
+    {
+      "text": "Bago ang malaking pagputok noong 1754,",
+      "start": 32.76,
+      "end": 35.86,
+      "word_start": 77,
+      "word_end": 83
+    },
+    {
+      "text": "mas malawang ang daanan sa pagitan ng lawa at Balayan Bay.",
+      "start": 36.28,
+      "end": 40.02,
+      "word_start": 83,
+      "word_end": 94
+    },
+    {
+      "text": "Nakakapasok noon ang tubig-dagat.",
+      "start": 40.72,
+      "end": 42.98,
+      "word_start": 94,
+      "word_end": 98
+    },
+    {
+      "text": "Nung pumutok ang vulkan,",
+      "start": 43.26,
+      "end": 44.68,
+      "word_start": 98,
+      "word_end": 102
+    },
+    {
+      "text": "naipon ang mga ibinuga nito sa dating daanan.",
+      "start": 45.0,
+      "end": 47.94,
+      "word_start": 102,
+      "word_end": 110
+    },
+    {
+      "text": "Kaya kumipot ang labasa ng lawa.",
+      "start": 48.2,
+      "end": 50.32,
+      "word_start": 110,
+      "word_end": 116
+    },
+    {
+      "text": "Mailog pa ring dumadaloy palabas papuntang dagat,",
+      "start": 52.0,
+      "end": 55.48,
+      "word_start": 116,
+      "word_end": 123
+    },
+    {
+      "text": "pero sa paglipas ng panahon,",
+      "start": 55.68,
+      "end": 57.6,
+      "word_start": 123,
+      "word_end": 128
+    },
+    {
+      "text": "tumabang ang tubig sa lawa.",
+      "start": 57.6,
+      "end": 59.6,
+      "word_start": 128,
+      "word_end": 133
+    },
+    {
+      "text": "Matagal na ring hiwala yung lahi ng tawilis sa pinakamalapik nitong kamag -anak sa",
+      "start": 60.48,
+      "end": 65.38,
+      "word_start": 133,
+      "word_end": 147
+    },
+    {
+      "text": "dagat.",
+      "start": 65.38,
+      "end": 65.74,
+      "word_start": 147,
+      "word_end": 148
+    },
+    {
+      "text": "Nauna pa yun sa malaking pagputok.",
+      "start": 66.76,
+      "end": 69.02,
+      "word_start": 148,
+      "word_end": 154
+    },
+    {
+      "text": "At sa tubig tabang ng Taal nabubuhay ang tawilis ngayon.",
+      "start": 70.34,
+      "end": 74.66,
+      "word_start": 154,
+      "word_end": 164
+    },
+    {
+      "text": "Tinitigan ulit ni Mara ang manipis na guhit sa mapa.",
+      "start": 74.94,
+      "end": 78.74,
+      "word_start": 164,
+      "word_end": 174
+    },
+    {
+      "text": "Kanina, parang wala lang yun.",
+      "start": 79.68,
+      "end": 81.96,
+      "word_start": 174,
+      "word_end": 179
+    },
+    {
+      "text": "Bakas pala yun ang dating daanan ng dagat.",
+      "start": 82.34,
+      "end": 84.9,
+      "word_start": 179,
+      "word_end": 187
+    }
+  ],
+  "mismatches": [
+    {
+      "asr_range": [
+        22,
+        23
+      ],
+      "script_range": [
+        22,
+        23
+      ],
+      "asr": [
+        "nya"
+      ],
+      "script": [
+        "niya"
+      ]
+    },
+    {
+      "asr_range": [
+        24,
+        25
+      ],
+      "script_range": [
+        24,
+        25
+      ],
+      "asr": [
+        "palenke"
+      ],
+      "script": [
+        "palengke"
+      ]
+    },
+    {
+      "asr_range": [
+        31,
+        32
+      ],
+      "script_range": [
+        31,
+        32
+      ],
+      "asr": [
+        "nya"
+      ],
+      "script": [
+        "niya"
+      ]
+    },
+    {
+      "asr_range": [
+        37,
+        38
+      ],
+      "script_range": [
+        37,
+        38
+      ],
+      "asr": [
+        "yun"
+      ],
+      "script": [
+        "’yon"
+      ]
+    },
+    {
+      "asr_range": [
+        43,
+        44
+      ],
+      "script_range": [
+        43,
+        44
+      ],
+      "asr": [
+        "yun,"
+      ],
+      "script": [
+        "’yon,"
+      ]
+    },
+    {
+      "asr_range": [
+        47,
+        49
+      ],
+      "script_range": [
+        47,
+        48
+      ],
+      "asr": [
+        "Pag",
+        "uwe,"
+      ],
+      "script": [
+        "Pag-uwi,"
+      ]
+    },
+    {
+      "asr_range": [
+        54,
+        56
+      ],
+      "script_range": [
+        53,
+        54
+      ],
+      "asr": [
+        "Na",
+        "sa"
+      ],
+      "script": [
+        "Nasa"
+      ]
+    },
+    {
+      "asr_range": [
+        64,
+        66
+      ],
+      "script_range": [
+        62,
+        63
+      ],
+      "asr": [
+        "iba",
+        "ba,"
+      ],
+      "script": [
+        "ibaba,"
+      ]
+    },
+    {
+      "asr_range": [
+        74,
+        75
+      ],
+      "script_range": [
+        71,
+        72
+      ],
+      "asr": [
+        "Pancipit"
+      ],
+      "script": [
+        "Pansipit"
+      ]
+    },
+    {
+      "asr_range": [
+        76,
+        77
+      ],
+      "script_range": [
+        73,
+        74
+      ],
+      "asr": [
+        "yun."
+      ],
+      "script": [
+        "’yon."
+      ]
+    },
+    {
+      "asr_range": [
+        84,
+        85
+      ],
+      "script_range": [
+        81,
+        82
+      ],
+      "asr": [
+        "malawang"
+      ],
+      "script": [
+        "maluwang"
+      ]
+    },
+    {
+      "asr_range": [
+        101,
+        102
+      ],
+      "script_range": [
+        98,
+        99
+      ],
+      "asr": [
+        "vulkan,"
+      ],
+      "script": [
+        "bulkan,"
+      ]
+    },
+    {
+      "asr_range": [
+        113,
+        114
+      ],
+      "script_range": [
+        110,
+        111
+      ],
+      "asr": [
+        "labasa"
+      ],
+      "script": [
+        "labasan"
+      ]
+    },
+    {
+      "asr_range": [
+        116,
+        117
+      ],
+      "script_range": [
+        113,
+        115
+      ],
+      "asr": [
+        "Mailog"
+      ],
+      "script": [
+        "May",
+        "ilog"
+      ]
+    },
+    {
+      "asr_range": [
+        136,
+        138
+      ],
+      "script_range": [
+        134,
+        136
+      ],
+      "asr": [
+        "hiwala",
+        "yung"
+      ],
+      "script": [
+        "hiwalay",
+        "ang"
+      ]
+    },
+    {
+      "asr_range": [
+        142,
+        143
+      ],
+      "script_range": [
+        140,
+        141
+      ],
+      "asr": [
+        "pinakamalapik"
+      ],
+      "script": [
+        "pinakamalapit"
+      ]
+    },
+    {
+      "asr_range": [
+        144,
+        146
+      ],
+      "script_range": [
+        142,
+        143
+      ],
+      "asr": [
+        "kamag",
+        "-anak"
+      ],
+      "script": [
+        "kamag-anak"
+      ]
+    },
+    {
+      "asr_range": [
+        150,
+        151
+      ],
+      "script_range": [
+        147,
+        148
+      ],
+      "asr": [
+        "yun"
+      ],
+      "script": [
+        "’yon"
+      ]
+    },
+    {
+      "asr_range": [
+        156,
+        158
+      ],
+      "script_range": [
+        153,
+        154
+      ],
+      "asr": [
+        "tubig",
+        "tabang"
+      ],
+      "script": [
+        "tubig-tabang"
+      ]
+    },
+    {
+      "asr_range": [
+        178,
+        179
+      ],
+      "script_range": [
+        174,
+        175
+      ],
+      "asr": [
+        "yun."
+      ],
+      "script": [
+        "’yon."
+      ]
+    },
+    {
+      "asr_range": [
+        181,
+        183
+      ],
+      "script_range": [
+        177,
+        179
+      ],
+      "asr": [
+        "yun",
+        "ang"
+      ],
+      "script": [
+        "’yon",
+        "ng"
+      ]
+    }
+  ],
+  "word_timing_issues": []
+}

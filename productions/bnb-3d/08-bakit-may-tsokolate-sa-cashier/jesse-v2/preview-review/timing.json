@@ -1,0 +1,722 @@
+{
+  "schema_version": 1,
+  "audio_sha256": "3236d585e66a54f4b2a9b4677c7e132c6027bda3ce6769b3fd0855ff9720afc2",
+  "script_sha256": "042f187fbf5d953220f4490fc71b8732c9dde8f7c71bd8438a657f574203d96a",
+  "language": "tl",
+  "duration_seconds": 28.352833333333333,
+  "words": [
+    {
+      "word": "Akalamo",
+      "start": 0.0,
+      "end": 0.54
+    },
+    {
+      "word": "ba",
+      "start": 0.54,
+      "end": 0.64
+    },
+    {
+      "word": "nilalagay",
+      "start": 0.64,
+      "end": 1.18
+    },
+    {
+      "word": "lang",
+      "start": 1.18,
+      "end": 1.36
+    },
+    {
+      "word": "ang",
+      "start": 1.36,
+      "end": 1.52
+    },
+    {
+      "word": "maliliit",
+      "start": 1.52,
+      "end": 1.98
+    },
+    {
+      "word": "na",
+      "start": 1.98,
+      "end": 2.08
+    },
+    {
+      "word": "chokolate,",
+      "start": 2.08,
+      "end": 2.6
+    },
+    {
+      "word": "candy,",
+      "start": 2.94,
+      "end": 3.32
+    },
+    {
+      "word": "at",
+      "start": 3.66,
+      "end": 3.82
+    },
+    {
+      "word": "baterya",
+      "start": 3.82,
+      "end": 4.2
+    },
+    {
+      "word": "sa",
+      "start": 4.2,
+      "end": 4.36
+    },
+    {
+      "word": "tabi",
+      "start": 4.36,
+      "end": 4.58
+    },
+    {
+      "word": "ng",
+      "start": 4.58,
+      "end": 4.66
+    },
+    {
+      "word": "kasheer?",
+      "start": 4.66,
+      "end": 5.18
+    },
+    {
+      "word": "para",
+      "start": 5.5,
+      "end": 5.72
+    },
+    {
+      "word": "maalala",
+      "start": 5.72,
+      "end": 6.16
+    },
+    {
+      "word": "mo",
+      "start": 6.16,
+      "end": 6.36
+    },
+    {
+      "word": "ang",
+      "start": 6.36,
+      "end": 6.5
+    },
+    {
+      "word": "mga",
+      "start": 6.5,
+      "end": 6.7
+    },
+    {
+      "word": "nakalimutan",
+      "start": 6.7,
+      "end": 7.26
+    },
+    {
+      "word": "mong",
+      "start": 7.26,
+      "end": 7.44
+    },
+    {
+      "word": "bilhin?",
+      "start": 7.44,
+      "end": 7.86
+    },
+    {
+      "word": "Kasi",
+      "start": 8.2,
+      "end": 8.34
+    },
+    {
+      "word": "kung",
+      "start": 8.34,
+      "end": 8.5
+    },
+    {
+      "word": "tutoong",
+      "start": 8.5,
+      "end": 8.84
+    },
+    {
+      "word": "paalala",
+      "start": 8.84,
+      "end": 9.3
+    },
+    {
+      "word": "lang",
+      "start": 9.3,
+      "end": 9.48
+    },
+    {
+      "word": "yan,",
+      "start": 9.48,
+      "end": 9.66
+    },
+    {
+      "word": "sana",
+      "start": 10.02,
+      "end": 10.18
+    },
+    {
+      "word": "bigas",
+      "start": 10.18,
+      "end": 10.56
+    },
+    {
+      "word": "at",
+      "start": 10.56,
+      "end": 10.66
+    },
+    {
+      "word": "mantika",
+      "start": 10.66,
+      "end": 11.06
+    },
+    {
+      "word": "na",
+      "start": 11.06,
+      "end": 11.24
+    },
+    {
+      "word": "rin",
+      "start": 11.24,
+      "end": 11.36
+    },
+    {
+      "word": "ang",
+      "start": 11.36,
+      "end": 11.5
+    },
+    {
+      "word": "nakahilera",
+      "start": 11.5,
+      "end": 12.04
+    },
+    {
+      "word": "sa",
+      "start": 12.04,
+      "end": 12.16
+    },
+    {
+      "word": "harap",
+      "start": 12.16,
+      "end": 12.4
+    },
+    {
+      "word": "ng",
+      "start": 12.4,
+      "end": 12.5
+    },
+    {
+      "word": "kasheer.",
+      "start": 12.5,
+      "end": 13.04
+    },
+    {
+      "word": "Alamin",
+      "start": 13.54,
+      "end": 13.82
+    },
+    {
+      "word": "natin",
+      "start": 13.82,
+      "end": 14.1
+    },
+    {
+      "word": "kung",
+      "start": 14.1,
+      "end": 14.22
+    },
+    {
+      "word": "bakit",
+      "start": 14.22,
+      "end": 14.56
+    },
+    {
+      "word": "nga",
+      "start": 14.56,
+      "end": 14.7
+    },
+    {
+      "word": "ba",
+      "start": 14.7,
+      "end": 14.8
+    },
+    {
+      "word": "puno",
+      "start": 14.8,
+      "end": 15.1
+    },
+    {
+      "word": "ng",
+      "start": 15.1,
+      "end": 15.2
+    },
+    {
+      "word": "maliliit",
+      "start": 15.2,
+      "end": 15.68
+    },
+    {
+      "word": "na",
+      "start": 15.68,
+      "end": 15.76
+    },
+    {
+      "word": "paninda",
+      "start": 15.76,
+      "end": 16.1
+    },
+    {
+      "word": "ang",
+      "start": 16.1,
+      "end": 16.26
+    },
+    {
+      "word": "tabi",
+      "start": 16.26,
+      "end": 16.52
+    },
+    {
+      "word": "ng",
+      "start": 16.52,
+      "end": 16.58
+    },
+    {
+      "word": "kasheer?",
+      "start": 16.58,
+      "end": 17.12
+    },
+    {
+      "word": "Unahin",
+      "start": 17.54,
+      "end": 17.96
+    },
+    {
+      "word": "natin",
+      "start": 17.96,
+      "end": 18.22
+    },
+    {
+      "word": "ang",
+      "start": 18.22,
+      "end": 18.34
+    },
+    {
+      "word": "iniisip",
+      "start": 18.34,
+      "end": 18.88
+    },
+    {
+      "word": "ng",
+      "start": 18.88,
+      "end": 18.96
+    },
+    {
+      "word": "maraming",
+      "start": 18.96,
+      "end": 19.36
+    },
+    {
+      "word": "na",
+      "start": 19.36,
+      "end": 19.48
+    },
+    {
+      "word": "mimili.",
+      "start": 19.48,
+      "end": 19.9
+    },
+    {
+      "word": "Habang",
+      "start": 20.34,
+      "end": 20.62
+    },
+    {
+      "word": "nakapila",
+      "start": 20.62,
+      "end": 21.06
+    },
+    {
+      "word": "ka",
+      "start": 21.06,
+      "end": 21.2
+    },
+    {
+      "word": "at",
+      "start": 21.2,
+      "end": 21.42
+    },
+    {
+      "word": "hinihintay",
+      "start": 21.42,
+      "end": 21.9
+    },
+    {
+      "word": "maskan",
+      "start": 21.9,
+      "end": 22.3
+    },
+    {
+      "word": "ang",
+      "start": 22.3,
+      "end": 22.42
+    },
+    {
+      "word": "kart",
+      "start": 22.42,
+      "end": 22.68
+    },
+    {
+      "word": "mo,",
+      "start": 22.68,
+      "end": 22.84
+    },
+    {
+      "word": "napapansin",
+      "start": 23.360000000000003,
+      "end": 23.88
+    },
+    {
+      "word": "mo",
+      "start": 23.88,
+      "end": 23.92
+    },
+    {
+      "word": "kung",
+      "start": 23.92,
+      "end": 24.02
+    },
+    {
+      "word": "puno",
+      "start": 24.02,
+      "end": 24.32
+    },
+    {
+      "word": "ng",
+      "start": 24.32,
+      "end": 24.4
+    },
+    {
+      "word": "maliliit",
+      "start": 24.4,
+      "end": 24.88
+    },
+    {
+      "word": "na",
+      "start": 24.88,
+      "end": 24.96
+    },
+    {
+      "word": "chokolate,",
+      "start": 24.96,
+      "end": 25.48
+    },
+    {
+      "word": "candy,",
+      "start": 25.78,
+      "end": 26.24
+    },
+    {
+      "word": "at",
+      "start": 26.44,
+      "end": 26.58
+    },
+    {
+      "word": "baterya",
+      "start": 26.58,
+      "end": 26.96
+    },
+    {
+      "word": "ang",
+      "start": 26.96,
+      "end": 27.06
+    },
+    {
+      "word": "makitid",
+      "start": 27.06,
+      "end": 27.4
+    },
+    {
+      "word": "na",
+      "start": 27.4,
+      "end": 27.52
+    },
+    {
+      "word": "rack",
+      "start": 27.52,
+      "end": 27.7
+    },
+    {
+      "word": "sa",
+      "start": 27.7,
+      "end": 27.82
+    },
+    {
+      "word": "gilid.",
+      "start": 27.82,
+      "end": 28.22
+    }
+  ],
+  "segments": [
+    {
+      "text": "Akalamo ba nilalagay lang ang maliliit na chokolate, candy, at baterya sa tabi ng",
+      "start": 0.0,
+      "end": 4.66,
+      "word_start": 0,
+      "word_end": 14
+    },
+    {
+      "text": "kasheer?",
+      "start": 4.66,
+      "end": 5.18,
+      "word_start": 14,
+      "word_end": 15
+    },
+    {
+      "text": "para maalala mo ang mga nakalimutan mong bilhin? Kasi kung tutoong paalala lang yan,",
+      "start": 5.5,
+      "end": 9.66,
+      "word_start": 15,
+      "word_end": 29
+    },
+    {
+      "text": "sana bigas at mantika na rin ang nakahilera sa harap ng kasheer.",
+      "start": 10.02,
+      "end": 13.04,
+      "word_start": 29,
+      "word_end": 41
+    },
+    {
+      "text": "Alamin natin kung bakit nga ba puno ng maliliit na paninda ang tabi ng kasheer?",
+      "start": 13.54,
+      "end": 17.12,
+      "word_start": 41,
+      "word_end": 56
+    },
+    {
+      "text": "Unahin natin ang iniisip ng maraming na mimili.",
+      "start": 17.54,
+      "end": 19.9,
+      "word_start": 56,
+      "word_end": 64
+    },
+    {
+      "text": "Habang nakapila ka at hinihintay maskan ang kart mo,",
+      "start": 20.34,
+      "end": 22.84,
+      "word_start": 64,
+      "word_end": 73
+    },
+    {
+      "text": "napapansin mo kung puno ng maliliit na chokolate, candy, at baterya ang makitid na",
+      "start": 23.360000000000003,
+      "end": 27.52,
+      "word_start": 73,
+      "word_end": 87
+    },
+    {
+      "text": "rack sa gilid.",
+      "start": 27.52,
+      "end": 28.22,
+      "word_start": 87,
+      "word_end": 90
+    }
+  ],
+  "mismatches": [
+    {
+      "asr_range": [
+        0,
+        1
+      ],
+      "script_range": [
+        0,
+        2
+      ],
+      "asr": [
+        "Akalamo"
+      ],
+      "script": [
+        "Akala",
+        "mo"
+      ]
+    },
+    {
+      "asr_range": [
+        7,
+        8
+      ],
+      "script_range": [
+        8,
+        9
+      ],
+      "asr": [
+        "chokolate,"
+      ],
+      "script": [
+        "tsokolate,"
+      ]
+    },
+    {
+      "asr_range": [
+        14,
+        15
+      ],
+      "script_range": [
+        15,
+        16
+      ],
+      "asr": [
+        "kasheer?"
+      ],
+      "script": [
+        "cashier"
+      ]
+    },
+    {
+      "asr_range": [
+        25,
+        26
+      ],
+      "script_range": [
+        26,
+        27
+      ],
+      "asr": [
+        "tutoong"
+      ],
+      "script": [
+        "totoong"
+      ]
+    },
+    {
+      "asr_range": [
+        28,
+        29
+      ],
+      "script_range": [
+        29,
+        30
+      ],
+      "asr": [
+        "yan,"
+      ],
+      "script": [
+        "iyan,"
+      ]
+    },
+    {
+      "asr_range": [
+        40,
+        41
+      ],
+      "script_range": [
+        41,
+        42
+      ],
+      "asr": [
+        "kasheer."
+      ],
+      "script": [
+        "cashier."
+      ]
+    },
+    {
+      "asr_range": [
+        55,
+        56
+      ],
+      "script_range": [
+        56,
+        57
+      ],
+      "asr": [
+        "kasheer?"
+      ],
+      "script": [
+        "cashier."
+      ]
+    },
+    {
+      "asr_range": [
+        62,
+        64
+      ],
+      "script_range": [
+        63,
+        64
+      ],
+      "asr": [
+        "na",
+        "mimili."
+      ],
+      "script": [
+        "namimili."
+      ]
+    },
+    {
+      "asr_range": [
+        69,
+        70
+      ],
+      "script_range": [
+        69,
+        70
+      ],
+      "asr": [
+        "maskan"
+      ],
+      "script": [
+        "ma-scan"
+      ]
+    },
+    {
+      "asr_range": [
+        71,
+        72
+      ],
+      "script_range": [
+        71,
+        72
+      ],
+      "asr": [
+        "kart"
+      ],
+      "script": [
+        "cart"
+      ]
+    },
+    {
+      "asr_range": [
+        74,
+        76
+      ],
+      "script_range": [
+        74,
+        75
+      ],
+      "asr": [
+        "mo",
+        "kung"
+      ],
+      "script": [
+        "mong"
+      ]
+    },
+    {
+      "asr_range": [
+        80,
+        81
+      ],
+      "script_range": [
+        79,
+        80
+      ],
+      "asr": [
+        "chokolate,"
+      ],
+      "script": [
+        "tsokolate,"
+      ]
+    }
+  ],
+  "word_timing_issues": []
+}

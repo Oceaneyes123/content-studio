@@ -1,0 +1,655 @@
+{
+  "schema_version": 1,
+  "audio_sha256": "e784223370993d3129718bf92d0c28d314908f8ae58b06ced75c0eb2306ff726",
+  "script_sha256": "2d4585ca7516f6605f0ccf8a7c20b1fdc1b2d556e10cc2aadff195f75d1f4eff",
+  "language": "tl",
+  "duration_seconds": 31.6804375,
+  "words": [
+    {
+      "word": "Hindi",
+      "start": 0.0,
+      "end": 0.34
+    },
+    {
+      "word": "mo",
+      "start": 0.34,
+      "end": 0.52
+    },
+    {
+      "word": "ginustong",
+      "start": 0.52,
+      "end": 0.96
+    },
+    {
+      "word": "saktan",
+      "start": 0.96,
+      "end": 1.3
+    },
+    {
+      "word": "siya.",
+      "start": 1.3,
+      "end": 2.08
+    },
+    {
+      "word": "Kakaopera",
+      "start": 2.36,
+      "end": 2.88
+    },
+    {
+      "word": "lang",
+      "start": 2.88,
+      "end": 3.02
+    },
+    {
+      "word": "kay",
+      "start": 3.02,
+      "end": 3.2
+    },
+    {
+      "word": "nanay",
+      "start": 3.2,
+      "end": 3.56
+    },
+    {
+      "word": "kaya",
+      "start": 3.56,
+      "end": 3.82
+    },
+    {
+      "word": "tinanggap",
+      "start": 3.82,
+      "end": 4.22
+    },
+    {
+      "word": "mo",
+      "start": 4.22,
+      "end": 4.34
+    },
+    {
+      "word": "ang",
+      "start": 4.34,
+      "end": 4.48
+    },
+    {
+      "word": "promosyon",
+      "start": 4.48,
+      "end": 4.94
+    },
+    {
+      "word": "dito",
+      "start": 4.94,
+      "end": 5.26
+    },
+    {
+      "word": "para",
+      "start": 5.26,
+      "end": 5.52
+    },
+    {
+      "word": "sa",
+      "start": 5.52,
+      "end": 5.68
+    },
+    {
+      "word": "dagdagsahod",
+      "start": 5.68,
+      "end": 6.48
+    },
+    {
+      "word": "at",
+      "start": 6.48,
+      "end": 6.62
+    },
+    {
+      "word": "medical",
+      "start": 6.62,
+      "end": 7.06
+    },
+    {
+      "word": "coverage.",
+      "start": 7.06,
+      "end": 7.68
+    },
+    {
+      "word": "Habang",
+      "start": 8.28,
+      "end": 8.48
+    },
+    {
+      "word": "nagkakapi",
+      "start": 8.48,
+      "end": 9.06
+    },
+    {
+      "word": "kayo",
+      "start": 9.06,
+      "end": 9.34
+    },
+    {
+      "word": "bago",
+      "start": 9.34,
+      "end": 9.58
+    },
+    {
+      "word": "ka",
+      "start": 9.58,
+      "end": 9.72
+    },
+    {
+      "word": "pumirma,",
+      "start": 9.72,
+      "end": 10.72
+    },
+    {
+      "word": "tahinik",
+      "start": 10.94,
+      "end": 11.34
+    },
+    {
+      "word": "siyang",
+      "start": 11.34,
+      "end": 11.54
+    },
+    {
+      "word": "bumulong.",
+      "start": 11.54,
+      "end": 12.14
+    },
+    {
+      "word": "Sa",
+      "start": 12.62,
+      "end": 12.7
+    },
+    {
+      "word": "lahat",
+      "start": 12.7,
+      "end": 12.98
+    },
+    {
+      "word": "ng",
+      "start": 12.98,
+      "end": 13.14
+    },
+    {
+      "word": "pwesto,",
+      "start": 13.14,
+      "end": 13.86
+    },
+    {
+      "word": "bakit",
+      "start": 14.1,
+      "end": 14.26
+    },
+    {
+      "word": "sa",
+      "start": 14.26,
+      "end": 14.42
+    },
+    {
+      "word": "tapat",
+      "start": 14.42,
+      "end": 14.66
+    },
+    {
+      "word": "ko",
+      "start": 14.66,
+      "end": 14.82
+    },
+    {
+      "word": "pa?",
+      "start": 14.82,
+      "end": 15.0
+    },
+    {
+      "word": "Mas",
+      "start": 15.42,
+      "end": 15.62
+    },
+    {
+      "word": "masakit",
+      "start": 15.62,
+      "end": 16.02
+    },
+    {
+      "word": "ng",
+      "start": 16.02,
+      "end": 16.1
+    },
+    {
+      "word": "isabit",
+      "start": 16.1,
+      "end": 16.56
+    },
+    {
+      "word": "sa",
+      "start": 16.56,
+      "end": 16.7
+    },
+    {
+      "word": "pinto",
+      "start": 16.7,
+      "end": 16.96
+    },
+    {
+      "word": "ang",
+      "start": 16.96,
+      "end": 17.14
+    },
+    {
+      "word": "linyang",
+      "start": 17.14,
+      "end": 17.36
+    },
+    {
+      "word": "masarap",
+      "start": 17.36,
+      "end": 17.8
+    },
+    {
+      "word": "kahit",
+      "start": 17.8,
+      "end": 18.06
+    },
+    {
+      "word": "walang",
+      "start": 18.06,
+      "end": 18.3
+    },
+    {
+      "word": "sos.",
+      "start": 18.3,
+      "end": 18.64
+    },
+    {
+      "word": "Para",
+      "start": 19.14,
+      "end": 19.36
+    },
+    {
+      "word": "sa",
+      "start": 19.36,
+      "end": 19.54
+    },
+    {
+      "word": "kanya,",
+      "start": 19.54,
+      "end": 19.86
+    },
+    {
+      "word": "binuranoon",
+      "start": 20.18,
+      "end": 20.68
+    },
+    {
+      "word": "ang",
+      "start": 20.68,
+      "end": 20.88
+    },
+    {
+      "word": "lahat",
+      "start": 20.88,
+      "end": 21.12
+    },
+    {
+      "word": "ng",
+      "start": 21.12,
+      "end": 21.26
+    },
+    {
+      "word": "pinaghirapan",
+      "start": 21.26,
+      "end": 21.86
+    },
+    {
+      "word": "niya.",
+      "start": 21.86,
+      "end": 22.34
+    },
+    {
+      "word": "Bakit",
+      "start": 22.58,
+      "end": 22.84
+    },
+    {
+      "word": "nga",
+      "start": 22.84,
+      "end": 22.96
+    },
+    {
+      "word": "ba",
+      "start": 22.96,
+      "end": 23.22
+    },
+    {
+      "word": "halos",
+      "start": 23.22,
+      "end": 23.54
+    },
+    {
+      "word": "laging",
+      "start": 23.54,
+      "end": 23.76
+    },
+    {
+      "word": "magkatapat",
+      "start": 23.76,
+      "end": 24.36
+    },
+    {
+      "word": "ang",
+      "start": 24.36,
+      "end": 24.54
+    },
+    {
+      "word": "Andox",
+      "start": 24.54,
+      "end": 25.04
+    },
+    {
+      "word": "at",
+      "start": 25.04,
+      "end": 25.24
+    },
+    {
+      "word": "Chooks2go?",
+      "start": 25.24,
+      "end": 25.82
+    },
+    {
+      "word": "Retail",
+      "start": 26.2,
+      "end": 26.72
+    },
+    {
+      "word": "clustering",
+      "start": 26.72,
+      "end": 27.08
+    },
+    {
+      "word": "yan?",
+      "start": 27.08,
+      "end": 27.42
+    },
+    {
+      "word": "Kapag",
+      "start": 27.42,
+      "end": 28.24
+    },
+    {
+      "word": "malakas",
+      "start": 28.24,
+      "end": 28.68
+    },
+    {
+      "word": "na",
+      "start": 28.68,
+      "end": 28.8
+    },
+    {
+      "word": "ang",
+      "start": 28.8,
+      "end": 28.92
+    },
+    {
+      "word": "isang",
+      "start": 28.92,
+      "end": 29.2
+    },
+    {
+      "word": "kanto,",
+      "start": 29.2,
+      "end": 29.56
+    },
+    {
+      "word": "karaniwang",
+      "start": 29.72,
+      "end": 30.18
+    },
+    {
+      "word": "tumatapat",
+      "start": 30.18,
+      "end": 30.74
+    },
+    {
+      "word": "na",
+      "start": 30.74,
+      "end": 30.92
+    },
+    {
+      "word": "rin",
+      "start": 30.92,
+      "end": 31.04
+    },
+    {
+      "word": "ang",
+      "start": 31.04,
+      "end": 31.22
+    },
+    {
+      "word": "kalaban.",
+      "start": 31.22,
+      "end": 31.54
+    }
+  ],
+  "segments": [
+    {
+      "text": "Hindi mo ginustong saktan siya.",
+      "start": 0.0,
+      "end": 2.08,
+      "word_start": 0,
+      "word_end": 5
+    },
+    {
+      "text": "Kakaopera lang kay nanay kaya tinanggap mo ang promosyon dito para sa dagdagsahod at",
+      "start": 2.36,
+      "end": 6.62,
+      "word_start": 5,
+      "word_end": 19
+    },
+    {
+      "text": "medical coverage.",
+      "start": 6.62,
+      "end": 7.68,
+      "word_start": 19,
+      "word_end": 21
+    },
+    {
+      "text": "Habang nagkakapi kayo bago ka pumirma, tahinik siyang bumulong.",
+      "start": 8.28,
+      "end": 12.14,
+      "word_start": 21,
+      "word_end": 30
+    },
+    {
+      "text": "Sa lahat ng pwesto, bakit sa tapat ko pa?",
+      "start": 12.62,
+      "end": 15.0,
+      "word_start": 30,
+      "word_end": 39
+    },
+    {
+      "text": "Mas masakit ng isabit sa pinto ang linyang masarap kahit walang sos.",
+      "start": 15.42,
+      "end": 18.64,
+      "word_start": 39,
+      "word_end": 51
+    },
+    {
+      "text": "Para sa kanya, binuranoon ang lahat ng pinaghirapan niya.",
+      "start": 19.14,
+      "end": 22.34,
+      "word_start": 51,
+      "word_end": 60
+    },
+    {
+      "text": "Bakit nga ba halos laging magkatapat ang Andox at Chooks2go?",
+      "start": 22.58,
+      "end": 25.82,
+      "word_start": 60,
+      "word_end": 70
+    },
+    {
+      "text": "Retail clustering yan?",
+      "start": 26.2,
+      "end": 27.42,
+      "word_start": 70,
+      "word_end": 73
+    },
+    {
+      "text": "Kapag malakas na ang isang kanto, karaniwang tumatapat na rin ang kalaban.",
+      "start": 27.42,
+      "end": 31.54,
+      "word_start": 73,
+      "word_end": 85
+    }
+  ],
+  "mismatches": [
+    {
+      "asr_range": [
+        17,
+        18
+      ],
+      "script_range": [
+        17,
+        19
+      ],
+      "asr": [
+        "dagdagsahod"
+      ],
+      "script": [
+        "dagdag",
+        "sahod"
+      ]
+    },
+    {
+      "asr_range": [
+        22,
+        23
+      ],
+      "script_range": [
+        23,
+        24
+      ],
+      "asr": [
+        "nagkakapi"
+      ],
+      "script": [
+        "nagkakape"
+      ]
+    },
+    {
+      "asr_range": [
+        27,
+        28
+      ],
+      "script_range": [
+        28,
+        29
+      ],
+      "asr": [
+        "tahinik"
+      ],
+      "script": [
+        "tahimik"
+      ]
+    },
+    {
+      "asr_range": [
+        41,
+        42
+      ],
+      "script_range": [
+        42,
+        43
+      ],
+      "asr": [
+        "ng"
+      ],
+      "script": [
+        "nang"
+      ]
+    },
+    {
+      "asr_range": [
+        50,
+        51
+      ],
+      "script_range": [
+        51,
+        52
+      ],
+      "asr": [
+        "sos."
+      ],
+      "script": [
+        "sauce."
+      ]
+    },
+    {
+      "asr_range": [
+        54,
+        55
+      ],
+      "script_range": [
+        55,
+        57
+      ],
+      "asr": [
+        "binuranoon"
+      ],
+      "script": [
+        "binura",
+        "noon"
+      ]
+    },
+    {
+      "asr_range": [
+        67,
+        68
+      ],
+      "script_range": [
+        69,
+        70
+      ],
+      "asr": [
+        "Andox"
+      ],
+      "script": [
+        "Andok's"
+      ]
+    },
+    {
+      "asr_range": [
+        69,
+        70
+      ],
+      "script_range": [
+        71,
+        72
+      ],
+      "asr": [
+        "Chooks2go?"
+      ],
+      "script": [
+        "Chooks-to-Go?"
+      ]
+    },
+    {
+      "asr_range": [
+        72,
+        73
+      ],
+      "script_range": [
+        74,
+        75
+      ],
+      "asr": [
+        "yan?"
+      ],
+      "script": [
+        "iyan."
+      ]
+    }
+  ],
+  "word_timing_issues": []
+}

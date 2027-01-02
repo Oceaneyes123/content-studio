@@ -1,0 +1,6985 @@
+{
+  "schema_version": 1,
+  "audio_sha256": "9abebe21b448cfc678a4bd47e76ba6dc6c34845e94907cb7fa8c622343425e66",
+  "script_sha256": "f1e88a4fb999de22c89a65d81928df2a129452c9d080ce4ca95970059895b000",
+  "language": "en",
+  "duration_seconds": 385.5664375,
+  "words": [
+    {
+      "word": "By",
+      "start": 0.0,
+      "end": 0.12
+    },
+    {
+      "word": "midnight,",
+      "start": 0.12,
+      "end": 0.42
+    },
+    {
+      "word": "you",
+      "start": 0.88,
+      "end": 1.04
+    },
+    {
+      "word": "need",
+      "start": 1.04,
+      "end": 1.2
+    },
+    {
+      "word": "$1",
+      "start": 1.2,
+      "end": 1.4
+    },
+    {
+      "word": ",200.",
+      "start": 1.4,
+      "end": 1.78
+    },
+    {
+      "word": "Your",
+      "start": 2.68,
+      "end": 2.92
+    },
+    {
+      "word": "phone",
+      "start": 2.92,
+      "end": 3.22
+    },
+    {
+      "word": "offers",
+      "start": 3.22,
+      "end": 3.64
+    },
+    {
+      "word": "three",
+      "start": 3.64,
+      "end": 3.92
+    },
+    {
+      "word": "messages",
+      "start": 3.92,
+      "end": 4.38
+    },
+    {
+      "word": "to",
+      "start": 4.38,
+      "end": 4.58
+    },
+    {
+      "word": "yesterday.",
+      "start": 4.58,
+      "end": 5.0
+    },
+    {
+      "word": "You",
+      "start": 5.7,
+      "end": 5.8
+    },
+    {
+      "word": "press",
+      "start": 5.8,
+      "end": 6.0
+    },
+    {
+      "word": "SEND.",
+      "start": 6.0,
+      "end": 6.4
+    },
+    {
+      "word": "The",
+      "start": 7.26,
+      "end": 7.34
+    },
+    {
+      "word": "clock",
+      "start": 7.34,
+      "end": 7.6
+    },
+    {
+      "word": "flickers.",
+      "start": 7.6,
+      "end": 8.12
+    },
+    {
+      "word": "$12",
+      "start": 8.74,
+      "end": 9.06
+    },
+    {
+      "word": ",000",
+      "start": 9.06,
+      "end": 9.58
+    },
+    {
+      "word": "lands",
+      "start": 9.58,
+      "end": 10.24
+    },
+    {
+      "word": "in",
+      "start": 10.24,
+      "end": 10.46
+    },
+    {
+      "word": "your",
+      "start": 10.46,
+      "end": 10.6
+    },
+    {
+      "word": "account.",
+      "start": 10.6,
+      "end": 10.94
+    },
+    {
+      "word": "But",
+      "start": 11.64,
+      "end": 11.78
+    },
+    {
+      "word": "your",
+      "start": 11.78,
+      "end": 11.92
+    },
+    {
+      "word": "phone",
+      "start": 11.92,
+      "end": 12.24
+    },
+    {
+      "word": "displays",
+      "start": 12.24,
+      "end": 12.72
+    },
+    {
+      "word": "a",
+      "start": 12.72,
+      "end": 12.88
+    },
+    {
+      "word": "yellow",
+      "start": 12.88,
+      "end": 13.14
+    },
+    {
+      "word": "warning.",
+      "start": 13.14,
+      "end": 13.5
+    },
+    {
+      "word": "There",
+      "start": 14.06,
+      "end": 14.18
+    },
+    {
+      "word": "are",
+      "start": 14.18,
+      "end": 14.26
+    },
+    {
+      "word": "only",
+      "start": 14.26,
+      "end": 14.48
+    },
+    {
+      "word": "two",
+      "start": 14.48,
+      "end": 14.76
+    },
+    {
+      "word": "messages",
+      "start": 14.76,
+      "end": 15.16
+    },
+    {
+      "word": "left.",
+      "start": 15.16,
+      "end": 15.52
+    },
+    {
+      "word": "10",
+      "start": 16.22,
+      "end": 16.46
+    },
+    {
+      "word": "minutes",
+      "start": 16.46,
+      "end": 16.68
+    },
+    {
+      "word": "earlier,",
+      "start": 16.68,
+      "end": 17.04
+    },
+    {
+      "word": "your",
+      "start": 17.44,
+      "end": 17.52
+    },
+    {
+      "word": "life",
+      "start": 17.52,
+      "end": 17.78
+    },
+    {
+      "word": "looks",
+      "start": 17.78,
+      "end": 17.98
+    },
+    {
+      "word": "different.",
+      "start": 17.98,
+      "end": 18.3
+    },
+    {
+      "word": "A",
+      "start": 18.94,
+      "end": 19.04
+    },
+    {
+      "word": "rent",
+      "start": 19.04,
+      "end": 19.26
+    },
+    {
+      "word": "notice",
+      "start": 19.26,
+      "end": 19.58
+    },
+    {
+      "word": "sits",
+      "start": 19.58,
+      "end": 19.88
+    },
+    {
+      "word": "beside",
+      "start": 19.88,
+      "end": 20.3
+    },
+    {
+      "word": "two",
+      "start": 20.3,
+      "end": 20.6
+    },
+    {
+      "word": "cold",
+      "start": 20.6,
+      "end": 20.9
+    },
+    {
+      "word": "cups.",
+      "start": 20.9,
+      "end": 21.24
+    },
+    {
+      "word": "Your",
+      "start": 21.78,
+      "end": 21.92
+    },
+    {
+      "word": "bank",
+      "start": 21.92,
+      "end": 22.16
+    },
+    {
+      "word": "account",
+      "start": 22.16,
+      "end": 22.5
+    },
+    {
+      "word": "contains",
+      "start": 22.5,
+      "end": 22.94
+    },
+    {
+      "word": "$40.",
+      "start": 22.94,
+      "end": 23.38
+    },
+    {
+      "word": "You",
+      "start": 24.22,
+      "end": 24.5
+    },
+    {
+      "word": "rub",
+      "start": 24.5,
+      "end": 24.72
+    },
+    {
+      "word": "the",
+      "start": 24.72,
+      "end": 24.92
+    },
+    {
+      "word": "red",
+      "start": 24.92,
+      "end": 25.12
+    },
+    {
+      "word": "payment",
+      "start": 25.12,
+      "end": 25.4
+    },
+    {
+      "word": "deadline",
+      "start": 25.4,
+      "end": 25.82
+    },
+    {
+      "word": "with",
+      "start": 25.82,
+      "end": 26.1
+    },
+    {
+      "word": "your",
+      "start": 26.1,
+      "end": 26.22
+    },
+    {
+      "word": "thumb.",
+      "start": 26.22,
+      "end": 26.5
+    },
+    {
+      "word": "Your",
+      "start": 27.06,
+      "end": 27.18
+    },
+    {
+      "word": "brother",
+      "start": 27.18,
+      "end": 27.42
+    },
+    {
+      "word": "Noah",
+      "start": 27.42,
+      "end": 27.74
+    },
+    {
+      "word": "stands",
+      "start": 27.74,
+      "end": 28.06
+    },
+    {
+      "word": "beside",
+      "start": 28.06,
+      "end": 28.42
+    },
+    {
+      "word": "the",
+      "start": 28.42,
+      "end": 28.66
+    },
+    {
+      "word": "kitchen",
+      "start": 28.66,
+      "end": 28.88
+    },
+    {
+      "word": "table.",
+      "start": 28.88,
+      "end": 29.26
+    },
+    {
+      "word": "He",
+      "start": 29.26,
+      "end": 29.96
+    },
+    {
+      "word": "polishes",
+      "start": 29.96,
+      "end": 30.46
+    },
+    {
+      "word": "his",
+      "start": 30.46,
+      "end": 30.68
+    },
+    {
+      "word": "work",
+      "start": 30.68,
+      "end": 30.92
+    },
+    {
+      "word": "shoes.",
+      "start": 30.92,
+      "end": 31.2
+    },
+    {
+      "word": "Yesterday",
+      "start": 31.6,
+      "end": 31.9
+    },
+    {
+      "word": "was",
+      "start": 31.9,
+      "end": 32.24
+    },
+    {
+      "word": "his",
+      "start": 32.24,
+      "end": 32.42
+    },
+    {
+      "word": "first",
+      "start": 32.42,
+      "end": 32.72
+    },
+    {
+      "word": "engineering",
+      "start": 32.72,
+      "end": 33.24
+    },
+    {
+      "word": "apprenticeship",
+      "start": 33.24,
+      "end": 33.86
+    },
+    {
+      "word": "interview.",
+      "start": 33.86,
+      "end": 34.26
+    },
+    {
+      "word": "You",
+      "start": 34.84,
+      "end": 34.94
+    },
+    {
+      "word": "have",
+      "start": 34.94,
+      "end": 35.06
+    },
+    {
+      "word": "been",
+      "start": 35.06,
+      "end": 35.18
+    },
+    {
+      "word": "looking",
+      "start": 35.18,
+      "end": 35.38
+    },
+    {
+      "word": "after",
+      "start": 35.38,
+      "end": 35.74
+    },
+    {
+      "word": "him",
+      "start": 35.74,
+      "end": 35.94
+    },
+    {
+      "word": "since",
+      "start": 35.94,
+      "end": 36.12
+    },
+    {
+      "word": "Dad",
+      "start": 36.12,
+      "end": 36.42
+    },
+    {
+      "word": "died.",
+      "start": 36.42,
+      "end": 36.74
+    },
+    {
+      "word": "A",
+      "start": 37.28,
+      "end": 37.38
+    },
+    {
+      "word": "photograph",
+      "start": 37.38,
+      "end": 37.64
+    },
+    {
+      "word": "of",
+      "start": 37.64,
+      "end": 37.98
+    },
+    {
+      "word": "both",
+      "start": 37.98,
+      "end": 38.2
+    },
+    {
+      "word": "of",
+      "start": 38.2,
+      "end": 38.36
+    },
+    {
+      "word": "you",
+      "start": 38.36,
+      "end": 38.5
+    },
+    {
+      "word": "sits",
+      "start": 38.5,
+      "end": 38.7
+    },
+    {
+      "word": "above",
+      "start": 38.7,
+      "end": 38.98
+    },
+    {
+      "word": "the",
+      "start": 38.98,
+      "end": 39.16
+    },
+    {
+      "word": "kettle.",
+      "start": 39.16,
+      "end": 39.36
+    },
+    {
+      "word": "\"We'll",
+      "start": 40.1,
+      "end": 40.34
+    },
+    {
+      "word": "figure",
+      "start": 40.34,
+      "end": 40.62
+    },
+    {
+      "word": "something",
+      "start": 40.62,
+      "end": 40.9
+    },
+    {
+      "word": "out,\"",
+      "start": 40.9,
+      "end": 41.24
+    },
+    {
+      "word": "you",
+      "start": 42.12,
+      "end": 42.24
+    },
+    {
+      "word": "tell",
+      "start": 42.24,
+      "end": 42.44
+    },
+    {
+      "word": "him.",
+      "start": 42.44,
+      "end": 42.6
+    },
+    {
+      "word": "He",
+      "start": 42.6,
+      "end": 42.72
+    },
+    {
+      "word": "leaves",
+      "start": 42.72,
+      "end": 42.94
+    },
+    {
+      "word": "for",
+      "start": 42.94,
+      "end": 43.16
+    },
+    {
+      "word": "work.",
+      "start": 43.16,
+      "end": 43.46
+    },
+    {
+      "word": "You",
+      "start": 44.1,
+      "end": 44.28
+    },
+    {
+      "word": "reach",
+      "start": 44.28,
+      "end": 44.48
+    },
+    {
+      "word": "for",
+      "start": 44.48,
+      "end": 44.64
+    },
+    {
+      "word": "your",
+      "start": 44.64,
+      "end": 44.76
+    },
+    {
+      "word": "phone.",
+      "start": 44.76,
+      "end": 45.06
+    },
+    {
+      "word": "An",
+      "start": 45.84,
+      "end": 45.98
+    },
+    {
+      "word": "app",
+      "start": 45.98,
+      "end": 46.22
+    },
+    {
+      "word": "appears",
+      "start": 46.22,
+      "end": 46.56
+    },
+    {
+      "word": "without",
+      "start": 46.56,
+      "end": 46.86
+    },
+    {
+      "word": "you",
+      "start": 46.86,
+      "end": 47.08
+    },
+    {
+      "word": "installing",
+      "start": 47.08,
+      "end": 47.52
+    },
+    {
+      "word": "it.",
+      "start": 47.52,
+      "end": 47.78
+    },
+    {
+      "word": "Three",
+      "start": 48.38,
+      "end": 48.6
+    },
+    {
+      "word": "messages.",
+      "start": 48.6,
+      "end": 48.96
+    },
+    {
+      "word": "Each",
+      "start": 49.64,
+      "end": 49.86
+    },
+    {
+      "word": "arrives",
+      "start": 49.86,
+      "end": 50.18
+    },
+    {
+      "word": "on",
+      "start": 50.18,
+      "end": 50.42
+    },
+    {
+      "word": "your",
+      "start": 50.42,
+      "end": 50.56
+    },
+    {
+      "word": "own",
+      "start": 50.56,
+      "end": 50.8
+    },
+    {
+      "word": "phone",
+      "start": 50.8,
+      "end": 51.06
+    },
+    {
+      "word": "yesterday",
+      "start": 51.06,
+      "end": 51.4
+    },
+    {
+      "word": "morning.",
+      "start": 51.4,
+      "end": 51.84
+    },
+    {
+      "word": "Exactly",
+      "start": 52.44,
+      "end": 52.84
+    },
+    {
+      "word": "ten",
+      "start": 52.84,
+      "end": 53.26
+    },
+    {
+      "word": "words",
+      "start": 53.26,
+      "end": 53.62
+    },
+    {
+      "word": "in",
+      "start": 53.62,
+      "end": 53.8
+    },
+    {
+      "word": "each.",
+      "start": 53.8,
+      "end": 54.0
+    },
+    {
+      "word": "You",
+      "start": 54.5,
+      "end": 54.72
+    },
+    {
+      "word": "remember",
+      "start": 54.72,
+      "end": 54.96
+    },
+    {
+      "word": "the",
+      "start": 54.96,
+      "end": 55.18
+    },
+    {
+      "word": "original",
+      "start": 55.18,
+      "end": 55.48
+    },
+    {
+      "word": "yesterday,",
+      "start": 55.48,
+      "end": 55.92
+    },
+    {
+      "word": "even",
+      "start": 55.92,
+      "end": 56.24
+    },
+    {
+      "word": "after",
+      "start": 56.24,
+      "end": 56.52
+    },
+    {
+      "word": "it",
+      "start": 56.52,
+      "end": 56.64
+    },
+    {
+      "word": "changes.",
+      "start": 56.64,
+      "end": 56.96
+    },
+    {
+      "word": "All",
+      "start": 56.96,
+      "end": 57.76
+    },
+    {
+      "word": "three",
+      "start": 57.76,
+      "end": 58.0
+    },
+    {
+      "word": "messages",
+      "start": 58.0,
+      "end": 58.36
+    },
+    {
+      "word": "remain",
+      "start": 58.36,
+      "end": 58.7
+    },
+    {
+      "word": "in",
+      "start": 58.7,
+      "end": 58.96
+    },
+    {
+      "word": "the",
+      "start": 58.96,
+      "end": 59.04
+    },
+    {
+      "word": "recipient's",
+      "start": 59.04,
+      "end": 59.4
+    },
+    {
+      "word": "inbox.",
+      "start": 59.62,
+      "end": 59.86
+    },
+    {
+      "word": "Once",
+      "start": 60.38,
+      "end": 60.52
+    },
+    {
+      "word": "the",
+      "start": 60.52,
+      "end": 60.72
+    },
+    {
+      "word": "counter",
+      "start": 60.72,
+      "end": 60.94
+    },
+    {
+      "word": "reaches",
+      "start": 60.94,
+      "end": 61.24
+    },
+    {
+      "word": "zero,",
+      "start": 61.24,
+      "end": 61.62
+    },
+    {
+      "word": "you",
+      "start": 61.94,
+      "end": 62.06
+    },
+    {
+      "word": "cannot",
+      "start": 62.06,
+      "end": 62.42
+    },
+    {
+      "word": "change",
+      "start": 62.42,
+      "end": 62.86
+    },
+    {
+      "word": "anything",
+      "start": 62.86,
+      "end": 63.32
+    },
+    {
+      "word": "again.",
+      "start": 63.32,
+      "end": 63.62
+    },
+    {
+      "word": "Then",
+      "start": 64.28,
+      "end": 64.54
+    },
+    {
+      "word": "you",
+      "start": 64.54,
+      "end": 64.68
+    },
+    {
+      "word": "scroll",
+      "start": 64.68,
+      "end": 64.94
+    },
+    {
+      "word": "past",
+      "start": 64.94,
+      "end": 65.2
+    },
+    {
+      "word": "a",
+      "start": 65.2,
+      "end": 65.42
+    },
+    {
+      "word": "local",
+      "start": 65.42,
+      "end": 65.66
+    },
+    {
+      "word": "news",
+      "start": 65.66,
+      "end": 65.94
+    },
+    {
+      "word": "story.",
+      "start": 65.94,
+      "end": 66.28
+    },
+    {
+      "word": "A",
+      "start": 67.02,
+      "end": 67.12
+    },
+    {
+      "word": "red",
+      "start": 67.12,
+      "end": 67.32
+    },
+    {
+      "word": "suitcase",
+      "start": 67.32,
+      "end": 67.6
+    },
+    {
+      "word": "was",
+      "start": 67.6,
+      "end": 67.98
+    },
+    {
+      "word": "sold",
+      "start": 67.98,
+      "end": 68.28
+    },
+    {
+      "word": "at",
+      "start": 68.28,
+      "end": 68.44
+    },
+    {
+      "word": "the",
+      "start": 68.44,
+      "end": 68.56
+    },
+    {
+      "word": "library",
+      "start": 68.56,
+      "end": 68.88
+    },
+    {
+      "word": "auction",
+      "start": 68.88,
+      "end": 69.34
+    },
+    {
+      "word": "yesterday.",
+      "start": 69.34,
+      "end": 69.7
+    },
+    {
+      "word": "Inside",
+      "start": 70.4,
+      "end": 70.82
+    },
+    {
+      "word": "it",
+      "start": 70.82,
+      "end": 71.0
+    },
+    {
+      "word": "was",
+      "start": 71.0,
+      "end": 71.12
+    },
+    {
+      "word": "a",
+      "start": 71.12,
+      "end": 71.26
+    },
+    {
+      "word": "rare",
+      "start": 71.26,
+      "end": 71.48
+    },
+    {
+      "word": "stamp",
+      "start": 71.48,
+      "end": 71.86
+    },
+    {
+      "word": "collection.",
+      "start": 71.86,
+      "end": 72.28
+    },
+    {
+      "word": "A",
+      "start": 72.86,
+      "end": 73.0
+    },
+    {
+      "word": "dealer",
+      "start": 73.0,
+      "end": 73.22
+    },
+    {
+      "word": "paid",
+      "start": 73.22,
+      "end": 73.52
+    },
+    {
+      "word": "$12",
+      "start": 73.52,
+      "end": 73.96
+    },
+    {
+      "word": ",000",
+      "start": 73.96,
+      "end": 74.4
+    },
+    {
+      "word": "for",
+      "start": 74.4,
+      "end": 74.92
+    },
+    {
+      "word": "it.",
+      "start": 74.92,
+      "end": 75.1
+    },
+    {
+      "word": "You",
+      "start": 75.46,
+      "end": 75.68
+    },
+    {
+      "word": "look",
+      "start": 75.68,
+      "end": 75.8
+    },
+    {
+      "word": "at",
+      "start": 75.8,
+      "end": 75.92
+    },
+    {
+      "word": "the",
+      "start": 75.92,
+      "end": 76.02
+    },
+    {
+      "word": "auction",
+      "start": 76.02,
+      "end": 76.3
+    },
+    {
+      "word": "time.",
+      "start": 76.3,
+      "end": 76.62
+    },
+    {
+      "word": "You",
+      "start": 77.14,
+      "end": 77.28
+    },
+    {
+      "word": "type",
+      "start": 77.28,
+      "end": 77.48
+    },
+    {
+      "word": "your",
+      "start": 77.48,
+      "end": 77.62
+    },
+    {
+      "word": "first",
+      "start": 77.62,
+      "end": 77.88
+    },
+    {
+      "word": "instruction.",
+      "start": 77.88,
+      "end": 78.38
+    },
+    {
+      "word": "\"Buy",
+      "start": 78.86,
+      "end": 79.06
+    },
+    {
+      "word": "red",
+      "start": 79.06,
+      "end": 79.3
+    },
+    {
+      "word": "suitcase",
+      "start": 79.3,
+      "end": 79.66
+    },
+    {
+      "word": "at",
+      "start": 79.66,
+      "end": 80.0
+    },
+    {
+      "word": "library",
+      "start": 80.0,
+      "end": 80.36
+    },
+    {
+      "word": "auction",
+      "start": 80.36,
+      "end": 80.8
+    },
+    {
+      "word": "before",
+      "start": 80.8,
+      "end": 81.02
+    },
+    {
+      "word": "noon.",
+      "start": 81.02,
+      "end": 81.34
+    },
+    {
+      "word": "Keep",
+      "start": 81.86,
+      "end": 82.08
+    },
+    {
+      "word": "receipt.\"",
+      "start": 82.08,
+      "end": 82.44
+    },
+    {
+      "word": "Ten",
+      "start": 83.22,
+      "end": 83.54
+    },
+    {
+      "word": "words.",
+      "start": 83.54,
+      "end": 83.78
+    },
+    {
+      "word": "You",
+      "start": 84.5,
+      "end": 84.68
+    },
+    {
+      "word": "press",
+      "start": 84.68,
+      "end": 84.86
+    },
+    {
+      "word": "the",
+      "start": 84.86,
+      "end": 85.06
+    },
+    {
+      "word": "arrow.",
+      "start": 85.06,
+      "end": 85.26
+    },
+    {
+      "word": "Your",
+      "start": 85.26,
+      "end": 85.78
+    },
+    {
+      "word": "$40",
+      "start": 85.78,
+      "end": 86.2
+    },
+    {
+      "word": "becomes",
+      "start": 86.2,
+      "end": 86.88
+    },
+    {
+      "word": "$12",
+      "start": 86.88,
+      "end": 87.48
+    },
+    {
+      "word": ",000.",
+      "start": 87.48,
+      "end": 88.0
+    },
+    {
+      "word": "Two",
+      "start": 88.54,
+      "end": 88.76
+    },
+    {
+      "word": "messages",
+      "start": 88.76,
+      "end": 89.08
+    },
+    {
+      "word": "left.",
+      "start": 89.08,
+      "end": 89.5
+    },
+    {
+      "word": "And",
+      "start": 89.76,
+      "end": 90.02
+    },
+    {
+      "word": "you",
+      "start": 90.02,
+      "end": 90.14
+    },
+    {
+      "word": "now",
+      "start": 90.14,
+      "end": 90.34
+    },
+    {
+      "word": "have",
+      "start": 90.34,
+      "end": 90.62
+    },
+    {
+      "word": "two",
+      "start": 90.62,
+      "end": 90.88
+    },
+    {
+      "word": "versions",
+      "start": 90.88,
+      "end": 91.3
+    },
+    {
+      "word": "of",
+      "start": 91.3,
+      "end": 91.48
+    },
+    {
+      "word": "yesterday",
+      "start": 91.48,
+      "end": 91.82
+    },
+    {
+      "word": "in",
+      "start": 91.82,
+      "end": 92.12
+    },
+    {
+      "word": "your",
+      "start": 92.12,
+      "end": 92.22
+    },
+    {
+      "word": "head.",
+      "start": 92.22,
+      "end": 92.48
+    },
+    {
+      "word": "In",
+      "start": 93.32,
+      "end": 93.48
+    },
+    {
+      "word": "the",
+      "start": 93.48,
+      "end": 93.58
+    },
+    {
+      "word": "new",
+      "start": 93.58,
+      "end": 93.82
+    },
+    {
+      "word": "one,",
+      "start": 93.82,
+      "end": 94.04
+    },
+    {
+      "word": "the",
+      "start": 94.52,
+      "end": 94.62
+    },
+    {
+      "word": "red",
+      "start": 94.62,
+      "end": 94.86
+    },
+    {
+      "word": "suitcase",
+      "start": 94.86,
+      "end": 95.22
+    },
+    {
+      "word": "is",
+      "start": 95.22,
+      "end": 95.6
+    },
+    {
+      "word": "yours.",
+      "start": 95.6,
+      "end": 95.86
+    },
+    {
+      "word": "You",
+      "start": 96.52,
+      "end": 96.66
+    },
+    {
+      "word": "have",
+      "start": 96.66,
+      "end": 96.84
+    },
+    {
+      "word": "enough",
+      "start": 96.84,
+      "end": 97.0
+    },
+    {
+      "word": "money",
+      "start": 97.0,
+      "end": 97.28
+    },
+    {
+      "word": "for",
+      "start": 97.28,
+      "end": 97.48
+    },
+    {
+      "word": "10",
+      "start": 97.48,
+      "end": 97.74
+    },
+    {
+      "word": "months",
+      "start": 97.74,
+      "end": 97.98
+    },
+    {
+      "word": "of",
+      "start": 97.98,
+      "end": 98.16
+    },
+    {
+      "word": "rent.",
+      "start": 98.16,
+      "end": 98.4
+    },
+    {
+      "word": "Then",
+      "start": 99.08,
+      "end": 99.44
+    },
+    {
+      "word": "the",
+      "start": 99.44,
+      "end": 99.62
+    },
+    {
+      "word": "dealer's",
+      "start": 99.62,
+      "end": 100.02
+    },
+    {
+      "word": "receipt",
+      "start": 100.02,
+      "end": 100.32
+    },
+    {
+      "word": "catches",
+      "start": 100.32,
+      "end": 100.76
+    },
+    {
+      "word": "your",
+      "start": 100.76,
+      "end": 101.0
+    },
+    {
+      "word": "eye.",
+      "start": 101.0,
+      "end": 101.26
+    },
+    {
+      "word": "One",
+      "start": 101.84,
+      "end": 102.08
+    },
+    {
+      "word": "line",
+      "start": 102.08,
+      "end": 102.34
+    },
+    {
+      "word": "says",
+      "start": 102.34,
+      "end": 102.68
+    },
+    {
+      "word": "you",
+      "start": 102.68,
+      "end": 102.92
+    },
+    {
+      "word": "could",
+      "start": 102.92,
+      "end": 103.06
+    },
+    {
+      "word": "have",
+      "start": 103.06,
+      "end": 103.18
+    },
+    {
+      "word": "earned",
+      "start": 103.18,
+      "end": 103.5
+    },
+    {
+      "word": "6",
+      "start": 103.5,
+      "end": 103.86
+    },
+    {
+      "word": ",000",
+      "start": 103.86,
+      "end": 104.26
+    },
+    {
+      "word": "more.",
+      "start": 104.26,
+      "end": 104.56
+    },
+    {
+      "word": "The",
+      "start": 105.18,
+      "end": 105.36
+    },
+    {
+      "word": "collector",
+      "start": 105.36,
+      "end": 105.66
+    },
+    {
+      "word": "had",
+      "start": 105.66,
+      "end": 105.94
+    },
+    {
+      "word": "offered",
+      "start": 105.94,
+      "end": 106.2
+    },
+    {
+      "word": "$18",
+      "start": 106.2,
+      "end": 106.64
+    },
+    {
+      "word": ",000",
+      "start": 106.64,
+      "end": 107.18
+    },
+    {
+      "word": "before",
+      "start": 107.18,
+      "end": 107.78
+    },
+    {
+      "word": "11.",
+      "start": 107.78,
+      "end": 108.18
+    },
+    {
+      "word": "You",
+      "start": 108.58,
+      "end": 108.88
+    },
+    {
+      "word": "had",
+      "start": 108.88,
+      "end": 109.02
+    },
+    {
+      "word": "arrived",
+      "start": 109.02,
+      "end": 109.42
+    },
+    {
+      "word": "after",
+      "start": 109.42,
+      "end": 109.88
+    },
+    {
+      "word": "the",
+      "start": 109.88,
+      "end": 110.06
+    },
+    {
+      "word": "deadline.",
+      "start": 110.06,
+      "end": 110.32
+    },
+    {
+      "word": "You",
+      "start": 111.1,
+      "end": 111.3
+    },
+    {
+      "word": "remember",
+      "start": 111.3,
+      "end": 111.58
+    },
+    {
+      "word": "walking",
+      "start": 111.58,
+      "end": 111.92
+    },
+    {
+      "word": "Noah",
+      "start": 111.92,
+      "end": 112.26
+    },
+    {
+      "word": "to",
+      "start": 112.26,
+      "end": 112.48
+    },
+    {
+      "word": "his",
+      "start": 112.48,
+      "end": 112.62
+    },
+    {
+      "word": "interview",
+      "start": 112.62,
+      "end": 112.9
+    },
+    {
+      "word": "first.",
+      "start": 112.9,
+      "end": 113.26
+    },
+    {
+      "word": "first.",
+      "start": 113.26,
+      "end": 113.34
+    },
+    {
+      "word": "By",
+      "start": 113.7,
+      "end": 113.9
+    },
+    {
+      "word": "the",
+      "start": 113.9,
+      "end": 114.0
+    },
+    {
+      "word": "time",
+      "start": 114.0,
+      "end": 114.24
+    },
+    {
+      "word": "you",
+      "start": 114.24,
+      "end": 114.38
+    },
+    {
+      "word": "reach",
+      "start": 114.38,
+      "end": 114.58
+    },
+    {
+      "word": "the",
+      "start": 114.58,
+      "end": 114.72
+    },
+    {
+      "word": "library,",
+      "start": 114.72,
+      "end": 115.14
+    },
+    {
+      "word": "it",
+      "start": 115.42,
+      "end": 115.48
+    },
+    {
+      "word": "is",
+      "start": 115.48,
+      "end": 115.58
+    },
+    {
+      "word": "almost",
+      "start": 115.58,
+      "end": 115.96
+    },
+    {
+      "word": "noon.",
+      "start": 115.96,
+      "end": 116.32
+    },
+    {
+      "word": "You",
+      "start": 116.74,
+      "end": 116.86
+    },
+    {
+      "word": "buy",
+      "start": 116.86,
+      "end": 117.02
+    },
+    {
+      "word": "the",
+      "start": 117.02,
+      "end": 117.18
+    },
+    {
+      "word": "suitcase",
+      "start": 117.18,
+      "end": 117.44
+    },
+    {
+      "word": "using",
+      "start": 117.44,
+      "end": 117.8
+    },
+    {
+      "word": "your",
+      "start": 117.8,
+      "end": 118.0
+    },
+    {
+      "word": "last",
+      "start": 118.0,
+      "end": 118.28
+    },
+    {
+      "word": "$40.",
+      "start": 118.28,
+      "end": 118.62
+    },
+    {
+      "word": "The",
+      "start": 119.36,
+      "end": 119.66
+    },
+    {
+      "word": "collector",
+      "start": 119.66,
+      "end": 119.96
+    },
+    {
+      "word": "pays",
+      "start": 119.96,
+      "end": 120.28
+    },
+    {
+      "word": "you",
+      "start": 120.28,
+      "end": 120.46
+    },
+    {
+      "word": "$12",
+      "start": 120.46,
+      "end": 120.8
+    },
+    {
+      "word": ",000",
+      "start": 120.8,
+      "end": 121.28
+    },
+    {
+      "word": "anyway.",
+      "start": 121.28,
+      "end": 121.62
+    },
+    {
+      "word": "You",
+      "start": 122.28,
+      "end": 122.42
+    },
+    {
+      "word": "could",
+      "start": 122.42,
+      "end": 122.56
+    },
+    {
+      "word": "leave",
+      "start": 122.56,
+      "end": 122.78
+    },
+    {
+      "word": "the",
+      "start": 122.78,
+      "end": 122.96
+    },
+    {
+      "word": "timeline",
+      "start": 122.96,
+      "end": 123.3
+    },
+    {
+      "word": "alone.",
+      "start": 123.3,
+      "end": 123.7
+    },
+    {
+      "word": "You",
+      "start": 124.24,
+      "end": 124.4
+    },
+    {
+      "word": "could",
+      "start": 124.4,
+      "end": 124.56
+    },
+    {
+      "word": "cover",
+      "start": 124.56,
+      "end": 124.76
+    },
+    {
+      "word": "rent",
+      "start": 124.76,
+      "end": 125.08
+    },
+    {
+      "word": "for",
+      "start": 125.08,
+      "end": 125.28
+    },
+    {
+      "word": "10",
+      "start": 125.28,
+      "end": 125.56
+    },
+    {
+      "word": "months.",
+      "start": 125.56,
+      "end": 125.84
+    },
+    {
+      "word": "But",
+      "start": 126.38,
+      "end": 126.62
+    },
+    {
+      "word": "you",
+      "start": 126.62,
+      "end": 126.68
+    },
+    {
+      "word": "keep",
+      "start": 126.68,
+      "end": 126.9
+    },
+    {
+      "word": "staring",
+      "start": 126.9,
+      "end": 127.22
+    },
+    {
+      "word": "at",
+      "start": 127.22,
+      "end": 127.42
+    },
+    {
+      "word": "that",
+      "start": 127.42,
+      "end": 127.56
+    },
+    {
+      "word": "extra",
+      "start": 127.56,
+      "end": 127.94
+    },
+    {
+      "word": "$6",
+      "start": 127.94,
+      "end": 128.24
+    },
+    {
+      "word": ",000.",
+      "start": 128.24,
+      "end": 128.66
+    },
+    {
+      "word": "You",
+      "start": 129.0,
+      "end": 129.24
+    },
+    {
+      "word": "could",
+      "start": 129.24,
+      "end": 129.38
+    },
+    {
+      "word": "send",
+      "start": 129.38,
+      "end": 129.6
+    },
+    {
+      "word": "NOAA",
+      "start": 129.6,
+      "end": 129.94
+    },
+    {
+      "word": "with",
+      "start": 129.94,
+      "end": 130.16
+    },
+    {
+      "word": "your",
+      "start": 130.16,
+      "end": 130.26
+    },
+    {
+      "word": "remaining",
+      "start": 130.26,
+      "end": 130.6
+    },
+    {
+      "word": "$40.",
+      "start": 130.6,
+      "end": 131.0
+    },
+    {
+      "word": "That",
+      "start": 131.76,
+      "end": 132.06
+    },
+    {
+      "word": "would",
+      "start": 132.06,
+      "end": 132.18
+    },
+    {
+      "word": "leave",
+      "start": 132.18,
+      "end": 132.36
+    },
+    {
+      "word": "you",
+      "start": 132.36,
+      "end": 132.5
+    },
+    {
+      "word": "free",
+      "start": 132.5,
+      "end": 132.82
+    },
+    {
+      "word": "to",
+      "start": 132.82,
+      "end": 133.0
+    },
+    {
+      "word": "meet",
+      "start": 133.0,
+      "end": 133.16
+    },
+    {
+      "word": "the",
+      "start": 133.16,
+      "end": 133.32
+    },
+    {
+      "word": "collector",
+      "start": 133.32,
+      "end": 133.66
+    },
+    {
+      "word": "downtown.",
+      "start": 133.66,
+      "end": 134.02
+    },
+    {
+      "word": "\"Send",
+      "start": 134.74,
+      "end": 135.06
+    },
+    {
+      "word": "NOAA",
+      "start": 135.06,
+      "end": 135.4
+    },
+    {
+      "word": "for",
+      "start": 135.4,
+      "end": 135.56
+    },
+    {
+      "word": "suitcase.",
+      "start": 135.56,
+      "end": 135.92
+    },
+    {
+      "word": "Meet",
+      "start": 136.46,
+      "end": 136.64
+    },
+    {
+      "word": "collector",
+      "start": 136.64,
+      "end": 137.04
+    },
+    {
+      "word": "downtown",
+      "start": 137.04,
+      "end": 137.48
+    },
+    {
+      "word": "before",
+      "start": 137.48,
+      "end": 137.84
+    },
+    {
+      "word": "11",
+      "start": 137.84,
+      "end": 138.2
+    },
+    {
+      "word": "today.\"",
+      "start": 138.2,
+      "end": 138.48
+    },
+    {
+      "word": "You",
+      "start": 139.1,
+      "end": 139.26
+    },
+    {
+      "word": "send",
+      "start": 139.26,
+      "end": 139.48
+    },
+    {
+      "word": "your",
+      "start": 139.48,
+      "end": 139.62
+    },
+    {
+      "word": "second",
+      "start": 139.62,
+      "end": 139.9
+    },
+    {
+      "word": "text.",
+      "start": 139.9,
+      "end": 140.3
+    },
+    {
+      "word": "The",
+      "start": 140.88,
+      "end": 141.06
+    },
+    {
+      "word": "kitchen",
+      "start": 141.06,
+      "end": 141.28
+    },
+    {
+      "word": "lights",
+      "start": 141.28,
+      "end": 141.64
+    },
+    {
+      "word": "flicker.",
+      "start": 141.64,
+      "end": 142.12
+    },
+    {
+      "word": "Your",
+      "start": 142.12,
+      "end": 142.66
+    },
+    {
+      "word": "bank",
+      "start": 142.66,
+      "end": 142.88
+    },
+    {
+      "word": "account",
+      "start": 142.88,
+      "end": 143.16
+    },
+    {
+      "word": "jumps",
+      "start": 143.16,
+      "end": 143.44
+    },
+    {
+      "word": "to",
+      "start": 143.44,
+      "end": 143.62
+    },
+    {
+      "word": "$18",
+      "start": 143.62,
+      "end": 143.9
+    },
+    {
+      "word": ",000.",
+      "start": 143.9,
+      "end": 144.42
+    },
+    {
+      "word": "One",
+      "start": 145.14,
+      "end": 145.36
+    },
+    {
+      "word": "message",
+      "start": 145.36,
+      "end": 145.7
+    },
+    {
+      "word": "remaining.",
+      "start": 145.7,
+      "end": 146.06
+    },
+    {
+      "word": "You",
+      "start": 146.72,
+      "end": 146.84
+    },
+    {
+      "word": "laugh",
+      "start": 146.84,
+      "end": 147.08
+    },
+    {
+      "word": "so",
+      "start": 147.08,
+      "end": 147.28
+    },
+    {
+      "word": "loudly",
+      "start": 147.28,
+      "end": 147.62
+    },
+    {
+      "word": "you",
+      "start": 147.62,
+      "end": 147.86
+    },
+    {
+      "word": "spill",
+      "start": 147.86,
+      "end": 148.08
+    },
+    {
+      "word": "your",
+      "start": 148.08,
+      "end": 148.28
+    },
+    {
+      "word": "drink.",
+      "start": 148.28,
+      "end": 148.56
+    },
+    {
+      "word": "You",
+      "start": 149.14,
+      "end": 149.32
+    },
+    {
+      "word": "wipe",
+      "start": 149.32,
+      "end": 149.54
+    },
+    {
+      "word": "the",
+      "start": 149.54,
+      "end": 149.72
+    },
+    {
+      "word": "table",
+      "start": 149.72,
+      "end": 150.02
+    },
+    {
+      "word": "with",
+      "start": 150.02,
+      "end": 150.22
+    },
+    {
+      "word": "your",
+      "start": 150.22,
+      "end": 150.32
+    },
+    {
+      "word": "sleeve.",
+      "start": 150.32,
+      "end": 150.6
+    },
+    {
+      "word": "You",
+      "start": 151.14,
+      "end": 151.18
+    },
+    {
+      "word": "call",
+      "start": 151.18,
+      "end": 151.42
+    },
+    {
+      "word": "Noah",
+      "start": 151.42,
+      "end": 151.78
+    },
+    {
+      "word": "to",
+      "start": 151.78,
+      "end": 152.02
+    },
+    {
+      "word": "tell",
+      "start": 152.02,
+      "end": 152.28
+    },
+    {
+      "word": "him",
+      "start": 152.28,
+      "end": 152.4
+    },
+    {
+      "word": "the",
+      "start": 152.4,
+      "end": 152.54
+    },
+    {
+      "word": "news.",
+      "start": 152.54,
+      "end": 152.78
+    },
+    {
+      "word": "His",
+      "start": 153.3,
+      "end": 153.44
+    },
+    {
+      "word": "phone",
+      "start": 153.44,
+      "end": 153.7
+    },
+    {
+      "word": "goes",
+      "start": 153.7,
+      "end": 153.88
+    },
+    {
+      "word": "straight",
+      "start": 153.88,
+      "end": 154.28
+    },
+    {
+      "word": "to",
+      "start": 154.28,
+      "end": 154.46
+    },
+    {
+      "word": "voicemail.",
+      "start": 154.46,
+      "end": 154.92
+    },
+    {
+      "word": "You",
+      "start": 155.08,
+      "end": 155.1
+    },
+    {
+      "word": "try",
+      "start": 155.1,
+      "end": 155.32
+    },
+    {
+      "word": "again.",
+      "start": 155.32,
+      "end": 155.66
+    },
+    {
+      "word": "His",
+      "start": 156.08,
+      "end": 156.22
+    },
+    {
+      "word": "chair",
+      "start": 156.22,
+      "end": 156.48
+    },
+    {
+      "word": "is",
+      "start": 156.48,
+      "end": 156.64
+    },
+    {
+      "word": "empty.",
+      "start": 156.64,
+      "end": 156.88
+    },
+    {
+      "word": "His",
+      "start": 157.24,
+      "end": 157.36
+    },
+    {
+      "word": "shoes",
+      "start": 157.36,
+      "end": 157.62
+    },
+    {
+      "word": "are",
+      "start": 157.62,
+      "end": 157.78
+    },
+    {
+      "word": "gone.",
+      "start": 157.78,
+      "end": 158.0
+    },
+    {
+      "word": "A",
+      "start": 158.66,
+      "end": 158.76
+    },
+    {
+      "word": "message",
+      "start": 158.76,
+      "end": 159.08
+    },
+    {
+      "word": "arrives",
+      "start": 159.08,
+      "end": 159.5
+    },
+    {
+      "word": "from",
+      "start": 159.5,
+      "end": 159.76
+    },
+    {
+      "word": "an",
+      "start": 159.76,
+      "end": 159.88
+    },
+    {
+      "word": "unfamiliar",
+      "start": 159.88,
+      "end": 160.36
+    },
+    {
+      "word": "number.",
+      "start": 160.36,
+      "end": 160.86
+    },
+    {
+      "word": "A",
+      "start": 161.22,
+      "end": 161.34
+    },
+    {
+      "word": "picture",
+      "start": 161.34,
+      "end": 161.58
+    },
+    {
+      "word": "shows",
+      "start": 161.58,
+      "end": 161.94
+    },
+    {
+      "word": "a",
+      "start": 161.94,
+      "end": 162.16
+    },
+    {
+      "word": "hospital",
+      "start": 162.16,
+      "end": 162.5
+    },
+    {
+      "word": "wristband.",
+      "start": 162.5,
+      "end": 163.1
+    },
+    {
+      "word": "You",
+      "start": 163.46,
+      "end": 163.58
+    },
+    {
+      "word": "find",
+      "start": 163.58,
+      "end": 163.8
+    },
+    {
+      "word": "your",
+      "start": 163.8,
+      "end": 163.94
+    },
+    {
+      "word": "brother",
+      "start": 163.94,
+      "end": 164.22
+    },
+    {
+      "word": "in",
+      "start": 164.22,
+      "end": 164.4
+    },
+    {
+      "word": "a",
+      "start": 164.4,
+      "end": 164.54
+    },
+    {
+      "word": "hospital",
+      "start": 164.54,
+      "end": 164.86
+    },
+    {
+      "word": "bed.",
+      "start": 164.86,
+      "end": 165.16
+    },
+    {
+      "word": "A",
+      "start": 165.7,
+      "end": 165.82
+    },
+    {
+      "word": "bandage",
+      "start": 165.82,
+      "end": 166.3
+    },
+    {
+      "word": "wraps",
+      "start": 166.3,
+      "end": 166.52
+    },
+    {
+      "word": "around",
+      "start": 166.52,
+      "end": 166.8
+    },
+    {
+      "word": "his",
+      "start": 166.8,
+      "end": 167.0
+    },
+    {
+      "word": "arm.",
+      "start": 167.0,
+      "end": 167.24
+    },
+    {
+      "word": "His",
+      "start": 167.54,
+      "end": 167.66
+    },
+    {
+      "word": "interview",
+      "start": 167.66,
+      "end": 168.02
+    },
+    {
+      "word": "suit",
+      "start": 168.02,
+      "end": 168.36
+    },
+    {
+      "word": "hangs",
+      "start": 168.36,
+      "end": 168.72
+    },
+    {
+      "word": "from",
+      "start": 168.72,
+      "end": 168.96
+    },
+    {
+      "word": "a",
+      "start": 168.96,
+      "end": 169.1
+    },
+    {
+      "word": "chair.",
+      "start": 169.1,
+      "end": 169.3
+    },
+    {
+      "word": "\"What",
+      "start": 169.76,
+      "end": 169.98
+    },
+    {
+      "word": "happened?\"",
+      "start": 169.98,
+      "end": 170.34
+    },
+    {
+      "word": "you",
+      "start": 170.56,
+      "end": 170.66
+    },
+    {
+      "word": "ask.",
+      "start": 170.66,
+      "end": 170.94
+    },
+    {
+      "word": "Noah",
+      "start": 170.94,
+      "end": 171.5
+    },
+    {
+      "word": "looks",
+      "start": 171.5,
+      "end": 171.76
+    },
+    {
+      "word": "at",
+      "start": 171.76,
+      "end": 171.96
+    },
+    {
+      "word": "you.",
+      "start": 171.96,
+      "end": 172.14
+    },
+    {
+      "word": "\"I",
+      "start": 172.54,
+      "end": 172.84
+    },
+    {
+      "word": "was",
+      "start": 172.84,
+      "end": 172.98
+    },
+    {
+      "word": "getting",
+      "start": 172.98,
+      "end": 173.22
+    },
+    {
+      "word": "your",
+      "start": 173.22,
+      "end": 173.46
+    },
+    {
+      "word": "suitcase.\"",
+      "start": 173.46,
+      "end": 174.62
+    },
+    {
+      "word": "He",
+      "start": 174.62,
+      "end": 174.88
+    },
+    {
+      "word": "had",
+      "start": 174.88,
+      "end": 174.98
+    },
+    {
+      "word": "taken",
+      "start": 174.98,
+      "end": 175.24
+    },
+    {
+      "word": "his",
+      "start": 175.24,
+      "end": 175.42
+    },
+    {
+      "word": "bicycle",
+      "start": 175.42,
+      "end": 175.84
+    },
+    {
+      "word": "in",
+      "start": 175.84,
+      "end": 176.08
+    },
+    {
+      "word": "the",
+      "start": 176.08,
+      "end": 176.2
+    },
+    {
+      "word": "rain.",
+      "start": 176.2,
+      "end": 176.42
+    },
+    {
+      "word": "He",
+      "start": 176.8,
+      "end": 176.96
+    },
+    {
+      "word": "never",
+      "start": 176.96,
+      "end": 177.18
+    },
+    {
+      "word": "reached",
+      "start": 177.18,
+      "end": 177.46
+    },
+    {
+      "word": "his",
+      "start": 177.46,
+      "end": 177.64
+    },
+    {
+      "word": "interview.",
+      "start": 177.64,
+      "end": 177.94
+    },
+    {
+      "word": "The",
+      "start": 178.56,
+      "end": 178.74
+    },
+    {
+      "word": "collector",
+      "start": 178.74,
+      "end": 179.04
+    },
+    {
+      "word": "had",
+      "start": 179.04,
+      "end": 179.26
+    },
+    {
+      "word": "bought",
+      "start": 179.26,
+      "end": 179.44
+    },
+    {
+      "word": "the",
+      "start": 179.44,
+      "end": 179.62
+    },
+    {
+      "word": "suitcase",
+      "start": 179.62,
+      "end": 179.92
+    },
+    {
+      "word": "from",
+      "start": 179.92,
+      "end": 180.24
+    },
+    {
+      "word": "you",
+      "start": 180.24,
+      "end": 180.42
+    },
+    {
+      "word": "downtown.",
+      "start": 180.42,
+      "end": 180.7
+    },
+    {
+      "word": "Now",
+      "start": 180.7,
+      "end": 181.2
+    },
+    {
+      "word": "Noah",
+      "start": 181.76,
+      "end": 182.08
+    },
+    {
+      "word": "has",
+      "start": 182.08,
+      "end": 182.28
+    },
+    {
+      "word": "missed",
+      "start": 182.28,
+      "end": 182.54
+    },
+    {
+      "word": "his",
+      "start": 182.54,
+      "end": 182.7
+    },
+    {
+      "word": "only",
+      "start": 182.7,
+      "end": 183.04
+    },
+    {
+      "word": "interview.",
+      "start": 183.04,
+      "end": 183.4
+    },
+    {
+      "word": "You",
+      "start": 184.0,
+      "end": 184.16
+    },
+    {
+      "word": "offered",
+      "start": 184.16,
+      "end": 184.44
+    },
+    {
+      "word": "a",
+      "start": 184.44,
+      "end": 184.58
+    },
+    {
+      "word": "pay",
+      "start": 184.58,
+      "end": 184.78
+    },
+    {
+      "word": "for",
+      "start": 184.78,
+      "end": 184.94
+    },
+    {
+      "word": "everything.",
+      "start": 184.94,
+      "end": 185.36
+    },
+    {
+      "word": "\"I",
+      "start": 185.98,
+      "end": 186.24
+    },
+    {
+      "word": "didn't",
+      "start": 186.24,
+      "end": 186.4
+    },
+    {
+      "word": "need",
+      "start": 186.4,
+      "end": 186.58
+    },
+    {
+      "word": "your",
+      "start": 186.58,
+      "end": 186.72
+    },
+    {
+      "word": "money,\"",
+      "start": 186.72,
+      "end": 186.96
+    },
+    {
+      "word": "he",
+      "start": 187.24,
+      "end": 187.52
+    },
+    {
+      "word": "says.",
+      "start": 187.52,
+      "end": 187.74
+    },
+    {
+      "word": "\"I",
+      "start": 188.2,
+      "end": 188.42
+    },
+    {
+      "word": "needed",
+      "start": 188.42,
+      "end": 188.72
+    },
+    {
+      "word": "you",
+      "start": 188.72,
+      "end": 188.94
+    },
+    {
+      "word": "to",
+      "start": 188.94,
+      "end": 189.02
+    },
+    {
+      "word": "walk",
+      "start": 189.02,
+      "end": 189.26
+    },
+    {
+      "word": "with",
+      "start": 189.26,
+      "end": 189.48
+    },
+    {
+      "word": "me.\"",
+      "start": 189.48,
+      "end": 189.66
+    },
+    {
+      "word": "You",
+      "start": 190.1,
+      "end": 190.3
+    },
+    {
+      "word": "have",
+      "start": 190.3,
+      "end": 190.42
+    },
+    {
+      "word": "one",
+      "start": 190.42,
+      "end": 190.62
+    },
+    {
+      "word": "message",
+      "start": 190.62,
+      "end": 190.92
+    },
+    {
+      "word": "left.",
+      "start": 190.92,
+      "end": 191.22
+    },
+    {
+      "word": "You",
+      "start": 191.84,
+      "end": 192.1
+    },
+    {
+      "word": "look",
+      "start": 192.1,
+      "end": 192.26
+    },
+    {
+      "word": "at",
+      "start": 192.26,
+      "end": 192.38
+    },
+    {
+      "word": "the",
+      "start": 192.38,
+      "end": 192.48
+    },
+    {
+      "word": "three",
+      "start": 192.48,
+      "end": 192.68
+    },
+    {
+      "word": "messages'",
+      "start": 192.68,
+      "end": 193.02
+    },
+    {
+      "word": "history.",
+      "start": 193.02,
+      "end": 193.44
+    },
+    {
+      "word": "The",
+      "start": 194.14,
+      "end": 194.32
+    },
+    {
+      "word": "first",
+      "start": 194.32,
+      "end": 194.56
+    },
+    {
+      "word": "text",
+      "start": 194.56,
+      "end": 194.86
+    },
+    {
+      "word": "spared",
+      "start": 194.86,
+      "end": 195.22
+    },
+    {
+      "word": "Noah.",
+      "start": 195.22,
+      "end": 195.54
+    },
+    {
+      "word": "The",
+      "start": 196.22,
+      "end": 196.46
+    },
+    {
+      "word": "second",
+      "start": 196.46,
+      "end": 196.78
+    },
+    {
+      "word": "sent",
+      "start": 196.78,
+      "end": 197.0
+    },
+    {
+      "word": "your",
+      "start": 197.0,
+      "end": 197.16
+    },
+    {
+      "word": "brother",
+      "start": 197.16,
+      "end": 197.42
+    },
+    {
+      "word": "cycling",
+      "start": 197.42,
+      "end": 197.88
+    },
+    {
+      "word": "instead",
+      "start": 197.88,
+      "end": 198.26
+    },
+    {
+      "word": "of",
+      "start": 198.26,
+      "end": 198.44
+    },
+    {
+      "word": "walking.",
+      "start": 198.44,
+      "end": 198.74
+    },
+    {
+      "word": "You",
+      "start": 199.14,
+      "end": 199.28
+    },
+    {
+      "word": "tell",
+      "start": 199.28,
+      "end": 199.48
+    },
+    {
+      "word": "him",
+      "start": 199.48,
+      "end": 199.6
+    },
+    {
+      "word": "you",
+      "start": 199.6,
+      "end": 199.68
+    },
+    {
+      "word": "can",
+      "start": 199.68,
+      "end": 199.82
+    },
+    {
+      "word": "fix",
+      "start": 199.82,
+      "end": 200.04
+    },
+    {
+      "word": "it.",
+      "start": 200.04,
+      "end": 200.26
+    },
+    {
+      "word": "He",
+      "start": 200.26,
+      "end": 200.92
+    },
+    {
+      "word": "thinks",
+      "start": 200.92,
+      "end": 201.22
+    },
+    {
+      "word": "you",
+      "start": 201.22,
+      "end": 201.42
+    },
+    {
+      "word": "mean",
+      "start": 201.42,
+      "end": 201.66
+    },
+    {
+      "word": "paying",
+      "start": 201.66,
+      "end": 201.92
+    },
+    {
+      "word": "his",
+      "start": 201.92,
+      "end": 202.16
+    },
+    {
+      "word": "hospital",
+      "start": 202.16,
+      "end": 202.58
+    },
+    {
+      "word": "bill.",
+      "start": 202.58,
+      "end": 202.8
+    },
+    {
+      "word": "\"Please",
+      "start": 203.32,
+      "end": 203.68
+    },
+    {
+      "word": "don't",
+      "start": 203.68,
+      "end": 203.94
+    },
+    {
+      "word": "make",
+      "start": 203.94,
+      "end": 204.14
+    },
+    {
+      "word": "any",
+      "start": 204.14,
+      "end": 204.5
+    },
+    {
+      "word": "more",
+      "start": 204.5,
+      "end": 204.78
+    },
+    {
+      "word": "promises.\"",
+      "start": 204.78,
+      "end": 205.26
+    },
+    {
+      "word": "You",
+      "start": 206.4,
+      "end": 206.56
+    },
+    {
+      "word": "step",
+      "start": 206.56,
+      "end": 206.8
+    },
+    {
+      "word": "into",
+      "start": 206.8,
+      "end": 207.02
+    },
+    {
+      "word": "the",
+      "start": 207.02,
+      "end": 207.22
+    },
+    {
+      "word": "hospital",
+      "start": 207.22,
+      "end": 207.54
+    },
+    {
+      "word": "corridor.",
+      "start": 207.54,
+      "end": 208.0
+    },
+    {
+      "word": "$18",
+      "start": 208.98,
+      "end": 209.28
+    },
+    {
+      "word": ",000",
+      "start": 209.28,
+      "end": 209.78
+    },
+    {
+      "word": "remains",
+      "start": 209.78,
+      "end": 210.3
+    },
+    {
+      "word": "on",
+      "start": 210.3,
+      "end": 210.62
+    },
+    {
+      "word": "your",
+      "start": 210.62,
+      "end": 210.74
+    },
+    {
+      "word": "screen.",
+      "start": 210.74,
+      "end": 211.1
+    },
+    {
+      "word": "For",
+      "start": 211.48,
+      "end": 211.64
+    },
+    {
+      "word": "a",
+      "start": 211.64,
+      "end": 211.8
+    },
+    {
+      "word": "second,",
+      "start": 211.8,
+      "end": 212.02
+    },
+    {
+      "word": "you",
+      "start": 212.22,
+      "end": 212.28
+    },
+    {
+      "word": "consider",
+      "start": 212.28,
+      "end": 212.64
+    },
+    {
+      "word": "keeping",
+      "start": 212.64,
+      "end": 212.96
+    },
+    {
+      "word": "it.",
+      "start": 212.96,
+      "end": 213.22
+    },
+    {
+      "word": "You",
+      "start": 213.96,
+      "end": 214.1
+    },
+    {
+      "word": "could",
+      "start": 214.1,
+      "end": 214.22
+    },
+    {
+      "word": "change",
+      "start": 214.22,
+      "end": 214.52
+    },
+    {
+      "word": "just",
+      "start": 214.52,
+      "end": 214.9
+    },
+    {
+      "word": "the",
+      "start": 214.9,
+      "end": 215.08
+    },
+    {
+      "word": "delivery",
+      "start": 215.08,
+      "end": 215.38
+    },
+    {
+      "word": "instructions.",
+      "start": 215.38,
+      "end": 215.74
+    },
+    {
+      "word": "You",
+      "start": 216.74,
+      "end": 216.9
+    },
+    {
+      "word": "could",
+      "start": 216.9,
+      "end": 217.02
+    },
+    {
+      "word": "warn",
+      "start": 217.02,
+      "end": 217.3
+    },
+    {
+      "word": "him",
+      "start": 217.3,
+      "end": 217.48
+    },
+    {
+      "word": "not",
+      "start": 217.48,
+      "end": 217.72
+    },
+    {
+      "word": "to",
+      "start": 217.72,
+      "end": 217.92
+    },
+    {
+      "word": "ride",
+      "start": 217.92,
+      "end": 218.14
+    },
+    {
+      "word": "the",
+      "start": 218.14,
+      "end": 218.3
+    },
+    {
+      "word": "bicycle.",
+      "start": 218.3,
+      "end": 218.62
+    },
+    {
+      "word": "You",
+      "start": 219.22,
+      "end": 219.46
+    },
+    {
+      "word": "start",
+      "start": 219.46,
+      "end": 219.7
+    },
+    {
+      "word": "typing.",
+      "start": 219.7,
+      "end": 220.04
+    },
+    {
+      "word": "But",
+      "start": 220.7,
+      "end": 220.96
+    },
+    {
+      "word": "every",
+      "start": 220.96,
+      "end": 221.16
+    },
+    {
+      "word": "version",
+      "start": 221.16,
+      "end": 221.52
+    },
+    {
+      "word": "needs",
+      "start": 221.52,
+      "end": 221.8
+    },
+    {
+      "word": "more",
+      "start": 221.8,
+      "end": 222.08
+    },
+    {
+      "word": "than",
+      "start": 222.08,
+      "end": 222.26
+    },
+    {
+      "word": "10",
+      "start": 222.26,
+      "end": 222.54
+    },
+    {
+      "word": "words.",
+      "start": 222.54,
+      "end": 222.88
+    },
+    {
+      "word": "And",
+      "start": 223.2,
+      "end": 223.5
+    },
+    {
+      "word": "every",
+      "start": 223.5,
+      "end": 223.72
+    },
+    {
+      "word": "version",
+      "start": 223.72,
+      "end": 224.08
+    },
+    {
+      "word": "still",
+      "start": 224.08,
+      "end": 224.36
+    },
+    {
+      "word": "involves",
+      "start": 224.36,
+      "end": 224.7
+    },
+    {
+      "word": "the",
+      "start": 224.7,
+      "end": 224.92
+    },
+    {
+      "word": "suitcase.",
+      "start": 224.92,
+      "end": 225.18
+    },
+    {
+      "word": "Your",
+      "start": 226.04,
+      "end": 226.16
+    },
+    {
+      "word": "phone",
+      "start": 226.16,
+      "end": 226.46
+    },
+    {
+      "word": "rings.",
+      "start": 226.46,
+      "end": 226.82
+    },
+    {
+      "word": "It",
+      "start": 227.64,
+      "end": 227.94
+    },
+    {
+      "word": "is",
+      "start": 227.94,
+      "end": 228.04
+    },
+    {
+      "word": "the",
+      "start": 228.04,
+      "end": 228.18
+    },
+    {
+      "word": "collector.",
+      "start": 228.18,
+      "end": 228.62
+    },
+    {
+      "word": "director.",
+      "start": 228.62,
+      "end": 228.76
+    },
+    {
+      "word": "He",
+      "start": 229.0,
+      "end": 229.2
+    },
+    {
+      "word": "wants",
+      "start": 229.2,
+      "end": 229.36
+    },
+    {
+      "word": "another",
+      "start": 229.36,
+      "end": 229.68
+    },
+    {
+      "word": "suitcase",
+      "start": 229.68,
+      "end": 230.1
+    },
+    {
+      "word": "from",
+      "start": 230.1,
+      "end": 230.42
+    },
+    {
+      "word": "the",
+      "start": 230.42,
+      "end": 230.56
+    },
+    {
+      "word": "same",
+      "start": 230.56,
+      "end": 230.82
+    },
+    {
+      "word": "auction.",
+      "start": 230.82,
+      "end": 231.16
+    },
+    {
+      "word": "He",
+      "start": 231.78,
+      "end": 231.96
+    },
+    {
+      "word": "thinks",
+      "start": 231.96,
+      "end": 232.14
+    },
+    {
+      "word": "you",
+      "start": 232.14,
+      "end": 232.34
+    },
+    {
+      "word": "know",
+      "start": 232.34,
+      "end": 232.6
+    },
+    {
+      "word": "where",
+      "start": 232.6,
+      "end": 232.82
+    },
+    {
+      "word": "they",
+      "start": 232.82,
+      "end": 232.96
+    },
+    {
+      "word": "hide",
+      "start": 232.96,
+      "end": 233.26
+    },
+    {
+      "word": "the",
+      "start": 233.26,
+      "end": 233.42
+    },
+    {
+      "word": "valuable",
+      "start": 233.42,
+      "end": 233.78
+    },
+    {
+      "word": "ones.",
+      "start": 233.78,
+      "end": 234.12
+    },
+    {
+      "word": "You",
+      "start": 234.76,
+      "end": 234.94
+    },
+    {
+      "word": "end",
+      "start": 234.94,
+      "end": 235.08
+    },
+    {
+      "word": "the",
+      "start": 235.08,
+      "end": 235.2
+    },
+    {
+      "word": "call.",
+      "start": 235.2,
+      "end": 235.48
+    },
+    {
+      "word": "Your",
+      "start": 236.06,
+      "end": 236.22
+    },
+    {
+      "word": "wallpaper",
+      "start": 236.22,
+      "end": 236.58
+    },
+    {
+      "word": "shows",
+      "start": 236.58,
+      "end": 237.08
+    },
+    {
+      "word": "Noah",
+      "start": 237.08,
+      "end": 237.4
+    },
+    {
+      "word": "holding",
+      "start": 237.4,
+      "end": 237.78
+    },
+    {
+      "word": "his",
+      "start": 237.78,
+      "end": 238.02
+    },
+    {
+      "word": "first",
+      "start": 238.02,
+      "end": 238.32
+    },
+    {
+      "word": "model",
+      "start": 238.32,
+      "end": 238.7
+    },
+    {
+      "word": "bridge.",
+      "start": 238.7,
+      "end": 239.04
+    },
+    {
+      "word": "He",
+      "start": 239.72,
+      "end": 239.88
+    },
+    {
+      "word": "built",
+      "start": 239.88,
+      "end": 240.18
+    },
+    {
+      "word": "it",
+      "start": 240.18,
+      "end": 240.3
+    },
+    {
+      "word": "with",
+      "start": 240.3,
+      "end": 240.46
+    },
+    {
+      "word": "cardboard",
+      "start": 240.46,
+      "end": 240.86
+    },
+    {
+      "word": "when",
+      "start": 240.86,
+      "end": 241.18
+    },
+    {
+      "word": "he",
+      "start": 241.18,
+      "end": 241.28
+    },
+    {
+      "word": "was",
+      "start": 241.28,
+      "end": 241.42
+    },
+    {
+      "word": "14.",
+      "start": 241.42,
+      "end": 241.84
+    },
+    {
+      "word": "Dad's",
+      "start": 242.66,
+      "end": 243.16
+    },
+    {
+      "word": "hand",
+      "start": 243.16,
+      "end": 243.38
+    },
+    {
+      "word": "is",
+      "start": 243.38,
+      "end": 243.54
+    },
+    {
+      "word": "visible",
+      "start": 243.54,
+      "end": 243.94
+    },
+    {
+      "word": "at",
+      "start": 243.94,
+      "end": 244.18
+    },
+    {
+      "word": "the",
+      "start": 244.18,
+      "end": 244.3
+    },
+    {
+      "word": "edge",
+      "start": 244.3,
+      "end": 244.58
+    },
+    {
+      "word": "of",
+      "start": 244.58,
+      "end": 244.7
+    },
+    {
+      "word": "the",
+      "start": 244.7,
+      "end": 244.8
+    },
+    {
+      "word": "picture.",
+      "start": 244.8,
+      "end": 245.08
+    },
+    {
+      "word": "You",
+      "start": 245.62,
+      "end": 245.82
+    },
+    {
+      "word": "remember",
+      "start": 245.82,
+      "end": 246.08
+    },
+    {
+      "word": "what",
+      "start": 246.08,
+      "end": 246.26
+    },
+    {
+      "word": "yesterday",
+      "start": 246.26,
+      "end": 246.58
+    },
+    {
+      "word": "was",
+      "start": 246.58,
+      "end": 246.88
+    },
+    {
+      "word": "meant",
+      "start": 246.88,
+      "end": 247.08
+    },
+    {
+      "word": "to",
+      "start": 247.08,
+      "end": 247.28
+    },
+    {
+      "word": "be.",
+      "start": 247.28,
+      "end": 247.46
+    },
+    {
+      "word": "Noah",
+      "start": 248.14,
+      "end": 248.56
+    },
+    {
+      "word": "walking",
+      "start": 248.56,
+      "end": 248.98
+    },
+    {
+      "word": "beside",
+      "start": 248.98,
+      "end": 249.3
+    },
+    {
+      "word": "you.",
+      "start": 249.3,
+      "end": 249.7
+    },
+    {
+      "word": "The",
+      "start": 250.44,
+      "end": 250.74
+    },
+    {
+      "word": "interview",
+      "start": 250.74,
+      "end": 251.1
+    },
+    {
+      "word": "door",
+      "start": 251.1,
+      "end": 251.42
+    },
+    {
+      "word": "opening.",
+      "start": 251.42,
+      "end": 251.9
+    },
+    {
+      "word": "His",
+      "start": 252.62,
+      "end": 252.82
+    },
+    {
+      "word": "smile",
+      "start": 252.82,
+      "end": 253.22
+    },
+    {
+      "word": "as",
+      "start": 253.22,
+      "end": 253.44
+    },
+    {
+      "word": "he",
+      "start": 253.44,
+      "end": 253.52
+    },
+    {
+      "word": "comes",
+      "start": 253.52,
+      "end": 253.74
+    },
+    {
+      "word": "back",
+      "start": 253.74,
+      "end": 254.0
+    },
+    {
+      "word": "outside.",
+      "start": 254.0,
+      "end": 254.42
+    },
+    {
+      "word": "You",
+      "start": 255.12,
+      "end": 255.42
+    },
+    {
+      "word": "had",
+      "start": 255.42,
+      "end": 255.52
+    },
+    {
+      "word": "been",
+      "start": 255.52,
+      "end": 255.66
+    },
+    {
+      "word": "broke.",
+      "start": 255.66,
+      "end": 255.96
+    },
+    {
+      "word": "But",
+      "start": 255.96,
+      "end": 257.06
+    },
+    {
+      "word": "you",
+      "start": 257.06,
+      "end": 257.22
+    },
+    {
+      "word": "had",
+      "start": 257.22,
+      "end": 257.36
+    },
+    {
+      "word": "not",
+      "start": 257.36,
+      "end": 257.56
+    },
+    {
+      "word": "been",
+      "start": 257.56,
+      "end": 257.76
+    },
+    {
+      "word": "alone.",
+      "start": 257.76,
+      "end": 258.02
+    },
+    {
+      "word": "The",
+      "start": 258.48,
+      "end": 258.6
+    },
+    {
+      "word": "last",
+      "start": 258.6,
+      "end": 258.9
+    },
+    {
+      "word": "message",
+      "start": 258.9,
+      "end": 259.28
+    },
+    {
+      "word": "will",
+      "start": 259.28,
+      "end": 259.48
+    },
+    {
+      "word": "overwrite",
+      "start": 259.48,
+      "end": 259.98
+    },
+    {
+      "word": "everything",
+      "start": 259.98,
+      "end": 260.4
+    },
+    {
+      "word": "again.",
+      "start": 260.4,
+      "end": 260.76
+    },
+    {
+      "word": "You",
+      "start": 261.38,
+      "end": 261.54
+    },
+    {
+      "word": "cannot",
+      "start": 261.54,
+      "end": 261.8
+    },
+    {
+      "word": "send",
+      "start": 261.8,
+      "end": 262.26
+    },
+    {
+      "word": "new",
+      "start": 262.26,
+      "end": 262.52
+    },
+    {
+      "word": "instructions",
+      "start": 262.52,
+      "end": 263.02
+    },
+    {
+      "word": "after",
+      "start": 263.02,
+      "end": 263.34
+    },
+    {
+      "word": "that.",
+      "start": 263.34,
+      "end": 263.56
+    },
+    {
+      "word": "The",
+      "start": 264.12,
+      "end": 264.28
+    },
+    {
+      "word": "old",
+      "start": 264.28,
+      "end": 264.48
+    },
+    {
+      "word": "two",
+      "start": 264.48,
+      "end": 264.64
+    },
+    {
+      "word": "remain",
+      "start": 264.64,
+      "end": 264.9
+    },
+    {
+      "word": "in",
+      "start": 264.9,
+      "end": 265.08
+    },
+    {
+      "word": "yesterday's",
+      "start": 265.08,
+      "end": 265.58
+    },
+    {
+      "word": "inbox.",
+      "start": 265.58,
+      "end": 265.78
+    },
+    {
+      "word": "You",
+      "start": 266.44,
+      "end": 266.54
+    },
+    {
+      "word": "have",
+      "start": 266.54,
+      "end": 266.72
+    },
+    {
+      "word": "to",
+      "start": 266.72,
+      "end": 266.82
+    },
+    {
+      "word": "make",
+      "start": 266.82,
+      "end": 266.94
+    },
+    {
+      "word": "the",
+      "start": 266.94,
+      "end": 267.1
+    },
+    {
+      "word": "last",
+      "start": 267.1,
+      "end": 267.42
+    },
+    {
+      "word": "one",
+      "start": 267.42,
+      "end": 267.64
+    },
+    {
+      "word": "unmistakable.",
+      "start": 267.64,
+      "end": 268.42
+    },
+    {
+      "word": "\"Skip",
+      "start": 269.14,
+      "end": 269.42
+    },
+    {
+      "word": "auction.",
+      "start": 269.42,
+      "end": 269.82
+    },
+    {
+      "word": "Ignore",
+      "start": 270.32,
+      "end": 270.64
+    },
+    {
+      "word": "both",
+      "start": 270.64,
+      "end": 270.9
+    },
+    {
+      "word": "texts.",
+      "start": 270.9,
+      "end": 271.22
+    },
+    {
+      "word": "Walk",
+      "start": 271.86,
+      "end": 272.06
+    },
+    {
+      "word": "Noah",
+      "start": 272.06,
+      "end": 272.36
+    },
+    {
+      "word": "to",
+      "start": 272.36,
+      "end": 272.56
+    },
+    {
+      "word": "his",
+      "start": 272.56,
+      "end": 272.7
+    },
+    {
+      "word": "interview.\"",
+      "start": 272.7,
+      "end": 273.0
+    },
+    {
+      "word": "Ten",
+      "start": 273.64,
+      "end": 273.9
+    },
+    {
+      "word": "words.",
+      "start": 273.9,
+      "end": 274.18
+    },
+    {
+      "word": "You",
+      "start": 274.74,
+      "end": 274.84
+    },
+    {
+      "word": "press",
+      "start": 274.84,
+      "end": 275.04
+    },
+    {
+      "word": "SEND.",
+      "start": 275.04,
+      "end": 275.46
+    },
+    {
+      "word": "The",
+      "start": 276.26,
+      "end": 276.38
+    },
+    {
+      "word": "fluorescent",
+      "start": 276.38,
+      "end": 276.74
+    },
+    {
+      "word": "corridor",
+      "start": 276.74,
+      "end": 277.2
+    },
+    {
+      "word": "disappears.",
+      "start": 277.2,
+      "end": 277.66
+    },
+    {
+      "word": "$40",
+      "start": 278.44,
+      "end": 278.78
+    },
+    {
+      "word": "returns",
+      "start": 278.78,
+      "end": 279.42
+    },
+    {
+      "word": "to",
+      "start": 279.42,
+      "end": 279.74
+    },
+    {
+      "word": "your",
+      "start": 279.74,
+      "end": 279.84
+    },
+    {
+      "word": "bank",
+      "start": 279.84,
+      "end": 280.04
+    },
+    {
+      "word": "account.",
+      "start": 280.04,
+      "end": 280.34
+    },
+    {
+      "word": "Zero",
+      "start": 280.82,
+      "end": 281.16
+    },
+    {
+      "word": "texts",
+      "start": 281.16,
+      "end": 281.48
+    },
+    {
+      "word": "left.",
+      "start": 281.48,
+      "end": 281.82
+    },
+    {
+      "word": "And",
+      "start": 282.4,
+      "end": 282.56
+    },
+    {
+      "word": "Noah's",
+      "start": 282.56,
+      "end": 282.9
+    },
+    {
+      "word": "still",
+      "start": 282.9,
+      "end": 283.12
+    },
+    {
+      "word": "not",
+      "start": 283.12,
+      "end": 283.32
+    },
+    {
+      "word": "in",
+      "start": 283.32,
+      "end": 283.46
+    },
+    {
+      "word": "the",
+      "start": 283.46,
+      "end": 283.56
+    },
+    {
+      "word": "kitchen.",
+      "start": 283.56,
+      "end": 283.8
+    },
+    {
+      "word": "You",
+      "start": 283.8,
+      "end": 284.5
+    },
+    {
+      "word": "call",
+      "start": 284.5,
+      "end": 284.7
+    },
+    {
+      "word": "his",
+      "start": 284.7,
+      "end": 284.9
+    },
+    {
+      "word": "number",
+      "start": 284.9,
+      "end": 285.18
+    },
+    {
+      "word": "immediately.",
+      "start": 285.18,
+      "end": 285.56
+    },
+    {
+      "word": "It",
+      "start": 286.36,
+      "end": 286.48
+    },
+    {
+      "word": "rings",
+      "start": 286.48,
+      "end": 286.68
+    },
+    {
+      "word": "once.",
+      "start": 286.68,
+      "end": 287.0
+    },
+    {
+      "word": "Twice.",
+      "start": 287.7,
+      "end": 287.94
+    },
+    {
+      "word": "Then",
+      "start": 288.84,
+      "end": 288.98
+    },
+    {
+      "word": "Noah",
+      "start": 288.98,
+      "end": 289.24
+    },
+    {
+      "word": "answers.",
+      "start": 289.24,
+      "end": 289.64
+    },
+    {
+      "word": "\"Hey,",
+      "start": 290.32,
+      "end": 290.48
+    },
+    {
+      "word": "I'm",
+      "start": 291.1,
+      "end": 291.32
+    },
+    {
+      "word": "coming",
+      "start": 291.32,
+      "end": 291.52
+    },
+    {
+      "word": "home.\"",
+      "start": 291.52,
+      "end": 291.84
+    },
+    {
+      "word": "You",
+      "start": 292.16,
+      "end": 292.28
+    },
+    {
+      "word": "grip",
+      "start": 292.28,
+      "end": 292.46
+    },
+    {
+      "word": "the",
+      "start": 292.46,
+      "end": 292.64
+    },
+    {
+      "word": "table",
+      "start": 292.64,
+      "end": 292.94
+    },
+    {
+      "word": "to",
+      "start": 292.94,
+      "end": 293.2
+    },
+    {
+      "word": "stop",
+      "start": 293.2,
+      "end": 293.52
+    },
+    {
+      "word": "your",
+      "start": 293.52,
+      "end": 293.7
+    },
+    {
+      "word": "hands",
+      "start": 293.7,
+      "end": 293.98
+    },
+    {
+      "word": "shaking.",
+      "start": 293.98,
+      "end": 294.32
+    },
+    {
+      "word": "Yesterday",
+      "start": 294.9,
+      "end": 295.36
+    },
+    {
+      "word": "returns",
+      "start": 295.36,
+      "end": 295.74
+    },
+    {
+      "word": "to",
+      "start": 295.74,
+      "end": 296.02
+    },
+    {
+      "word": "your",
+      "start": 296.02,
+      "end": 296.12
+    },
+    {
+      "word": "memory.",
+      "start": 296.12,
+      "end": 296.44
+    },
+    {
+      "word": "You",
+      "start": 297.08,
+      "end": 297.2
+    },
+    {
+      "word": "see",
+      "start": 297.2,
+      "end": 297.34
+    },
+    {
+      "word": "your",
+      "start": 297.34,
+      "end": 297.48
+    },
+    {
+      "word": "own",
+      "start": 297.48,
+      "end": 297.7
+    },
+    {
+      "word": "phone",
+      "start": 297.7,
+      "end": 298.02
+    },
+    {
+      "word": "receive",
+      "start": 298.02,
+      "end": 298.38
+    },
+    {
+      "word": "all",
+      "start": 298.38,
+      "end": 298.78
+    },
+    {
+      "word": "three",
+      "start": 298.78,
+      "end": 299.02
+    },
+    {
+      "word": "messages.",
+      "start": 299.02,
+      "end": 299.46
+    },
+    {
+      "word": "The",
+      "start": 300.04,
+      "end": 300.2
+    },
+    {
+      "word": "first",
+      "start": 300.2,
+      "end": 300.46
+    },
+    {
+      "word": "tells",
+      "start": 300.46,
+      "end": 300.66
+    },
+    {
+      "word": "you",
+      "start": 300.66,
+      "end": 300.84
+    },
+    {
+      "word": "to",
+      "start": 300.84,
+      "end": 300.9
+    },
+    {
+      "word": "buy",
+      "start": 300.9,
+      "end": 301.16
+    },
+    {
+      "word": "the",
+      "start": 301.16,
+      "end": 301.34
+    },
+    {
+      "word": "suitcase.",
+      "start": 301.34,
+      "end": 301.64
+    },
+    {
+      "word": "The",
+      "start": 302.28,
+      "end": 302.52
+    },
+    {
+      "word": "second",
+      "start": 302.52,
+      "end": 302.8
+    },
+    {
+      "word": "tells",
+      "start": 302.8,
+      "end": 303.06
+    },
+    {
+      "word": "you",
+      "start": 303.06,
+      "end": 303.22
+    },
+    {
+      "word": "to",
+      "start": 303.22,
+      "end": 303.3
+    },
+    {
+      "word": "send",
+      "start": 303.3,
+      "end": 303.54
+    },
+    {
+      "word": "Noah.",
+      "start": 303.54,
+      "end": 303.88
+    },
+    {
+      "word": "The",
+      "start": 304.3,
+      "end": 304.48
+    },
+    {
+      "word": "third",
+      "start": 304.48,
+      "end": 304.74
+    },
+    {
+      "word": "tells",
+      "start": 304.74,
+      "end": 305.0
+    },
+    {
+      "word": "you",
+      "start": 305.0,
+      "end": 305.18
+    },
+    {
+      "word": "to",
+      "start": 305.18,
+      "end": 305.28
+    },
+    {
+      "word": "ignore",
+      "start": 305.28,
+      "end": 305.64
+    },
+    {
+      "word": "both.",
+      "start": 305.64,
+      "end": 306.04
+    },
+    {
+      "word": "You",
+      "start": 306.7,
+      "end": 306.84
+    },
+    {
+      "word": "put",
+      "start": 306.84,
+      "end": 307.0
+    },
+    {
+      "word": "your",
+      "start": 307.0,
+      "end": 307.16
+    },
+    {
+      "word": "phone",
+      "start": 307.16,
+      "end": 307.46
+    },
+    {
+      "word": "into",
+      "start": 307.46,
+      "end": 307.66
+    },
+    {
+      "word": "your",
+      "start": 307.66,
+      "end": 307.78
+    },
+    {
+      "word": "pocket.",
+      "start": 307.78,
+      "end": 308.14
+    },
+    {
+      "word": "And",
+      "start": 308.14,
+      "end": 308.62
+    },
+    {
+      "word": "take",
+      "start": 308.62,
+      "end": 308.82
+    },
+    {
+      "word": "your",
+      "start": 308.82,
+      "end": 308.96
+    },
+    {
+      "word": "brother's",
+      "start": 308.96,
+      "end": 309.32
+    },
+    {
+      "word": "elbow.",
+      "start": 309.32,
+      "end": 309.56
+    },
+    {
+      "word": "It",
+      "start": 310.04,
+      "end": 310.3
+    },
+    {
+      "word": "is",
+      "start": 310.3,
+      "end": 310.4
+    },
+    {
+      "word": "raining",
+      "start": 310.4,
+      "end": 310.7
+    },
+    {
+      "word": "again.",
+      "start": 310.7,
+      "end": 311.08
+    },
+    {
+      "word": "This",
+      "start": 311.08,
+      "end": 312.0
+    },
+    {
+      "word": "time,",
+      "start": 312.0,
+      "end": 312.34
+    },
+    {
+      "word": "you",
+      "start": 312.66,
+      "end": 312.78
+    },
+    {
+      "word": "share",
+      "start": 312.78,
+      "end": 313.02
+    },
+    {
+      "word": "an",
+      "start": 313.02,
+      "end": 313.14
+    },
+    {
+      "word": "umbrella.",
+      "start": 313.14,
+      "end": 313.42
+    },
+    {
+      "word": "You",
+      "start": 314.12,
+      "end": 314.28
+    },
+    {
+      "word": "wait",
+      "start": 314.28,
+      "end": 314.44
+    },
+    {
+      "word": "outside",
+      "start": 314.44,
+      "end": 314.74
+    },
+    {
+      "word": "his",
+      "start": 314.74,
+      "end": 315.0
+    },
+    {
+      "word": "interview",
+      "start": 315.0,
+      "end": 315.3
+    },
+    {
+      "word": "for",
+      "start": 315.3,
+      "end": 315.52
+    },
+    {
+      "word": "an",
+      "start": 315.52,
+      "end": 315.66
+    },
+    {
+      "word": "hour.",
+      "start": 315.66,
+      "end": 315.92
+    },
+    {
+      "word": "He",
+      "start": 316.58,
+      "end": 316.7
+    },
+    {
+      "word": "emerges",
+      "start": 316.7,
+      "end": 317.0
+    },
+    {
+      "word": "with",
+      "start": 317.0,
+      "end": 317.28
+    },
+    {
+      "word": "an",
+      "start": 317.28,
+      "end": 317.42
+    },
+    {
+      "word": "envelope.",
+      "start": 317.42,
+      "end": 317.76
+    },
+    {
+      "word": "An",
+      "start": 318.4,
+      "end": 318.6
+    },
+    {
+      "word": "apprenticeship",
+      "start": 318.6,
+      "end": 319.04
+    },
+    {
+      "word": "offer.",
+      "start": 319.04,
+      "end": 319.6
+    },
+    {
+      "word": "You",
+      "start": 320.0,
+      "end": 320.1
+    },
+    {
+      "word": "slap",
+      "start": 320.1,
+      "end": 320.36
+    },
+    {
+      "word": "him",
+      "start": 320.36,
+      "end": 320.56
+    },
+    {
+      "word": "gently",
+      "start": 320.56,
+      "end": 320.9
+    },
+    {
+      "word": "on",
+      "start": 320.9,
+      "end": 321.1
+    },
+    {
+      "word": "the",
+      "start": 321.1,
+      "end": 321.2
+    },
+    {
+      "word": "shoulder.",
+      "start": 321.2,
+      "end": 321.48
+    },
+    {
+      "word": "Back",
+      "start": 322.36,
+      "end": 322.52
+    },
+    {
+      "word": "in",
+      "start": 322.52,
+      "end": 322.68
+    },
+    {
+      "word": "the",
+      "start": 322.68,
+      "end": 322.76
+    },
+    {
+      "word": "present,",
+      "start": 322.76,
+      "end": 323.08
+    },
+    {
+      "word": "the",
+      "start": 323.7,
+      "end": 323.82
+    },
+    {
+      "word": "clock",
+      "start": 323.82,
+      "end": 324.1
+    },
+    {
+      "word": "reads",
+      "start": 324.1,
+      "end": 324.44
+    },
+    {
+      "word": "11",
+      "start": 324.44,
+      "end": 324.72
+    },
+    {
+      "word": ".59.",
+      "start": 324.72,
+      "end": 325.26
+    },
+    {
+      "word": "Your",
+      "start": 326.2,
+      "end": 326.4
+    },
+    {
+      "word": "rent",
+      "start": 326.4,
+      "end": 326.68
+    },
+    {
+      "word": "is",
+      "start": 326.68,
+      "end": 326.92
+    },
+    {
+      "word": "still",
+      "start": 326.92,
+      "end": 327.16
+    },
+    {
+      "word": "unpaid.",
+      "start": 327.16,
+      "end": 327.62
+    },
+    {
+      "word": "The",
+      "start": 328.5,
+      "end": 328.6
+    },
+    {
+      "word": "money",
+      "start": 328.6,
+      "end": 328.78
+    },
+    {
+      "word": "is",
+      "start": 328.78,
+      "end": 328.98
+    },
+    {
+      "word": "gone.",
+      "start": 328.98,
+      "end": 329.24
+    },
+    {
+      "word": "You",
+      "start": 329.96,
+      "end": 330.1
+    },
+    {
+      "word": "open",
+      "start": 330.1,
+      "end": 330.32
+    },
+    {
+      "word": "the",
+      "start": 330.32,
+      "end": 330.48
+    },
+    {
+      "word": "app",
+      "start": 330.48,
+      "end": 330.76
+    },
+    {
+      "word": "one",
+      "start": 330.76,
+      "end": 331.08
+    },
+    {
+      "word": "last",
+      "start": 331.08,
+      "end": 331.46
+    },
+    {
+      "word": "time.",
+      "start": 331.46,
+      "end": 331.9
+    },
+    {
+      "word": "Three",
+      "start": 332.78,
+      "end": 333.02
+    },
+    {
+      "word": "texts",
+      "start": 333.02,
+      "end": 333.3
+    },
+    {
+      "word": "sent.",
+      "start": 333.3,
+      "end": 333.68
+    },
+    {
+      "word": "Zero",
+      "start": 334.56,
+      "end": 334.86
+    },
+    {
+      "word": "remaining.",
+      "start": 334.86,
+      "end": 335.22
+    },
+    {
+      "word": "The",
+      "start": 336.08,
+      "end": 336.24
+    },
+    {
+      "word": "app",
+      "start": 336.24,
+      "end": 336.56
+    },
+    {
+      "word": "closes.",
+      "start": 336.56,
+      "end": 337.04
+    },
+    {
+      "word": "Then",
+      "start": 337.70000000000005,
+      "end": 338.22
+    },
+    {
+      "word": "someone",
+      "start": 338.22,
+      "end": 338.68
+    },
+    {
+      "word": "knocks.",
+      "start": 338.68,
+      "end": 339.08
+    },
+    {
+      "word": "Noah",
+      "start": 339.96,
+      "end": 340.32
+    },
+    {
+      "word": "steps",
+      "start": 340.32,
+      "end": 340.58
+    },
+    {
+      "word": "inside",
+      "start": 340.58,
+      "end": 341.16
+    },
+    {
+      "word": "carrying",
+      "start": 341.16,
+      "end": 341.54
+    },
+    {
+      "word": "two",
+      "start": 341.54,
+      "end": 341.82
+    },
+    {
+      "word": "bags",
+      "start": 341.82,
+      "end": 342.1
+    },
+    {
+      "word": "of",
+      "start": 342.1,
+      "end": 342.26
+    },
+    {
+      "word": "groceries.",
+      "start": 342.26,
+      "end": 342.64
+    },
+    {
+      "word": "You",
+      "start": 343.66,
+      "end": 343.82
+    },
+    {
+      "word": "tell",
+      "start": 343.82,
+      "end": 344.04
+    },
+    {
+      "word": "him",
+      "start": 344.04,
+      "end": 344.18
+    },
+    {
+      "word": "about",
+      "start": 344.18,
+      "end": 344.36
+    },
+    {
+      "word": "the",
+      "start": 344.36,
+      "end": 344.54
+    },
+    {
+      "word": "rent.",
+      "start": 344.54,
+      "end": 344.76
+    },
+    {
+      "word": "He",
+      "start": 345.62,
+      "end": 345.8
+    },
+    {
+      "word": "takes",
+      "start": 345.8,
+      "end": 346.04
+    },
+    {
+      "word": "out",
+      "start": 346.04,
+      "end": 346.22
+    },
+    {
+      "word": "his",
+      "start": 346.22,
+      "end": 346.34
+    },
+    {
+      "word": "apprenticeship",
+      "start": 346.34,
+      "end": 346.72
+    },
+    {
+      "word": "letter.",
+      "start": 346.72,
+      "end": 347.16
+    },
+    {
+      "word": "\"I",
+      "start": 347.88,
+      "end": 348.04
+    },
+    {
+      "word": "start",
+      "start": 348.04,
+      "end": 348.24
+    },
+    {
+      "word": "next",
+      "start": 348.24,
+      "end": 348.5
+    },
+    {
+      "word": "Monday,\"",
+      "start": 348.5,
+      "end": 348.8
+    },
+    {
+      "word": "he",
+      "start": 348.96,
+      "end": 349.04
+    },
+    {
+      "word": "tells",
+      "start": 349.04,
+      "end": 349.26
+    },
+    {
+      "word": "you.",
+      "start": 349.26,
+      "end": 349.54
+    },
+    {
+      "word": "\"I'll",
+      "start": 350.22,
+      "end": 350.46
+    },
+    {
+      "word": "help.\"",
+      "start": 350.46,
+      "end": 350.68
+    },
+    {
+      "word": "You",
+      "start": 351.48,
+      "end": 351.72
+    },
+    {
+      "word": "call",
+      "start": 351.72,
+      "end": 351.94
+    },
+    {
+      "word": "the",
+      "start": 351.94,
+      "end": 352.1
+    },
+    {
+      "word": "landlord.",
+      "start": 352.1,
+      "end": 352.36
+    },
+    {
+      "word": "You",
+      "start": 353.18,
+      "end": 353.5
+    },
+    {
+      "word": "are",
+      "start": 353.5,
+      "end": 353.62
+    },
+    {
+      "word": "honest.",
+      "start": 353.62,
+      "end": 353.9
+    },
+    {
+      "word": "You",
+      "start": 354.34,
+      "end": 354.44
+    },
+    {
+      "word": "have",
+      "start": 354.44,
+      "end": 354.6
+    },
+    {
+      "word": "$40,",
+      "start": 354.6,
+      "end": 354.96
+    },
+    {
+      "word": "not",
+      "start": 355.6,
+      "end": 356.1
+    },
+    {
+      "word": "$1",
+      "start": 356.1,
+      "end": 356.36
+    },
+    {
+      "word": ",200.",
+      "start": 356.36,
+      "end": 356.64
+    },
+    {
+      "word": "You",
+      "start": 357.32,
+      "end": 357.64
+    },
+    {
+      "word": "ask",
+      "start": 357.64,
+      "end": 357.86
+    },
+    {
+      "word": "for",
+      "start": 357.86,
+      "end": 358.04
+    },
+    {
+      "word": "a",
+      "start": 358.04,
+      "end": 358.16
+    },
+    {
+      "word": "week",
+      "start": 358.16,
+      "end": 358.36
+    },
+    {
+      "word": "and",
+      "start": 358.36,
+      "end": 358.62
+    },
+    {
+      "word": "offer",
+      "start": 358.62,
+      "end": 358.92
+    },
+    {
+      "word": "to",
+      "start": 358.92,
+      "end": 359.06
+    },
+    {
+      "word": "pay",
+      "start": 359.06,
+      "end": 359.26
+    },
+    {
+      "word": "in",
+      "start": 359.26,
+      "end": 359.42
+    },
+    {
+      "word": "parts.",
+      "start": 359.42,
+      "end": 359.7
+    },
+    {
+      "word": "You",
+      "start": 360.3,
+      "end": 360.44
+    },
+    {
+      "word": "wait",
+      "start": 360.44,
+      "end": 360.66
+    },
+    {
+      "word": "with",
+      "start": 360.66,
+      "end": 360.84
+    },
+    {
+      "word": "your",
+      "start": 360.84,
+      "end": 360.94
+    },
+    {
+      "word": "brother",
+      "start": 360.94,
+      "end": 361.14
+    },
+    {
+      "word": "beside",
+      "start": 361.14,
+      "end": 361.46
+    },
+    {
+      "word": "you.",
+      "start": 361.46,
+      "end": 361.78
+    },
+    {
+      "word": "The",
+      "start": 362.24,
+      "end": 362.4
+    },
+    {
+      "word": "landlord",
+      "start": 362.4,
+      "end": 362.7
+    },
+    {
+      "word": "agrees",
+      "start": 362.7,
+      "end": 363.06
+    },
+    {
+      "word": "to",
+      "start": 363.06,
+      "end": 363.28
+    },
+    {
+      "word": "discuss",
+      "start": 363.28,
+      "end": 363.54
+    },
+    {
+      "word": "a",
+      "start": 363.54,
+      "end": 363.78
+    },
+    {
+      "word": "plan",
+      "start": 363.78,
+      "end": 364.0
+    },
+    {
+      "word": "tomorrow.",
+      "start": 364.0,
+      "end": 364.4
+    },
+    {
+      "word": "It",
+      "start": 364.4,
+      "end": 365.18
+    },
+    {
+      "word": "is",
+      "start": 365.18,
+      "end": 365.32
+    },
+    {
+      "word": "not",
+      "start": 365.32,
+      "end": 365.52
+    },
+    {
+      "word": "a",
+      "start": 365.52,
+      "end": 365.66
+    },
+    {
+      "word": "fortune.",
+      "start": 365.66,
+      "end": 365.92
+    },
+    {
+      "word": "It",
+      "start": 366.42,
+      "end": 366.52
+    },
+    {
+      "word": "is",
+      "start": 366.52,
+      "end": 366.62
+    },
+    {
+      "word": "a",
+      "start": 366.62,
+      "end": 366.7
+    },
+    {
+      "word": "chance",
+      "start": 366.7,
+      "end": 367.0
+    },
+    {
+      "word": "at",
+      "start": 367.0,
+      "end": 367.16
+    },
+    {
+      "word": "another",
+      "start": 367.16,
+      "end": 367.36
+    },
+    {
+      "word": "morning",
+      "start": 367.36,
+      "end": 367.7
+    },
+    {
+      "word": "together.",
+      "start": 367.7,
+      "end": 368.0
+    },
+    {
+      "word": "You",
+      "start": 368.8,
+      "end": 368.92
+    },
+    {
+      "word": "set",
+      "start": 368.92,
+      "end": 369.12
+    },
+    {
+      "word": "the",
+      "start": 369.12,
+      "end": 369.24
+    },
+    {
+      "word": "phone",
+      "start": 369.24,
+      "end": 369.5
+    },
+    {
+      "word": "under",
+      "start": 369.5,
+      "end": 369.72
+    },
+    {
+      "word": "Dad's",
+      "start": 369.72,
+      "end": 370.08
+    },
+    {
+      "word": "photograph.",
+      "start": 370.08,
+      "end": 370.46
+    },
+    {
+      "word": "Noah",
+      "start": 371.2,
+      "end": 371.38
+    },
+    {
+      "word": "pulls",
+      "start": 371.38,
+      "end": 371.66
+    },
+    {
+      "word": "up",
+      "start": 371.66,
+      "end": 371.84
+    },
+    {
+      "word": "a",
+      "start": 371.84,
+      "end": 371.92
+    },
+    {
+      "word": "chair.",
+      "start": 371.92,
+      "end": 372.16
+    },
+    {
+      "word": "He",
+      "start": 372.68,
+      "end": 372.74
+    },
+    {
+      "word": "pours",
+      "start": 372.74,
+      "end": 373.06
+    },
+    {
+      "word": "two",
+      "start": 373.06,
+      "end": 373.26
+    },
+    {
+      "word": "fresh",
+      "start": 373.26,
+      "end": 373.54
+    },
+    {
+      "word": "cups",
+      "start": 373.54,
+      "end": 373.84
+    },
+    {
+      "word": "of",
+      "start": 373.84,
+      "end": 374.02
+    },
+    {
+      "word": "tea.",
+      "start": 374.02,
+      "end": 374.26
+    },
+    {
+      "word": "The",
+      "start": 374.82,
+      "end": 374.94
+    },
+    {
+      "word": "kitchen",
+      "start": 374.94,
+      "end": 375.16
+    },
+    {
+      "word": "suddenly",
+      "start": 375.16,
+      "end": 375.52
+    },
+    {
+      "word": "feels",
+      "start": 375.52,
+      "end": 375.84
+    },
+    {
+      "word": "full",
+      "start": 375.84,
+      "end": 376.12
+    },
+    {
+      "word": "again.",
+      "start": 376.12,
+      "end": 376.38
+    },
+    {
+      "word": "You",
+      "start": 376.86,
+      "end": 376.94
+    },
+    {
+      "word": "had",
+      "start": 376.94,
+      "end": 377.08
+    },
+    {
+      "word": "three",
+      "start": 377.08,
+      "end": 377.34
+    },
+    {
+      "word": "chances",
+      "start": 377.34,
+      "end": 377.72
+    },
+    {
+      "word": "to",
+      "start": 377.72,
+      "end": 377.92
+    },
+    {
+      "word": "change",
+      "start": 377.92,
+      "end": 378.14
+    },
+    {
+      "word": "yesterday.",
+      "start": 378.14,
+      "end": 378.58
+    },
+    {
+      "word": "The",
+      "start": 379.2,
+      "end": 379.32
+    },
+    {
+      "word": "last",
+      "start": 379.32,
+      "end": 379.58
+    },
+    {
+      "word": "one",
+      "start": 379.58,
+      "end": 379.8
+    },
+    {
+      "word": "brings",
+      "start": 379.8,
+      "end": 380.06
+    },
+    {
+      "word": "your",
+      "start": 380.06,
+      "end": 380.2
+    },
+    {
+      "word": "brother",
+      "start": 380.2,
+      "end": 380.42
+    },
+    {
+      "word": "back.",
+      "start": 380.42,
+      "end": 380.74
+    },
+    {
+      "word": "If",
+      "start": 381.38,
+      "end": 381.5
+    },
+    {
+      "word": "you",
+      "start": 381.5,
+      "end": 381.6
+    },
+    {
+      "word": "could",
+      "start": 381.6,
+      "end": 381.72
+    },
+    {
+      "word": "send",
+      "start": 381.72,
+      "end": 381.92
+    },
+    {
+      "word": "one",
+      "start": 381.92,
+      "end": 382.18
+    },
+    {
+      "word": "message",
+      "start": 382.18,
+      "end": 382.56
+    },
+    {
+      "word": "to",
+      "start": 382.56,
+      "end": 382.74
+    },
+    {
+      "word": "yesterday,",
+      "start": 382.74,
+      "end": 383.12
+    },
+    {
+      "word": "what",
+      "start": 383.7,
+      "end": 383.92
+    },
+    {
+      "word": "would",
+      "start": 383.92,
+      "end": 384.06
+    },
+    {
+      "word": "you",
+      "start": 384.06,
+      "end": 384.18
+    },
+    {
+      "word": "sacrifice",
+      "start": 384.18,
+      "end": 384.5
+    },
+    {
+      "word": "to",
+      "start": 384.5,
+      "end": 384.86
+    },
+    {
+      "word": "make",
+      "start": 384.86,
+      "end": 385.02
+    },
+    {
+      "word": "it",
+      "start": 385.02,
+      "end": 385.12
+    },
+    {
+      "word": "count?",
+      "start": 385.12,
+      "end": 385.34
+    }
+  ],
+  "segments": [
+    {
+      "text": "By midnight, you need $1 ,200.",
+      "start": 0.0,
+      "end": 1.78,
+      "word_start": 0,
+      "word_end": 6
+    },
+    {
+      "text": "Your phone offers three messages to yesterday.",
+      "start": 2.68,
+      "end": 5.0,
+      "word_start": 6,
+      "word_end": 13
+    },
+    {
+      "text": "You press SEND.",
+      "start": 5.7,
+      "end": 6.4,
+      "word_start": 13,
+      "word_end": 16
+    },
+    {
+      "text": "The clock flickers.",
+      "start": 7.26,
+      "end": 8.12,
+      "word_start": 16,
+      "word_end": 19
+    },
+    {
+      "text": "$12 ,000 lands in your account.",
+      "start": 8.74,
+      "end": 10.94,
+      "word_start": 19,
+      "word_end": 25
+    },
+    {
+      "text": "But your phone displays a yellow warning.",
+      "start": 11.64,
+      "end": 13.5,
+      "word_start": 25,
+      "word_end": 32
+    },
+    {
+      "text": "There are only two messages left.",
+      "start": 14.06,
+      "end": 15.52,
+      "word_start": 32,
+      "word_end": 38
+    },
+    {
+      "text": "10 minutes earlier, your life looks different.",
+      "start": 16.22,
+      "end": 18.3,
+      "word_start": 38,
+      "word_end": 45
+    },
+    {
+      "text": "A rent notice sits beside two cold cups.",
+      "start": 18.94,
+      "end": 21.24,
+      "word_start": 45,
+      "word_end": 53
+    },
+    {
+      "text": "Your bank account contains $40.",
+      "start": 21.78,
+      "end": 23.38,
+      "word_start": 53,
+      "word_end": 58
+    },
+    {
+      "text": "You rub the red payment deadline with your thumb.",
+      "start": 24.22,
+      "end": 26.5,
+      "word_start": 58,
+      "word_end": 67
+    },
+    {
+      "text": "Your brother Noah stands beside the kitchen table.",
+      "start": 27.06,
+      "end": 29.26,
+      "word_start": 67,
+      "word_end": 75
+    },
+    {
+      "text": "He polishes his work shoes.",
+      "start": 29.26,
+      "end": 31.2,
+      "word_start": 75,
+      "word_end": 80
+    },
+    {
+      "text": "Yesterday was his first engineering apprenticeship interview.",
+      "start": 31.6,
+      "end": 34.26,
+      "word_start": 80,
+      "word_end": 87
+    },
+    {
+      "text": "You have been looking after him since Dad died.",
+      "start": 34.84,
+      "end": 36.74,
+      "word_start": 87,
+      "word_end": 96
+    },
+    {
+      "text": "A photograph of both of you sits above the kettle.",
+      "start": 37.28,
+      "end": 39.36,
+      "word_start": 96,
+      "word_end": 106
+    },
+    {
+      "text": "\"We'll figure something out,\"",
+      "start": 40.1,
+      "end": 41.24,
+      "word_start": 106,
+      "word_end": 110
+    },
+    {
+      "text": "you tell him. He leaves for work.",
+      "start": 42.12,
+      "end": 43.46,
+      "word_start": 110,
+      "word_end": 117
+    },
+    {
+      "text": "You reach for your phone.",
+      "start": 44.1,
+      "end": 45.06,
+      "word_start": 117,
+      "word_end": 122
+    },
+    {
+      "text": "An app appears without you installing it.",
+      "start": 45.84,
+      "end": 47.78,
+      "word_start": 122,
+      "word_end": 129
+    },
+    {
+      "text": "Three messages.",
+      "start": 48.38,
+      "end": 48.96,
+      "word_start": 129,
+      "word_end": 131
+    },
+    {
+      "text": "Each arrives on your own phone yesterday morning.",
+      "start": 49.64,
+      "end": 51.84,
+      "word_start": 131,
+      "word_end": 139
+    },
+    {
+      "text": "Exactly ten words in each.",
+      "start": 52.44,
+      "end": 54.0,
+      "word_start": 139,
+      "word_end": 144
+    },
+    {
+      "text": "You remember the original yesterday, even after it changes.",
+      "start": 54.5,
+      "end": 56.96,
+      "word_start": 144,
+      "word_end": 153
+    },
+    {
+      "text": "All three messages remain in the recipient's inbox.",
+      "start": 56.96,
+      "end": 59.86,
+      "word_start": 153,
+      "word_end": 161
+    },
+    {
+      "text": "Once the counter reaches zero, you cannot change anything again.",
+      "start": 60.38,
+      "end": 63.62,
+      "word_start": 161,
+      "word_end": 171
+    },
+    {
+      "text": "Then you scroll past a local news story.",
+      "start": 64.28,
+      "end": 66.28,
+      "word_start": 171,
+      "word_end": 179
+    },
+    {
+      "text": "A red suitcase was sold at the library auction yesterday.",
+      "start": 67.02,
+      "end": 69.7,
+      "word_start": 179,
+      "word_end": 189
+    },
+    {
+      "text": "Inside it was a rare stamp collection.",
+      "start": 70.4,
+      "end": 72.28,
+      "word_start": 189,
+      "word_end": 196
+    },
+    {
+      "text": "A dealer paid $12 ,000 for it.",
+      "start": 72.86,
+      "end": 75.1,
+      "word_start": 196,
+      "word_end": 203
+    },
+    {
+      "text": "You look at the auction time.",
+      "start": 75.46,
+      "end": 76.62,
+      "word_start": 203,
+      "word_end": 209
+    },
+    {
+      "text": "You type your first instruction. \"Buy red suitcase at library auction before noon.",
+      "start": 77.14,
+      "end": 81.34,
+      "word_start": 209,
+      "word_end": 222
+    },
+    {
+      "text": "Keep receipt.\"",
+      "start": 81.86,
+      "end": 82.44,
+      "word_start": 222,
+      "word_end": 224
+    },
+    {
+      "text": "Ten words.",
+      "start": 83.22,
+      "end": 83.78,
+      "word_start": 224,
+      "word_end": 226
+    },
+    {
+      "text": "You press the arrow.",
+      "start": 84.5,
+      "end": 85.26,
+      "word_start": 226,
+      "word_end": 230
+    },
+    {
+      "text": "Your $40 becomes $12 ,000.",
+      "start": 85.26,
+      "end": 88.0,
+      "word_start": 230,
+      "word_end": 235
+    },
+    {
+      "text": "Two messages left.",
+      "start": 88.54,
+      "end": 89.5,
+      "word_start": 235,
+      "word_end": 238
+    },
+    {
+      "text": "And you now have two versions of yesterday in your head.",
+      "start": 89.76,
+      "end": 92.48,
+      "word_start": 238,
+      "word_end": 249
+    },
+    {
+      "text": "In the new one, the red suitcase is yours.",
+      "start": 93.32,
+      "end": 95.86,
+      "word_start": 249,
+      "word_end": 258
+    },
+    {
+      "text": "You have enough money for 10 months of rent.",
+      "start": 96.52,
+      "end": 98.4,
+      "word_start": 258,
+      "word_end": 267
+    },
+    {
+      "text": "Then the dealer's receipt catches your eye.",
+      "start": 99.08,
+      "end": 101.26,
+      "word_start": 267,
+      "word_end": 274
+    },
+    {
+      "text": "One line says you could have earned 6 ,000 more.",
+      "start": 101.84,
+      "end": 104.56,
+      "word_start": 274,
+      "word_end": 284
+    },
+    {
+      "text": "The collector had offered $18 ,000 before 11.",
+      "start": 105.18,
+      "end": 108.18,
+      "word_start": 284,
+      "word_end": 292
+    },
+    {
+      "text": "You had arrived after the deadline.",
+      "start": 108.58,
+      "end": 110.32,
+      "word_start": 292,
+      "word_end": 298
+    },
+    {
+      "text": "You remember walking Noah to his interview first.",
+      "start": 111.1,
+      "end": 113.26,
+      "word_start": 298,
+      "word_end": 306
+    },
+    {
+      "text": "first. By the time you reach the library, it is almost noon.",
+      "start": 113.26,
+      "end": 116.32,
+      "word_start": 306,
+      "word_end": 318
+    },
+    {
+      "text": "You buy the suitcase using your last $40.",
+      "start": 116.74,
+      "end": 118.62,
+      "word_start": 318,
+      "word_end": 326
+    },
+    {
+      "text": "The collector pays you $12 ,000 anyway.",
+      "start": 119.36,
+      "end": 121.62,
+      "word_start": 326,
+      "word_end": 333
+    },
+    {
+      "text": "You could leave the timeline alone.",
+      "start": 122.28,
+      "end": 123.7,
+      "word_start": 333,
+      "word_end": 339
+    },
+    {
+      "text": "You could cover rent for 10 months.",
+      "start": 124.24,
+      "end": 125.84,
+      "word_start": 339,
+      "word_end": 346
+    },
+    {
+      "text": "But you keep staring at that extra $6 ,000.",
+      "start": 126.38,
+      "end": 128.66,
+      "word_start": 346,
+      "word_end": 355
+    },
+    {
+      "text": "You could send NOAA with your remaining $40.",
+      "start": 129.0,
+      "end": 131.0,
+      "word_start": 355,
+      "word_end": 363
+    },
+    {
+      "text": "That would leave you free to meet the collector downtown.",
+      "start": 131.76,
+      "end": 134.02,
+      "word_start": 363,
+      "word_end": 373
+    },
+    {
+      "text": "\"Send NOAA for suitcase.",
+      "start": 134.74,
+      "end": 135.92,
+      "word_start": 373,
+      "word_end": 377
+    },
+    {
+      "text": "Meet collector downtown before 11 today.\"",
+      "start": 136.46,
+      "end": 138.48,
+      "word_start": 377,
+      "word_end": 383
+    },
+    {
+      "text": "You send your second text.",
+      "start": 139.1,
+      "end": 140.3,
+      "word_start": 383,
+      "word_end": 388
+    },
+    {
+      "text": "The kitchen lights flicker.",
+      "start": 140.88,
+      "end": 142.12,
+      "word_start": 388,
+      "word_end": 392
+    },
+    {
+      "text": "Your bank account jumps to $18 ,000.",
+      "start": 142.12,
+      "end": 144.42,
+      "word_start": 392,
+      "word_end": 399
+    },
+    {
+      "text": "One message remaining.",
+      "start": 145.14,
+      "end": 146.06,
+      "word_start": 399,
+      "word_end": 402
+    },
+    {
+      "text": "You laugh so loudly you spill your drink.",
+      "start": 146.72,
+      "end": 148.56,
+      "word_start": 402,
+      "word_end": 410
+    },
+    {
+      "text": "You wipe the table with your sleeve.",
+      "start": 149.14,
+      "end": 150.6,
+      "word_start": 410,
+      "word_end": 417
+    },
+    {
+      "text": "You call Noah to tell him the news.",
+      "start": 151.14,
+      "end": 152.78,
+      "word_start": 417,
+      "word_end": 425
+    },
+    {
+      "text": "His phone goes straight to voicemail.",
+      "start": 153.3,
+      "end": 154.92,
+      "word_start": 425,
+      "word_end": 431
+    },
+    {
+      "text": "You try again.",
+      "start": 155.08,
+      "end": 155.66,
+      "word_start": 431,
+      "word_end": 434
+    },
+    {
+      "text": "His chair is empty.",
+      "start": 156.08,
+      "end": 156.88,
+      "word_start": 434,
+      "word_end": 438
+    },
+    {
+      "text": "His shoes are gone.",
+      "start": 157.24,
+      "end": 158.0,
+      "word_start": 438,
+      "word_end": 442
+    },
+    {
+      "text": "A message arrives from an unfamiliar number.",
+      "start": 158.66,
+      "end": 160.86,
+      "word_start": 442,
+      "word_end": 449
+    },
+    {
+      "text": "A picture shows a hospital wristband.",
+      "start": 161.22,
+      "end": 163.1,
+      "word_start": 449,
+      "word_end": 455
+    },
+    {
+      "text": "You find your brother in a hospital bed.",
+      "start": 163.46,
+      "end": 165.16,
+      "word_start": 455,
+      "word_end": 463
+    },
+    {
+      "text": "A bandage wraps around his arm.",
+      "start": 165.7,
+      "end": 167.24,
+      "word_start": 463,
+      "word_end": 469
+    },
+    {
+      "text": "His interview suit hangs from a chair.",
+      "start": 167.54,
+      "end": 169.3,
+      "word_start": 469,
+      "word_end": 476
+    },
+    {
+      "text": "\"What happened?\" you ask.",
+      "start": 169.76,
+      "end": 170.94,
+      "word_start": 476,
+      "word_end": 480
+    },
+    {
+      "text": "Noah looks at you.",
+      "start": 170.94,
+      "end": 172.14,
+      "word_start": 480,
+      "word_end": 484
+    },
+    {
+      "text": "\"I was getting your suitcase.\"",
+      "start": 172.54,
+      "end": 174.62,
+      "word_start": 484,
+      "word_end": 489
+    },
+    {
+      "text": "He had taken his bicycle in the rain.",
+      "start": 174.62,
+      "end": 176.42,
+      "word_start": 489,
+      "word_end": 497
+    },
+    {
+      "text": "He never reached his interview.",
+      "start": 176.8,
+      "end": 177.94,
+      "word_start": 497,
+      "word_end": 502
+    },
+    {
+      "text": "The collector had bought the suitcase from you downtown. Now",
+      "start": 178.56,
+      "end": 181.2,
+      "word_start": 502,
+      "word_end": 512
+    },
+    {
+      "text": "Noah has missed his only interview.",
+      "start": 181.76,
+      "end": 183.4,
+      "word_start": 512,
+      "word_end": 518
+    },
+    {
+      "text": "You offered a pay for everything.",
+      "start": 184.0,
+      "end": 185.36,
+      "word_start": 518,
+      "word_end": 524
+    },
+    {
+      "text": "\"I didn't need your money,\" he says.",
+      "start": 185.98,
+      "end": 187.74,
+      "word_start": 524,
+      "word_end": 531
+    },
+    {
+      "text": "\"I needed you to walk with me.\"",
+      "start": 188.2,
+      "end": 189.66,
+      "word_start": 531,
+      "word_end": 538
+    },
+    {
+      "text": "You have one message left.",
+      "start": 190.1,
+      "end": 191.22,
+      "word_start": 538,
+      "word_end": 543
+    },
+    {
+      "text": "You look at the three messages' history.",
+      "start": 191.84,
+      "end": 193.44,
+      "word_start": 543,
+      "word_end": 550
+    },
+    {
+      "text": "The first text spared Noah.",
+      "start": 194.14,
+      "end": 195.54,
+      "word_start": 550,
+      "word_end": 555
+    },
+    {
+      "text": "The second sent your brother cycling instead of walking.",
+      "start": 196.22,
+      "end": 198.74,
+      "word_start": 555,
+      "word_end": 564
+    },
+    {
+      "text": "You tell him you can fix it.",
+      "start": 199.14,
+      "end": 200.26,
+      "word_start": 564,
+      "word_end": 571
+    },
+    {
+      "text": "He thinks you mean paying his hospital bill.",
+      "start": 200.26,
+      "end": 202.8,
+      "word_start": 571,
+      "word_end": 579
+    },
+    {
+      "text": "\"Please don't make any more promises.\"",
+      "start": 203.32,
+      "end": 205.26,
+      "word_start": 579,
+      "word_end": 585
+    },
+    {
+      "text": "You step into the hospital corridor.",
+      "start": 206.4,
+      "end": 208.0,
+      "word_start": 585,
+      "word_end": 591
+    },
+    {
+      "text": "$18 ,000 remains on your screen.",
+      "start": 208.98,
+      "end": 211.1,
+      "word_start": 591,
+      "word_end": 597
+    },
+    {
+      "text": "For a second, you consider keeping it.",
+      "start": 211.48,
+      "end": 213.22,
+      "word_start": 597,
+      "word_end": 604
+    },
+    {
+      "text": "You could change just the delivery instructions.",
+      "start": 213.96,
+      "end": 215.74,
+      "word_start": 604,
+      "word_end": 611
+    },
+    {
+      "text": "You could warn him not to ride the bicycle.",
+      "start": 216.74,
+      "end": 218.62,
+      "word_start": 611,
+      "word_end": 620
+    },
+    {
+      "text": "You start typing.",
+      "start": 219.22,
+      "end": 220.04,
+      "word_start": 620,
+      "word_end": 623
+    },
+    {
+      "text": "But every version needs more than 10 words. And every version still involves the",
+      "start": 220.7,
+      "end": 224.92,
+      "word_start": 623,
+      "word_end": 637
+    },
+    {
+      "text": "suitcase.",
+      "start": 224.92,
+      "end": 225.18,
+      "word_start": 637,
+      "word_end": 638
+    },
+    {
+      "text": "Your phone rings.",
+      "start": 226.04,
+      "end": 226.82,
+      "word_start": 638,
+      "word_end": 641
+    },
+    {
+      "text": "It is the collector.",
+      "start": 227.64,
+      "end": 228.62,
+      "word_start": 641,
+      "word_end": 645
+    },
+    {
+      "text": "director. He wants another suitcase from the same auction. He thinks you know where",
+      "start": 228.62,
+      "end": 232.82,
+      "word_start": 645,
+      "word_end": 659
+    },
+    {
+      "text": "they",
+      "start": 232.82,
+      "end": 232.96,
+      "word_start": 659,
+      "word_end": 660
+    },
+    {
+      "text": "hide the valuable ones. You end the call. Your wallpaper shows Noah holding his",
+      "start": 232.96,
+      "end": 238.02,
+      "word_start": 660,
+      "word_end": 674
+    },
+    {
+      "text": "first",
+      "start": 238.02,
+      "end": 238.32,
+      "word_start": 674,
+      "word_end": 675
+    },
+    {
+      "text": "model bridge. He built it with cardboard when he was 14. Dad's hand is visible at",
+      "start": 238.32,
+      "end": 244.18,
+      "word_start": 675,
+      "word_end": 691
+    },
+    {
+      "text": "the",
+      "start": 244.18,
+      "end": 244.3,
+      "word_start": 691,
+      "word_end": 692
+    },
+    {
+      "text": "edge of the picture. You remember what yesterday was meant to be. Noah walking",
+      "start": 244.3,
+      "end": 248.98,
+      "word_start": 692,
+      "word_end": 706
+    },
+    {
+      "text": "beside you.",
+      "start": 248.98,
+      "end": 249.7,
+      "word_start": 706,
+      "word_end": 708
+    },
+    {
+      "text": "The interview door opening. His smile as he comes back outside. You had been broke.",
+      "start": 250.44,
+      "end": 255.96,
+      "word_start": 708,
+      "word_end": 723
+    },
+    {
+      "text": "But you had not been alone.",
+      "start": 255.96,
+      "end": 258.02,
+      "word_start": 723,
+      "word_end": 729
+    },
+    {
+      "text": "The last message will overwrite everything again.",
+      "start": 258.48,
+      "end": 260.76,
+      "word_start": 729,
+      "word_end": 736
+    },
+    {
+      "text": "You cannot send new instructions after that.",
+      "start": 261.38,
+      "end": 263.56,
+      "word_start": 736,
+      "word_end": 743
+    },
+    {
+      "text": "The old two remain in yesterday's inbox.",
+      "start": 264.12,
+      "end": 265.78,
+      "word_start": 743,
+      "word_end": 750
+    },
+    {
+      "text": "You have to make the last one unmistakable.",
+      "start": 266.44,
+      "end": 268.42,
+      "word_start": 750,
+      "word_end": 758
+    },
+    {
+      "text": "\"Skip auction.",
+      "start": 269.14,
+      "end": 269.82,
+      "word_start": 758,
+      "word_end": 760
+    },
+    {
+      "text": "Ignore both texts.",
+      "start": 270.32,
+      "end": 271.22,
+      "word_start": 760,
+      "word_end": 763
+    },
+    {
+      "text": "Walk Noah to his interview.\"",
+      "start": 271.86,
+      "end": 273.0,
+      "word_start": 763,
+      "word_end": 768
+    },
+    {
+      "text": "Ten words.",
+      "start": 273.64,
+      "end": 274.18,
+      "word_start": 768,
+      "word_end": 770
+    },
+    {
+      "text": "You press SEND.",
+      "start": 274.74,
+      "end": 275.46,
+      "word_start": 770,
+      "word_end": 773
+    },
+    {
+      "text": "The fluorescent corridor disappears.",
+      "start": 276.26,
+      "end": 277.66,
+      "word_start": 773,
+      "word_end": 777
+    },
+    {
+      "text": "$40 returns to your bank account.",
+      "start": 278.44,
+      "end": 280.34,
+      "word_start": 777,
+      "word_end": 783
+    },
+    {
+      "text": "Zero texts left.",
+      "start": 280.82,
+      "end": 281.82,
+      "word_start": 783,
+      "word_end": 786
+    },
+    {
+      "text": "And Noah's still not in the kitchen.",
+      "start": 282.4,
+      "end": 283.8,
+      "word_start": 786,
+      "word_end": 793
+    },
+    {
+      "text": "You call his number immediately.",
+      "start": 283.8,
+      "end": 285.56,
+      "word_start": 793,
+      "word_end": 798
+    },
+    {
+      "text": "It rings once. Twice.",
+      "start": 286.36,
+      "end": 287.94,
+      "word_start": 798,
+      "word_end": 802
+    },
+    {
+      "text": "Then Noah answers.",
+      "start": 288.84,
+      "end": 289.64,
+      "word_start": 802,
+      "word_end": 805
+    },
+    {
+      "text": "\"Hey, I'm coming home.\"",
+      "start": 290.32,
+      "end": 291.84,
+      "word_start": 805,
+      "word_end": 809
+    },
+    {
+      "text": "You grip the table to stop your hands shaking.",
+      "start": 292.16,
+      "end": 294.32,
+      "word_start": 809,
+      "word_end": 818
+    },
+    {
+      "text": "Yesterday returns to your memory.",
+      "start": 294.9,
+      "end": 296.44,
+      "word_start": 818,
+      "word_end": 823
+    },
+    {
+      "text": "You see your own phone receive all three messages.",
+      "start": 297.08,
+      "end": 299.46,
+      "word_start": 823,
+      "word_end": 832
+    },
+    {
+      "text": "The first tells you to buy the suitcase.",
+      "start": 300.04,
+      "end": 301.64,
+      "word_start": 832,
+      "word_end": 840
+    },
+    {
+      "text": "The second tells you to send Noah.",
+      "start": 302.28,
+      "end": 303.88,
+      "word_start": 840,
+      "word_end": 847
+    },
+    {
+      "text": "The third tells you to ignore both.",
+      "start": 304.3,
+      "end": 306.04,
+      "word_start": 847,
+      "word_end": 854
+    },
+    {
+      "text": "You put your phone into your pocket.",
+      "start": 306.7,
+      "end": 308.14,
+      "word_start": 854,
+      "word_end": 861
+    },
+    {
+      "text": "And take your brother's elbow.",
+      "start": 308.14,
+      "end": 309.56,
+      "word_start": 861,
+      "word_end": 866
+    },
+    {
+      "text": "It is raining again.",
+      "start": 310.04,
+      "end": 311.08,
+      "word_start": 866,
+      "word_end": 870
+    },
+    {
+      "text": "This time, you share an umbrella. You wait outside his interview for an hour.",
+      "start": 311.08,
+      "end": 315.92,
+      "word_start": 870,
+      "word_end": 884
+    },
+    {
+      "text": "He emerges with an envelope. An apprenticeship offer. You slap him gently on the",
+      "start": 316.58,
+      "end": 321.2,
+      "word_start": 884,
+      "word_end": 898
+    },
+    {
+      "text": "shoulder.",
+      "start": 321.2,
+      "end": 321.48,
+      "word_start": 898,
+      "word_end": 899
+    },
+    {
+      "text": "Back in the present, the clock reads 11 .59. Your rent is still unpaid.",
+      "start": 322.36,
+      "end": 327.62,
+      "word_start": 899,
+      "word_end": 913
+    },
+    {
+      "text": "The money is gone. You open the app one last time.",
+      "start": 328.5,
+      "end": 331.9,
+      "word_start": 913,
+      "word_end": 924
+    },
+    {
+      "text": "Three texts sent. Zero remaining. The app closes.",
+      "start": 332.78,
+      "end": 337.04,
+      "word_start": 924,
+      "word_end": 932
+    },
+    {
+      "text": "Then someone knocks. Noah steps inside carrying two bags of groceries. You tell him",
+      "start": 337.70000000000005,
+      "end": 344.18,
+      "word_start": 932,
+      "word_end": 946
+    },
+    {
+      "text": "about the rent.",
+      "start": 344.18,
+      "end": 344.76,
+      "word_start": 946,
+      "word_end": 949
+    },
+    {
+      "text": "He takes out his apprenticeship letter. \"I start next Monday,\" he tells you. \"I'll",
+      "start": 345.62,
+      "end": 350.46,
+      "word_start": 949,
+      "word_end": 963
+    },
+    {
+      "text": "help.\" You call",
+      "start": 350.46,
+      "end": 351.94,
+      "word_start": 963,
+      "word_end": 966
+    },
+    {
+      "text": "the landlord. You are honest. You have $40, not $1 ,200. You ask for a week and",
+      "start": 351.94,
+      "end": 358.62,
+      "word_start": 966,
+      "word_end": 983
+    },
+    {
+      "text": "offer to pay in",
+      "start": 358.62,
+      "end": 359.42,
+      "word_start": 983,
+      "word_end": 987
+    },
+    {
+      "text": "parts. You wait with your brother beside you. The landlord agrees to discuss a plan",
+      "start": 359.42,
+      "end": 364.0,
+      "word_start": 987,
+      "word_end": 1002
+    },
+    {
+      "text": "tomorrow.",
+      "start": 364.0,
+      "end": 364.4,
+      "word_start": 1002,
+      "word_end": 1003
+    },
+    {
+      "text": "It is not a fortune. It is a chance at another morning together.",
+      "start": 364.4,
+      "end": 368.0,
+      "word_start": 1003,
+      "word_end": 1016
+    },
+    {
+      "text": "You set the phone under Dad's photograph. Noah pulls up a chair. He pours two fresh",
+      "start": 368.8,
+      "end": 373.54,
+      "word_start": 1016,
+      "word_end": 1032
+    },
+    {
+      "text": "cups of tea. The kitchen suddenly feels full again. You had three chances to change",
+      "start": 373.54,
+      "end": 378.14,
+      "word_start": 1032,
+      "word_end": 1047
+    },
+    {
+      "text": "yesterday.",
+      "start": 378.14,
+      "end": 378.58,
+      "word_start": 1047,
+      "word_end": 1048
+    },
+    {
+      "text": "The last one brings your brother back.",
+      "start": 379.2,
+      "end": 380.74,
+      "word_start": 1048,
+      "word_end": 1055
+    },
+    {
+      "text": "If you could send one message to yesterday, what would you sacrifice to make it",
+      "start": 381.38,
+      "end": 385.12,
+      "word_start": 1055,
+      "word_end": 1070
+    },
+    {
+      "text": "count?",
+      "start": 385.12,
+      "end": 385.34,
+      "word_start": 1070,
+      "word_end": 1071
+    }
+  ],
+  "mismatches": [
+    {
+      "asr_range": [
+        4,
+        6
+      ],
+      "script_range": [
+        4,
+        7
+      ],
+      "asr": [
+        "$1",
+        ",200."
+      ],
+      "script": [
+        "twelve",
+        "hundred",
+        "dollars."
+      ]
+    },
+    {
+      "asr_range": [
+        19,
+        21
+      ],
+      "script_range": [
+        20,
+        23
+      ],
+      "asr": [
+        "$12",
+        ",000"
+      ],
+      "script": [
+        "Twelve",
+        "thousand",
+        "dollars"
+      ]
+    },
+    {
+      "asr_range": [
+        38,
+        39
+      ],
+      "script_range": [
+        40,
+        41
+      ],
+      "asr": [
+        "10"
+      ],
+      "script": [
+        "Ten"
+      ]
+    },
+    {
+      "asr_range": [
+        57,
+        58
+      ],
+      "script_range": [
+        59,
+        61
+      ],
+      "asr": [
+        "$40."
+      ],
+      "script": [
+        "forty",
+        "dollars."
+      ]
+    },
+    {
+      "asr_range": [
+        199,
+        201
+      ],
+      "script_range": [
+        202,
+        205
+      ],
+      "asr": [
+        "$12",
+        ",000"
+      ],
+      "script": [
+        "twelve",
+        "thousand",
+        "dollars"
+      ]
+    },
+    {
+      "asr_range": [
+        231,
+        232
+      ],
+      "script_range": [
+        235,
+        237
+      ],
+      "asr": [
+        "$40"
+      ],
+      "script": [
+        "forty",
+        "dollars"
+      ]
+    },
+    {
+      "asr_range": [
+        233,
+        235
+      ],
+      "script_range": [
+        238,
+        240
+      ],
+      "asr": [
+        "$12",
+        ",000."
+      ],
+      "script": [
+        "twelve",
+        "thousand."
+      ]
+    },
+    {
+      "asr_range": [
+        263,
+        264
+      ],
+      "script_range": [
+        268,
+        269
+      ],
+      "asr": [
+        "10"
+      ],
+      "script": [
+        "ten"
+      ]
+    },
+    {
+      "asr_range": [
+        281,
+        283
+      ],
+      "script_range": [
+        286,
+        288
+      ],
+      "asr": [
+        "6",
+        ",000"
+      ],
+      "script": [
+        "six",
+        "thousand"
+      ]
+    },
+    {
+      "asr_range": [
+        288,
+        290
+      ],
+      "script_range": [
+        293,
+        296
+      ],
+      "asr": [
+        "$18",
+        ",000"
+      ],
+      "script": [
+        "eighteen",
+        "thousand",
+        "dollars"
+      ]
+    },
+    {
+      "asr_range": [
+        291,
+        292
+      ],
+      "script_range": [
+        297,
+        298
+      ],
+      "asr": [
+        "11."
+      ],
+      "script": [
+        "eleven."
+      ]
+    },
+    {
+      "asr_range": [
+        305,
+        306
+      ],
+      "script_range": [
+        311,
+        311
+      ],
+      "asr": [
+        "first."
+      ],
+      "script": []
+    },
+    {
+      "asr_range": [
+        325,
+        326
+      ],
+      "script_range": [
+        330,
+        332
+      ],
+      "asr": [
+        "$40."
+      ],
+      "script": [
+        "forty",
+        "dollars."
+      ]
+    },
+    {
+      "asr_range": [
+        330,
+        332
+      ],
+      "script_range": [
+        336,
+        338
+      ],
+      "asr": [
+        "$12",
+        ",000"
+      ],
+      "script": [
+        "twelve",
+        "thousand"
+      ]
+    },
+    {
+      "asr_range": [
+        344,
+        345
+      ],
+      "script_range": [
+        350,
+        351
+      ],
+      "asr": [
+        "10"
+      ],
+      "script": [
+        "ten"
+      ]
+    },
+    {
+      "asr_range": [
+        353,
+        355
+      ],
+      "script_range": [
+        359,
+        361
+      ],
+      "asr": [
+        "$6",
+        ",000."
+      ],
+      "script": [
+        "six",
+        "thousand."
+      ]
+    },
+    {
+      "asr_range": [
+        358,
+        359
+      ],
+      "script_range": [
+        364,
+        365
+      ],
+      "asr": [
+        "NOAA"
+      ],
+      "script": [
+        "Noah"
+      ]
+    },
+    {
+      "asr_range": [
+        362,
+        363
+      ],
+      "script_range": [
+        368,
+        370
+      ],
+      "asr": [
+        "$40."
+      ],
+      "script": [
+        "forty",
+        "dollars."
+      ]
+    },
+    {
+      "asr_range": [
+        374,
+        375
+      ],
+      "script_range": [
+        381,
+        382
+      ],
+      "asr": [
+        "NOAA"
+      ],
+      "script": [
+        "Noah"
+      ]
+    },
+    {
+      "asr_range": [
+        381,
+        382
+      ],
+      "script_range": [
+        388,
+        389
+      ],
+      "asr": [
+        "11"
+      ],
+      "script": [
+        "eleven"
+      ]
+    },
+    {
+      "asr_range": [
+        397,
+        399
+      ],
+      "script_range": [
+        404,
+        407
+      ],
+      "asr": [
+        "$18",
+        ",000."
+      ],
+      "script": [
+        "eighteen",
+        "thousand",
+        "dollars."
+      ]
+    },
+    {
+      "asr_range": [
+        519,
+        521
+      ],
+      "script_range": [
+        527,
+        529
+      ],
+      "asr": [
+        "offered",
+        "a"
+      ],
+      "script": [
+        "offer",
+        "to"
+      ]
+    },
+    {
+      "asr_range": [
+        591,
+        593
+      ],
+      "script_range": [
+        599,
+        602
+      ],
+      "asr": [
+        "$18",
+        ",000"
+      ],
+      "script": [
+        "Eighteen",
+        "thousand",
+        "dollars"
+      ]
+    },
+    {
+      "asr_range": [
+        629,
+        630
+      ],
+      "script_range": [
+        638,
+        639
+      ],
+      "asr": [
+        "10"
+      ],
+      "script": [
+        "ten"
+      ]
+    },
+    {
+      "asr_range": [
+        645,
+        646
+      ],
+      "script_range": [
+        654,
+        654
+      ],
+      "asr": [
+        "director."
+      ],
+      "script": []
+    },
+    {
+      "asr_range": [
+        685,
+        686
+      ],
+      "script_range": [
+        693,
+        694
+      ],
+      "asr": [
+        "14."
+      ],
+      "script": [
+        "fourteen."
+      ]
+    },
+    {
+      "asr_range": [
+        777,
+        778
+      ],
+      "script_range": [
+        785,
+        787
+      ],
+      "asr": [
+        "$40"
+      ],
+      "script": [
+        "Forty",
+        "dollars"
+      ]
+    },
+    {
+      "asr_range": [
+        787,
+        788
+      ],
+      "script_range": [
+        796,
+        798
+      ],
+      "asr": [
+        "Noah's"
+      ],
+      "script": [
+        "Noah",
+        "is"
+      ]
+    },
+    {
+      "asr_range": [
+        906,
+        908
+      ],
+      "script_range": [
+        916,
+        918
+      ],
+      "asr": [
+        "11",
+        ".59."
+      ],
+      "script": [
+        "eleven",
+        "fifty-nine."
+      ]
+    },
+    {
+      "asr_range": [
+        973,
+        974
+      ],
+      "script_range": [
+        983,
+        985
+      ],
+      "asr": [
+        "$40,"
+      ],
+      "script": [
+        "forty",
+        "dollars,"
+      ]
+    },
+    {
+      "asr_range": [
+        975,
+        977
+      ],
+      "script_range": [
+        986,
+        988
+      ],
+      "asr": [
+        "$1",
+        ",200."
+      ],
+      "script": [
+        "twelve",
+        "hundred."
+      ]
+    }
+  ],
+  "word_timing_issues": []
+}

@@ -1,0 +1,1947 @@
+{
+  "schema_version": 1,
+  "audio_sha256": "3efbbe379a0f8e7435ad98bcff177410e84d5e832382750e018798ccfe1d3cd4",
+  "script_sha256": "10cdb838def0ccc66c698ca67faf674049231f21f144d3a9185fa4643348defa",
+  "language": "tl",
+  "duration_seconds": 76.56389583333333,
+  "words": [
+    {
+      "word": "Akalam",
+      "start": 0.0,
+      "end": 0.36
+    },
+    {
+      "word": "mo",
+      "start": 0.36,
+      "end": 0.52
+    },
+    {
+      "word": "ba",
+      "start": 0.52,
+      "end": 0.64
+    },
+    {
+      "word": "nilalagay",
+      "start": 0.64,
+      "end": 1.14
+    },
+    {
+      "word": "lang",
+      "start": 1.14,
+      "end": 1.28
+    },
+    {
+      "word": "ang",
+      "start": 1.28,
+      "end": 1.42
+    },
+    {
+      "word": "maliliit",
+      "start": 1.42,
+      "end": 1.86
+    },
+    {
+      "word": "na",
+      "start": 1.86,
+      "end": 1.98
+    },
+    {
+      "word": "chokolate,",
+      "start": 1.98,
+      "end": 2.5
+    },
+    {
+      "word": "candy,",
+      "start": 2.82,
+      "end": 3.2
+    },
+    {
+      "word": "at",
+      "start": 3.42,
+      "end": 3.54
+    },
+    {
+      "word": "bateria",
+      "start": 3.54,
+      "end": 4.02
+    },
+    {
+      "word": "sa",
+      "start": 4.02,
+      "end": 4.2
+    },
+    {
+      "word": "tabi",
+      "start": 4.2,
+      "end": 4.42
+    },
+    {
+      "word": "ng",
+      "start": 4.42,
+      "end": 4.52
+    },
+    {
+      "word": "kasher",
+      "start": 4.52,
+      "end": 4.94
+    },
+    {
+      "word": "para",
+      "start": 4.94,
+      "end": 5.28
+    },
+    {
+      "word": "maalala",
+      "start": 5.28,
+      "end": 5.72
+    },
+    {
+      "word": "mo",
+      "start": 5.72,
+      "end": 5.94
+    },
+    {
+      "word": "ang",
+      "start": 5.94,
+      "end": 6.08
+    },
+    {
+      "word": "mga",
+      "start": 6.08,
+      "end": 6.22
+    },
+    {
+      "word": "nakalimutan",
+      "start": 6.22,
+      "end": 6.76
+    },
+    {
+      "word": "mong",
+      "start": 6.76,
+      "end": 6.96
+    },
+    {
+      "word": "bilhin?",
+      "start": 6.96,
+      "end": 7.36
+    },
+    {
+      "word": "Kasi",
+      "start": 7.76,
+      "end": 7.98
+    },
+    {
+      "word": "kung",
+      "start": 7.98,
+      "end": 8.16
+    },
+    {
+      "word": "tutoong",
+      "start": 8.16,
+      "end": 8.54
+    },
+    {
+      "word": "paalala",
+      "start": 8.54,
+      "end": 9.0
+    },
+    {
+      "word": "lang",
+      "start": 9.0,
+      "end": 9.2
+    },
+    {
+      "word": "iyan,",
+      "start": 9.2,
+      "end": 9.5
+    },
+    {
+      "word": "sana",
+      "start": 9.78,
+      "end": 9.96
+    },
+    {
+      "word": "bigas",
+      "start": 9.96,
+      "end": 10.44
+    },
+    {
+      "word": "at",
+      "start": 10.44,
+      "end": 10.64
+    },
+    {
+      "word": "mantika",
+      "start": 10.64,
+      "end": 11.06
+    },
+    {
+      "word": "na",
+      "start": 11.06,
+      "end": 11.24
+    },
+    {
+      "word": "rin",
+      "start": 11.24,
+      "end": 11.38
+    },
+    {
+      "word": "ang",
+      "start": 11.38,
+      "end": 11.48
+    },
+    {
+      "word": "nakahilera",
+      "start": 11.48,
+      "end": 12.0
+    },
+    {
+      "word": "sa",
+      "start": 12.0,
+      "end": 12.14
+    },
+    {
+      "word": "harap",
+      "start": 12.14,
+      "end": 12.38
+    },
+    {
+      "word": "ng",
+      "start": 12.38,
+      "end": 12.5
+    },
+    {
+      "word": "bayaran.",
+      "start": 12.5,
+      "end": 12.94
+    },
+    {
+      "word": "Alami",
+      "start": 13.48,
+      "end": 13.78
+    },
+    {
+      "word": "natin",
+      "start": 13.78,
+      "end": 14.12
+    },
+    {
+      "word": "kung",
+      "start": 14.12,
+      "end": 14.24
+    },
+    {
+      "word": "bakit",
+      "start": 14.24,
+      "end": 14.54
+    },
+    {
+      "word": "nga",
+      "start": 14.54,
+      "end": 14.66
+    },
+    {
+      "word": "ba",
+      "start": 14.66,
+      "end": 14.8
+    },
+    {
+      "word": "puno",
+      "start": 14.8,
+      "end": 15.08
+    },
+    {
+      "word": "ng",
+      "start": 15.08,
+      "end": 15.18
+    },
+    {
+      "word": "maliliit",
+      "start": 15.18,
+      "end": 15.6
+    },
+    {
+      "word": "na",
+      "start": 15.6,
+      "end": 15.72
+    },
+    {
+      "word": "paninda",
+      "start": 15.72,
+      "end": 16.02
+    },
+    {
+      "word": "ang",
+      "start": 16.02,
+      "end": 16.18
+    },
+    {
+      "word": "tabi",
+      "start": 16.18,
+      "end": 16.4
+    },
+    {
+      "word": "ng",
+      "start": 16.4,
+      "end": 16.5
+    },
+    {
+      "word": "kasher.",
+      "start": 16.5,
+      "end": 16.92
+    },
+    {
+      "word": "Unahin",
+      "start": 17.34,
+      "end": 17.72
+    },
+    {
+      "word": "natin",
+      "start": 17.72,
+      "end": 17.98
+    },
+    {
+      "word": "ang",
+      "start": 17.98,
+      "end": 18.06
+    },
+    {
+      "word": "iniisip",
+      "start": 18.06,
+      "end": 18.5
+    },
+    {
+      "word": "ng",
+      "start": 18.5,
+      "end": 18.6
+    },
+    {
+      "word": "maraming",
+      "start": 18.6,
+      "end": 18.94
+    },
+    {
+      "word": "naminili.",
+      "start": 18.94,
+      "end": 19.46
+    },
+    {
+      "word": "Habang",
+      "start": 19.84,
+      "end": 20.12
+    },
+    {
+      "word": "nakapila",
+      "start": 20.12,
+      "end": 20.54
+    },
+    {
+      "word": "ka",
+      "start": 20.54,
+      "end": 20.72
+    },
+    {
+      "word": "at",
+      "start": 20.72,
+      "end": 20.86
+    },
+    {
+      "word": "hinihintay",
+      "start": 20.86,
+      "end": 21.34
+    },
+    {
+      "word": "maaskan",
+      "start": 21.34,
+      "end": 21.78
+    },
+    {
+      "word": "ng",
+      "start": 21.78,
+      "end": 21.86
+    },
+    {
+      "word": "kart",
+      "start": 21.86,
+      "end": 22.08
+    },
+    {
+      "word": "mo,",
+      "start": 22.08,
+      "end": 22.3
+    },
+    {
+      "word": "napapansin",
+      "start": 22.68,
+      "end": 23.22
+    },
+    {
+      "word": "mo",
+      "start": 23.22,
+      "end": 23.32
+    },
+    {
+      "word": "kung",
+      "start": 23.32,
+      "end": 23.42
+    },
+    {
+      "word": "puno",
+      "start": 23.42,
+      "end": 23.72
+    },
+    {
+      "word": "ng",
+      "start": 23.72,
+      "end": 23.8
+    },
+    {
+      "word": "maliliit",
+      "start": 23.8,
+      "end": 24.24
+    },
+    {
+      "word": "na",
+      "start": 24.24,
+      "end": 24.34
+    },
+    {
+      "word": "chokolate,",
+      "start": 24.34,
+      "end": 24.82
+    },
+    {
+      "word": "candy,",
+      "start": 24.98,
+      "end": 25.32
+    },
+    {
+      "word": "at",
+      "start": 25.32,
+      "end": 25.54
+    },
+    {
+      "word": "bateria",
+      "start": 25.54,
+      "end": 26.04
+    },
+    {
+      "word": "ang",
+      "start": 26.04,
+      "end": 26.16
+    },
+    {
+      "word": "makitid",
+      "start": 26.16,
+      "end": 26.52
+    },
+    {
+      "word": "na",
+      "start": 26.52,
+      "end": 26.66
+    },
+    {
+      "word": "rak",
+      "start": 26.66,
+      "end": 26.82
+    },
+    {
+      "word": "sa",
+      "start": 26.82,
+      "end": 26.94
+    },
+    {
+      "word": "gilid.",
+      "start": 26.94,
+      "end": 27.34
+    },
+    {
+      "word": "Ang",
+      "start": 27.68,
+      "end": 27.78
+    },
+    {
+      "word": "akala",
+      "start": 27.78,
+      "end": 28.14
+    },
+    {
+      "word": "tuloy",
+      "start": 28.14,
+      "end": 28.42
+    },
+    {
+      "word": "natin,",
+      "start": 28.42,
+      "end": 28.86
+    },
+    {
+      "word": "isa",
+      "start": 28.86,
+      "end": 29.12
+    },
+    {
+      "word": "lang",
+      "start": 29.12,
+      "end": 29.26
+    },
+    {
+      "word": "itong",
+      "start": 29.26,
+      "end": 29.5
+    },
+    {
+      "word": "simpleng",
+      "start": 29.5,
+      "end": 29.9
+    },
+    {
+      "word": "paalala",
+      "start": 29.9,
+      "end": 30.42
+    },
+    {
+      "word": "ng",
+      "start": 30.42,
+      "end": 30.54
+    },
+    {
+      "word": "supermarket",
+      "start": 30.54,
+      "end": 31.06
+    },
+    {
+      "word": "para",
+      "start": 31.06,
+      "end": 31.54
+    },
+    {
+      "word": "sa",
+      "start": 31.54,
+      "end": 31.68
+    },
+    {
+      "word": "maliliit",
+      "start": 31.68,
+      "end": 32.08
+    },
+    {
+      "word": "na",
+      "start": 32.08,
+      "end": 32.2
+    },
+    {
+      "word": "gamit",
+      "start": 32.2,
+      "end": 32.54
+    },
+    {
+      "word": "na",
+      "start": 32.54,
+      "end": 32.66
+    },
+    {
+      "word": "nakalimutan",
+      "start": 32.66,
+      "end": 33.22
+    },
+    {
+      "word": "mong",
+      "start": 33.22,
+      "end": 33.44
+    },
+    {
+      "word": "kunin",
+      "start": 33.44,
+      "end": 33.8
+    },
+    {
+      "word": "sa",
+      "start": 33.8,
+      "end": 33.96
+    },
+    {
+      "word": "loob.",
+      "start": 33.96,
+      "end": 34.32
+    },
+    {
+      "word": "Pero",
+      "start": 34.46,
+      "end": 34.66
+    },
+    {
+      "word": "ang",
+      "start": 34.66,
+      "end": 34.82
+    },
+    {
+      "word": "tutoog",
+      "start": 34.82,
+      "end": 35.28
+    },
+    {
+      "word": "gumagana",
+      "start": 35.28,
+      "end": 35.78
+    },
+    {
+      "word": "dyan",
+      "start": 35.78,
+      "end": 36.0
+    },
+    {
+      "word": "ang",
+      "start": 36.0,
+      "end": 36.16
+    },
+    {
+      "word": "dalawang",
+      "start": 36.16,
+      "end": 36.52
+    },
+    {
+      "word": "taktika",
+      "start": 36.52,
+      "end": 36.94
+    },
+    {
+      "word": "sa",
+      "start": 36.94,
+      "end": 37.08
+    },
+    {
+      "word": "psychology,",
+      "start": 37.08,
+      "end": 37.66
+    },
+    {
+      "word": "ang",
+      "start": 37.86,
+      "end": 38.0
+    },
+    {
+      "word": "decision",
+      "start": 38.0,
+      "end": 38.32
+    },
+    {
+      "word": "fatig",
+      "start": 38.32,
+      "end": 38.84
+    },
+    {
+      "word": "at",
+      "start": 38.84,
+      "end": 39.1
+    },
+    {
+      "word": "ang",
+      "start": 39.1,
+      "end": 39.26
+    },
+    {
+      "word": "impulse",
+      "start": 39.26,
+      "end": 39.58
+    },
+    {
+      "word": "zone.",
+      "start": 39.58,
+      "end": 39.96
+    },
+    {
+      "word": "Pagkatapos",
+      "start": 40.26,
+      "end": 40.74
+    },
+    {
+      "word": "mong",
+      "start": 40.74,
+      "end": 40.86
+    },
+    {
+      "word": "magkumparan",
+      "start": 40.86,
+      "end": 41.38
+    },
+    {
+      "word": "ng",
+      "start": 41.38,
+      "end": 41.56
+    },
+    {
+      "word": "presyo",
+      "start": 41.56,
+      "end": 41.92
+    },
+    {
+      "word": "at",
+      "start": 41.92,
+      "end": 42.02
+    },
+    {
+      "word": "pumili",
+      "start": 42.02,
+      "end": 42.4
+    },
+    {
+      "word": "sa",
+      "start": 42.4,
+      "end": 42.58
+    },
+    {
+      "word": "12",
+      "start": 42.58,
+      "end": 42.76
+    },
+    {
+      "word": "senang",
+      "start": 42.76,
+      "end": 43.26
+    },
+    {
+      "word": "brand",
+      "start": 43.26,
+      "end": 43.5
+    },
+    {
+      "word": "sa",
+      "start": 43.5,
+      "end": 43.68
+    },
+    {
+      "word": "loob",
+      "start": 43.68,
+      "end": 43.92
+    },
+    {
+      "word": "ng",
+      "start": 43.92,
+      "end": 44.04
+    },
+    {
+      "word": "tindahan,",
+      "start": 44.04,
+      "end": 44.54
+    },
+    {
+      "word": "pag",
+      "start": 44.82,
+      "end": 44.94
+    },
+    {
+      "word": "-good",
+      "start": 44.94,
+      "end": 45.12
+    },
+    {
+      "word": "na",
+      "start": 45.12,
+      "end": 45.26
+    },
+    {
+      "word": "ang",
+      "start": 45.26,
+      "end": 45.38
+    },
+    {
+      "word": "utak",
+      "start": 45.38,
+      "end": 45.72
+    },
+    {
+      "word": "mo",
+      "start": 45.72,
+      "end": 45.84
+    },
+    {
+      "word": "pagdating",
+      "start": 45.84,
+      "end": 46.16
+    },
+    {
+      "word": "sa",
+      "start": 46.16,
+      "end": 46.36
+    },
+    {
+      "word": "pila.",
+      "start": 46.36,
+      "end": 46.74
+    },
+    {
+      "word": "Habang",
+      "start": 46.88,
+      "end": 47.12
+    },
+    {
+      "word": "nakatayuka",
+      "start": 47.12,
+      "end": 47.62
+    },
+    {
+      "word": "lang",
+      "start": 47.62,
+      "end": 47.84
+    },
+    {
+      "word": "at",
+      "start": 47.84,
+      "end": 47.96
+    },
+    {
+      "word": "nag",
+      "start": 47.96,
+      "end": 48.14
+    },
+    {
+      "word": "-ihintay",
+      "start": 48.14,
+      "end": 48.48
+    },
+    {
+      "word": "sa",
+      "start": 48.48,
+      "end": 48.64
+    },
+    {
+      "word": "tabi",
+      "start": 48.64,
+      "end": 48.88
+    },
+    {
+      "word": "ng",
+      "start": 48.88,
+      "end": 48.96
+    },
+    {
+      "word": "murang",
+      "start": 48.96,
+      "end": 49.28
+    },
+    {
+      "word": "snacks,",
+      "start": 49.28,
+      "end": 49.64
+    },
+    {
+      "word": "mas",
+      "start": 49.88,
+      "end": 50.0
+    },
+    {
+      "word": "madali",
+      "start": 50.0,
+      "end": 50.34
+    },
+    {
+      "word": "ng",
+      "start": 50.34,
+      "end": 50.5
+    },
+    {
+      "word": "kumbinsihin",
+      "start": 50.5,
+      "end": 51.1
+    },
+    {
+      "word": "ang",
+      "start": 51.1,
+      "end": 51.3
+    },
+    {
+      "word": "sarili",
+      "start": 51.3,
+      "end": 51.68
+    },
+    {
+      "word": "na",
+      "start": 51.68,
+      "end": 51.84
+    },
+    {
+      "word": "maliit",
+      "start": 51.84,
+      "end": 52.18
+    },
+    {
+      "word": "lang",
+      "start": 52.18,
+      "end": 52.3
+    },
+    {
+      "word": "naman",
+      "start": 52.3,
+      "end": 52.54
+    },
+    {
+      "word": "ang",
+      "start": 52.54,
+      "end": 52.66
+    },
+    {
+      "word": "dag",
+      "start": 52.66,
+      "end": 52.82
+    },
+    {
+      "word": "-dag",
+      "start": 52.82,
+      "end": 53.0
+    },
+    {
+      "word": "nito.",
+      "start": 53.0,
+      "end": 53.3
+    },
+    {
+      "word": "Bukod",
+      "start": 53.64,
+      "end": 53.96
+    },
+    {
+      "word": "doon,",
+      "start": 53.96,
+      "end": 54.34
+    },
+    {
+      "word": "karaniwang",
+      "start": 54.62,
+      "end": 55.1
+    },
+    {
+      "word": "na",
+      "start": 55.1,
+      "end": 55.28
+    },
+    {
+      "word": "sa",
+      "start": 55.28,
+      "end": 55.44
+    },
+    {
+      "word": "i",
+      "start": 55.44,
+      "end": 55.62
+    },
+    {
+      "word": "level",
+      "start": 55.62,
+      "end": 55.96
+    },
+    {
+      "word": "ng",
+      "start": 55.96,
+      "end": 56.16
+    },
+    {
+      "word": "mga",
+      "start": 56.16,
+      "end": 56.34
+    },
+    {
+      "word": "bata",
+      "start": 56.34,
+      "end": 56.68
+    },
+    {
+      "word": "ang",
+      "start": 56.68,
+      "end": 56.8
+    },
+    {
+      "word": "pinakamababang",
+      "start": 56.8,
+      "end": 57.74
+    },
+    {
+      "word": "rack.",
+      "start": 57.74,
+      "end": 58.04
+    },
+    {
+      "word": "Kaya",
+      "start": 58.38,
+      "end": 58.62
+    },
+    {
+      "word": "habang",
+      "start": 58.62,
+      "end": 58.92
+    },
+    {
+      "word": "nagbabayad",
+      "start": 58.92,
+      "end": 59.5
+    },
+    {
+      "word": "ang",
+      "start": 59.5,
+      "end": 59.56
+    },
+    {
+      "word": "magulang,",
+      "start": 59.56,
+      "end": 60.08
+    },
+    {
+      "word": "madaling",
+      "start": 60.38,
+      "end": 60.78
+    },
+    {
+      "word": "abuti",
+      "start": 60.78,
+      "end": 61.06
+    },
+    {
+      "word": "ng",
+      "start": 61.06,
+      "end": 61.2
+    },
+    {
+      "word": "bata",
+      "start": 61.2,
+      "end": 61.6
+    },
+    {
+      "word": "ang",
+      "start": 61.6,
+      "end": 61.7
+    },
+    {
+      "word": "candy",
+      "start": 61.7,
+      "end": 62.04
+    },
+    {
+      "word": "at",
+      "start": 62.04,
+      "end": 62.2
+    },
+    {
+      "word": "chocolate",
+      "start": 62.2,
+      "end": 62.5
+    },
+    {
+      "word": "at",
+      "start": 62.5,
+      "end": 63.26
+    },
+    {
+      "word": "napapayag",
+      "start": 63.26,
+      "end": 64.04
+    },
+    {
+      "word": "nalang",
+      "start": 64.04,
+      "end": 64.3
+    },
+    {
+      "word": "din",
+      "start": 64.3,
+      "end": 64.44
+    },
+    {
+      "word": "sinanay",
+      "start": 64.44,
+      "end": 64.9
+    },
+    {
+      "word": "otatay",
+      "start": 64.9,
+      "end": 65.4
+    },
+    {
+      "word": "para",
+      "start": 65.4,
+      "end": 65.74
+    },
+    {
+      "word": "wala",
+      "start": 65.74,
+      "end": 65.98
+    },
+    {
+      "word": "ng",
+      "start": 65.98,
+      "end": 66.14
+    },
+    {
+      "word": "tantrum",
+      "start": 66.14,
+      "end": 66.58
+    },
+    {
+      "word": "sa",
+      "start": 66.58,
+      "end": 66.72
+    },
+    {
+      "word": "counter.",
+      "start": 66.72,
+      "end": 67.06
+    },
+    {
+      "word": "Hindi",
+      "start": 67.58,
+      "end": 67.88
+    },
+    {
+      "word": "lang",
+      "start": 67.88,
+      "end": 68.08
+    },
+    {
+      "word": "ito",
+      "start": 68.08,
+      "end": 68.3
+    },
+    {
+      "word": "basta",
+      "start": 68.3,
+      "end": 68.48
+    },
+    {
+      "word": "paalala",
+      "start": 68.48,
+      "end": 69.1
+    },
+    {
+      "word": "kundi",
+      "start": 69.1,
+      "end": 69.42
+    },
+    {
+      "word": "huling",
+      "start": 69.42,
+      "end": 69.66
+    },
+    {
+      "word": "hirit",
+      "start": 69.66,
+      "end": 69.96
+    },
+    {
+      "word": "sa",
+      "start": 69.96,
+      "end": 70.06
+    },
+    {
+      "word": "pagod",
+      "start": 70.06,
+      "end": 70.38
+    },
+    {
+      "word": "mong",
+      "start": 70.38,
+      "end": 70.5
+    },
+    {
+      "word": "isip,",
+      "start": 70.5,
+      "end": 70.88
+    },
+    {
+      "word": "kaya",
+      "start": 71.2,
+      "end": 71.38
+    },
+    {
+      "word": "bago",
+      "start": 71.38,
+      "end": 71.68
+    },
+    {
+      "word": "kapang",
+      "start": 71.68,
+      "end": 71.9
+    },
+    {
+      "word": "magbayad",
+      "start": 71.9,
+      "end": 72.44
+    },
+    {
+      "word": "ay",
+      "start": 72.44,
+      "end": 72.52
+    },
+    {
+      "word": "may",
+      "start": 72.52,
+      "end": 72.66
+    },
+    {
+      "word": "maliit",
+      "start": 72.66,
+      "end": 73.04
+    },
+    {
+      "word": "na",
+      "start": 73.04,
+      "end": 73.14
+    },
+    {
+      "word": "chocolate",
+      "start": 73.14,
+      "end": 73.48
+    },
+    {
+      "word": "na",
+      "start": 73.48,
+      "end": 73.72
+    },
+    {
+      "word": "naman",
+      "start": 73.72,
+      "end": 73.88
+    },
+    {
+      "word": "nakasama",
+      "start": 73.88,
+      "end": 74.4
+    },
+    {
+      "word": "sa",
+      "start": 74.4,
+      "end": 74.52
+    },
+    {
+      "word": "basket",
+      "start": 74.52,
+      "end": 74.86
+    },
+    {
+      "word": "mo.",
+      "start": 74.86,
+      "end": 75.14
+    },
+    {
+      "word": "Pero",
+      "start": 75.66,
+      "end": 75.84
+    },
+    {
+      "word": "aminin",
+      "start": 75.84,
+      "end": 76.2
+    },
+    {
+      "word": "mo,",
+      "start": 76.2,
+      "end": 76.44
+    }
+  ],
+  "segments": [
+    {
+      "text": "Akalam mo ba nilalagay lang ang maliliit na chokolate, candy, at bateria sa tabi ng",
+      "start": 0.0,
+      "end": 4.52,
+      "word_start": 0,
+      "word_end": 15
+    },
+    {
+      "text": "kasher",
+      "start": 4.52,
+      "end": 4.94,
+      "word_start": 15,
+      "word_end": 16
+    },
+    {
+      "text": "para maalala mo ang mga nakalimutan mong bilhin? Kasi kung tutoong paalala lang",
+      "start": 4.94,
+      "end": 9.2,
+      "word_start": 16,
+      "word_end": 29
+    },
+    {
+      "text": "iyan,",
+      "start": 9.2,
+      "end": 9.5,
+      "word_start": 29,
+      "word_end": 30
+    },
+    {
+      "text": "sana bigas at mantika na rin ang nakahilera sa harap ng bayaran.",
+      "start": 9.78,
+      "end": 12.94,
+      "word_start": 30,
+      "word_end": 42
+    },
+    {
+      "text": "Alami natin kung bakit nga ba puno ng maliliit na paninda ang tabi ng kasher.",
+      "start": 13.48,
+      "end": 16.92,
+      "word_start": 42,
+      "word_end": 57
+    },
+    {
+      "text": "Unahin natin ang iniisip ng maraming naminili. Habang nakapila ka at hinihintay",
+      "start": 17.34,
+      "end": 21.34,
+      "word_start": 57,
+      "word_end": 69
+    },
+    {
+      "text": "maaskan ng kart mo, napapansin mo kung puno ng maliliit na chokolate,",
+      "start": 21.34,
+      "end": 24.82,
+      "word_start": 69,
+      "word_end": 81
+    },
+    {
+      "text": "candy, at bateria ang makitid na rak sa gilid. Ang akala tuloy natin,",
+      "start": 24.98,
+      "end": 28.86,
+      "word_start": 81,
+      "word_end": 94
+    },
+    {
+      "text": "isa lang itong simpleng paalala ng supermarket para sa maliliit na gamit na",
+      "start": 28.86,
+      "end": 32.66,
+      "word_start": 94,
+      "word_end": 107
+    },
+    {
+      "text": "nakalimutan mong",
+      "start": 32.66,
+      "end": 33.44,
+      "word_start": 107,
+      "word_end": 109
+    },
+    {
+      "text": "kunin sa loob. Pero ang tutoog gumagana dyan ang dalawang taktika sa psychology, ang",
+      "start": 33.44,
+      "end": 38.0,
+      "word_start": 109,
+      "word_end": 123
+    },
+    {
+      "text": "decision",
+      "start": 38.0,
+      "end": 38.32,
+      "word_start": 123,
+      "word_end": 124
+    },
+    {
+      "text": "fatig at ang impulse zone. Pagkatapos mong magkumparan ng presyo at pumili sa 12",
+      "start": 38.32,
+      "end": 42.76,
+      "word_start": 124,
+      "word_end": 138
+    },
+    {
+      "text": "senang",
+      "start": 42.76,
+      "end": 43.26,
+      "word_start": 138,
+      "word_end": 139
+    },
+    {
+      "text": "brand sa loob ng tindahan, pag -good na ang utak mo pagdating sa pila. Habang",
+      "start": 43.26,
+      "end": 47.12,
+      "word_start": 139,
+      "word_end": 154
+    },
+    {
+      "text": "nakatayuka",
+      "start": 47.12,
+      "end": 47.62,
+      "word_start": 154,
+      "word_end": 155
+    },
+    {
+      "text": "lang at nag -ihintay sa tabi ng murang snacks, mas madali ng kumbinsihin ang sarili",
+      "start": 47.62,
+      "end": 51.68,
+      "word_start": 155,
+      "word_end": 170
+    },
+    {
+      "text": "na maliit lang naman ang dag -dag nito. Bukod doon, karaniwang na sa i level",
+      "start": 51.68,
+      "end": 55.96,
+      "word_start": 170,
+      "word_end": 185
+    },
+    {
+      "text": "ng mga bata ang pinakamababang rack. Kaya habang nagbabayad ang magulang,",
+      "start": 55.96,
+      "end": 60.08,
+      "word_start": 185,
+      "word_end": 196
+    },
+    {
+      "text": "madaling abuti ng bata ang candy at chocolate at napapayag nalang din sinanay",
+      "start": 60.38,
+      "end": 64.9,
+      "word_start": 196,
+      "word_end": 209
+    },
+    {
+      "text": "otatay para wala ng tantrum sa counter. Hindi lang ito basta paalala kundi huling",
+      "start": 64.9,
+      "end": 69.66,
+      "word_start": 209,
+      "word_end": 223
+    },
+    {
+      "text": "hirit sa pagod mong isip, kaya bago kapang magbayad ay may maliit na",
+      "start": 69.66,
+      "end": 73.14,
+      "word_start": 223,
+      "word_end": 236
+    },
+    {
+      "text": "chocolate na naman nakasama sa basket mo. Pero aminin mo,",
+      "start": 73.14,
+      "end": 76.44,
+      "word_start": 236,
+      "word_end": 246
+    }
+  ],
+  "mismatches": [
+    {
+      "asr_range": [
+        0,
+        1
+      ],
+      "script_range": [
+        0,
+        1
+      ],
+      "asr": [
+        "Akalam"
+      ],
+      "script": [
+        "Akala"
+      ]
+    },
+    {
+      "asr_range": [
+        8,
+        9
+      ],
+      "script_range": [
+        8,
+        9
+      ],
+      "asr": [
+        "chokolate,"
+      ],
+      "script": [
+        "tsokolate,"
+      ]
+    },
+    {
+      "asr_range": [
+        11,
+        12
+      ],
+      "script_range": [
+        11,
+        12
+      ],
+      "asr": [
+        "bateria"
+      ],
+      "script": [
+        "baterya"
+      ]
+    },
+    {
+      "asr_range": [
+        15,
+        16
+      ],
+      "script_range": [
+        15,
+        16
+      ],
+      "asr": [
+        "kasher"
+      ],
+      "script": [
+        "cashier"
+      ]
+    },
+    {
+      "asr_range": [
+        26,
+        27
+      ],
+      "script_range": [
+        26,
+        27
+      ],
+      "asr": [
+        "tutoong"
+      ],
+      "script": [
+        "totoong"
+      ]
+    },
+    {
+      "asr_range": [
+        42,
+        43
+      ],
+      "script_range": [
+        42,
+        43
+      ],
+      "asr": [
+        "Alami"
+      ],
+      "script": [
+        "Alamin"
+      ]
+    },
+    {
+      "asr_range": [
+        56,
+        57
+      ],
+      "script_range": [
+        56,
+        57
+      ],
+      "asr": [
+        "kasher."
+      ],
+      "script": [
+        "cashier."
+      ]
+    },
+    {
+      "asr_range": [
+        63,
+        64
+      ],
+      "script_range": [
+        63,
+        64
+      ],
+      "asr": [
+        "naminili."
+      ],
+      "script": [
+        "namimili."
+      ]
+    },
+    {
+      "asr_range": [
+        69,
+        72
+      ],
+      "script_range": [
+        69,
+        72
+      ],
+      "asr": [
+        "maaskan",
+        "ng",
+        "kart"
+      ],
+      "script": [
+        "ma-scan",
+        "ang",
+        "cart"
+      ]
+    },
+    {
+      "asr_range": [
+        74,
+        76
+      ],
+      "script_range": [
+        74,
+        75
+      ],
+      "asr": [
+        "mo",
+        "kung"
+      ],
+      "script": [
+        "mong"
+      ]
+    },
+    {
+      "asr_range": [
+        80,
+        81
+      ],
+      "script_range": [
+        79,
+        80
+      ],
+      "asr": [
+        "chokolate,"
+      ],
+      "script": [
+        "tsokolate,"
+      ]
+    },
+    {
+      "asr_range": [
+        83,
+        84
+      ],
+      "script_range": [
+        82,
+        83
+      ],
+      "asr": [
+        "bateria"
+      ],
+      "script": [
+        "baterya"
+      ]
+    },
+    {
+      "asr_range": [
+        87,
+        88
+      ],
+      "script_range": [
+        86,
+        87
+      ],
+      "asr": [
+        "rak"
+      ],
+      "script": [
+        "rack"
+      ]
+    },
+    {
+      "asr_range": [
+        114,
+        115
+      ],
+      "script_range": [
+        113,
+        114
+      ],
+      "asr": [
+        "tutoog"
+      ],
+      "script": [
+        "totoo,"
+      ]
+    },
+    {
+      "asr_range": [
+        116,
+        117
+      ],
+      "script_range": [
+        115,
+        116
+      ],
+      "asr": [
+        "dyan"
+      ],
+      "script": [
+        "diyan"
+      ]
+    },
+    {
+      "asr_range": [
+        124,
+        125
+      ],
+      "script_range": [
+        123,
+        124
+      ],
+      "asr": [
+        "fatig"
+      ],
+      "script": [
+        "fatigue"
+      ]
+    },
+    {
+      "asr_range": [
+        131,
+        132
+      ],
+      "script_range": [
+        130,
+        131
+      ],
+      "asr": [
+        "magkumparan"
+      ],
+      "script": [
+        "magkumpara"
+      ]
+    },
+    {
+      "asr_range": [
+        137,
+        139
+      ],
+      "script_range": [
+        136,
+        137
+      ],
+      "asr": [
+        "12",
+        "senang"
+      ],
+      "script": [
+        "dose-dosenang"
+      ]
+    },
+    {
+      "asr_range": [
+        144,
+        146
+      ],
+      "script_range": [
+        142,
+        143
+      ],
+      "asr": [
+        "pag",
+        "-good"
+      ],
+      "script": [
+        "pagod"
+      ]
+    },
+    {
+      "asr_range": [
+        154,
+        155
+      ],
+      "script_range": [
+        151,
+        153
+      ],
+      "asr": [
+        "nakatayuka"
+      ],
+      "script": [
+        "nakatayo",
+        "ka"
+      ]
+    },
+    {
+      "asr_range": [
+        157,
+        159
+      ],
+      "script_range": [
+        155,
+        156
+      ],
+      "asr": [
+        "nag",
+        "-ihintay"
+      ],
+      "script": [
+        "naghihintay"
+      ]
+    },
+    {
+      "asr_range": [
+        166,
+        167
+      ],
+      "script_range": [
+        163,
+        164
+      ],
+      "asr": [
+        "ng"
+      ],
+      "script": [
+        "nang"
+      ]
+    },
+    {
+      "asr_range": [
+        175,
+        177
+      ],
+      "script_range": [
+        172,
+        173
+      ],
+      "asr": [
+        "dag",
+        "-dag"
+      ],
+      "script": [
+        "dagdag"
+      ]
+    },
+    {
+      "asr_range": [
+        181,
+        184
+      ],
+      "script_range": [
+        177,
+        179
+      ],
+      "asr": [
+        "na",
+        "sa",
+        "i"
+      ],
+      "script": [
+        "nasa",
+        "eye"
+      ]
+    },
+    {
+      "asr_range": [
+        197,
+        198
+      ],
+      "script_range": [
+        192,
+        193
+      ],
+      "asr": [
+        "abuti"
+      ],
+      "script": [
+        "abutin"
+      ]
+    },
+    {
+      "asr_range": [
+        203,
+        204
+      ],
+      "script_range": [
+        198,
+        199
+      ],
+      "asr": [
+        "chocolate"
+      ],
+      "script": [
+        "tsokolate,"
+      ]
+    },
+    {
+      "asr_range": [
+        205,
+        207
+      ],
+      "script_range": [
+        200,
+        203
+      ],
+      "asr": [
+        "napapayag",
+        "nalang"
+      ],
+      "script": [
+        "napapapayag",
+        "na",
+        "lang"
+      ]
+    },
+    {
+      "asr_range": [
+        208,
+        210
+      ],
+      "script_range": [
+        204,
+        208
+      ],
+      "asr": [
+        "sinanay",
+        "otatay"
+      ],
+      "script": [
+        "si",
+        "nanay",
+        "o",
+        "tatay"
+      ]
+    },
+    {
+      "asr_range": [
+        212,
+        214
+      ],
+      "script_range": [
+        210,
+        212
+      ],
+      "asr": [
+        "ng",
+        "tantrum"
+      ],
+      "script": [
+        "nang",
+        "tantrums"
+      ]
+    },
+    {
+      "asr_range": [
+        230,
+        231
+      ],
+      "script_range": [
+        228,
+        230
+      ],
+      "asr": [
+        "kapang"
+      ],
+      "script": [
+        "ka",
+        "pa"
+      ]
+    },
+    {
+      "asr_range": [
+        236,
+        237
+      ],
+      "script_range": [
+        235,
+        236
+      ],
+      "asr": [
+        "chocolate"
+      ],
+      "script": [
+        "tsokolate"
+      ]
+    },
+    {
+      "asr_range": [
+        238,
+        239
+      ],
+      "script_range": [
+        237,
+        238
+      ],
+      "asr": [
+        "naman"
+      ],
+      "script": [
+        "namang"
+      ]
+    }
+  ],
+  "word_timing_issues": []
+}

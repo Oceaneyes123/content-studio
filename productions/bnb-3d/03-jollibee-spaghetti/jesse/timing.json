@@ -1,0 +1,1831 @@
+{
+  "schema_version": 1,
+  "audio_sha256": "c0533c0625b9a19c864b3a956820dcce67b601248b363104ea31a7e981c6ae35",
+  "script_sha256": "3527be83dcc7664aac15ffb8fd84e2281d538cabeca9fbdbc78a5e5cd0e66a0e",
+  "language": "tl",
+  "duration_seconds": 102.49210416666666,
+  "words": [
+    {
+      "word": "Unang",
+      "start": 0.0,
+      "end": 0.34
+    },
+    {
+      "word": "subo",
+      "start": 0.34,
+      "end": 0.72
+    },
+    {
+      "word": "pa",
+      "start": 0.72,
+      "end": 0.84
+    },
+    {
+      "word": "lang",
+      "start": 0.84,
+      "end": 0.94
+    },
+    {
+      "word": "ni",
+      "start": 0.94,
+      "end": 1.08
+    },
+    {
+      "word": "Marco",
+      "start": 1.08,
+      "end": 1.38
+    },
+    {
+      "word": "ng",
+      "start": 1.38,
+      "end": 1.54
+    },
+    {
+      "word": "spaghetti",
+      "start": 1.54,
+      "end": 1.98
+    },
+    {
+      "word": "sa",
+      "start": 1.98,
+      "end": 2.2
+    },
+    {
+      "word": "Jollibee,",
+      "start": 2.2,
+      "end": 2.68
+    },
+    {
+      "word": "hinanap",
+      "start": 3.16,
+      "end": 3.6
+    },
+    {
+      "word": "na",
+      "start": 3.6,
+      "end": 3.74
+    },
+    {
+      "word": "niya",
+      "start": 3.74,
+      "end": 3.92
+    },
+    {
+      "word": "kung",
+      "start": 3.92,
+      "end": 4.06
+    },
+    {
+      "word": "saan",
+      "start": 4.06,
+      "end": 4.34
+    },
+    {
+      "word": "puwedeng",
+      "start": 4.34,
+      "end": 4.7
+    },
+    {
+      "word": "magreklamo.",
+      "start": 4.7,
+      "end": 5.48
+    },
+    {
+      "word": "Kay",
+      "start": 5.8,
+      "end": 6.0
+    },
+    {
+      "word": "Paolo.",
+      "start": 6.0,
+      "end": 6.48
+    },
+    {
+      "word": "Siya",
+      "start": 6.76,
+      "end": 7.26
+    },
+    {
+      "word": "kasi",
+      "start": 7.26,
+      "end": 7.44
+    },
+    {
+      "word": "ang",
+      "start": 7.44,
+      "end": 7.58
+    },
+    {
+      "word": "nagyabang",
+      "start": 7.58,
+      "end": 8.06
+    },
+    {
+      "word": "na",
+      "start": 8.06,
+      "end": 8.2
+    },
+    {
+      "word": "ito",
+      "start": 8.2,
+      "end": 8.37
+    },
+    {
+      "word": "raw",
+      "start": 8.37,
+      "end": 8.52
+    },
+    {
+      "word": "ang",
+      "start": 8.52,
+      "end": 8.64
+    },
+    {
+      "word": "pinakamasarap",
+      "start": 8.64,
+      "end": 9.36
+    },
+    {
+      "word": "na",
+      "start": 9.36,
+      "end": 9.44
+    },
+    {
+      "word": "spaghetti",
+      "start": 9.44,
+      "end": 9.84
+    },
+    {
+      "word": "sa",
+      "start": 9.84,
+      "end": 10.04
+    },
+    {
+      "word": "buong",
+      "start": 10.04,
+      "end": 10.24
+    },
+    {
+      "word": "Pilipinas.",
+      "start": 10.24,
+      "end": 10.78
+    },
+    {
+      "word": "Kakadating",
+      "start": 11.36,
+      "end": 11.92
+    },
+    {
+      "word": "lang",
+      "start": 11.92,
+      "end": 12.08
+    },
+    {
+      "word": "ni",
+      "start": 12.08,
+      "end": 12.24
+    },
+    {
+      "word": "Marco",
+      "start": 12.24,
+      "end": 12.52
+    },
+    {
+      "word": "mula",
+      "start": 12.52,
+      "end": 12.76
+    },
+    {
+      "word": "sa",
+      "start": 12.76,
+      "end": 12.9
+    },
+    {
+      "word": "Italy",
+      "start": 12.9,
+      "end": 13.26
+    },
+    {
+      "word": "para",
+      "start": 13.26,
+      "end": 13.78
+    },
+    {
+      "word": "magtrabaho",
+      "start": 13.78,
+      "end": 14.38
+    },
+    {
+      "word": "sa",
+      "start": 14.38,
+      "end": 14.52
+    },
+    {
+      "word": "Maynila.",
+      "start": 14.52,
+      "end": 15.0
+    },
+    {
+      "word": "Sa",
+      "start": 15.48,
+      "end": 15.64
+    },
+    {
+      "word": "bahay",
+      "start": 15.64,
+      "end": 16.0
+    },
+    {
+      "word": "nila,",
+      "start": 16.0,
+      "end": 16.24
+    },
+    {
+      "word": "maasim-asim",
+      "start": 16.64,
+      "end": 17.24
+    },
+    {
+      "word": "ang",
+      "start": 17.24,
+      "end": 17.38
+    },
+    {
+      "word": "sarsa",
+      "start": 17.38,
+      "end": 17.82
+    },
+    {
+      "word": "ng",
+      "start": 17.82,
+      "end": 17.92
+    },
+    {
+      "word": "tatay",
+      "start": 17.92,
+      "end": 18.26
+    },
+    {
+      "word": "niya.",
+      "start": 18.26,
+      "end": 18.64
+    },
+    {
+      "word": "Kaya",
+      "start": 18.88,
+      "end": 19.1
+    },
+    {
+      "word": "nung",
+      "start": 19.1,
+      "end": 19.22
+    },
+    {
+      "word": "matikman",
+      "start": 19.22,
+      "end": 19.66
+    },
+    {
+      "word": "niya",
+      "start": 19.66,
+      "end": 19.82
+    },
+    {
+      "word": "’yung",
+      "start": 19.82,
+      "end": 19.9
+    },
+    {
+      "word": "tamis",
+      "start": 19.9,
+      "end": 20.2
+    },
+    {
+      "word": "ng",
+      "start": 20.2,
+      "end": 20.32
+    },
+    {
+      "word": "Jolly",
+      "start": 20.32,
+      "end": 20.64
+    },
+    {
+      "word": "Spaghetti,",
+      "start": 20.64,
+      "end": 21.1
+    },
+    {
+      "word": "napatingin",
+      "start": 21.1,
+      "end": 21.92
+    },
+    {
+      "word": "siya",
+      "start": 21.92,
+      "end": 22.06
+    },
+    {
+      "word": "kay",
+      "start": 22.06,
+      "end": 22.2
+    },
+    {
+      "word": "Paolo.",
+      "start": 22.2,
+      "end": 22.62
+    },
+    {
+      "word": "Aba,",
+      "start": 23.04,
+      "end": 23.32
+    },
+    {
+      "word": "pati",
+      "start": 23.58,
+      "end": 23.66
+    },
+    {
+      "word": "hotdog,",
+      "start": 23.66,
+      "end": 24.08
+    },
+    {
+      "word": "meron!",
+      "start": 24.26,
+      "end": 24.54
+    },
+    {
+      "word": "Itinulak",
+      "start": 24.82,
+      "end": 25.2
+    },
+    {
+      "word": "niya",
+      "start": 25.2,
+      "end": 25.36
+    },
+    {
+      "word": "’yung",
+      "start": 25.36,
+      "end": 25.46
+    },
+    {
+      "word": "plato",
+      "start": 25.46,
+      "end": 25.76
+    },
+    {
+      "word": "sa",
+      "start": 25.76,
+      "end": 25.9
+    },
+    {
+      "word": "kaibigan.",
+      "start": 25.9,
+      "end": 26.4
+    },
+    {
+      "word": "Si",
+      "start": 26.96,
+      "end": 27.14
+    },
+    {
+      "word": "Paolo",
+      "start": 27.14,
+      "end": 27.5
+    },
+    {
+      "word": "naman,",
+      "start": 27.5,
+      "end": 27.76
+    },
+    {
+      "word": "nakadalawang",
+      "start": 28.14,
+      "end": 28.6
+    },
+    {
+      "word": "spaghetti",
+      "start": 28.6,
+      "end": 29.04
+    },
+    {
+      "word": "sa",
+      "start": 29.04,
+      "end": 29.2
+    },
+    {
+      "word": "presyo",
+      "start": 29.2,
+      "end": 29.56
+    },
+    {
+      "word": "ng",
+      "start": 29.56,
+      "end": 29.64
+    },
+    {
+      "word": "isa.",
+      "start": 29.64,
+      "end": 29.96
+    },
+    {
+      "word": "Tuwing",
+      "start": 30.36,
+      "end": 30.58
+    },
+    {
+      "word": "Biyernes,",
+      "start": 30.58,
+      "end": 30.98
+    },
+    {
+      "word": "sabay",
+      "start": 30.98,
+      "end": 31.3
+    },
+    {
+      "word": "silang",
+      "start": 31.3,
+      "end": 31.58
+    },
+    {
+      "word": "umuuwi.",
+      "start": 31.58,
+      "end": 32.04
+    },
+    {
+      "word": "At",
+      "start": 32.42,
+      "end": 32.7
+    },
+    {
+      "word": "dahil",
+      "start": 32.7,
+      "end": 33.02
+    },
+    {
+      "word": "katapat",
+      "start": 33.02,
+      "end": 33.34
+    },
+    {
+      "word": "lang",
+      "start": 33.34,
+      "end": 33.58
+    },
+    {
+      "word": "ng",
+      "start": 33.58,
+      "end": 33.72
+    },
+    {
+      "word": "opisina",
+      "start": 33.72,
+      "end": 34.2
+    },
+    {
+      "word": "ang",
+      "start": 34.2,
+      "end": 34.3
+    },
+    {
+      "word": "Jollibee,",
+      "start": 34.3,
+      "end": 34.78
+    },
+    {
+      "word": "doon",
+      "start": 35.18,
+      "end": 35.38
+    },
+    {
+      "word": "na",
+      "start": 35.38,
+      "end": 35.46
+    },
+    {
+      "word": "sila",
+      "start": 35.46,
+      "end": 35.66
+    },
+    {
+      "word": "naghihintay",
+      "start": 35.66,
+      "end": 36.26
+    },
+    {
+      "word": "na",
+      "start": 36.26,
+      "end": 36.42
+    },
+    {
+      "word": "humupa",
+      "start": 36.42,
+      "end": 36.78
+    },
+    {
+      "word": "ang",
+      "start": 36.78,
+      "end": 36.96
+    },
+    {
+      "word": "traffic",
+      "start": 36.96,
+      "end": 37.32
+    },
+    {
+      "word": "sa",
+      "start": 37.32,
+      "end": 37.48
+    },
+    {
+      "word": "EDSA.",
+      "start": 37.48,
+      "end": 37.84
+    },
+    {
+      "word": "Laging",
+      "start": 38.36,
+      "end": 38.74
+    },
+    {
+      "word": "spaghetti",
+      "start": 38.74,
+      "end": 39.08
+    },
+    {
+      "word": "ang",
+      "start": 39.08,
+      "end": 39.36
+    },
+    {
+      "word": "ino-order",
+      "start": 39.36,
+      "end": 39.82
+    },
+    {
+      "word": "ni",
+      "start": 39.82,
+      "end": 40.02
+    },
+    {
+      "word": "Paolo",
+      "start": 40.02,
+      "end": 40.34
+    },
+    {
+      "word": "para",
+      "start": 40.34,
+      "end": 40.62
+    },
+    {
+      "word": "kay",
+      "start": 40.62,
+      "end": 40.78
+    },
+    {
+      "word": "Marco.",
+      "start": 40.78,
+      "end": 41.1
+    },
+    {
+      "word": "Alam",
+      "start": 41.68,
+      "end": 41.92
+    },
+    {
+      "word": "na",
+      "start": 41.92,
+      "end": 42.04
+    },
+    {
+      "word": "niya",
+      "start": 42.04,
+      "end": 42.18
+    },
+    {
+      "word": "kasi",
+      "start": 42.18,
+      "end": 42.38
+    },
+    {
+      "word": "kung",
+      "start": 42.38,
+      "end": 42.54
+    },
+    {
+      "word": "kanino",
+      "start": 42.54,
+      "end": 42.88
+    },
+    {
+      "word": "mapupunta.",
+      "start": 42.88,
+      "end": 43.42
+    },
+    {
+      "word": "Pagsapit",
+      "start": 44.08,
+      "end": 44.6
+    },
+    {
+      "word": "ng",
+      "start": 44.6,
+      "end": 44.7
+    },
+    {
+      "word": "ikatlong",
+      "start": 44.7,
+      "end": 45.1
+    },
+    {
+      "word": "buwan,",
+      "start": 45.1,
+      "end": 45.42
+    },
+    {
+      "word": "kalahati",
+      "start": 45.58,
+      "end": 45.98
+    },
+    {
+      "word": "na",
+      "start": 45.98,
+      "end": 46.14
+    },
+    {
+      "word": "lang",
+      "start": 46.14,
+      "end": 46.28
+    },
+    {
+      "word": "ng",
+      "start": 46.28,
+      "end": 46.38
+    },
+    {
+      "word": "spaghetti",
+      "start": 46.38,
+      "end": 46.72
+    },
+    {
+      "word": "ang",
+      "start": 46.72,
+      "end": 46.98
+    },
+    {
+      "word": "napupunta",
+      "start": 46.98,
+      "end": 47.48
+    },
+    {
+      "word": "kay",
+      "start": 47.48,
+      "end": 47.66
+    },
+    {
+      "word": "Paolo.",
+      "start": 47.66,
+      "end": 48.04
+    },
+    {
+      "word": "Nung",
+      "start": 48.56,
+      "end": 48.66
+    },
+    {
+      "word": "huling",
+      "start": 48.66,
+      "end": 48.94
+    },
+    {
+      "word": "Biyernes",
+      "start": 48.94,
+      "end": 49.34
+    },
+    {
+      "word": "ni",
+      "start": 49.34,
+      "end": 49.48
+    },
+    {
+      "word": "Marco",
+      "start": 49.48,
+      "end": 49.74
+    },
+    {
+      "word": "sa",
+      "start": 49.74,
+      "end": 49.9
+    },
+    {
+      "word": "Pilipinas,",
+      "start": 49.9,
+      "end": 50.38
+    },
+    {
+      "word": "isang",
+      "start": 50.7,
+      "end": 50.9
+    },
+    {
+      "word": "hiwa",
+      "start": 50.9,
+      "end": 51.28
+    },
+    {
+      "word": "na",
+      "start": 51.28,
+      "end": 51.4
+    },
+    {
+      "word": "lang",
+      "start": 51.4,
+      "end": 51.54
+    },
+    {
+      "word": "ng",
+      "start": 51.54,
+      "end": 51.64
+    },
+    {
+      "word": "hotdog",
+      "start": 51.64,
+      "end": 52.04
+    },
+    {
+      "word": "ang",
+      "start": 52.04,
+      "end": 52.18
+    },
+    {
+      "word": "iniabot",
+      "start": 52.18,
+      "end": 52.66
+    },
+    {
+      "word": "niya.",
+      "start": 52.66,
+      "end": 52.9
+    },
+    {
+      "word": "Dalawang",
+      "start": 53.3,
+      "end": 53.7
+    },
+    {
+      "word": "taon",
+      "start": 53.7,
+      "end": 54.02
+    },
+    {
+      "word": "ang",
+      "start": 54.02,
+      "end": 54.12
+    },
+    {
+      "word": "lumipas.",
+      "start": 54.12,
+      "end": 54.68
+    },
+    {
+      "word": "Isang",
+      "start": 55.06,
+      "end": 55.28
+    },
+    {
+      "word": "Biyernes",
+      "start": 55.28,
+      "end": 55.72
+    },
+    {
+      "word": "ng",
+      "start": 55.72,
+      "end": 55.86
+    },
+    {
+      "word": "tanghali",
+      "start": 55.86,
+      "end": 56.32
+    },
+    {
+      "word": "sa",
+      "start": 56.32,
+      "end": 56.48
+    },
+    {
+      "word": "Italy,",
+      "start": 56.48,
+      "end": 56.86
+    },
+    {
+      "word": "nagluto",
+      "start": 57.16,
+      "end": 57.64
+    },
+    {
+      "word": "si",
+      "start": 57.64,
+      "end": 57.82
+    },
+    {
+      "word": "Marco",
+      "start": 57.82,
+      "end": 58.12
+    },
+    {
+      "word": "ng",
+      "start": 58.12,
+      "end": 58.28
+    },
+    {
+      "word": "spaghetti.",
+      "start": 58.28,
+      "end": 58.74
+    },
+    {
+      "word": "Eksaktong",
+      "start": 59.16,
+      "end": 59.76
+    },
+    {
+      "word": "gaya",
+      "start": 59.76,
+      "end": 60.08
+    },
+    {
+      "word": "ng",
+      "start": 60.08,
+      "end": 60.22
+    },
+    {
+      "word": "luto",
+      "start": 60.22,
+      "end": 60.52
+    },
+    {
+      "word": "ng",
+      "start": 60.52,
+      "end": 60.74
+    },
+    {
+      "word": "tatay",
+      "start": 60.74,
+      "end": 61.08
+    },
+    {
+      "word": "niya.",
+      "start": 61.08,
+      "end": 61.38
+    },
+    {
+      "word": "Tinikman",
+      "start": 61.74,
+      "end": 62.14
+    },
+    {
+      "word": "niya.",
+      "start": 62.14,
+      "end": 62.46
+    },
+    {
+      "word": "May",
+      "start": 62.76,
+      "end": 62.98
+    },
+    {
+      "word": "kulang.",
+      "start": 62.98,
+      "end": 63.54
+    },
+    {
+      "word": "Pagkaalis",
+      "start": 63.96,
+      "end": 64.42
+    },
+    {
+      "word": "ng",
+      "start": 64.42,
+      "end": 64.58
+    },
+    {
+      "word": "tatay",
+      "start": 64.58,
+      "end": 64.96
+    },
+    {
+      "word": "niya",
+      "start": 64.96,
+      "end": 65.1
+    },
+    {
+      "word": "sa",
+      "start": 65.1,
+      "end": 65.18
+    },
+    {
+      "word": "kusina,",
+      "start": 65.18,
+      "end": 65.6
+    },
+    {
+      "word": "may",
+      "start": 65.94,
+      "end": 66.06
+    },
+    {
+      "word": "palihim",
+      "start": 66.06,
+      "end": 66.5
+    },
+    {
+      "word": "siyang",
+      "start": 66.5,
+      "end": 66.7
+    },
+    {
+      "word": "inilabas",
+      "start": 66.7,
+      "end": 67.18
+    },
+    {
+      "word": "mula",
+      "start": 67.18,
+      "end": 67.42
+    },
+    {
+      "word": "sa",
+      "start": 67.42,
+      "end": 67.58
+    },
+    {
+      "word": "likod",
+      "start": 67.58,
+      "end": 67.86
+    },
+    {
+      "word": "ng",
+      "start": 67.86,
+      "end": 67.98
+    },
+    {
+      "word": "mga",
+      "start": 67.98,
+      "end": 68.16
+    },
+    {
+      "word": "bote",
+      "start": 68.16,
+      "end": 68.48
+    },
+    {
+      "word": "ng",
+      "start": 68.48,
+      "end": 68.62
+    },
+    {
+      "word": "olive",
+      "start": 68.62,
+      "end": 68.96
+    },
+    {
+      "word": "oil.",
+      "start": 68.96,
+      "end": 69.36
+    },
+    {
+      "word": "Banana",
+      "start": 69.76,
+      "end": 70.06
+    },
+    {
+      "word": "ketchup.",
+      "start": 70.06,
+      "end": 70.64
+    },
+    {
+      "word": "Kaunting",
+      "start": 71.08,
+      "end": 71.4
+    },
+    {
+      "word": "piga.",
+      "start": 71.4,
+      "end": 71.86
+    },
+    {
+      "word": "Dinagdagan",
+      "start": 72.26,
+      "end": 72.74
+    },
+    {
+      "word": "pa",
+      "start": 72.74,
+      "end": 72.88
+    },
+    {
+      "word": "niya",
+      "start": 72.88,
+      "end": 73.02
+    },
+    {
+      "word": "ng",
+      "start": 73.02,
+      "end": 73.14
+    },
+    {
+      "word": "hiniwang",
+      "start": 73.14,
+      "end": 73.54
+    },
+    {
+      "word": "hotdog.",
+      "start": 73.54,
+      "end": 74.0
+    },
+    {
+      "word": "Saka",
+      "start": 74.4,
+      "end": 74.56
+    },
+    {
+      "word": "niya",
+      "start": 74.56,
+      "end": 74.76
+    },
+    {
+      "word": "tinikman.",
+      "start": 74.76,
+      "end": 75.28
+    },
+    {
+      "word": "Napangiti",
+      "start": 75.68,
+      "end": 76.18
+    },
+    {
+      "word": "siya.",
+      "start": 76.18,
+      "end": 76.48
+    },
+    {
+      "word": "Parang",
+      "start": 76.86,
+      "end": 77.16
+    },
+    {
+      "word": "narinig",
+      "start": 77.16,
+      "end": 77.48
+    },
+    {
+      "word": "na",
+      "start": 77.48,
+      "end": 77.62
+    },
+    {
+      "word": "naman",
+      "start": 77.62,
+      "end": 77.82
+    },
+    {
+      "word": "niya",
+      "start": 77.82,
+      "end": 78.0
+    },
+    {
+      "word": "’yung",
+      "start": 78.0,
+      "end": 78.14
+    },
+    {
+      "word": "busina",
+      "start": 78.14,
+      "end": 78.54
+    },
+    {
+      "word": "sa",
+      "start": 78.54,
+      "end": 78.7
+    },
+    {
+      "word": "EDSA.",
+      "start": 78.7,
+      "end": 79.1
+    },
+    {
+      "word": "Pati",
+      "start": 79.5,
+      "end": 79.76
+    },
+    {
+      "word": "’yung",
+      "start": 79.76,
+      "end": 79.9
+    },
+    {
+      "word": "tawa",
+      "start": 79.9,
+      "end": 80.18
+    },
+    {
+      "word": "ni",
+      "start": 80.18,
+      "end": 80.3
+    },
+    {
+      "word": "Paolo",
+      "start": 80.3,
+      "end": 80.62
+    },
+    {
+      "word": "na",
+      "start": 80.62,
+      "end": 80.76
+    },
+    {
+      "word": "mas",
+      "start": 80.76,
+      "end": 80.88
+    },
+    {
+      "word": "malakas",
+      "start": 80.88,
+      "end": 81.28
+    },
+    {
+      "word": "pa",
+      "start": 81.28,
+      "end": 81.44
+    },
+    {
+      "word": "sa",
+      "start": 81.44,
+      "end": 81.52
+    },
+    {
+      "word": "busina.",
+      "start": 81.52,
+      "end": 81.98
+    },
+    {
+      "word": "Minsan,",
+      "start": 82.24,
+      "end": 82.72
+    },
+    {
+      "word": "sa",
+      "start": 82.72,
+      "end": 83.1
+    },
+    {
+      "word": "isang",
+      "start": 83.1,
+      "end": 83.32
+    },
+    {
+      "word": "subo,",
+      "start": 83.32,
+      "end": 83.8
+    },
+    {
+      "word": "bumabalik",
+      "start": 83.8,
+      "end": 84.46
+    },
+    {
+      "word": "pati",
+      "start": 84.46,
+      "end": 84.78
+    },
+    {
+      "word": "’yung",
+      "start": 84.78,
+      "end": 84.86
+    },
+    {
+      "word": "pakiramdam",
+      "start": 84.86,
+      "end": 85.4
+    },
+    {
+      "word": "na",
+      "start": 85.4,
+      "end": 85.54
+    },
+    {
+      "word": "kasama",
+      "start": 85.54,
+      "end": 85.9
+    },
+    {
+      "word": "mo",
+      "start": 85.9,
+      "end": 86.02
+    },
+    {
+      "word": "ulit",
+      "start": 86.02,
+      "end": 86.26
+    },
+    {
+      "word": "’yung",
+      "start": 86.26,
+      "end": 86.4
+    },
+    {
+      "word": "taong",
+      "start": 86.4,
+      "end": 86.72
+    },
+    {
+      "word": "kasalo",
+      "start": 86.72,
+      "end": 87.18
+    },
+    {
+      "word": "mo",
+      "start": 87.18,
+      "end": 87.3
+    },
+    {
+      "word": "noon.",
+      "start": 87.3,
+      "end": 87.38
+    },
+    {
+      "word": "Nung",
+      "start": 87.9,
+      "end": 88.2
+    },
+    {
+      "word": "maubos",
+      "start": 88.2,
+      "end": 88.68
+    },
+    {
+      "word": "niya",
+      "start": 88.68,
+      "end": 88.8
+    },
+    {
+      "word": "’yung",
+      "start": 88.8,
+      "end": 88.88
+    },
+    {
+      "word": "spaghetti,",
+      "start": 88.88,
+      "end": 89.24
+    },
+    {
+      "word": "may",
+      "start": 89.74,
+      "end": 89.84
+    },
+    {
+      "word": "isang",
+      "start": 89.84,
+      "end": 90.12
+    },
+    {
+      "word": "hiwa",
+      "start": 90.12,
+      "end": 90.52
+    },
+    {
+      "word": "pa",
+      "start": 90.52,
+      "end": 90.66
+    },
+    {
+      "word": "ng",
+      "start": 90.66,
+      "end": 90.78
+    },
+    {
+      "word": "hotdog",
+      "start": 90.78,
+      "end": 91.18
+    },
+    {
+      "word": "sa",
+      "start": 91.18,
+      "end": 91.34
+    },
+    {
+      "word": "tinidor",
+      "start": 91.34,
+      "end": 91.74
+    },
+    {
+      "word": "niya.",
+      "start": 91.74,
+      "end": 92.26
+    },
+    {
+      "word": "Iniabot",
+      "start": 92.34,
+      "end": 92.78
+    },
+    {
+      "word": "niya",
+      "start": 92.78,
+      "end": 92.98
+    },
+    {
+      "word": "sa",
+      "start": 92.98,
+      "end": 93.08
+    },
+    {
+      "word": "kabilang",
+      "start": 93.08,
+      "end": 93.44
+    },
+    {
+      "word": "upuan.",
+      "start": 93.44,
+      "end": 93.92
+    },
+    {
+      "word": "Saka",
+      "start": 94.26,
+      "end": 94.46
+    },
+    {
+      "word": "niya",
+      "start": 94.46,
+      "end": 94.64
+    },
+    {
+      "word": "naalalang",
+      "start": 94.64,
+      "end": 95.22
+    },
+    {
+      "word": "mag-isa",
+      "start": 95.22,
+      "end": 95.57
+    },
+    {
+      "word": "nga",
+      "start": 95.57,
+      "end": 95.7
+    },
+    {
+      "word": "pala",
+      "start": 95.7,
+      "end": 95.98
+    },
+    {
+      "word": "siya.",
+      "start": 95.98,
+      "end": 96.44
+    },
+    {
+      "word": "Kaya",
+      "start": 96.48,
+      "end": 96.74
+    },
+    {
+      "word": "tinawagan",
+      "start": 96.74,
+      "end": 97.2
+    },
+    {
+      "word": "niya",
+      "start": 97.2,
+      "end": 97.36
+    },
+    {
+      "word": "si",
+      "start": 97.36,
+      "end": 97.46
+    },
+    {
+      "word": "Paolo.",
+      "start": 97.46,
+      "end": 97.84
+    },
+    {
+      "word": "Pagkasagot",
+      "start": 98.18,
+      "end": 98.72
+    },
+    {
+      "word": "nito,",
+      "start": 98.72,
+      "end": 98.94
+    },
+    {
+      "word": "isang",
+      "start": 99.06,
+      "end": 99.24
+    },
+    {
+      "word": "hiwa",
+      "start": 99.24,
+      "end": 99.56
+    },
+    {
+      "word": "ng",
+      "start": 99.56,
+      "end": 99.66
+    },
+    {
+      "word": "hotdog",
+      "start": 99.66,
+      "end": 100.12
+    },
+    {
+      "word": "ang",
+      "start": 100.12,
+      "end": 100.24
+    },
+    {
+      "word": "nakatutok",
+      "start": 100.24,
+      "end": 100.74
+    },
+    {
+      "word": "sa",
+      "start": 100.74,
+      "end": 100.84
+    },
+    {
+      "word": "camera.",
+      "start": 100.84,
+      "end": 101.58
+    },
+    {
+      "word": "“O,",
+      "start": 101.58,
+      "end": 101.88
+    },
+    {
+      "word": "sa",
+      "start": 102.14,
+      "end": 102.22
+    },
+    {
+      "word": "’yo",
+      "start": 102.22,
+      "end": 102.31
+    },
+    {
+      "word": "’to.”",
+      "start": 102.31,
+      "end": 102.4
+    }
+  ],
+  "segments": [
+    {
+      "text": "Unang subo pa lang ni Marco ng spaghetti sa Jollibee,",
+      "start": 0.0,
+      "end": 2.8600000000000003,
+      "word_start": 0,
+      "word_end": 10
+    },
+    {
+      "text": "hinanap na niya kung saan puwedeng magreklamo.",
+      "start": 3.16,
+      "end": 5.66,
+      "word_start": 10,
+      "word_end": 17
+    },
+    {
+      "text": "Kay Paolo.",
+      "start": 5.8,
+      "end": 6.66,
+      "word_start": 17,
+      "word_end": 19
+    },
+    {
+      "text": "Siya kasi ang nagyabang na ito raw",
+      "start": 6.76,
+      "end": 8.52,
+      "word_start": 19,
+      "word_end": 26
+    },
+    {
+      "text": "ang pinakamasarap na spaghetti sa buong Pilipinas.",
+      "start": 8.52,
+      "end": 10.959999999999999,
+      "word_start": 26,
+      "word_end": 33
+    },
+    {
+      "text": "Kakadating lang ni Marco mula sa Italy",
+      "start": 11.36,
+      "end": 13.26,
+      "word_start": 33,
+      "word_end": 40
+    },
+    {
+      "text": "para magtrabaho sa Maynila.",
+      "start": 13.26,
+      "end": 15.18,
+      "word_start": 40,
+      "word_end": 44
+    },
+    {
+      "text": "Sa bahay nila, maasim-asim ang sarsa ng tatay niya.",
+      "start": 15.48,
+      "end": 18.82,
+      "word_start": 44,
+      "word_end": 53
+    },
+    {
+      "text": "Kaya nung matikman niya ’yung tamis ng Jolly Spaghetti,",
+      "start": 18.88,
+      "end": 21.1,
+      "word_start": 53,
+      "word_end": 62
+    },
+    {
+      "text": "napatingin siya kay Paolo.",
+      "start": 21.1,
+      "end": 22.8,
+      "word_start": 62,
+      "word_end": 66
+    },
+    {
+      "text": "Aba, pati hotdog, meron!",
+      "start": 23.04,
+      "end": 24.72,
+      "word_start": 66,
+      "word_end": 70
+    },
+    {
+      "text": "Itinulak niya ’yung plato sa kaibigan.",
+      "start": 24.82,
+      "end": 26.58,
+      "word_start": 70,
+      "word_end": 76
+    },
+    {
+      "text": "Si Paolo naman, nakadalawang spaghetti sa presyo ng isa.",
+      "start": 26.96,
+      "end": 30.14,
+      "word_start": 76,
+      "word_end": 85
+    },
+    {
+      "text": "Tuwing Biyernes, sabay silang umuuwi.",
+      "start": 30.36,
+      "end": 32.22,
+      "word_start": 85,
+      "word_end": 90
+    },
+    {
+      "text": "At dahil katapat lang ng opisina ang Jollibee,",
+      "start": 32.42,
+      "end": 34.96,
+      "word_start": 90,
+      "word_end": 98
+    },
+    {
+      "text": "doon na sila naghihintay na humupa ang traffic sa EDSA.",
+      "start": 35.18,
+      "end": 38.02,
+      "word_start": 98,
+      "word_end": 108
+    },
+    {
+      "text": "Laging spaghetti ang ino-order ni Paolo para kay Marco.",
+      "start": 38.36,
+      "end": 41.28,
+      "word_start": 108,
+      "word_end": 117
+    },
+    {
+      "text": "Alam na niya kasi kung kanino mapupunta.",
+      "start": 41.68,
+      "end": 43.6,
+      "word_start": 117,
+      "word_end": 124
+    },
+    {
+      "text": "Pagsapit ng ikatlong buwan,",
+      "start": 44.08,
+      "end": 45.58,
+      "word_start": 124,
+      "word_end": 128
+    },
+    {
+      "text": "kalahati na lang ng spaghetti ang napupunta kay Paolo.",
+      "start": 45.58,
+      "end": 48.22,
+      "word_start": 128,
+      "word_end": 137
+    },
+    {
+      "text": "Nung huling Biyernes ni Marco sa Pilipinas,",
+      "start": 48.56,
+      "end": 50.56,
+      "word_start": 137,
+      "word_end": 144
+    },
+    {
+      "text": "isang hiwa na lang ng hotdog ang iniabot niya.",
+      "start": 50.7,
+      "end": 53.08,
+      "word_start": 144,
+      "word_end": 153
+    },
+    {
+      "text": "Dalawang taon ang lumipas.",
+      "start": 53.3,
+      "end": 54.86,
+      "word_start": 153,
+      "word_end": 157
+    },
+    {
+      "text": "Isang Biyernes ng tanghali sa Italy,",
+      "start": 55.06,
+      "end": 57.04,
+      "word_start": 157,
+      "word_end": 163
+    },
+    {
+      "text": "nagluto si Marco ng spaghetti.",
+      "start": 57.16,
+      "end": 58.92,
+      "word_start": 163,
+      "word_end": 168
+    },
+    {
+      "text": "Eksaktong gaya ng luto ng tatay niya.",
+      "start": 59.16,
+      "end": 61.56,
+      "word_start": 168,
+      "word_end": 175
+    },
+    {
+      "text": "Tinikman niya.",
+      "start": 61.74,
+      "end": 62.64,
+      "word_start": 175,
+      "word_end": 177
+    },
+    {
+      "text": "May kulang.",
+      "start": 62.76,
+      "end": 63.72,
+      "word_start": 177,
+      "word_end": 179
+    },
+    {
+      "text": "Pagkaalis ng tatay niya sa kusina,",
+      "start": 63.96,
+      "end": 65.78,
+      "word_start": 179,
+      "word_end": 185
+    },
+    {
+      "text": "may palihim siyang inilabas",
+      "start": 65.94,
+      "end": 67.18,
+      "word_start": 185,
+      "word_end": 189
+    },
+    {
+      "text": "mula sa likod ng mga bote ng olive oil.",
+      "start": 67.18,
+      "end": 69.54,
+      "word_start": 189,
+      "word_end": 198
+    },
+    {
+      "text": "Banana ketchup.",
+      "start": 69.76,
+      "end": 70.82000000000001,
+      "word_start": 198,
+      "word_end": 200
+    },
+    {
+      "text": "Kaunting piga.",
+      "start": 71.08,
+      "end": 72.04,
+      "word_start": 200,
+      "word_end": 202
+    },
+    {
+      "text": "Dinagdagan pa niya ng hiniwang hotdog.",
+      "start": 72.26,
+      "end": 74.18,
+      "word_start": 202,
+      "word_end": 208
+    },
+    {
+      "text": "Saka niya tinikman.",
+      "start": 74.4,
+      "end": 75.46000000000001,
+      "word_start": 208,
+      "word_end": 211
+    },
+    {
+      "text": "Napangiti siya.",
+      "start": 75.68,
+      "end": 76.66000000000001,
+      "word_start": 211,
+      "word_end": 213
+    },
+    {
+      "text": "Parang narinig na naman niya ’yung busina sa EDSA.",
+      "start": 76.86,
+      "end": 79.28,
+      "word_start": 213,
+      "word_end": 222
+    },
+    {
+      "text": "Pati ’yung tawa ni Paolo na mas malakas pa sa busina.",
+      "start": 79.5,
+      "end": 82.16000000000001,
+      "word_start": 222,
+      "word_end": 233
+    },
+    {
+      "text": "Minsan, sa isang subo,",
+      "start": 82.24,
+      "end": 83.8,
+      "word_start": 233,
+      "word_end": 237
+    },
+    {
+      "text": "bumabalik pati ’yung pakiramdam",
+      "start": 83.8,
+      "end": 85.4,
+      "word_start": 237,
+      "word_end": 241
+    },
+    {
+      "text": "na kasama mo ulit ’yung taong kasalo mo noon.",
+      "start": 85.4,
+      "end": 87.56,
+      "word_start": 241,
+      "word_end": 250
+    },
+    {
+      "text": "Nung maubos niya ’yung spaghetti,",
+      "start": 87.9,
+      "end": 89.42,
+      "word_start": 250,
+      "word_end": 255
+    },
+    {
+      "text": "may isang hiwa pa ng hotdog sa tinidor niya.",
+      "start": 89.74,
+      "end": 92.34,
+      "word_start": 255,
+      "word_end": 264
+    },
+    {
+      "text": "Iniabot niya sa kabilang upuan.",
+      "start": 92.34,
+      "end": 94.10000000000001,
+      "word_start": 264,
+      "word_end": 269
+    },
+    {
+      "text": "Saka niya naalalang mag-isa nga pala siya.",
+      "start": 94.26,
+      "end": 96.48,
+      "word_start": 269,
+      "word_end": 276
+    },
+    {
+      "text": "Kaya tinawagan niya si Paolo.",
+      "start": 96.48,
+      "end": 98.02000000000001,
+      "word_start": 276,
+      "word_end": 281
+    },
+    {
+      "text": "Pagkasagot nito, isang hiwa ng hotdog ang",
+      "start": 98.18,
+      "end": 100.24,
+      "word_start": 281,
+      "word_end": 288
+    },
+    {
+      "text": "nakatutok sa camera.",
+      "start": 100.24,
+      "end": 101.58,
+      "word_start": 288,
+      "word_end": 291
+    },
+    {
+      "text": "“O, sa ’yo ’to.”",
+      "start": 101.58,
+      "end": 102.49210416666666,
+      "word_start": 291,
+      "word_end": 295
+    }
+  ],
+  "mismatches": [],
+  "word_timing_issues": []
+}

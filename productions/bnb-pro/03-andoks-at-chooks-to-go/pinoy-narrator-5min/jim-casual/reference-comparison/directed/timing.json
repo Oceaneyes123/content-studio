@@ -1,0 +1,574 @@
+{
+  "schema_version": 1,
+  "audio_sha256": "4ed6cbe17291ceb8ce8a83d63d6479cf30565f08072020743287264c846b9c95",
+  "script_sha256": "48775f00973c13b23ebebadd0c6ccf5693836946c66548a499f6e0907239ba16",
+  "language": "tl",
+  "duration_seconds": 28.399979166666668,
+  "words": [
+    {
+      "word": "Awe",
+      "start": 0.0,
+      "end": 0.34
+    },
+    {
+      "word": "ka",
+      "start": 0.34,
+      "end": 0.5
+    },
+    {
+      "word": "na",
+      "start": 0.5,
+      "end": 0.66
+    },
+    {
+      "word": "sana,",
+      "start": 0.66,
+      "end": 0.98
+    },
+    {
+      "word": "kaso",
+      "start": 1.58,
+      "end": 2.2
+    },
+    {
+      "word": "naamoy",
+      "start": 2.2,
+      "end": 2.58
+    },
+    {
+      "word": "mo",
+      "start": 2.58,
+      "end": 2.78
+    },
+    {
+      "word": "’yung",
+      "start": 2.78,
+      "end": 2.94
+    },
+    {
+      "word": "bagong",
+      "start": 2.94,
+      "end": 3.26
+    },
+    {
+      "word": "ahon",
+      "start": 3.26,
+      "end": 3.58
+    },
+    {
+      "word": "na",
+      "start": 3.58,
+      "end": 3.7
+    },
+    {
+      "word": "litson",
+      "start": 3.7,
+      "end": 4.06
+    },
+    {
+      "word": "manok.",
+      "start": 4.06,
+      "end": 4.7
+    },
+    {
+      "word": "Napatingin",
+      "start": 5.04,
+      "end": 5.62
+    },
+    {
+      "word": "ka",
+      "start": 5.62,
+      "end": 5.86
+    },
+    {
+      "word": "sa",
+      "start": 5.86,
+      "end": 6.04
+    },
+    {
+      "word": "kabila.",
+      "start": 6.04,
+      "end": 6.88
+    },
+    {
+      "word": "May",
+      "start": 7.16,
+      "end": 7.3
+    },
+    {
+      "word": "undox",
+      "start": 7.3,
+      "end": 7.66
+    },
+    {
+      "word": "dito,",
+      "start": 7.66,
+      "end": 8.28
+    },
+    {
+      "word": "may",
+      "start": 8.48,
+      "end": 8.66
+    },
+    {
+      "word": "chooks",
+      "start": 8.66,
+      "end": 9.06
+    },
+    {
+      "word": "to",
+      "start": 9.06,
+      "end": 9.14
+    },
+    {
+      "word": "go",
+      "start": 9.14,
+      "end": 9.26
+    },
+    {
+      "word": "sa",
+      "start": 9.26,
+      "end": 9.46
+    },
+    {
+      "word": "tapat.",
+      "start": 9.46,
+      "end": 10.16
+    },
+    {
+      "word": "Bakit",
+      "start": 10.44,
+      "end": 10.66
+    },
+    {
+      "word": "nga",
+      "start": 10.66,
+      "end": 10.82
+    },
+    {
+      "word": "ba",
+      "start": 10.82,
+      "end": 10.92
+    },
+    {
+      "word": "ang",
+      "start": 10.92,
+      "end": 11.06
+    },
+    {
+      "word": "lapit",
+      "start": 11.06,
+      "end": 11.4
+    },
+    {
+      "word": "nila",
+      "start": 11.4,
+      "end": 11.66
+    },
+    {
+      "word": "sa",
+      "start": 11.66,
+      "end": 11.88
+    },
+    {
+      "word": "isa’t",
+      "start": 11.88,
+      "end": 12.16
+    },
+    {
+      "word": "isa?",
+      "start": 12.16,
+      "end": 12.54
+    },
+    {
+      "word": "Sa",
+      "start": 13.2,
+      "end": 13.38
+    },
+    {
+      "word": "negosyo,",
+      "start": 13.38,
+      "end": 14.18
+    },
+    {
+      "word": "tawag",
+      "start": 14.38,
+      "end": 14.76
+    },
+    {
+      "word": "dyan",
+      "start": 14.76,
+      "end": 14.98
+    },
+    {
+      "word": "ay",
+      "start": 14.98,
+      "end": 15.28
+    },
+    {
+      "word": "retail",
+      "start": 15.28,
+      "end": 15.76
+    },
+    {
+      "word": "clustering.",
+      "start": 15.76,
+      "end": 16.28
+    },
+    {
+      "word": "Pag",
+      "start": 17.02,
+      "end": 17.2
+    },
+    {
+      "word": "sanay",
+      "start": 17.2,
+      "end": 17.44
+    },
+    {
+      "word": "nang",
+      "start": 17.44,
+      "end": 17.56
+    },
+    {
+      "word": "dumaan",
+      "start": 17.56,
+      "end": 17.9
+    },
+    {
+      "word": "ng",
+      "start": 17.9,
+      "end": 18.0
+    },
+    {
+      "word": "mga",
+      "start": 18.0,
+      "end": 18.22
+    },
+    {
+      "word": "tao",
+      "start": 18.22,
+      "end": 18.36
+    },
+    {
+      "word": "sa",
+      "start": 18.36,
+      "end": 18.56
+    },
+    {
+      "word": "isang",
+      "start": 18.56,
+      "end": 18.8
+    },
+    {
+      "word": "kanto,",
+      "start": 18.8,
+      "end": 19.38
+    },
+    {
+      "word": "doon",
+      "start": 19.72,
+      "end": 19.9
+    },
+    {
+      "word": "na",
+      "start": 19.9,
+      "end": 20.0
+    },
+    {
+      "word": "rin",
+      "start": 20.0,
+      "end": 20.16
+    },
+    {
+      "word": "pumupwesto",
+      "start": 20.16,
+      "end": 20.76
+    },
+    {
+      "word": "ang",
+      "start": 20.76,
+      "end": 20.88
+    },
+    {
+      "word": "ibang",
+      "start": 20.88,
+      "end": 21.06
+    },
+    {
+      "word": "tindahan.",
+      "start": 21.06,
+      "end": 21.7
+    },
+    {
+      "word": "Pero",
+      "start": 22.34,
+      "end": 22.54
+    },
+    {
+      "word": "minsan,",
+      "start": 22.54,
+      "end": 23.3
+    },
+    {
+      "word": "simple",
+      "start": 23.76,
+      "end": 23.96
+    },
+    {
+      "word": "lang",
+      "start": 23.96,
+      "end": 24.12
+    },
+    {
+      "word": "ang",
+      "start": 24.12,
+      "end": 24.28
+    },
+    {
+      "word": "sagot",
+      "start": 24.28,
+      "end": 24.6
+    },
+    {
+      "word": "kung",
+      "start": 24.6,
+      "end": 24.78
+    },
+    {
+      "word": "saan",
+      "start": 24.78,
+      "end": 24.98
+    },
+    {
+      "word": "ka",
+      "start": 24.98,
+      "end": 25.18
+    },
+    {
+      "word": "bibili.",
+      "start": 25.18,
+      "end": 25.54
+    },
+    {
+      "word": "Doon",
+      "start": 26.24,
+      "end": 26.52
+    },
+    {
+      "word": "ka",
+      "start": 26.52,
+      "end": 26.66
+    },
+    {
+      "word": "sa",
+      "start": 26.66,
+      "end": 26.76
+    },
+    {
+      "word": "manok",
+      "start": 26.76,
+      "end": 27.1
+    },
+    {
+      "word": "na",
+      "start": 27.1,
+      "end": 27.2
+    },
+    {
+      "word": "paborito",
+      "start": 27.2,
+      "end": 27.7
+    },
+    {
+      "word": "ng",
+      "start": 27.7,
+      "end": 27.82
+    },
+    {
+      "word": "tatay",
+      "start": 27.82,
+      "end": 28.26
+    },
+    {
+      "word": "mo.",
+      "start": 28.26,
+      "end": 28.34
+    }
+  ],
+  "segments": [
+    {
+      "text": "Awe ka na sana, kaso naamoy mo ’yung bagong ahon na litson manok. Napatingin ka sa",
+      "start": 0.0,
+      "end": 6.04,
+      "word_start": 0,
+      "word_end": 16
+    },
+    {
+      "text": "kabila.",
+      "start": 6.04,
+      "end": 6.88,
+      "word_start": 16,
+      "word_end": 17
+    },
+    {
+      "text": "May undox dito, may chooks to go sa tapat. Bakit nga ba ang lapit nila sa isa’t isa?",
+      "start": 7.16,
+      "end": 12.54,
+      "word_start": 17,
+      "word_end": 35
+    },
+    {
+      "text": "Sa negosyo, tawag dyan ay retail clustering.",
+      "start": 13.2,
+      "end": 16.28,
+      "word_start": 35,
+      "word_end": 42
+    },
+    {
+      "text": "Pag sanay nang dumaan ng mga tao sa isang kanto, doon na rin pumupwesto ang ibang",
+      "start": 17.02,
+      "end": 21.06,
+      "word_start": 42,
+      "word_end": 58
+    },
+    {
+      "text": "tindahan.",
+      "start": 21.06,
+      "end": 21.7,
+      "word_start": 58,
+      "word_end": 59
+    },
+    {
+      "text": "Pero minsan, simple lang ang sagot kung saan ka bibili.",
+      "start": 22.34,
+      "end": 25.54,
+      "word_start": 59,
+      "word_end": 69
+    },
+    {
+      "text": "Doon ka sa manok na paborito ng tatay mo.",
+      "start": 26.24,
+      "end": 28.34,
+      "word_start": 69,
+      "word_end": 78
+    }
+  ],
+  "mismatches": [
+    {
+      "asr_range": [
+        0,
+        1
+      ],
+      "script_range": [
+        0,
+        1
+      ],
+      "asr": [
+        "Awe"
+      ],
+      "script": [
+        "Pauwi"
+      ]
+    },
+    {
+      "asr_range": [
+        18,
+        19
+      ],
+      "script_range": [
+        18,
+        19
+      ],
+      "asr": [
+        "undox"
+      ],
+      "script": [
+        "Andok’s"
+      ]
+    },
+    {
+      "asr_range": [
+        21,
+        24
+      ],
+      "script_range": [
+        21,
+        22
+      ],
+      "asr": [
+        "chooks",
+        "to",
+        "go"
+      ],
+      "script": [
+        "Chooks-to-Go"
+      ]
+    },
+    {
+      "asr_range": [
+        38,
+        39
+      ],
+      "script_range": [
+        36,
+        37
+      ],
+      "asr": [
+        "dyan"
+      ],
+      "script": [
+        "diyan"
+      ]
+    },
+    {
+      "asr_range": [
+        42,
+        43
+      ],
+      "script_range": [
+        40,
+        41
+      ],
+      "asr": [
+        "Pag"
+      ],
+      "script": [
+        "Kapag"
+      ]
+    },
+    {
+      "asr_range": [
+        46,
+        47
+      ],
+      "script_range": [
+        44,
+        45
+      ],
+      "asr": [
+        "ng"
+      ],
+      "script": [
+        "ang"
+      ]
+    },
+    {
+      "asr_range": [
+        55,
+        56
+      ],
+      "script_range": [
+        53,
+        54
+      ],
+      "asr": [
+        "pumupwesto"
+      ],
+      "script": [
+        "pumupuwesto"
+      ]
+    }
+  ],
+  "word_timing_issues": []
+}

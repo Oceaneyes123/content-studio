@@ -1,0 +1,1665 @@
+{
+  "schema_version": 1,
+  "audio_sha256": "023f4c8393d5864baca3a4237ed7dbb2a7de30a21e9d59b0880fe8633e6ae3d6",
+  "script_sha256": "d65ce468ca10fec03647065c358a8bd100b737c0d98b044c69f9ad57361dcec2",
+  "language": "tl",
+  "duration_seconds": 89.97483333333334,
+  "words": [
+    {
+      "word": "Kahit",
+      "start": 0.0,
+      "end": 0.4
+    },
+    {
+      "word": "tatlong",
+      "start": 0.4,
+      "end": 0.78
+    },
+    {
+      "word": "oras",
+      "start": 0.78,
+      "end": 1.14
+    },
+    {
+      "word": "na",
+      "start": 1.14,
+      "end": 1.28
+    },
+    {
+      "word": "walang",
+      "start": 1.28,
+      "end": 1.52
+    },
+    {
+      "word": "kuryente,",
+      "start": 1.52,
+      "end": 2.32
+    },
+    {
+      "word": "tuloy",
+      "start": 2.5,
+      "end": 2.82
+    },
+    {
+      "word": "ang",
+      "start": 2.82,
+      "end": 3.06
+    },
+    {
+      "word": "birit",
+      "start": 3.06,
+      "end": 3.42
+    },
+    {
+      "word": "ni",
+      "start": 3.42,
+      "end": 3.56
+    },
+    {
+      "word": "Tito",
+      "start": 3.56,
+      "end": 3.92
+    },
+    {
+      "word": "Boy.",
+      "start": 3.92,
+      "end": 4.14
+    },
+    {
+      "word": "Isang",
+      "start": 4.4,
+      "end": 4.64
+    },
+    {
+      "word": "video",
+      "start": 4.64,
+      "end": 4.94
+    },
+    {
+      "word": "lang",
+      "start": 4.94,
+      "end": 5.14
+    },
+    {
+      "word": "pala",
+      "start": 5.14,
+      "end": 5.44
+    },
+    {
+      "word": "ang",
+      "start": 5.44,
+      "end": 5.52
+    },
+    {
+      "word": "magpapatahimik",
+      "start": 5.52,
+      "end": 6.34
+    },
+    {
+      "word": "sa",
+      "start": 6.34,
+      "end": 6.54
+    },
+    {
+      "word": "kanya.",
+      "start": 6.54,
+      "end": 7.06
+    },
+    {
+      "word": "Buong",
+      "start": 7.26,
+      "end": 7.48
+    },
+    {
+      "word": "hapon",
+      "start": 7.48,
+      "end": 7.78
+    },
+    {
+      "word": "siyang",
+      "start": 7.78,
+      "end": 7.98
+    },
+    {
+      "word": "kumanta",
+      "start": 7.98,
+      "end": 8.32
+    },
+    {
+      "word": "sa",
+      "start": 8.32,
+      "end": 8.48
+    },
+    {
+      "word": "garahe.",
+      "start": 8.48,
+      "end": 9.16
+    },
+    {
+      "word": "Ginawa",
+      "start": 9.32,
+      "end": 9.62
+    },
+    {
+      "word": "pa",
+      "start": 9.62,
+      "end": 9.78
+    },
+    {
+      "word": "niyang",
+      "start": 9.78,
+      "end": 9.88
+    },
+    {
+      "word": "mikropono",
+      "start": 9.88,
+      "end": 10.5
+    },
+    {
+      "word": "’yung",
+      "start": 10.5,
+      "end": 10.72
+    },
+    {
+      "word": "hawakan",
+      "start": 10.72,
+      "end": 11.2
+    },
+    {
+      "word": "ng",
+      "start": 11.2,
+      "end": 11.34
+    },
+    {
+      "word": "pamaypay.",
+      "start": 11.34,
+      "end": 11.88
+    },
+    {
+      "word": "Pagbalik",
+      "start": 12.18,
+      "end": 12.66
+    },
+    {
+      "word": "ng",
+      "start": 12.66,
+      "end": 12.76
+    },
+    {
+      "word": "kuryente,",
+      "start": 12.76,
+      "end": 13.46
+    },
+    {
+      "word": "diretso",
+      "start": 13.66,
+      "end": 14.0
+    },
+    {
+      "word": "siya",
+      "start": 14.0,
+      "end": 14.16
+    },
+    {
+      "word": "sa",
+      "start": 14.16,
+      "end": 14.32
+    },
+    {
+      "word": "videoke.",
+      "start": 14.32,
+      "end": 15.0
+    },
+    {
+      "word": "Tinawag",
+      "start": 15.16,
+      "end": 15.6
+    },
+    {
+      "word": "pa",
+      "start": 15.6,
+      "end": 15.74
+    },
+    {
+      "word": "niya",
+      "start": 15.74,
+      "end": 15.88
+    },
+    {
+      "word": "ang",
+      "start": 15.88,
+      "end": 16.02
+    },
+    {
+      "word": "pamangkin",
+      "start": 16.02,
+      "end": 16.44
+    },
+    {
+      "word": "niyang",
+      "start": 16.44,
+      "end": 16.56
+    },
+    {
+      "word": "si",
+      "start": 16.56,
+      "end": 16.74
+    },
+    {
+      "word": "Joy",
+      "start": 16.74,
+      "end": 16.94
+    },
+    {
+      "word": "para",
+      "start": 16.94,
+      "end": 17.26
+    },
+    {
+      "word": "makipagduet.",
+      "start": 17.26,
+      "end": 18.04
+    },
+    {
+      "word": "Kinabukasan,",
+      "start": 18.7,
+      "end": 19.18
+    },
+    {
+      "word": "habang",
+      "start": 19.42,
+      "end": 19.6
+    },
+    {
+      "word": "nagkakape",
+      "start": 19.6,
+      "end": 20.16
+    },
+    {
+      "word": "siya,",
+      "start": 20.16,
+      "end": 20.56
+    },
+    {
+      "word": "pinost",
+      "start": 20.7,
+      "end": 21.0
+    },
+    {
+      "word": "ni",
+      "start": 21.0,
+      "end": 21.16
+    },
+    {
+      "word": "Joy",
+      "start": 21.16,
+      "end": 21.32
+    },
+    {
+      "word": "sa",
+      "start": 21.32,
+      "end": 21.48
+    },
+    {
+      "word": "family",
+      "start": 21.48,
+      "end": 21.9
+    },
+    {
+      "word": "group",
+      "start": 21.9,
+      "end": 22.12
+    },
+    {
+      "word": "chat",
+      "start": 22.12,
+      "end": 22.34
+    },
+    {
+      "word": "’yung",
+      "start": 22.34,
+      "end": 22.5
+    },
+    {
+      "word": "video",
+      "start": 22.5,
+      "end": 22.82
+    },
+    {
+      "word": "ng",
+      "start": 22.82,
+      "end": 22.96
+    },
+    {
+      "word": "duet",
+      "start": 22.96,
+      "end": 23.26
+    },
+    {
+      "word": "nila.",
+      "start": 23.26,
+      "end": 23.5
+    },
+    {
+      "word": "Sa",
+      "start": 23.68,
+      "end": 23.86
+    },
+    {
+      "word": "unang",
+      "start": 23.86,
+      "end": 24.18
+    },
+    {
+      "word": "birit",
+      "start": 24.18,
+      "end": 24.54
+    },
+    {
+      "word": "pa",
+      "start": 24.54,
+      "end": 24.67
+    },
+    {
+      "word": "lang,",
+      "start": 24.67,
+      "end": 24.88
+    },
+    {
+      "word": "muntik",
+      "start": 24.94,
+      "end": 25.22
+    },
+    {
+      "word": "na",
+      "start": 25.22,
+      "end": 25.32
+    },
+    {
+      "word": "niyang",
+      "start": 25.32,
+      "end": 25.44
+    },
+    {
+      "word": "maibuga",
+      "start": 25.44,
+      "end": 25.9
+    },
+    {
+      "word": "ang",
+      "start": 25.9,
+      "end": 26.06
+    },
+    {
+      "word": "kape.",
+      "start": 26.06,
+      "end": 26.44
+    },
+    {
+      "word": "Kilalang-kilala",
+      "start": 26.64,
+      "end": 27.3
+    },
+    {
+      "word": "niya",
+      "start": 27.3,
+      "end": 27.44
+    },
+    {
+      "word": "ang",
+      "start": 27.44,
+      "end": 27.56
+    },
+    {
+      "word": "boses",
+      "start": 27.56,
+      "end": 27.86
+    },
+    {
+      "word": "ni",
+      "start": 27.86,
+      "end": 28.02
+    },
+    {
+      "word": "Joy.",
+      "start": 28.02,
+      "end": 28.26
+    },
+    {
+      "word": "Pero",
+      "start": 28.26,
+      "end": 28.76
+    },
+    {
+      "word": "sino",
+      "start": 28.76,
+      "end": 29.0
+    },
+    {
+      "word": "’yung",
+      "start": 29.0,
+      "end": 29.14
+    },
+    {
+      "word": "lalaking",
+      "start": 29.14,
+      "end": 29.58
+    },
+    {
+      "word": "ang",
+      "start": 29.58,
+      "end": 29.72
+    },
+    {
+      "word": "nipis",
+      "start": 29.72,
+      "end": 30.04
+    },
+    {
+      "word": "ng",
+      "start": 30.04,
+      "end": 30.18
+    },
+    {
+      "word": "boses?",
+      "start": 30.18,
+      "end": 30.88
+    },
+    {
+      "word": "Inilapit",
+      "start": 31.16,
+      "end": 31.62
+    },
+    {
+      "word": "niya",
+      "start": 31.62,
+      "end": 31.68
+    },
+    {
+      "word": "sa",
+      "start": 31.68,
+      "end": 31.84
+    },
+    {
+      "word": "mukha",
+      "start": 31.84,
+      "end": 32.14
+    },
+    {
+      "word": "’yung",
+      "start": 32.14,
+      "end": 32.24
+    },
+    {
+      "word": "cellphone.",
+      "start": 32.24,
+      "end": 32.76
+    },
+    {
+      "word": "Siya",
+      "start": 33.04,
+      "end": 33.24
+    },
+    {
+      "word": "nga.",
+      "start": 33.24,
+      "end": 33.76
+    },
+    {
+      "word": "Ang",
+      "start": 33.9,
+      "end": 34.0
+    },
+    {
+      "word": "lalim",
+      "start": 34.0,
+      "end": 34.36
+    },
+    {
+      "word": "ng",
+      "start": 34.36,
+      "end": 34.5
+    },
+    {
+      "word": "boses",
+      "start": 34.5,
+      "end": 34.86
+    },
+    {
+      "word": "niya",
+      "start": 34.86,
+      "end": 35.08
+    },
+    {
+      "word": "sa",
+      "start": 35.08,
+      "end": 35.26
+    },
+    {
+      "word": "dinig",
+      "start": 35.26,
+      "end": 35.52
+    },
+    {
+      "word": "niya",
+      "start": 35.52,
+      "end": 35.68
+    },
+    {
+      "word": "kagabi.",
+      "start": 35.68,
+      "end": 36.44
+    },
+    {
+      "word": "Baka",
+      "start": 36.64,
+      "end": 36.82
+    },
+    {
+      "word": "nasobrahan",
+      "start": 36.82,
+      "end": 37.44
+    },
+    {
+      "word": "lang",
+      "start": 37.44,
+      "end": 37.54
+    },
+    {
+      "word": "sa",
+      "start": 37.54,
+      "end": 37.72
+    },
+    {
+      "word": "echo.",
+      "start": 37.72,
+      "end": 38.2
+    },
+    {
+      "word": "Kaya",
+      "start": 38.56,
+      "end": 38.72
+    },
+    {
+      "word": "nung",
+      "start": 38.72,
+      "end": 38.86
+    },
+    {
+      "word": "dumalaw",
+      "start": 38.86,
+      "end": 39.3
+    },
+    {
+      "word": "si",
+      "start": 39.3,
+      "end": 39.46
+    },
+    {
+      "word": "Joy,",
+      "start": 39.46,
+      "end": 39.68
+    },
+    {
+      "word": "sinubukan",
+      "start": 39.86,
+      "end": 40.28
+    },
+    {
+      "word": "nilang",
+      "start": 40.28,
+      "end": 40.54
+    },
+    {
+      "word": "mag-record",
+      "start": 40.54,
+      "end": 41.0
+    },
+    {
+      "word": "sa",
+      "start": 41.0,
+      "end": 41.18
+    },
+    {
+      "word": "dalawang",
+      "start": 41.18,
+      "end": 41.5
+    },
+    {
+      "word": "cellphone.",
+      "start": 41.5,
+      "end": 41.98
+    },
+    {
+      "word": "Patay",
+      "start": 42.48,
+      "end": 42.78
+    },
+    {
+      "word": "ang",
+      "start": 42.78,
+      "end": 42.86
+    },
+    {
+      "word": "videoke.",
+      "start": 42.86,
+      "end": 43.36
+    },
+    {
+      "word": "Kakanta",
+      "start": 43.8,
+      "end": 44.2
+    },
+    {
+      "word": "na",
+      "start": 44.2,
+      "end": 44.4
+    },
+    {
+      "word": "sana",
+      "start": 44.4,
+      "end": 44.58
+    },
+    {
+      "word": "si",
+      "start": 44.58,
+      "end": 44.76
+    },
+    {
+      "word": "Tito",
+      "start": 44.76,
+      "end": 45.08
+    },
+    {
+      "word": "Boy",
+      "start": 45.08,
+      "end": 45.2
+    },
+    {
+      "word": "nang",
+      "start": 45.2,
+      "end": 45.4
+    },
+    {
+      "word": "hanapin",
+      "start": 45.4,
+      "end": 45.78
+    },
+    {
+      "word": "ng",
+      "start": 45.78,
+      "end": 45.92
+    },
+    {
+      "word": "nanay",
+      "start": 45.92,
+      "end": 46.22
+    },
+    {
+      "word": "niya",
+      "start": 46.22,
+      "end": 46.32
+    },
+    {
+      "word": "’yung",
+      "start": 46.32,
+      "end": 46.4
+    },
+    {
+      "word": "remote.",
+      "start": 46.4,
+      "end": 46.78
+    },
+    {
+      "word": "Pasigaw",
+      "start": 47.1,
+      "end": 47.42
+    },
+    {
+      "word": "niyang",
+      "start": 47.42,
+      "end": 47.58
+    },
+    {
+      "word": "sinagot",
+      "start": 47.58,
+      "end": 47.94
+    },
+    {
+      "word": "na",
+      "start": 47.94,
+      "end": 48.08
+    },
+    {
+      "word": "kanina",
+      "start": 48.08,
+      "end": 48.38
+    },
+    {
+      "word": "pa",
+      "start": 48.38,
+      "end": 48.52
+    },
+    {
+      "word": "nito",
+      "start": 48.52,
+      "end": 48.7
+    },
+    {
+      "word": "inuupuan.",
+      "start": 48.7,
+      "end": 49.34
+    },
+    {
+      "word": "Natawa",
+      "start": 49.78,
+      "end": 50.06
+    },
+    {
+      "word": "silang",
+      "start": 50.06,
+      "end": 50.34
+    },
+    {
+      "word": "dalawa",
+      "start": 50.34,
+      "end": 50.62
+    },
+    {
+      "word": "ni",
+      "start": 50.62,
+      "end": 50.76
+    },
+    {
+      "word": "Joy.",
+      "start": 50.76,
+      "end": 51.08
+    },
+    {
+      "word": "Pati",
+      "start": 51.36,
+      "end": 51.64
+    },
+    {
+      "word": "’yon,",
+      "start": 51.64,
+      "end": 51.86
+    },
+    {
+      "word": "na-record.",
+      "start": 52.0,
+      "end": 52.52
+    },
+    {
+      "word": "Pero",
+      "start": 52.86,
+      "end": 53.08
+    },
+    {
+      "word": "nung",
+      "start": 53.08,
+      "end": 53.26
+    },
+    {
+      "word": "pinakinggan",
+      "start": 53.26,
+      "end": 53.7
+    },
+    {
+      "word": "nila",
+      "start": 53.7,
+      "end": 53.86
+    },
+    {
+      "word": "ang",
+      "start": 53.86,
+      "end": 53.96
+    },
+    {
+      "word": "dalawang",
+      "start": 53.96,
+      "end": 54.3
+    },
+    {
+      "word": "recording,",
+      "start": 54.3,
+      "end": 54.7
+    },
+    {
+      "word": "si",
+      "start": 54.84,
+      "end": 54.94
+    },
+    {
+      "word": "Joy",
+      "start": 54.94,
+      "end": 55.12
+    },
+    {
+      "word": "na",
+      "start": 55.12,
+      "end": 55.24
+    },
+    {
+      "word": "lang",
+      "start": 55.24,
+      "end": 55.32
+    },
+    {
+      "word": "ang",
+      "start": 55.32,
+      "end": 55.5
+    },
+    {
+      "word": "tumatawa.",
+      "start": 55.5,
+      "end": 56.08
+    },
+    {
+      "word": "Pati",
+      "start": 56.48,
+      "end": 56.74
+    },
+    {
+      "word": "pala",
+      "start": 56.74,
+      "end": 56.96
+    },
+    {
+      "word": "sa",
+      "start": 56.96,
+      "end": 57.06
+    },
+    {
+      "word": "pagsigaw,",
+      "start": 57.06,
+      "end": 57.72
+    },
+    {
+      "word": "gano’n",
+      "start": 57.72,
+      "end": 58.3
+    },
+    {
+      "word": "ang",
+      "start": 58.3,
+      "end": 58.42
+    },
+    {
+      "word": "boses",
+      "start": 58.42,
+      "end": 58.76
+    },
+    {
+      "word": "ni",
+      "start": 58.76,
+      "end": 58.94
+    },
+    {
+      "word": "Tito",
+      "start": 58.94,
+      "end": 59.3
+    },
+    {
+      "word": "Boy.",
+      "start": 59.3,
+      "end": 59.54
+    },
+    {
+      "word": "At",
+      "start": 59.92,
+      "end": 60.0
+    },
+    {
+      "word": "sa",
+      "start": 60.0,
+      "end": 60.22
+    },
+    {
+      "word": "buong",
+      "start": 60.22,
+      "end": 60.48
+    },
+    {
+      "word": "pamilya,",
+      "start": 60.48,
+      "end": 61.32
+    },
+    {
+      "word": "siya",
+      "start": 61.42,
+      "end": 61.54
+    },
+    {
+      "word": "lang",
+      "start": 61.54,
+      "end": 61.68
+    },
+    {
+      "word": "ang",
+      "start": 61.68,
+      "end": 61.88
+    },
+    {
+      "word": "nagulat.",
+      "start": 61.88,
+      "end": 62.74
+    },
+    {
+      "word": "Kasi",
+      "start": 62.9,
+      "end": 63.1
+    },
+    {
+      "word": "nung",
+      "start": 63.1,
+      "end": 63.28
+    },
+    {
+      "word": "sumigaw",
+      "start": 63.28,
+      "end": 63.68
+    },
+    {
+      "word": "siya,",
+      "start": 63.68,
+      "end": 64.12
+    },
+    {
+      "word": "pareho",
+      "start": 64.24,
+      "end": 64.58
+    },
+    {
+      "word": "nilang",
+      "start": 64.58,
+      "end": 64.82
+    },
+    {
+      "word": "narinig",
+      "start": 64.82,
+      "end": 65.24
+    },
+    {
+      "word": "ni",
+      "start": 65.24,
+      "end": 65.36
+    },
+    {
+      "word": "Joy",
+      "start": 65.36,
+      "end": 65.52
+    },
+    {
+      "word": "’yung",
+      "start": 65.52,
+      "end": 65.74
+    },
+    {
+      "word": "tunog",
+      "start": 65.74,
+      "end": 66.06
+    },
+    {
+      "word": "na",
+      "start": 66.06,
+      "end": 66.2
+    },
+    {
+      "word": "dumaan",
+      "start": 66.2,
+      "end": 66.52
+    },
+    {
+      "word": "sa",
+      "start": 66.52,
+      "end": 66.7
+    },
+    {
+      "word": "hangin.",
+      "start": 66.7,
+      "end": 67.34
+    },
+    {
+      "word": "Pero",
+      "start": 67.54,
+      "end": 67.66
+    },
+    {
+      "word": "si",
+      "start": 67.66,
+      "end": 67.84
+    },
+    {
+      "word": "Tito",
+      "start": 67.84,
+      "end": 68.18
+    },
+    {
+      "word": "Boy,",
+      "start": 68.18,
+      "end": 68.46
+    },
+    {
+      "word": "narinig",
+      "start": 68.74,
+      "end": 69.06
+    },
+    {
+      "word": "din",
+      "start": 69.06,
+      "end": 69.24
+    },
+    {
+      "word": "niya",
+      "start": 69.24,
+      "end": 69.36
+    },
+    {
+      "word": "’yung",
+      "start": 69.36,
+      "end": 69.48
+    },
+    {
+      "word": "panginginig",
+      "start": 69.48,
+      "end": 69.98
+    },
+    {
+      "word": "na",
+      "start": 69.98,
+      "end": 70.14
+    },
+    {
+      "word": "dumaan",
+      "start": 70.14,
+      "end": 70.52
+    },
+    {
+      "word": "sa",
+      "start": 70.52,
+      "end": 70.66
+    },
+    {
+      "word": "mga",
+      "start": 70.66,
+      "end": 70.86
+    },
+    {
+      "word": "buto",
+      "start": 70.86,
+      "end": 71.12
+    },
+    {
+      "word": "ng",
+      "start": 71.12,
+      "end": 71.26
+    },
+    {
+      "word": "ulo",
+      "start": 71.26,
+      "end": 71.52
+    },
+    {
+      "word": "niya",
+      "start": 71.52,
+      "end": 71.68
+    },
+    {
+      "word": "papunta",
+      "start": 71.68,
+      "end": 72.02
+    },
+    {
+      "word": "sa",
+      "start": 72.02,
+      "end": 72.2
+    },
+    {
+      "word": "loob",
+      "start": 72.2,
+      "end": 72.44
+    },
+    {
+      "word": "ng",
+      "start": 72.44,
+      "end": 72.6
+    },
+    {
+      "word": "tainga.",
+      "start": 72.6,
+      "end": 73.1
+    },
+    {
+      "word": "Kaya",
+      "start": 73.4,
+      "end": 73.64
+    },
+    {
+      "word": "mas",
+      "start": 73.64,
+      "end": 73.86
+    },
+    {
+      "word": "malalim",
+      "start": 73.86,
+      "end": 74.3
+    },
+    {
+      "word": "ang",
+      "start": 74.3,
+      "end": 74.52
+    },
+    {
+      "word": "dating",
+      "start": 74.52,
+      "end": 74.72
+    },
+    {
+      "word": "sa",
+      "start": 74.72,
+      "end": 74.94
+    },
+    {
+      "word": "kanya",
+      "start": 74.94,
+      "end": 75.08
+    },
+    {
+      "word": "ng",
+      "start": 75.08,
+      "end": 75.26
+    },
+    {
+      "word": "sarili",
+      "start": 75.26,
+      "end": 75.64
+    },
+    {
+      "word": "niyang",
+      "start": 75.64,
+      "end": 75.82
+    },
+    {
+      "word": "boses.",
+      "start": 75.82,
+      "end": 76.4
+    },
+    {
+      "word": "Pag",
+      "start": 76.82,
+      "end": 77.0
+    },
+    {
+      "word": "sa",
+      "start": 77.0,
+      "end": 77.16
+    },
+    {
+      "word": "cellphone",
+      "start": 77.16,
+      "end": 77.6
+    },
+    {
+      "word": "na",
+      "start": 77.6,
+      "end": 77.8
+    },
+    {
+      "word": "galing",
+      "start": 77.8,
+      "end": 78.04
+    },
+    {
+      "word": "ang",
+      "start": 78.04,
+      "end": 78.2
+    },
+    {
+      "word": "tunog,",
+      "start": 78.2,
+      "end": 78.74
+    },
+    {
+      "word": "wala",
+      "start": 79.0,
+      "end": 79.18
+    },
+    {
+      "word": "na",
+      "start": 79.18,
+      "end": 79.3
+    },
+    {
+      "word": "’yung",
+      "start": 79.3,
+      "end": 79.42
+    },
+    {
+      "word": "dagdag",
+      "start": 79.42,
+      "end": 79.8
+    },
+    {
+      "word": "na",
+      "start": 79.8,
+      "end": 79.98
+    },
+    {
+      "word": "’yon.",
+      "start": 79.98,
+      "end": 80.28
+    },
+    {
+      "word": "Nung",
+      "start": 80.66,
+      "end": 80.84
+    },
+    {
+      "word": "sumunod",
+      "start": 80.84,
+      "end": 81.24
+    },
+    {
+      "word": "na",
+      "start": 81.24,
+      "end": 81.4
+    },
+    {
+      "word": "Linggo,",
+      "start": 81.4,
+      "end": 81.9
+    },
+    {
+      "word": "may",
+      "start": 82.08,
+      "end": 82.2
+    },
+    {
+      "word": "bago",
+      "start": 82.2,
+      "end": 82.54
+    },
+    {
+      "word": "nang",
+      "start": 82.54,
+      "end": 82.66
+    },
+    {
+      "word": "patakaran",
+      "start": 82.66,
+      "end": 83.18
+    },
+    {
+      "word": "sa",
+      "start": 83.18,
+      "end": 83.34
+    },
+    {
+      "word": "garahe",
+      "start": 83.34,
+      "end": 83.7
+    },
+    {
+      "word": "ni",
+      "start": 83.7,
+      "end": 83.8
+    },
+    {
+      "word": "Tito",
+      "start": 83.8,
+      "end": 84.12
+    },
+    {
+      "word": "Boy.",
+      "start": 84.12,
+      "end": 84.36
+    },
+    {
+      "word": "Pag-abot",
+      "start": 84.36,
+      "end": 85.22
+    },
+    {
+      "word": "ni",
+      "start": 85.22,
+      "end": 85.34
+    },
+    {
+      "word": "Joy",
+      "start": 85.34,
+      "end": 85.54
+    },
+    {
+      "word": "sa",
+      "start": 85.54,
+      "end": 85.7
+    },
+    {
+      "word": "mic,",
+      "start": 85.7,
+      "end": 86.04
+    },
+    {
+      "word": "basket",
+      "start": 86.42,
+      "end": 86.58
+    },
+    {
+      "word": "ang",
+      "start": 86.58,
+      "end": 86.72
+    },
+    {
+      "word": "iniabot",
+      "start": 86.72,
+      "end": 87.14
+    },
+    {
+      "word": "sa",
+      "start": 87.14,
+      "end": 87.28
+    },
+    {
+      "word": "kanya",
+      "start": 87.28,
+      "end": 87.44
+    },
+    {
+      "word": "ng",
+      "start": 87.44,
+      "end": 87.58
+    },
+    {
+      "word": "tito",
+      "start": 87.58,
+      "end": 87.9
+    },
+    {
+      "word": "niya.",
+      "start": 87.9,
+      "end": 88.24
+    },
+    {
+      "word": "Doon",
+      "start": 88.56,
+      "end": 88.82
+    },
+    {
+      "word": "muna",
+      "start": 88.82,
+      "end": 89.08
+    },
+    {
+      "word": "lahat",
+      "start": 89.08,
+      "end": 89.3
+    },
+    {
+      "word": "ng",
+      "start": 89.3,
+      "end": 89.44
+    },
+    {
+      "word": "cellphone.",
+      "start": 89.44,
+      "end": 89.84
+    }
+  ],
+  "segments": [
+    {
+      "text": "Kahit tatlong oras na walang kuryente, tuloy ang birit ni Tito Boy.",
+      "start": 0.0,
+      "end": 4.14,
+      "word_start": 0,
+      "word_end": 12
+    },
+    {
+      "text": "Isang video lang pala ang magpapatahimik sa kanya.",
+      "start": 4.4,
+      "end": 7.06,
+      "word_start": 12,
+      "word_end": 20
+    },
+    {
+      "text": "Buong hapon siyang kumanta sa garahe.",
+      "start": 7.26,
+      "end": 9.16,
+      "word_start": 20,
+      "word_end": 26
+    },
+    {
+      "text": "Ginawa pa niyang mikropono ’yung hawakan ng pamaypay.",
+      "start": 9.32,
+      "end": 11.88,
+      "word_start": 26,
+      "word_end": 34
+    },
+    {
+      "text": "Pagbalik ng kuryente, diretso siya sa videoke.",
+      "start": 12.18,
+      "end": 15.0,
+      "word_start": 34,
+      "word_end": 41
+    },
+    {
+      "text": "Tinawag pa niya ang pamangkin niyang si Joy para makipagduet.",
+      "start": 15.16,
+      "end": 18.04,
+      "word_start": 41,
+      "word_end": 51
+    },
+    {
+      "text": "Kinabukasan, habang nagkakape siya,",
+      "start": 18.7,
+      "end": 20.56,
+      "word_start": 51,
+      "word_end": 55
+    },
+    {
+      "text": "pinost ni Joy sa family group chat ’yung video ng duet nila.",
+      "start": 20.7,
+      "end": 23.5,
+      "word_start": 55,
+      "word_end": 67
+    },
+    {
+      "text": "Sa unang birit pa lang, muntik na niyang maibuga ang kape.",
+      "start": 23.68,
+      "end": 26.44,
+      "word_start": 67,
+      "word_end": 78
+    },
+    {
+      "text": "Kilalang-kilala niya ang boses ni Joy.",
+      "start": 26.64,
+      "end": 28.26,
+      "word_start": 78,
+      "word_end": 84
+    },
+    {
+      "text": "Pero sino ’yung lalaking ang nipis ng boses?",
+      "start": 28.26,
+      "end": 30.88,
+      "word_start": 84,
+      "word_end": 92
+    },
+    {
+      "text": "Inilapit niya sa mukha ’yung cellphone. Siya nga.",
+      "start": 31.16,
+      "end": 33.76,
+      "word_start": 92,
+      "word_end": 100
+    },
+    {
+      "text": "Ang lalim ng boses niya sa dinig niya kagabi.",
+      "start": 33.9,
+      "end": 36.44,
+      "word_start": 100,
+      "word_end": 109
+    },
+    {
+      "text": "Baka nasobrahan lang sa echo.",
+      "start": 36.64,
+      "end": 38.2,
+      "word_start": 109,
+      "word_end": 114
+    },
+    {
+      "text": "Kaya nung dumalaw si Joy,",
+      "start": 38.56,
+      "end": 39.68,
+      "word_start": 114,
+      "word_end": 119
+    },
+    {
+      "text": "sinubukan nilang mag-record sa dalawang cellphone.",
+      "start": 39.86,
+      "end": 41.98,
+      "word_start": 119,
+      "word_end": 125
+    },
+    {
+      "text": "Patay ang videoke.",
+      "start": 42.48,
+      "end": 43.36,
+      "word_start": 125,
+      "word_end": 128
+    },
+    {
+      "text": "Kakanta na sana si Tito Boy nang hanapin ng nanay niya ’yung remote.",
+      "start": 43.8,
+      "end": 46.78,
+      "word_start": 128,
+      "word_end": 141
+    },
+    {
+      "text": "Pasigaw niyang sinagot na kanina pa nito inuupuan.",
+      "start": 47.1,
+      "end": 49.34,
+      "word_start": 141,
+      "word_end": 149
+    },
+    {
+      "text": "Natawa silang dalawa ni Joy. Pati ’yon, na-record.",
+      "start": 49.78,
+      "end": 52.52,
+      "word_start": 149,
+      "word_end": 157
+    },
+    {
+      "text": "Pero nung pinakinggan nila ang dalawang recording,",
+      "start": 52.86,
+      "end": 54.7,
+      "word_start": 157,
+      "word_end": 164
+    },
+    {
+      "text": "si Joy na lang ang tumatawa.",
+      "start": 54.84,
+      "end": 56.08,
+      "word_start": 164,
+      "word_end": 170
+    },
+    {
+      "text": "Pati pala sa pagsigaw, gano’n ang boses ni Tito Boy.",
+      "start": 56.48,
+      "end": 59.54,
+      "word_start": 170,
+      "word_end": 180
+    },
+    {
+      "text": "At sa buong pamilya, siya lang ang nagulat.",
+      "start": 59.92,
+      "end": 62.74,
+      "word_start": 180,
+      "word_end": 188
+    },
+    {
+      "text": "Kasi nung sumigaw siya,",
+      "start": 62.9,
+      "end": 64.12,
+      "word_start": 188,
+      "word_end": 192
+    },
+    {
+      "text": "pareho nilang narinig ni Joy ’yung tunog na dumaan sa hangin.",
+      "start": 64.24,
+      "end": 67.34,
+      "word_start": 192,
+      "word_end": 203
+    },
+    {
+      "text": "Pero si Tito Boy, narinig din niya ’yung panginginig",
+      "start": 67.54,
+      "end": 69.98,
+      "word_start": 203,
+      "word_end": 212
+    },
+    {
+      "text": "na dumaan sa mga buto ng ulo niya papunta sa loob ng tainga.",
+      "start": 69.98,
+      "end": 73.1,
+      "word_start": 212,
+      "word_end": 225
+    },
+    {
+      "text": "Kaya mas malalim ang dating sa kanya ng sarili niyang boses.",
+      "start": 73.4,
+      "end": 76.4,
+      "word_start": 225,
+      "word_end": 236
+    },
+    {
+      "text": "Pag sa cellphone na galing ang tunog,",
+      "start": 76.82,
+      "end": 78.74,
+      "word_start": 236,
+      "word_end": 243
+    },
+    {
+      "text": "wala na ’yung dagdag na ’yon.",
+      "start": 79.0,
+      "end": 80.28,
+      "word_start": 243,
+      "word_end": 249
+    },
+    {
+      "text": "Nung sumunod na Linggo,",
+      "start": 80.66,
+      "end": 81.9,
+      "word_start": 249,
+      "word_end": 253
+    },
+    {
+      "text": "may bago nang patakaran sa garahe ni Tito Boy.",
+      "start": 82.08,
+      "end": 84.36,
+      "word_start": 253,
+      "word_end": 262
+    },
+    {
+      "text": "Pag-abot ni Joy sa mic,",
+      "start": 84.36,
+      "end": 86.04,
+      "word_start": 262,
+      "word_end": 267
+    },
+    {
+      "text": "basket ang iniabot sa kanya ng tito niya.",
+      "start": 86.42,
+      "end": 88.24,
+      "word_start": 267,
+      "word_end": 275
+    },
+    {
+      "text": "Doon muna lahat ng cellphone.",
+      "start": 88.56,
+      "end": 89.84,
+      "word_start": 275,
+      "word_end": 280
+    }
+  ],
+  "mismatches": [],
+  "word_timing_issues": []
+}
