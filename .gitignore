@@ -33,3 +33,6 @@ pawverse-flow-profile/
 
 # Private channel creative feedback documents (never publish by default).
 /creative-feedback/
+
+# Local narration seam QA artifacts.
+*-join-qa/

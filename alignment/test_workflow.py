@@ -75,6 +75,11 @@ class ContentStudioWorkflowTest(unittest.TestCase):
                 {"word": "ba", "start": 0.45, "end": 0.75},
             ]}]}), encoding="utf-8")
 
+            from voice.join_qa import qa_dir, scan, write_receipt
+            write_receipt(audio, 8000, [4000, 4000], [1, 2], 0, 0)
+            scan(audio)
+            self.assertEqual(json.loads((qa_dir(audio)/"report.json").read_text())["asr_status"], "not_checked")
+
             argv = ["align_narration", "--script", str(script), "--audio", str(audio),
                     "--language", "tl", "--asr-json", str(cache)]
             with patch.object(sys, "argv", argv), contextlib.redirect_stdout(io.StringIO()):
@@ -82,6 +87,9 @@ class ContentStudioWorkflowTest(unittest.TestCase):
             timing = directory / "timing.json"
             initial = timing.read_text(encoding="utf-8")
             self.assertEqual(json.loads(initial)["audio_sha256"], digest)
+            updated = json.loads((qa_dir(audio)/"report.json").read_text())
+            self.assertEqual(updated["timing_sha256"], sha256(timing))
+            self.assertEqual(updated["asr_status"], "alignment_mismatches_checked")
             self.assertEqual((directory / "timing.srt").read_text(encoding="utf-8"),
                              "1\n00:00:00,000 --> 00:00:00,750\nBakit nga ba?\n\n")
 

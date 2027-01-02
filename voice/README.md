@@ -83,6 +83,35 @@ python -X utf8 -m voice.sentence_pitch "$take/narration.wav" "$take/timing.json"
 
 Compare the first and last 300 ms of voiced pitch per sentence. Short sentences use smaller windows. Check ASR punctuation and boundaries first. A higher spread can come from one odd rise or a pitch tracking error. Use the timestamps to audition repeated patterns, never as a target for automatic pitch changes.
 
+## Automatic CPU join QA
+
+Every full Colab narration stitch now runs a local heuristic scan on the **exact final WAV**, including when all batches are cached. No further GPU inference, network calls, or credits are needed. It saves these private, gitignored files next to the take, inside `narration-join-qa/` (named after the WAV stem):
+
+- `stitch.json`: source SHA-256 and actual sample ranges, including resampling, gaps and overlaps.
+- `report.json`: every join with source timestamp, measured metrics, individual flags and a 0–100 review-priority score (not a probability or quality grade). A missing pitch measurement is reported as null, not as a pass.
+- `review.wav`: only flagged sections, 2 seconds on each side of each seam plus the seam itself, with 400 ms separation. The JSON maps reel offsets to the original narration. If nothing is flagged, there is no review WAV.
+
+The scan compares active levels, estimated fundamental frequency, coarse spectral shape (not a speaker-identity model), batch expected-text pace, near-seam quiet, abrupt sample steps/loud edges and clipping proximity. Legitimate acting, breath, pitch changes and intentional pauses may be flagged. Word rates include pauses and assume the expected batch text was spoken; they are only a pace proxy. Thresholds are starting heuristics, not trained or validated ratings.
+
+After standard CPU Whisper alignment, an existing report refreshes with possible extra/repeated, missing or mismatched words near individual joins. The scan does not run another ASR model. To manually recheck a take, or use timing from a custom alignment folder:
+
+```powershell
+python -m voice.join_qa "$take/narration.wav"
+python -m voice.join_qa "$take/narration.wav" --timing "$take/timing.json"
+```
+
+A timing file must match the exact WAV hash. Without timing, word accuracy is explicitly **not checked**. To skip the automatic acoustic scan at render time, pass `--skip-join-qa`; the stitch receipt is still saved, and an explicit scan can run later. No narration edits are made automatically.
+
+For an older unprocessed take, recover exact join positions from the original batch manifest and the actual stitch settings (example uses default gap/bit depth):
+
+```powershell
+python -m voice.join_qa "$take/narration.wav" --legacy-manifest "$take/narration_batches/manifest.json" --gap-ms 180 --wav-bits 16
+```
+
+For zero-gap joins also set the original `--crossfade-ms`. Legacy recovery refuses to guess if re-stitching cannot reproduce the decoded master, such as after a manual edit or denoise. A newly stitched take records boundaries automatically, including after the runner's optional denoise. Preserve its receipt; re-stitch and re-align after edits.
+
+Listen to the short flagged reel first, inspect the original timestamps, then audit natural delivery and emotional fit. A zero-flag report is **not** human approval and does not replace reviewing the approved take against the script. Run `python -m unittest voice.test_join_qa alignment.test_workflow` from the studio root for regression tests.
+
 ## Review and hand off the selected take
 
 - Listen through the full WAV at normal playback speed. Check missing or repeated words, stressed syllables, the joins between batches, clipped consonants, level jumps, and the ending. If a problem stays within one sentence or batch, audition that portion before regenerating the rest. Review any replacement in context.
